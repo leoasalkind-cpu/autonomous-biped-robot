@@ -1,0 +1,70 @@
+{
+ "1_weights_identical_to_package": {
+  "pass": true,
+  "files": {
+   "base_actor.npz": true,
+   "startup_actor.npz": true,
+   "cruise_actor.npz": true,
+   "controller.json": true
+  },
+  "base_is_v05a_450k": true
+ },
+ "2_composite_matches_recorded_sb3": {
+  "pass": true,
+  "ticks": 500,
+  "command_mps": 0.07,
+  "t_range_s": [
+   0.0,
+   9.979999999999876
+  ],
+  "max_abs_action_diff": 1.2044838959557325e-07
+ },
+ "4_deploy_config_vs_v05a_bundle": {
+  "pass": true,
+  "differing": [
+   "command_accel_mps2",
+   "command_range_mps",
+   "controller_type",
+   "model_file",
+   "model_sha256",
+   "operating_mps",
+   "selection",
+   "source_run",
+   "trained_speeds",
+   "vecnormalize_sha256",
+   "walker"
+  ],
+  "unexpected": [],
+  "command_range_mps": [
+   0.0,
+   0.07
+  ],
+  "command_accel_mps2": 0.014
+ },
+ "3_closed_loop_composite_controller_equals_training_env": {
+  "pass": true,
+  "speed_mps": 0.07,
+  "seconds": 8.0,
+  "max_abs_error": {
+   "obs": 0.0,
+   "action_vs_portable": 0.0,
+   "target": 0.0,
+   "clock_s": 0.0
+  },
+  "episodes": [
+   {
+    "seed": 920000,
+    "ticks": 400,
+    "survived": 1.0,
+    "fwd_mps": 0.08929125963675344
+   },
+   {
+    "seed": 920001,
+    "ticks": 400,
+    "survived": 1.0,
+    "fwd_mps": 0.07585044554114945
+   }
+  ],
+  "note": "parity only (randomization off, velocity-command episode, no robot-start hold); not a performance evaluation"
+ }
+}

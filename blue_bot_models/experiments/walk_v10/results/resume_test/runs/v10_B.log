@@ -1,0 +1,79 @@
+[V10 v10_B] 2026-12-01 12:23:48 arm B (V10-B gap 16 mm, expanded mu) | fresh from V9-D 2000k | steps 0 -> 45,000 | diff vs A: [('friction_kind', 'original', 'expanded')]
+[critic warm-up] actor frozen until 8,192 steps
+[V10 v10_B checkpoint_0k 12:23:55] ELIGIBLE | score10 0.701 (V9-D 0.701) | low: travel 0.626 (0.626) xt_peak 0.072 (0.072) xt_end 0.056 (0.056) slip 21 (21) gap L/R 25 (25)/9 (9) hip L/R 35 (35)/36 (36) bilateral 0.95 (0.95) first2 0.00 (0.00) stops 0.00 (0.00) ret 1.00 (1.00) | normal: travel 0.641 (0.641) xt_peak 0.076 (0.076) xt_end 0.059 (0.059) slip 17 (17) gap L/R 27 (27)/8 (8) hip L/R 35 (35)/37 (37) bilateral 0.97 (0.97) first2 0.00 (0.00) stops 0.00 (0.00) ret 1.00 (1.00)
+[critic warm-up] done at 8,192 steps
+Process SpawnPoolWorker-14:
+Traceback (most recent call last):
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/queues.py", line 399, in put
+    self._writer.send_bytes(obj)
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/queues.py", line 399, in put
+    self._writer.send_bytes(obj)
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Process SpawnPoolWorker-9:
+Traceback (most recent call last):
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/queues.py", line 399, in put
+    self._writer.send_bytes(obj)
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/queues.py", line 399, in put
+    self._writer.send_bytes(obj)
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+[V10 v10_B] 2026-12-01 12:24:44 arm B (V10-B gap 16 mm, expanded mu) | RESUME from checkpoint_20k | steps 20,480 -> 45,000 | diff vs A: [('friction_kind', 'original', 'expanded')]
+[V10 v10_B] evaluating unevaluated checkpoint checkpoint_20k (interrupted before its monitor run)
+[V10 v10_B checkpoint_20k 12:24:56] ELIGIBLE | score10 0.695 (V9-D 0.701) | low: travel 0.617 (0.626) xt_peak 0.074 (0.072) xt_end 0.057 (0.056) slip 21 (21) gap L/R 25 (25)/9 (9) hip L/R 35 (35)/35 (36) bilateral 0.95 (0.95) first2 0.00 (0.00) stops 0.00 (0.00) ret 1.00 (1.00) | normal: travel 0.629 (0.641) xt_peak 0.078 (0.076) xt_end 0.061 (0.059) slip 17 (17) gap L/R 27 (27)/8 (8) hip L/R 35 (35)/37 (37) bilateral 0.96 (0.97) first2 0.00 (0.00) stops 0.00 (0.00) ret 1.00 (1.00)
+[V10 v10_B checkpoint_40k 12:25:15] ELIGIBLE | score10 0.695 (V9-D 0.701) | low: travel 0.618 (0.626) xt_peak 0.076 (0.072) xt_end 0.058 (0.056) slip 22 (21) gap L/R 25 (25)/9 (9) hip L/R 35 (35)/36 (36) bilateral 0.95 (0.95) first2 0.00 (0.00) stops 0.00 (0.00) ret 1.00 (1.00) | normal: travel 0.630 (0.641) xt_peak 0.075 (0.076) xt_end 0.057 (0.059) slip 17 (17) gap L/R 27 (27)/8 (8) hip L/R 36 (35)/37 (37) bilateral 0.95 (0.97) first2 0.00 (0.00) stops 0.00 (0.00) ret 1.00 (1.00)
+[V10 v10_B] STOPPING (budget): budget 45k reached
+[V10 v10_B] 45,000 steps, 0.01 h this session, 708 steps/s
+[V10 v10_B] DONE {"branch": "B", "stopped": "budget 45k reached", "stop_kind": "budget", "steps": 45000, "hours_last_session": 0.009616136683358086, "steps_per_s_last_session": 708.3000728814468, "best": {"checkpoint": "checkpoint_0k", "score": 0.701390590652111, "steps": 0}, "finished": "2026-12-01T12:25:19"}

@@ -1,0 +1,38 @@
+{
+ "exp": "lift",
+ "arm": "L_ref13",
+ "loaded_from": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v14/runs/v14_20261204/B_clearance/checkpoints/checkpoint_13000k.zip",
+ "resumed": false,
+ "ppo": {
+  "learning_rate": 3e-05,
+  "clip_range": 0.1,
+  "target_kl": 0.01,
+  "n_epochs": 10,
+  "n_steps": 1024,
+  "batch_size": 512,
+  "gamma": 0.99,
+  "gae_lambda": 0.95,
+  "ent_coef": 0.0,
+  "vf_coef": 0.5,
+  "max_grad_norm": 1.0
+ },
+ "argv": [
+  "f18/train_lift18.py",
+  "--run",
+  "lift_pilot_20261205",
+  "--exp",
+  "lift",
+  "--arm",
+  "L_ref13",
+  "--n-envs",
+  "4",
+  "--workers",
+  "2"
+ ],
+ "pid": 5535,
+ "until": 1500000,
+ "budget": 1500000,
+ "n_envs": 4,
+ "seed": 217,
+ "simulation_only": true
+}

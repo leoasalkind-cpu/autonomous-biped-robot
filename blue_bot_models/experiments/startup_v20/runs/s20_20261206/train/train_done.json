@@ -1,0 +1,243 @@
+{
+ "timesteps": 1073632,
+ "minutes": 94.3,
+ "env_stats": [
+  {
+   "episodes": 557,
+   "balance_fail": 52,
+   "other_fail": 0,
+   "no_useful": 16,
+   "by_case": {
+    "initial": 253,
+    "restart": 166,
+    "turn": 138
+   }
+  },
+  {
+   "episodes": 556,
+   "balance_fail": 49,
+   "other_fail": 0,
+   "no_useful": 9,
+   "by_case": {
+    "initial": 262,
+    "restart": 159,
+    "turn": 135
+   }
+  },
+  {
+   "episodes": 563,
+   "balance_fail": 51,
+   "other_fail": 0,
+   "no_useful": 17,
+   "by_case": {
+    "restart": 180,
+    "initial": 233,
+    "turn": 150
+   }
+  },
+  {
+   "episodes": 563,
+   "balance_fail": 59,
+   "other_fail": 0,
+   "no_useful": 11,
+   "by_case": {
+    "restart": 154,
+    "initial": 258,
+    "turn": 151
+   }
+  },
+  {
+   "episodes": 561,
+   "balance_fail": 57,
+   "other_fail": 0,
+   "no_useful": 13,
+   "by_case": {
+    "initial": 268,
+    "turn": 125,
+    "restart": 168
+   }
+  },
+  {
+   "episodes": 559,
+   "balance_fail": 52,
+   "other_fail": 0,
+   "no_useful": 11,
+   "by_case": {
+    "turn": 121,
+    "initial": 279,
+    "restart": 159
+   }
+  },
+  {
+   "episodes": 558,
+   "balance_fail": 50,
+   "other_fail": 0,
+   "no_useful": 17,
+   "by_case": {
+    "initial": 272,
+    "restart": 145,
+    "turn": 141
+   }
+  },
+  {
+   "episodes": 557,
+   "balance_fail": 52,
+   "other_fail": 0,
+   "no_useful": 8,
+   "by_case": {
+    "initial": 272,
+    "restart": 159,
+    "turn": 126
+   }
+  },
+  {
+   "episodes": 566,
+   "balance_fail": 58,
+   "other_fail": 0,
+   "no_useful": 18,
+   "by_case": {
+    "initial": 259,
+    "restart": 169,
+    "turn": 138
+   }
+  },
+  {
+   "episodes": 564,
+   "balance_fail": 59,
+   "other_fail": 0,
+   "no_useful": 17,
+   "by_case": {
+    "restart": 176,
+    "initial": 247,
+    "turn": 141
+   }
+  },
+  {
+   "episodes": 560,
+   "balance_fail": 44,
+   "other_fail": 0,
+   "no_useful": 12,
+   "by_case": {
+    "initial": 277,
+    "restart": 157,
+    "turn": 126
+   }
+  },
+  {
+   "episodes": 561,
+   "balance_fail": 47,
+   "other_fail": 0,
+   "no_useful": 14,
+   "by_case": {
+    "turn": 127,
+    "initial": 270,
+    "restart": 164
+   }
+  },
+  {
+   "episodes": 559,
+   "balance_fail": 48,
+   "other_fail": 0,
+   "no_useful": 14,
+   "by_case": {
+    "turn": 144,
+    "initial": 243,
+    "restart": 172
+   }
+  },
+  {
+   "episodes": 556,
+   "balance_fail": 45,
+   "other_fail": 0,
+   "no_useful": 16,
+   "by_case": {
+    "turn": 146,
+    "initial": 247,
+    "restart": 163
+   }
+  },
+  {
+   "episodes": 563,
+   "balance_fail": 58,
+   "other_fail": 0,
+   "no_useful": 19,
+   "by_case": {
+    "initial": 277,
+    "turn": 128,
+    "restart": 158
+   }
+  },
+  {
+   "episodes": 561,
+   "balance_fail": 50,
+   "other_fail": 0,
+   "no_useful": 18,
+   "by_case": {
+    "restart": 192,
+    "initial": 221,
+    "turn": 148
+   }
+  }
+ ],
+ "blend": "B0",
+ "rew": {
+  "w_prog_mm": 0.02,
+  "w_prog_deg": 0.08,
+  "m_step": 1.0,
+  "m_useful": 1.5,
+  "m_weight": 1.0,
+  "w_pitch": 0.6,
+  "pitch_free": 9.0,
+  "pitch_full": 15.0,
+  "w_rate": 0.4,
+  "rate_lean_deg": 6.0,
+  "rate_free": 50.0,
+  "rate_full": 120.0,
+  "w_back": 0.6,
+  "back_free": 1.0,
+  "back_full": 6.0,
+  "w_eff": 0.03,
+  "fail_balance": 40.0,
+  "fail_other": 15.0,
+  "no_useful": 8.0,
+  "learn_s": 2.5,
+  "cont_s": 4.0
+ },
+ "cases": {
+  "initial": 0.45,
+  "restart": 0.3,
+  "turn": 0.25
+ },
+ "stress_p": {
+  "nominal": 0.4,
+  "fwd": 0.2,
+  "fwd_lag": 0.2,
+  "back": 0.2
+ },
+ "corr": {
+  "k_rad": 0.05,
+  "full_s": 1.5,
+  "end_s": 2.5,
+  "filter": 0.25,
+  "n_act": 3,
+  "groups": [
+   [
+    1,
+    5
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    3,
+    7
+   ]
+  ],
+  "group_names": [
+   "hip_pitch (both)",
+   "knee (both)",
+   "ankle_pitch (both)"
+  ]
+ }
+}

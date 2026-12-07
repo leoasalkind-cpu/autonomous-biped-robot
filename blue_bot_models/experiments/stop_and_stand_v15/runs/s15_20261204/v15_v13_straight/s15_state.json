@@ -1,0 +1,2153 @@
+{
+ "checkpoints": [
+  {
+   "checkpoint": "checkpoint_0k",
+   "steps": 0,
+   "score": 0.390625,
+   "eligible": true,
+   "why": [],
+   "cand": {
+    "n_stop": 32,
+    "n_nostop": 16,
+    "success": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.1071827150573635
+     ]
+    },
+    "fall": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.1071827150573635
+     ]
+    },
+    "protective": {
+     "k": 3,
+     "rate": 0.09375,
+     "ci95": [
+      0.032400962626319516,
+      0.24218499335778831
+     ]
+    },
+    "protective_by_reason": {
+     "gyro": 1,
+     "heading": 2
+    },
+    "failed_checks": {
+     "foot_slide": 28,
+     "low_body_speed": 31,
+     "standing_within_limit": 6,
+     "hold_completed": 6,
+     "low_rotation": 7,
+     "no_liftoffs": 3,
+     "both_feet_loaded": 4,
+     "no_fall_or_protective_stop": 2,
+     "drift": 2,
+     "tilt_change": 2
+    },
+    "stop_dist_m": {
+     "median": 0.07754646752971533,
+     "p90": 0.08726785912963317,
+     "n": 29
+    },
+    "settle_s": {
+     "median": 2.8799999999999386,
+     "p90": 5.799999999999877,
+     "n": 29
+    },
+    "extra_steps": {
+     "median": 2.0,
+     "p90": 3.0,
+     "n": 32
+    },
+    "peak_pitch_deg": {
+     "median": 6.123105794571144,
+     "p90": 7.496666649731068,
+     "n": 32
+    },
+    "peak_roll_deg": {
+     "median": 5.11651739190687,
+     "p90": 7.4674532487613625,
+     "n": 32
+    },
+    "by_swing": {
+     "left swing": {
+      "n": 3,
+      "success": 0.0,
+      "ci95": [
+       0.0,
+       0.5615060804490177
+      ],
+      "stop_dist_m": 0.05690182393515838,
+      "settle_s": 2.539999999999946,
+      "extra_steps": 3.0,
+      "falls_or_protective": 0
+     },
+     "right swing": {
+      "n": 19,
+      "success": 0.0,
+      "ci95": [
+       0.0,
+       0.16818436536845052
+      ],
+      "stop_dist_m": 0.07752427076182694,
+      "settle_s": 2.8799999999999386,
+      "extra_steps": 2.0,
+      "falls_or_protective": 2
+     },
+     "double support": {
+      "n": 9,
+      "success": 0.0,
+      "ci95": [
+       0.0,
+       0.2991527535509594
+      ],
+      "stop_dist_m": 0.08578375847095786,
+      "settle_s": 3.739999999999921,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     }
+    },
+    "nostop": {
+     "completed": {
+      "k": 16,
+      "rate": 1.0,
+      "ci95": [
+       0.8063865817272802,
+       1.0
+      ]
+     },
+     "moving_completion": {
+      "k": 16,
+      "rate": 1.0
+     },
+     "travel_m": 1.0695759009569392,
+     "abs_xt_mean_m": 0.061861874233229266,
+     "head_absmean_deg": 3.8258781444515346,
+     "toe_med_completed_mm_L": 16.820858476321764,
+     "toe_med_completed_mm_R": 17.750411510111814
+    }
+   },
+   "baseline_v1_on_parent": {
+    "n_stop": 32,
+    "n_nostop": 16,
+    "success": {
+     "k": 3,
+     "rate": 0.09375,
+     "ci95": [
+      0.032400962626319516,
+      0.24218499335778831
+     ]
+    },
+    "fall": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.1071827150573635
+     ]
+    },
+    "protective": {
+     "k": 1,
+     "rate": 0.03125,
+     "ci95": [
+      0.005537717362550945,
+      0.15744607800372734
+     ]
+    },
+    "protective_by_reason": {
+     "gyro": 1
+    },
+    "failed_checks": {
+     "foot_slide": 28
+    },
+    "stop_dist_m": {
+     "median": 0.0706817642945566,
+     "p90": 0.08375427407539567,
+     "n": 31
+    },
+    "settle_s": {
+     "median": 1.5399999999999672,
+     "p90": 1.7999999999999616,
+     "n": 31
+    },
+    "extra_steps": {
+     "median": 2.0,
+     "p90": 2.0,
+     "n": 32
+    },
+    "peak_pitch_deg": {
+     "median": 6.1416526061833165,
+     "p90": 7.499244165005693,
+     "n": 32
+    },
+    "peak_roll_deg": {
+     "median": 5.083948054193302,
+     "p90": 7.492776137487476,
+     "n": 32
+    },
+    "by_swing": {
+     "left swing": {
+      "n": 3,
+      "success": 0.0,
+      "ci95": [
+       0.0,
+       0.5615060804490177
+      ],
+      "stop_dist_m": 0.05774403348227574,
+      "settle_s": 1.4799999999999685,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "right swing": {
+      "n": 19,
+      "success": 0.15789473684210525,
+      "ci95": [
+       0.055203710399278266,
+       0.3756592764317668
+      ],
+      "stop_dist_m": 0.06303097651196478,
+      "settle_s": 1.5399999999999672,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "double support": {
+      "n": 9,
+      "success": 0.0,
+      "ci95": [
+       0.0,
+       0.2991527535509594
+      ],
+      "stop_dist_m": 0.07373391320167495,
+      "settle_s": 1.7199999999999642,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     }
+    },
+    "nostop": {
+     "completed": {
+      "k": 16,
+      "rate": 1.0,
+      "ci95": [
+       0.8063865817272802,
+       1.0
+      ]
+     },
+     "moving_completion": {
+      "k": 16,
+      "rate": 1.0
+     },
+     "travel_m": 1.0695759009569392,
+     "abs_xt_mean_m": 0.061861874233229266,
+     "head_absmean_deg": 3.8258781444515346,
+     "toe_med_completed_mm_L": 16.820858476321764,
+     "toe_med_completed_mm_R": 17.750411510111814
+    }
+   },
+   "verdict": "ELIGIBLE"
+  },
+  {
+   "checkpoint": "checkpoint_500k",
+   "steps": 500000,
+   "score": 0.3894823560630918,
+   "eligible": true,
+   "why": [],
+   "cand": {
+    "n_stop": 32,
+    "n_nostop": 16,
+    "success": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.1071827150573635
+     ]
+    },
+    "fall": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.1071827150573635
+     ]
+    },
+    "protective": {
+     "k": 2,
+     "rate": 0.0625,
+     "ci95": [
+      0.017310203195157234,
+      0.2014746724800358
+     ]
+    },
+    "protective_by_reason": {
+     "heading": 2
+    },
+    "failed_checks": {
+     "foot_slide": 21,
+     "low_body_speed": 30,
+     "both_feet_loaded": 2,
+     "low_rotation": 2
+    },
+    "stop_dist_m": {
+     "median": 0.07542480930929836,
+     "p90": 0.08175460134110557,
+     "n": 30
+    },
+    "settle_s": {
+     "median": 2.2199999999999527,
+     "p90": 3.7599999999999207,
+     "n": 30
+    },
+    "extra_steps": {
+     "median": 2.0,
+     "p90": 2.0,
+     "n": 32
+    },
+    "peak_pitch_deg": {
+     "median": 5.943581478907889,
+     "p90": 7.219389998606403,
+     "n": 32
+    },
+    "peak_roll_deg": {
+     "median": 5.262958346408215,
+     "p90": 7.566047090036576,
+     "n": 32
+    },
+    "by_swing": {
+     "right swing": {
+      "n": 18,
+      "success": 0.0,
+      "ci95": [
+       0.0,
+       0.1758845505823749
+      ],
+      "stop_dist_m": 0.07482659042283393,
+      "settle_s": 2.039999999999957,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "double support": {
+      "n": 12,
+      "success": 0.0,
+      "ci95": [
+       0.0,
+       0.2425007574992425
+      ],
+      "stop_dist_m": 0.07680388782032127,
+      "settle_s": 2.259999999999952,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     }
+    },
+    "nostop": {
+     "completed": {
+      "k": 16,
+      "rate": 1.0,
+      "ci95": [
+       0.8063865817272802,
+       1.0
+      ]
+     },
+     "moving_completion": {
+      "k": 16,
+      "rate": 1.0
+     },
+     "travel_m": 1.0513176245218112,
+     "abs_xt_mean_m": 0.060118437028561296,
+     "head_absmean_deg": 3.888043828419478,
+     "toe_med_completed_mm_L": 17.233951745647637,
+     "toe_med_completed_mm_R": 17.720578863217806
+    }
+   },
+   "baseline_v1_on_parent": {
+    "n_stop": 32,
+    "n_nostop": 16,
+    "success": {
+     "k": 3,
+     "rate": 0.09375,
+     "ci95": [
+      0.032400962626319516,
+      0.24218499335778831
+     ]
+    },
+    "fall": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.1071827150573635
+     ]
+    },
+    "protective": {
+     "k": 1,
+     "rate": 0.03125,
+     "ci95": [
+      0.005537717362550945,
+      0.15744607800372734
+     ]
+    },
+    "protective_by_reason": {
+     "gyro": 1
+    },
+    "failed_checks": {
+     "foot_slide": 28
+    },
+    "stop_dist_m": {
+     "median": 0.0706817642945566,
+     "p90": 0.08375427407539567,
+     "n": 31
+    },
+    "settle_s": {
+     "median": 1.5399999999999672,
+     "p90": 1.7999999999999616,
+     "n": 31
+    },
+    "extra_steps": {
+     "median": 2.0,
+     "p90": 2.0,
+     "n": 32
+    },
+    "peak_pitch_deg": {
+     "median": 6.1416526061833165,
+     "p90": 7.499244165005693,
+     "n": 32
+    },
+    "peak_roll_deg": {
+     "median": 5.083948054193302,
+     "p90": 7.492776137487476,
+     "n": 32
+    },
+    "by_swing": {
+     "left swing": {
+      "n": 3,
+      "success": 0.0,
+      "ci95": [
+       0.0,
+       0.5615060804490177
+      ],
+      "stop_dist_m": 0.05774403348227574,
+      "settle_s": 1.4799999999999685,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "right swing": {
+      "n": 19,
+      "success": 0.15789473684210525,
+      "ci95": [
+       0.055203710399278266,
+       0.3756592764317668
+      ],
+      "stop_dist_m": 0.06303097651196478,
+      "settle_s": 1.5399999999999672,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "double support": {
+      "n": 9,
+      "success": 0.0,
+      "ci95": [
+       0.0,
+       0.2991527535509594
+      ],
+      "stop_dist_m": 0.07373391320167495,
+      "settle_s": 1.7199999999999642,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     }
+    },
+    "nostop": {
+     "completed": {
+      "k": 16,
+      "rate": 1.0,
+      "ci95": [
+       0.8063865817272802,
+       1.0
+      ]
+     },
+     "moving_completion": {
+      "k": 16,
+      "rate": 1.0
+     },
+     "travel_m": 1.0695759009569392,
+     "abs_xt_mean_m": 0.061861874233229266,
+     "head_absmean_deg": 3.8258781444515346,
+     "toe_med_completed_mm_L": 16.820858476321764,
+     "toe_med_completed_mm_R": 17.750411510111814
+    }
+   },
+   "verdict": "ELIGIBLE"
+  },
+  {
+   "checkpoint": "checkpoint_1000k",
+   "steps": 1000000,
+   "score": 0.3627691895242148,
+   "eligible": true,
+   "why": [],
+   "cand": {
+    "n_stop": 32,
+    "n_nostop": 16,
+    "success": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.1071827150573635
+     ]
+    },
+    "fall": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.1071827150573635
+     ]
+    },
+    "protective": {
+     "k": 2,
+     "rate": 0.0625,
+     "ci95": [
+      0.017310203195157234,
+      0.2014746724800358
+     ]
+    },
+    "protective_by_reason": {
+     "heading": 2
+    },
+    "failed_checks": {
+     "foot_slide": 22,
+     "low_body_speed": 30,
+     "no_liftoffs": 1
+    },
+    "stop_dist_m": {
+     "median": 0.07044616408847189,
+     "p90": 0.07982807975297922,
+     "n": 30
+    },
+    "settle_s": {
+     "median": 1.8199999999999612,
+     "p90": 3.4399999999999276,
+     "n": 30
+    },
+    "extra_steps": {
+     "median": 2.0,
+     "p90": 3.0,
+     "n": 32
+    },
+    "peak_pitch_deg": {
+     "median": 5.903935943925206,
+     "p90": 7.118913957216352,
+     "n": 32
+    },
+    "peak_roll_deg": {
+     "median": 4.907495222416124,
+     "p90": 8.3748456920072,
+     "n": 32
+    },
+    "by_swing": {
+     "right swing": {
+      "n": 22,
+      "success": 0.0,
+      "ci95": [
+       1.3877787807814457e-17,
+       0.14865952572596125
+      ],
+      "stop_dist_m": 0.07044616408847189,
+      "settle_s": 1.6299999999999653,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "double support": {
+      "n": 8,
+      "success": 0.0,
+      "ci95": [
+       0.0,
+       0.3244156195108769
+      ],
+      "stop_dist_m": 0.07124856957899273,
+      "settle_s": 2.8499999999999397,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     }
+    },
+    "nostop": {
+     "completed": {
+      "k": 16,
+      "rate": 1.0,
+      "ci95": [
+       0.8063865817272802,
+       1.0
+      ]
+     },
+     "moving_completion": {
+      "k": 16,
+      "rate": 1.0
+     },
+     "travel_m": 0.9370305878488825,
+     "abs_xt_mean_m": 0.050530020398178874,
+     "head_absmean_deg": 3.675639287974053,
+     "toe_med_completed_mm_L": 15.605319265895467,
+     "toe_med_completed_mm_R": 16.384677429738815
+    }
+   },
+   "baseline_v1_on_parent": {
+    "n_stop": 32,
+    "n_nostop": 16,
+    "success": {
+     "k": 3,
+     "rate": 0.09375,
+     "ci95": [
+      0.032400962626319516,
+      0.24218499335778831
+     ]
+    },
+    "fall": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.1071827150573635
+     ]
+    },
+    "protective": {
+     "k": 1,
+     "rate": 0.03125,
+     "ci95": [
+      0.005537717362550945,
+      0.15744607800372734
+     ]
+    },
+    "protective_by_reason": {
+     "gyro": 1
+    },
+    "failed_checks": {
+     "foot_slide": 28
+    },
+    "stop_dist_m": {
+     "median": 0.0706817642945566,
+     "p90": 0.08375427407539567,
+     "n": 31
+    },
+    "settle_s": {
+     "median": 1.5399999999999672,
+     "p90": 1.7999999999999616,
+     "n": 31
+    },
+    "extra_steps": {
+     "median": 2.0,
+     "p90": 2.0,
+     "n": 32
+    },
+    "peak_pitch_deg": {
+     "median": 6.1416526061833165,
+     "p90": 7.499244165005693,
+     "n": 32
+    },
+    "peak_roll_deg": {
+     "median": 5.083948054193302,
+     "p90": 7.492776137487476,
+     "n": 32
+    },
+    "by_swing": {
+     "left swing": {
+      "n": 3,
+      "success": 0.0,
+      "ci95": [
+       0.0,
+       0.5615060804490177
+      ],
+      "stop_dist_m": 0.05774403348227574,
+      "settle_s": 1.4799999999999685,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "right swing": {
+      "n": 19,
+      "success": 0.15789473684210525,
+      "ci95": [
+       0.055203710399278266,
+       0.3756592764317668
+      ],
+      "stop_dist_m": 0.06303097651196478,
+      "settle_s": 1.5399999999999672,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "double support": {
+      "n": 9,
+      "success": 0.0,
+      "ci95": [
+       0.0,
+       0.2991527535509594
+      ],
+      "stop_dist_m": 0.07373391320167495,
+      "settle_s": 1.7199999999999642,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     }
+    },
+    "nostop": {
+     "completed": {
+      "k": 16,
+      "rate": 1.0,
+      "ci95": [
+       0.8063865817272802,
+       1.0
+      ]
+     },
+     "moving_completion": {
+      "k": 16,
+      "rate": 1.0
+     },
+     "travel_m": 1.0695759009569392,
+     "abs_xt_mean_m": 0.061861874233229266,
+     "head_absmean_deg": 3.8258781444515346,
+     "toe_med_completed_mm_L": 16.820858476321764,
+     "toe_med_completed_mm_R": 17.750411510111814
+    }
+   },
+   "verdict": "ELIGIBLE"
+  },
+  {
+   "checkpoint": "checkpoint_1500k",
+   "steps": 1500000,
+   "score": 0.3488544231197469,
+   "eligible": true,
+   "why": [],
+   "cand": {
+    "n_stop": 32,
+    "n_nostop": 16,
+    "success": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.1071827150573635
+     ]
+    },
+    "fall": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.1071827150573635
+     ]
+    },
+    "protective": {
+     "k": 4,
+     "rate": 0.125,
+     "ci95": [
+      0.04970053844474301,
+      0.2806864978482796
+     ]
+    },
+    "protective_by_reason": {
+     "heading": 4
+    },
+    "failed_checks": {
+     "foot_slide": 20,
+     "low_body_speed": 28
+    },
+    "stop_dist_m": {
+     "median": 0.07312331272498795,
+     "p90": 0.07956830535862074,
+     "n": 28
+    },
+    "settle_s": {
+     "median": 1.599999999999966,
+     "p90": 1.9599999999999589,
+     "n": 28
+    },
+    "extra_steps": {
+     "median": 2.0,
+     "p90": 3.0,
+     "n": 32
+    },
+    "peak_pitch_deg": {
+     "median": 5.634914042565813,
+     "p90": 6.6984980385660755,
+     "n": 32
+    },
+    "peak_roll_deg": {
+     "median": 4.831540556533908,
+     "p90": 8.24136567846086,
+     "n": 32
+    },
+    "by_swing": {
+     "left swing": {
+      "n": 3,
+      "success": 0.0,
+      "ci95": [
+       0.0,
+       0.5615060804490177
+      ],
+      "stop_dist_m": 0.07667068697386908,
+      "settle_s": 1.8999999999999604,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "right swing": {
+      "n": 20,
+      "success": 0.0,
+      "ci95": [
+       0.0,
+       0.16113012549493322
+      ],
+      "stop_dist_m": 0.07312331272498795,
+      "settle_s": 1.6099999999999657,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "double support": {
+      "n": 5,
+      "success": 0.0,
+      "ci95": [
+       0.0,
+       0.43449149475208104
+      ],
+      "stop_dist_m": 0.06373650829551963,
+      "settle_s": 1.4399999999999693,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     }
+    },
+    "nostop": {
+     "completed": {
+      "k": 16,
+      "rate": 1.0,
+      "ci95": [
+       0.8063865817272802,
+       1.0
+      ]
+     },
+     "moving_completion": {
+      "k": 16,
+      "rate": 1.0
+     },
+     "travel_m": 0.9042383901181497,
+     "abs_xt_mean_m": 0.05778753397821068,
+     "head_absmean_deg": 3.731473090251556,
+     "toe_med_completed_mm_L": 14.629934352398443,
+     "toe_med_completed_mm_R": 15.536254103109034
+    }
+   },
+   "baseline_v1_on_parent": {
+    "n_stop": 32,
+    "n_nostop": 16,
+    "success": {
+     "k": 3,
+     "rate": 0.09375,
+     "ci95": [
+      0.032400962626319516,
+      0.24218499335778831
+     ]
+    },
+    "fall": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.1071827150573635
+     ]
+    },
+    "protective": {
+     "k": 1,
+     "rate": 0.03125,
+     "ci95": [
+      0.005537717362550945,
+      0.15744607800372734
+     ]
+    },
+    "protective_by_reason": {
+     "gyro": 1
+    },
+    "failed_checks": {
+     "foot_slide": 28
+    },
+    "stop_dist_m": {
+     "median": 0.0706817642945566,
+     "p90": 0.08375427407539567,
+     "n": 31
+    },
+    "settle_s": {
+     "median": 1.5399999999999672,
+     "p90": 1.7999999999999616,
+     "n": 31
+    },
+    "extra_steps": {
+     "median": 2.0,
+     "p90": 2.0,
+     "n": 32
+    },
+    "peak_pitch_deg": {
+     "median": 6.1416526061833165,
+     "p90": 7.499244165005693,
+     "n": 32
+    },
+    "peak_roll_deg": {
+     "median": 5.083948054193302,
+     "p90": 7.492776137487476,
+     "n": 32
+    },
+    "by_swing": {
+     "left swing": {
+      "n": 3,
+      "success": 0.0,
+      "ci95": [
+       0.0,
+       0.5615060804490177
+      ],
+      "stop_dist_m": 0.05774403348227574,
+      "settle_s": 1.4799999999999685,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "right swing": {
+      "n": 19,
+      "success": 0.15789473684210525,
+      "ci95": [
+       0.055203710399278266,
+       0.3756592764317668
+      ],
+      "stop_dist_m": 0.06303097651196478,
+      "settle_s": 1.5399999999999672,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "double support": {
+      "n": 9,
+      "success": 0.0,
+      "ci95": [
+       0.0,
+       0.2991527535509594
+      ],
+      "stop_dist_m": 0.07373391320167495,
+      "settle_s": 1.7199999999999642,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     }
+    },
+    "nostop": {
+     "completed": {
+      "k": 16,
+      "rate": 1.0,
+      "ci95": [
+       0.8063865817272802,
+       1.0
+      ]
+     },
+     "moving_completion": {
+      "k": 16,
+      "rate": 1.0
+     },
+     "travel_m": 1.0695759009569392,
+     "abs_xt_mean_m": 0.061861874233229266,
+     "head_absmean_deg": 3.8258781444515346,
+     "toe_med_completed_mm_L": 16.820858476321764,
+     "toe_med_completed_mm_R": 17.750411510111814
+    }
+   },
+   "verdict": "ELIGIBLE"
+  },
+  {
+   "checkpoint": "checkpoint_2000k",
+   "steps": 2000000,
+   "score": 0.36610320718788125,
+   "eligible": true,
+   "why": [],
+   "cand": {
+    "n_stop": 32,
+    "n_nostop": 16,
+    "success": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.1071827150573635
+     ]
+    },
+    "fall": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.1071827150573635
+     ]
+    },
+    "protective": {
+     "k": 2,
+     "rate": 0.0625,
+     "ci95": [
+      0.017310203195157234,
+      0.2014746724800358
+     ]
+    },
+    "protective_by_reason": {
+     "heading": 2
+    },
+    "failed_checks": {
+     "foot_slide": 22,
+     "low_body_speed": 30
+    },
+    "stop_dist_m": {
+     "median": 0.07018717929180535,
+     "p90": 0.07957385736206359,
+     "n": 30
+    },
+    "settle_s": {
+     "median": 1.5899999999999666,
+     "p90": 1.9799999999999587,
+     "n": 30
+    },
+    "extra_steps": {
+     "median": 2.0,
+     "p90": 3.0,
+     "n": 32
+    },
+    "peak_pitch_deg": {
+     "median": 5.56208005227708,
+     "p90": 6.708694005074203,
+     "n": 32
+    },
+    "peak_roll_deg": {
+     "median": 5.379551312728199,
+     "p90": 8.446310864857969,
+     "n": 32
+    },
+    "by_swing": {
+     "right swing": {
+      "n": 22,
+      "success": 0.0,
+      "ci95": [
+       1.3877787807814457e-17,
+       0.14865952572596125
+      ],
+      "stop_dist_m": 0.07018717929180535,
+      "settle_s": 1.599999999999966,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "double support": {
+      "n": 8,
+      "success": 0.0,
+      "ci95": [
+       0.0,
+       0.3244156195108769
+      ],
+      "stop_dist_m": 0.0704093019105655,
+      "settle_s": 1.5099999999999683,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     }
+    },
+    "nostop": {
+     "completed": {
+      "k": 16,
+      "rate": 1.0,
+      "ci95": [
+       0.8063865817272802,
+       1.0
+      ]
+     },
+     "moving_completion": {
+      "k": 16,
+      "rate": 1.0
+     },
+     "travel_m": 0.9512945276345723,
+     "abs_xt_mean_m": 0.06561356115517866,
+     "head_absmean_deg": 3.224184968808299,
+     "toe_med_completed_mm_L": 15.018999401431872,
+     "toe_med_completed_mm_R": 16.58512570994757
+    }
+   },
+   "baseline_v1_on_parent": {
+    "n_stop": 32,
+    "n_nostop": 16,
+    "success": {
+     "k": 3,
+     "rate": 0.09375,
+     "ci95": [
+      0.032400962626319516,
+      0.24218499335778831
+     ]
+    },
+    "fall": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.1071827150573635
+     ]
+    },
+    "protective": {
+     "k": 1,
+     "rate": 0.03125,
+     "ci95": [
+      0.005537717362550945,
+      0.15744607800372734
+     ]
+    },
+    "protective_by_reason": {
+     "gyro": 1
+    },
+    "failed_checks": {
+     "foot_slide": 28
+    },
+    "stop_dist_m": {
+     "median": 0.0706817642945566,
+     "p90": 0.08375427407539567,
+     "n": 31
+    },
+    "settle_s": {
+     "median": 1.5399999999999672,
+     "p90": 1.7999999999999616,
+     "n": 31
+    },
+    "extra_steps": {
+     "median": 2.0,
+     "p90": 2.0,
+     "n": 32
+    },
+    "peak_pitch_deg": {
+     "median": 6.1416526061833165,
+     "p90": 7.499244165005693,
+     "n": 32
+    },
+    "peak_roll_deg": {
+     "median": 5.083948054193302,
+     "p90": 7.492776137487476,
+     "n": 32
+    },
+    "by_swing": {
+     "left swing": {
+      "n": 3,
+      "success": 0.0,
+      "ci95": [
+       0.0,
+       0.5615060804490177
+      ],
+      "stop_dist_m": 0.05774403348227574,
+      "settle_s": 1.4799999999999685,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "right swing": {
+      "n": 19,
+      "success": 0.15789473684210525,
+      "ci95": [
+       0.055203710399278266,
+       0.3756592764317668
+      ],
+      "stop_dist_m": 0.06303097651196478,
+      "settle_s": 1.5399999999999672,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "double support": {
+      "n": 9,
+      "success": 0.0,
+      "ci95": [
+       0.0,
+       0.2991527535509594
+      ],
+      "stop_dist_m": 0.07373391320167495,
+      "settle_s": 1.7199999999999642,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     }
+    },
+    "nostop": {
+     "completed": {
+      "k": 16,
+      "rate": 1.0,
+      "ci95": [
+       0.8063865817272802,
+       1.0
+      ]
+     },
+     "moving_completion": {
+      "k": 16,
+      "rate": 1.0
+     },
+     "travel_m": 1.0695759009569392,
+     "abs_xt_mean_m": 0.061861874233229266,
+     "head_absmean_deg": 3.8258781444515346,
+     "toe_med_completed_mm_L": 16.820858476321764,
+     "toe_med_completed_mm_R": 17.750411510111814
+    }
+   },
+   "verdict": "ELIGIBLE"
+  },
+  {
+   "checkpoint": "checkpoint_2500k",
+   "steps": 2500000,
+   "score": 0.34979644996538317,
+   "eligible": true,
+   "why": [],
+   "cand": {
+    "n_stop": 32,
+    "n_nostop": 16,
+    "success": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.1071827150573635
+     ]
+    },
+    "fall": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.1071827150573635
+     ]
+    },
+    "protective": {
+     "k": 4,
+     "rate": 0.125,
+     "ci95": [
+      0.04970053844474301,
+      0.2806864978482796
+     ]
+    },
+    "protective_by_reason": {
+     "heading": 4
+    },
+    "failed_checks": {
+     "foot_slide": 20,
+     "low_body_speed": 28
+    },
+    "stop_dist_m": {
+     "median": 0.06972725902438431,
+     "p90": 0.07804028897909031,
+     "n": 28
+    },
+    "settle_s": {
+     "median": 1.589999999999966,
+     "p90": 1.7119999999999638,
+     "n": 28
+    },
+    "extra_steps": {
+     "median": 2.0,
+     "p90": 2.900000000000002,
+     "n": 32
+    },
+    "peak_pitch_deg": {
+     "median": 5.17328455880387,
+     "p90": 6.554807388962768,
+     "n": 32
+    },
+    "peak_roll_deg": {
+     "median": 5.154142336687874,
+     "p90": 8.144152906683502,
+     "n": 32
+    },
+    "by_swing": {
+     "left swing": {
+      "n": 1,
+      "success": 0.0,
+      "ci95": [
+       0.0,
+       0.7934567085261071
+      ],
+      "stop_dist_m": 0.0764116738516085,
+      "settle_s": 1.7399999999999638,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "right swing": {
+      "n": 20,
+      "success": 0.0,
+      "ci95": [
+       0.0,
+       0.16113012549493322
+      ],
+      "stop_dist_m": 0.06972725902438431,
+      "settle_s": 1.6099999999999657,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "double support": {
+      "n": 7,
+      "success": 0.0,
+      "ci95": [
+       0.0,
+       0.35433884297520657
+      ],
+      "stop_dist_m": 0.06348493765146951,
+      "settle_s": 1.499999999999968,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     }
+    },
+    "nostop": {
+     "completed": {
+      "k": 16,
+      "rate": 1.0,
+      "ci95": [
+       0.8063865817272802,
+       1.0
+      ]
+     },
+     "moving_completion": {
+      "k": 16,
+      "rate": 1.0
+     },
+     "travel_m": 0.908268666966738,
+     "abs_xt_mean_m": 0.05646908914646169,
+     "head_absmean_deg": 3.5809856642153575,
+     "toe_med_completed_mm_L": 14.622393458548636,
+     "toe_med_completed_mm_R": 15.393530748775246
+    }
+   },
+   "baseline_v1_on_parent": {
+    "n_stop": 32,
+    "n_nostop": 16,
+    "success": {
+     "k": 3,
+     "rate": 0.09375,
+     "ci95": [
+      0.032400962626319516,
+      0.24218499335778831
+     ]
+    },
+    "fall": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.1071827150573635
+     ]
+    },
+    "protective": {
+     "k": 1,
+     "rate": 0.03125,
+     "ci95": [
+      0.005537717362550945,
+      0.15744607800372734
+     ]
+    },
+    "protective_by_reason": {
+     "gyro": 1
+    },
+    "failed_checks": {
+     "foot_slide": 28
+    },
+    "stop_dist_m": {
+     "median": 0.0706817642945566,
+     "p90": 0.08375427407539567,
+     "n": 31
+    },
+    "settle_s": {
+     "median": 1.5399999999999672,
+     "p90": 1.7999999999999616,
+     "n": 31
+    },
+    "extra_steps": {
+     "median": 2.0,
+     "p90": 2.0,
+     "n": 32
+    },
+    "peak_pitch_deg": {
+     "median": 6.1416526061833165,
+     "p90": 7.499244165005693,
+     "n": 32
+    },
+    "peak_roll_deg": {
+     "median": 5.083948054193302,
+     "p90": 7.492776137487476,
+     "n": 32
+    },
+    "by_swing": {
+     "left swing": {
+      "n": 3,
+      "success": 0.0,
+      "ci95": [
+       0.0,
+       0.5615060804490177
+      ],
+      "stop_dist_m": 0.05774403348227574,
+      "settle_s": 1.4799999999999685,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "right swing": {
+      "n": 19,
+      "success": 0.15789473684210525,
+      "ci95": [
+       0.055203710399278266,
+       0.3756592764317668
+      ],
+      "stop_dist_m": 0.06303097651196478,
+      "settle_s": 1.5399999999999672,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "double support": {
+      "n": 9,
+      "success": 0.0,
+      "ci95": [
+       0.0,
+       0.2991527535509594
+      ],
+      "stop_dist_m": 0.07373391320167495,
+      "settle_s": 1.7199999999999642,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     }
+    },
+    "nostop": {
+     "completed": {
+      "k": 16,
+      "rate": 1.0,
+      "ci95": [
+       0.8063865817272802,
+       1.0
+      ]
+     },
+     "moving_completion": {
+      "k": 16,
+      "rate": 1.0
+     },
+     "travel_m": 1.0695759009569392,
+     "abs_xt_mean_m": 0.061861874233229266,
+     "head_absmean_deg": 3.8258781444515346,
+     "toe_med_completed_mm_L": 16.820858476321764,
+     "toe_med_completed_mm_R": 17.750411510111814
+    }
+   },
+   "verdict": "ELIGIBLE"
+  },
+  {
+   "checkpoint": "checkpoint_3000k",
+   "steps": 3000000,
+   "score": 0.35417574805449376,
+   "eligible": true,
+   "why": [],
+   "cand": {
+    "n_stop": 32,
+    "n_nostop": 16,
+    "success": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.1071827150573635
+     ]
+    },
+    "fall": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.1071827150573635
+     ]
+    },
+    "protective": {
+     "k": 3,
+     "rate": 0.09375,
+     "ci95": [
+      0.032400962626319516,
+      0.24218499335778831
+     ]
+    },
+    "protective_by_reason": {
+     "heading": 3
+    },
+    "failed_checks": {
+     "foot_slide": 20,
+     "low_body_speed": 29
+    },
+    "stop_dist_m": {
+     "median": 0.06860347528294901,
+     "p90": 0.0789549355021173,
+     "n": 29
+    },
+    "settle_s": {
+     "median": 1.5799999999999663,
+     "p90": 1.699999999999964,
+     "n": 29
+    },
+    "extra_steps": {
+     "median": 2.0,
+     "p90": 2.900000000000002,
+     "n": 32
+    },
+    "peak_pitch_deg": {
+     "median": 5.432429222981797,
+     "p90": 6.486932570428802,
+     "n": 32
+    },
+    "peak_roll_deg": {
+     "median": 4.894748990996804,
+     "p90": 7.955388487255815,
+     "n": 32
+    },
+    "by_swing": {
+     "left swing": {
+      "n": 4,
+      "success": 0.0,
+      "ci95": [
+       0.0,
+       0.48990002040399916
+      ],
+      "stop_dist_m": 0.07505558684184842,
+      "settle_s": 1.5799999999999672,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "right swing": {
+      "n": 21,
+      "success": 0.0,
+      "ci95": [
+       0.0,
+       0.15464382326420195
+      ],
+      "stop_dist_m": 0.06860347528294901,
+      "settle_s": 1.599999999999966,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "double support": {
+      "n": 4,
+      "success": 0.0,
+      "ci95": [
+       0.0,
+       0.48990002040399916
+      ],
+      "stop_dist_m": 0.05985441311762043,
+      "settle_s": 1.4399999999999693,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     }
+    },
+    "nostop": {
+     "completed": {
+      "k": 16,
+      "rate": 1.0,
+      "ci95": [
+       0.8063865817272802,
+       1.0
+      ]
+     },
+     "moving_completion": {
+      "k": 16,
+      "rate": 1.0
+     },
+     "travel_m": 0.9136349350016539,
+     "abs_xt_mean_m": 0.057293496821336276,
+     "head_absmean_deg": 3.7710384723966337,
+     "toe_med_completed_mm_L": 14.617358487568577,
+     "toe_med_completed_mm_R": 15.4933865841872
+    }
+   },
+   "baseline_v1_on_parent": {
+    "n_stop": 32,
+    "n_nostop": 16,
+    "success": {
+     "k": 3,
+     "rate": 0.09375,
+     "ci95": [
+      0.032400962626319516,
+      0.24218499335778831
+     ]
+    },
+    "fall": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.1071827150573635
+     ]
+    },
+    "protective": {
+     "k": 1,
+     "rate": 0.03125,
+     "ci95": [
+      0.005537717362550945,
+      0.15744607800372734
+     ]
+    },
+    "protective_by_reason": {
+     "gyro": 1
+    },
+    "failed_checks": {
+     "foot_slide": 28
+    },
+    "stop_dist_m": {
+     "median": 0.0706817642945566,
+     "p90": 0.08375427407539567,
+     "n": 31
+    },
+    "settle_s": {
+     "median": 1.5399999999999672,
+     "p90": 1.7999999999999616,
+     "n": 31
+    },
+    "extra_steps": {
+     "median": 2.0,
+     "p90": 2.0,
+     "n": 32
+    },
+    "peak_pitch_deg": {
+     "median": 6.1416526061833165,
+     "p90": 7.499244165005693,
+     "n": 32
+    },
+    "peak_roll_deg": {
+     "median": 5.083948054193302,
+     "p90": 7.492776137487476,
+     "n": 32
+    },
+    "by_swing": {
+     "left swing": {
+      "n": 3,
+      "success": 0.0,
+      "ci95": [
+       0.0,
+       0.5615060804490177
+      ],
+      "stop_dist_m": 0.05774403348227574,
+      "settle_s": 1.4799999999999685,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "right swing": {
+      "n": 19,
+      "success": 0.15789473684210525,
+      "ci95": [
+       0.055203710399278266,
+       0.3756592764317668
+      ],
+      "stop_dist_m": 0.06303097651196478,
+      "settle_s": 1.5399999999999672,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "double support": {
+      "n": 9,
+      "success": 0.0,
+      "ci95": [
+       0.0,
+       0.2991527535509594
+      ],
+      "stop_dist_m": 0.07373391320167495,
+      "settle_s": 1.7199999999999642,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     }
+    },
+    "nostop": {
+     "completed": {
+      "k": 16,
+      "rate": 1.0,
+      "ci95": [
+       0.8063865817272802,
+       1.0
+      ]
+     },
+     "moving_completion": {
+      "k": 16,
+      "rate": 1.0
+     },
+     "travel_m": 1.0695759009569392,
+     "abs_xt_mean_m": 0.061861874233229266,
+     "head_absmean_deg": 3.8258781444515346,
+     "toe_med_completed_mm_L": 16.820858476321764,
+     "toe_med_completed_mm_R": 17.750411510111814
+    }
+   },
+   "verdict": "ELIGIBLE"
+  },
+  {
+   "checkpoint": "checkpoint_3500k",
+   "steps": 3500000,
+   "score": 0.37586966393844123,
+   "eligible": true,
+   "why": [],
+   "cand": {
+    "n_stop": 32,
+    "n_nostop": 16,
+    "success": {
+     "k": 2,
+     "rate": 0.0625,
+     "ci95": [
+      0.017310203195157234,
+      0.2014746724800358
+     ]
+    },
+    "fall": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.1071827150573635
+     ]
+    },
+    "protective": {
+     "k": 4,
+     "rate": 0.125,
+     "ci95": [
+      0.04970053844474301,
+      0.2806864978482796
+     ]
+    },
+    "protective_by_reason": {
+     "heading": 4
+    },
+    "failed_checks": {
+     "foot_slide": 20,
+     "low_body_speed": 26
+    },
+    "stop_dist_m": {
+     "median": 0.06775519952912762,
+     "p90": 0.0770198600431672,
+     "n": 28
+    },
+    "settle_s": {
+     "median": 1.589999999999966,
+     "p90": 1.7399999999999638,
+     "n": 28
+    },
+    "extra_steps": {
+     "median": 2.0,
+     "p90": 3.0,
+     "n": 32
+    },
+    "peak_pitch_deg": {
+     "median": 5.109558489436887,
+     "p90": 6.184799191628627,
+     "n": 32
+    },
+    "peak_roll_deg": {
+     "median": 4.715496682372414,
+     "p90": 7.782854053629358,
+     "n": 32
+    },
+    "by_swing": {
+     "left swing": {
+      "n": 4,
+      "success": 0.0,
+      "ci95": [
+       0.0,
+       0.48990002040399916
+      ],
+      "stop_dist_m": 0.07667256280891964,
+      "settle_s": 1.6199999999999664,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "right swing": {
+      "n": 24,
+      "success": 0.08333333333333333,
+      "ci95": [
+       0.023158327842973503,
+       0.258492152014506
+      ],
+      "stop_dist_m": 0.06332945318627395,
+      "settle_s": 1.589999999999966,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     }
+    },
+    "nostop": {
+     "completed": {
+      "k": 16,
+      "rate": 1.0,
+      "ci95": [
+       0.8063865817272802,
+       1.0
+      ]
+     },
+     "moving_completion": {
+      "k": 16,
+      "rate": 1.0
+     },
+     "travel_m": 0.8593814071275037,
+     "abs_xt_mean_m": 0.06534408469291084,
+     "head_absmean_deg": 3.8260587678347147,
+     "toe_med_completed_mm_L": 14.172372825408353,
+     "toe_med_completed_mm_R": 14.533352477207057
+    }
+   },
+   "baseline_v1_on_parent": {
+    "n_stop": 32,
+    "n_nostop": 16,
+    "success": {
+     "k": 3,
+     "rate": 0.09375,
+     "ci95": [
+      0.032400962626319516,
+      0.24218499335778831
+     ]
+    },
+    "fall": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.1071827150573635
+     ]
+    },
+    "protective": {
+     "k": 1,
+     "rate": 0.03125,
+     "ci95": [
+      0.005537717362550945,
+      0.15744607800372734
+     ]
+    },
+    "protective_by_reason": {
+     "gyro": 1
+    },
+    "failed_checks": {
+     "foot_slide": 28
+    },
+    "stop_dist_m": {
+     "median": 0.0706817642945566,
+     "p90": 0.08375427407539567,
+     "n": 31
+    },
+    "settle_s": {
+     "median": 1.5399999999999672,
+     "p90": 1.7999999999999616,
+     "n": 31
+    },
+    "extra_steps": {
+     "median": 2.0,
+     "p90": 2.0,
+     "n": 32
+    },
+    "peak_pitch_deg": {
+     "median": 6.1416526061833165,
+     "p90": 7.499244165005693,
+     "n": 32
+    },
+    "peak_roll_deg": {
+     "median": 5.083948054193302,
+     "p90": 7.492776137487476,
+     "n": 32
+    },
+    "by_swing": {
+     "left swing": {
+      "n": 3,
+      "success": 0.0,
+      "ci95": [
+       0.0,
+       0.5615060804490177
+      ],
+      "stop_dist_m": 0.05774403348227574,
+      "settle_s": 1.4799999999999685,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "right swing": {
+      "n": 19,
+      "success": 0.15789473684210525,
+      "ci95": [
+       0.055203710399278266,
+       0.3756592764317668
+      ],
+      "stop_dist_m": 0.06303097651196478,
+      "settle_s": 1.5399999999999672,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "double support": {
+      "n": 9,
+      "success": 0.0,
+      "ci95": [
+       0.0,
+       0.2991527535509594
+      ],
+      "stop_dist_m": 0.07373391320167495,
+      "settle_s": 1.7199999999999642,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     }
+    },
+    "nostop": {
+     "completed": {
+      "k": 16,
+      "rate": 1.0,
+      "ci95": [
+       0.8063865817272802,
+       1.0
+      ]
+     },
+     "moving_completion": {
+      "k": 16,
+      "rate": 1.0
+     },
+     "travel_m": 1.0695759009569392,
+     "abs_xt_mean_m": 0.061861874233229266,
+     "head_absmean_deg": 3.8258781444515346,
+     "toe_med_completed_mm_L": 16.820858476321764,
+     "toe_med_completed_mm_R": 17.750411510111814
+    }
+   },
+   "verdict": "ELIGIBLE"
+  },
+  {
+   "checkpoint": "checkpoint_4000k",
+   "steps": 4000000,
+   "score": 0.4307951015631344,
+   "eligible": false,
+   "why": [
+    "no-stop travel 0.854 < 0.8 x parent 1.070"
+   ],
+   "cand": {
+    "n_stop": 32,
+    "n_nostop": 16,
+    "success": {
+     "k": 5,
+     "rate": 0.15625,
+     "ci95": [
+      0.06864319106627216,
+      0.31754492553566527
+     ]
+    },
+    "fall": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.1071827150573635
+     ]
+    },
+    "protective": {
+     "k": 4,
+     "rate": 0.125,
+     "ci95": [
+      0.04970053844474301,
+      0.2806864978482796
+     ]
+    },
+    "protective_by_reason": {
+     "heading": 4
+    },
+    "failed_checks": {
+     "foot_slide": 20,
+     "low_body_speed": 23
+    },
+    "stop_dist_m": {
+     "median": 0.06558365103208345,
+     "p90": 0.07626877302207881,
+     "n": 28
+    },
+    "settle_s": {
+     "median": 1.549999999999967,
+     "p90": 1.7319999999999631,
+     "n": 28
+    },
+    "extra_steps": {
+     "median": 2.0,
+     "p90": 3.0,
+     "n": 32
+    },
+    "peak_pitch_deg": {
+     "median": 5.190215351461518,
+     "p90": 6.070305245565979,
+     "n": 32
+    },
+    "peak_roll_deg": {
+     "median": 4.514670407751636,
+     "p90": 7.407355155809072,
+     "n": 32
+    },
+    "by_swing": {
+     "left swing": {
+      "n": 4,
+      "success": 0.0,
+      "ci95": [
+       0.0,
+       0.48990002040399916
+      ],
+      "stop_dist_m": 0.07761407396157032,
+      "settle_s": 1.539999999999968,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "right swing": {
+      "n": 24,
+      "success": 0.20833333333333334,
+      "ci95": [
+       0.0924468910478809,
+       0.40470844485235474
+      ],
+      "stop_dist_m": 0.06409875485171794,
+      "settle_s": 1.549999999999967,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     }
+    },
+    "nostop": {
+     "completed": {
+      "k": 16,
+      "rate": 1.0,
+      "ci95": [
+       0.8063865817272802,
+       1.0
+      ]
+     },
+     "moving_completion": {
+      "k": 16,
+      "rate": 1.0
+     },
+     "travel_m": 0.8537145271437339,
+     "abs_xt_mean_m": 0.05479615629172603,
+     "head_absmean_deg": 3.5459181219078286,
+     "toe_med_completed_mm_L": 13.933884932192136,
+     "toe_med_completed_mm_R": 14.695002795045587
+    }
+   },
+   "baseline_v1_on_parent": {
+    "n_stop": 32,
+    "n_nostop": 16,
+    "success": {
+     "k": 3,
+     "rate": 0.09375,
+     "ci95": [
+      0.032400962626319516,
+      0.24218499335778831
+     ]
+    },
+    "fall": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.1071827150573635
+     ]
+    },
+    "protective": {
+     "k": 1,
+     "rate": 0.03125,
+     "ci95": [
+      0.005537717362550945,
+      0.15744607800372734
+     ]
+    },
+    "protective_by_reason": {
+     "gyro": 1
+    },
+    "failed_checks": {
+     "foot_slide": 28
+    },
+    "stop_dist_m": {
+     "median": 0.0706817642945566,
+     "p90": 0.08375427407539567,
+     "n": 31
+    },
+    "settle_s": {
+     "median": 1.5399999999999672,
+     "p90": 1.7999999999999616,
+     "n": 31
+    },
+    "extra_steps": {
+     "median": 2.0,
+     "p90": 2.0,
+     "n": 32
+    },
+    "peak_pitch_deg": {
+     "median": 6.1416526061833165,
+     "p90": 7.499244165005693,
+     "n": 32
+    },
+    "peak_roll_deg": {
+     "median": 5.083948054193302,
+     "p90": 7.492776137487476,
+     "n": 32
+    },
+    "by_swing": {
+     "left swing": {
+      "n": 3,
+      "success": 0.0,
+      "ci95": [
+       0.0,
+       0.5615060804490177
+      ],
+      "stop_dist_m": 0.05774403348227574,
+      "settle_s": 1.4799999999999685,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "right swing": {
+      "n": 19,
+      "success": 0.15789473684210525,
+      "ci95": [
+       0.055203710399278266,
+       0.3756592764317668
+      ],
+      "stop_dist_m": 0.06303097651196478,
+      "settle_s": 1.5399999999999672,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "double support": {
+      "n": 9,
+      "success": 0.0,
+      "ci95": [
+       0.0,
+       0.2991527535509594
+      ],
+      "stop_dist_m": 0.07373391320167495,
+      "settle_s": 1.7199999999999642,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     }
+    },
+    "nostop": {
+     "completed": {
+      "k": 16,
+      "rate": 1.0,
+      "ci95": [
+       0.8063865817272802,
+       1.0
+      ]
+     },
+     "moving_completion": {
+      "k": 16,
+      "rate": 1.0
+     },
+     "travel_m": 1.0695759009569392,
+     "abs_xt_mean_m": 0.061861874233229266,
+     "head_absmean_deg": 3.8258781444515346,
+     "toe_med_completed_mm_L": 16.820858476321764,
+     "toe_med_completed_mm_R": 17.750411510111814
+    }
+   },
+   "verdict": "NOT_ELIGIBLE"
+  }
+ ],
+ "best": {
+  "checkpoint": "checkpoint_500k",
+  "score": 0.3894823560630918,
+  "steps": 500000
+ },
+ "resumes": [
+  {
+   "from": "checkpoint_0k",
+   "steps": 0,
+   "at": "20261204_131655"
+  },
+  {
+   "from": "checkpoint_0k",
+   "steps": 0,
+   "at": "20261204_132158"
+  },
+  {
+   "from": "checkpoint_2000k",
+   "steps": 2000000,
+   "at": "20261204_150024"
+  }
+ ],
+ "stopped": "budget 4000k reached",
+ "stop_kind": "budget",
+ "steps": 4000000,
+ "updated": 1796417847.645746
+}

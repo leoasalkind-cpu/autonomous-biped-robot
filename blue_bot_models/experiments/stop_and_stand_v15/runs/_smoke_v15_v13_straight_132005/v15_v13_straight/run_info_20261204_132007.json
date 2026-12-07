@@ -1,0 +1,38 @@
+{
+ "run": "v15_v13_straight",
+ "loaded_from": "experiments/walk_v13/runs/v13_20261203/CL_straight/checkpoints/checkpoint_4000k.zip (expanded: 5 stop inputs, zero weights)",
+ "resumed": false,
+ "ppo": {
+  "learning_rate": 3e-05,
+  "clip_range": 0.1,
+  "target_kl": 0.01,
+  "n_epochs": 10,
+  "n_steps": 1024,
+  "batch_size": 512,
+  "gamma": 0.99,
+  "gae_lambda": 0.95,
+  "ent_coef": 0.0,
+  "vf_coef": 0.5,
+  "max_grad_norm": 1.0
+ },
+ "argv": [
+  "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/stop_and_stand_v15/s15/train15.py",
+  "--run",
+  "_smoke_v15_v13_straight_132005",
+  "--name",
+  "v15_v13_straight",
+  "--monitor-every",
+  "8192",
+  "--monitor-seeds",
+  "1",
+  "--n-envs",
+  "4",
+  "--workers",
+  "2"
+ ],
+ "pid": 31651,
+ "until": 8192,
+ "budget": 8192,
+ "env_seed": 15,
+ "simulation_only": true
+}

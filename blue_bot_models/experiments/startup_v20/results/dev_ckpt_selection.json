@@ -1,0 +1,69 @@
+{
+ "best": "L_corr_960k",
+ "best_ckpt": "experiments/startup_v20/runs/s20_20261206/best/corr_960k.zip",
+ "best_sha256": "c83cead1d9a7a585d53be9d931b3469fae84d34878725da1305c2c8392a35c63",
+ "final_ckpt": "experiments/startup_v20/runs/s20_20261206/final/corr_final.zip",
+ "final_sha256": "37c7a4c7c862395207f332a65b431741b6827e052aa263e0b235ae5b443a0ca5",
+ "rule": {
+  "parent": "REF",
+  "parent_seq_early_balance_fail": 4,
+  "tie_margin": 1,
+  "candidates": {
+   "L_corr_960k": {
+    "checks": {
+     "useful_t": true,
+     "no_useful": false,
+     "prog3": true,
+     "completion": false
+    },
+    "seq_early_balance_fail": 26,
+    "useful_t_mean_med": 1.3033333333333335,
+    "no_useful": 19,
+    "walk_prog3_mm": 223.80494092436905,
+    "completed": 89
+   },
+   "L_corr_1000k": {
+    "checks": {
+     "useful_t": true,
+     "no_useful": false,
+     "prog3": true,
+     "completion": false
+    },
+    "seq_early_balance_fail": 28,
+    "useful_t_mean_med": 1.1483333333333334,
+    "no_useful": 23,
+    "walk_prog3_mm": 219.57983410384355,
+    "completed": 90
+   },
+   "L_corr_1040k": {
+    "checks": {
+     "useful_t": true,
+     "no_useful": false,
+     "prog3": true,
+     "completion": false
+    },
+    "seq_early_balance_fail": 40,
+    "useful_t_mean_med": 1.0883333333333334,
+    "no_useful": 30,
+    "walk_prog3_mm": 220.35145104994908,
+    "completed": 74
+   },
+   "L_corr_final": {
+    "checks": {
+     "useful_t": true,
+     "no_useful": false,
+     "prog3": true,
+     "completion": false
+    },
+    "seq_early_balance_fail": 38,
+    "useful_t_mean_med": 1.265,
+    "no_useful": 34,
+    "walk_prog3_mm": 220.2606986608199,
+    "completed": 79
+   }
+  },
+  "eligible": [],
+  "selected": "REF",
+  "note": "no checkpoint passed the rule against the selected blend on DEV; the lowest-count checkpoint is carried to FINAL for the comparison"
+ }
+}

@@ -1,0 +1,195 @@
+[2026-12-05 19:50:58] supervisor PID 18810 run /Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v3/runs/v3_20261205 profile P50 (x0.5)
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+Traceback (most recent call last):
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v3/t3/supervisor3.py", line 191, in <module>
+    main()
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v3/t3/supervisor3.py", line 113, in main
+    pf = preflight(run, scale)
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v3/t3/supervisor3.py", line 54, in preflight
+    e.set_eval('v7_cad', 1.76, 'pi', 0.9)
+    ^^^^^^^^^^
+AttributeError: 'V05Env' object has no attribute 'set_eval'
+[2026-12-05 19:51:59] supervisor PID 18835 run /Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v3/runs/v3_20261205 profile P50 (x0.5)
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+[2026-12-05 19:52:01] preflight: {"parents": {"T": "5c6ffcfe5701d5abeb7bf0dee8a51afa6653766e2ebbc31e8d3c43b7d5b2fdbf", "S": "37310a42d998937dd0459dd57142242e3d2d1ccce16895df0bd6504cfb9dcd80"}, "profile_scale": 0.5, "smoke": {"ticks": 300, "obs_dim": 156, "policy_obs_dim": 156, "turn_latched": true, "plan_anchored": true}, "ok": true}
+[2026-12-05 19:52:01] train3 PID 18839 -> /Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v3/logs/train_v3_20261205.log
+[2026-12-05 20:17:32] DEV evaluation of ckpt_2563k (2,563,544 steps, 25.0 active min)
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+[2026-12-05 20:19:25]   ckpt_2563k: left 26/48 right 17/48 protective 28 | best ckpt_2563k
+[2026-12-05 20:42:26] DEV evaluation of ckpt_5074k (5,074,464 steps, 50.0 active min)
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+[2026-12-05 20:44:26]   ckpt_5074k: left 23/48 right 26/48 protective 20 | best ckpt_5074k
+[2026-12-05 21:07:26] DEV evaluation of ckpt_7616k (7,616,200 steps, 75.0 active min)
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+[2026-12-05 21:09:27]   ckpt_7616k: left 28/48 right 23/48 protective 12 | best ckpt_7616k
+[2026-12-05 21:32:28] DEV evaluation of ckpt_10188k (10,188,832 steps, 100.0 active min)
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+[2026-12-05 21:34:25]   ckpt_10188k: left 26/48 right 23/48 protective 18 | best ckpt_7616k
+[2026-12-05 21:57:25] DEV evaluation of ckpt_12779k (12,779,464 steps, 125.0 active min)
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+[2026-12-05 21:59:18]   ckpt_12779k: left 23/48 right 25/48 protective 21 | best ckpt_7616k
+[2026-12-05 22:22:19] DEV evaluation of ckpt_15418k (15,418,208 steps, 150.0 active min)
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+[2026-12-05 22:24:11]   ckpt_15418k: left 28/48 right 26/48 protective 23 | best ckpt_15418k
+[2026-12-05 22:47:11] DEV evaluation of ckpt_18109k (18,109,344 steps, 175.0 active min)
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+[2026-12-05 22:48:57]   ckpt_18109k: left 25/48 right 25/48 protective 27 | best ckpt_15418k
+[2026-12-05 22:52:27] DEV evaluation of ckpt_18616k (18,616,368 steps, 180.0 active min)
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+[2026-12-05 22:54:13]   ckpt_18616k: left 24/48 right 26/48 protective 23 | best ckpt_15418k
+[2026-12-05 22:54:13] final3.py: held-out comparison, restart test, gallery
+[final3] held-out comparison: ['V17_original_P100', 'V17_frozen_P50', 'child_best_ckpt_15418k', 'child_final_ckpt_18616k']
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+[final3] choice: {"rule": "weaker-direction strict success; child only if better on its weaker direction by one-sided exact McNemar p < 0.05, else frozen", "child_weaker_dir": "right", "child_only": 9, "frozen_only": 8, "p_one_sided": 0.5, "chosen": "V17_frozen_P50"}
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+[final3] clip /Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v3/runs/v3_20261205/gallery/V17_original_P100.mp4
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+[final3] clip /Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v3/runs/v3_20261205/gallery/V17_frozen_P50.mp4
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+[final3] clip /Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v3/runs/v3_20261205/gallery/child_best_ckpt_15418k.mp4
+[final3] clip /Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v3/runs/v3_20261205/gallery/child_final_ckpt_18616k.mp4
+[final3] done
+[2026-12-05 22:59:20] supervisor finished: phase DONE, best ckpt_15418k

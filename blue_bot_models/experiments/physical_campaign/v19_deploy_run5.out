@@ -1,0 +1,44 @@
+2026-12-06 17:24:44 deploy_v19 start (resumable)
+2026-12-06 17:25:10 staged 14 files + 12 walker bundles in ~/stage_v19
+2026-12-06 17:25:11 preflight: 76 mirrored files compared; only the 1 batch files differ
+2026-12-06 17:25:12 installed; backup ~/bluebot_walk_v13_ism330/backup_20261206_172512_pre_v19
+2026-12-06 17:25:14 verified: 120 files byte-identical; 14 walkers and the flags present on the Pi
+2026-12-06 17:26:16 Pi test test_session: PASS - 42/42 passed: ALL SESSION TESTS PASSED
+2026-12-06 17:26:16 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v19_sess_v3late_20261206_172613.json 3s ago - waiting
+2026-12-06 17:26:47 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v19_sess_v3late_20261206_172613.json 34s ago - waiting
+2026-12-06 17:27:19 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v19_sess_v3late_20261206_172613.json 66s ago - waiting
+2026-12-06 17:27:50 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v19_sess_v3late_20261206_172613.json 97s ago - waiting
+2026-12-06 17:28:37 Pi test test_live_stop: PASS - 18/18 passed: ALL LIVE-STOP TESTS PASSED
+2026-12-06 17:28:38 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v17_stop_hres_3500k_20261206_172835.json 3s ago - waiting
+2026-12-06 17:29:09 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v17_stop_hres_3500k_20261206_172835.json 34s ago - waiting
+2026-12-06 17:29:40 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v17_stop_hres_3500k_20261206_172835.json 65s ago - waiting
+2026-12-06 17:30:11 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v17_stop_hres_3500k_20261206_172835.json 96s ago - waiting
+2026-12-06 17:30:50 Pi test test_stop_adapter: PASS - 21/21 passed: ALL STOP-ADAPTER TESTS PASSED
+2026-12-06 17:32:00 Pi test test_heading_watchdog: PASS - 25/25 passed: ALL HEADING-WATCHDOG TESTS PASSED
+2026-12-06 17:32:01 Pi test test_floor_gate: PASS - ALL FLOOR-GATE TESTS PASSED
+2026-12-06 17:32:10 Pi test test_ref_override: PASS - 10/10 passed: ALL REFERENCE-OVERRIDE TESTS PASSED
+2026-12-06 17:32:54 Pi test test_cmdline_auth: PASS - 16/16 passed: ALL COMMAND-LINE AUTH TESTS PASSED
+2026-12-06 17:33:49 Pi test test_pickup_flow: PASS - 26/26 passed: ALL PICKUP-FLOW TESTS PASSED
+2026-12-06 17:34:19 rehearsal clr_gate (v13_cl_clr_3500k, gate): GATE PASS (attempt 1/3);  | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v13_cl_clr_3500k_20261206_173418.json
+2026-12-06 17:34:43 rehearsal v19_sess_v3late_restart (v19_sess_v3late, transition): GATE PASS; SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 walk (Walk_Forward (timer)): stop by timer at 5.0 s, standing +1.44 s | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v3late_20261206_173442.json
+2026-12-06 17:35:14 rehearsal v19_sess_v3late_left (v19_sess_v3late, transition): gate FAIL; SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 turn_left (Turn_Left (timer)): no stop | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v3late_20261206_173513.json
+2026-12-06 17:35:44 rehearsal v19_sess_v3late_right (v19_sess_v3late, transition): GATE PASS; SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 turn_right (Turn_Right (timer)): no stop | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v3late_20261206_173543.json
+2026-12-06 17:36:05 rehearsal v19_sess_v3late_agent (v19_sess_v3late, transition): gate FAIL; SESSION: #0 walk (session start (Enter 2)): stop by agent at 5.72 s, standing +1.44 s; #1 walk (Walk_Forward (agent)): no stop | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v3late_20261206_173604.json
+2026-12-06 17:36:27 Pi busy: BUSY: a launcher or motor test is running - waiting
+2026-12-06 17:36:58 Pi busy: BUSY: a launcher or motor test is running - waiting
+2026-12-06 17:37:28 Pi busy: RECENT ACTIVITY: logs/ppo_floor_v19_sess_t17p50_20261206_173727.json 1s ago - waiting
+2026-12-06 17:37:59 Pi busy: RECENT ACTIVITY: logs/ppo_floor_v19_sess_t17p50_20261206_173727.json 32s ago - waiting
+2026-12-06 17:38:30 Pi busy: RECENT ACTIVITY: logs/ppo_floor_v19_sess_t17p50_20261206_173727.json 63s ago - waiting
+2026-12-06 17:39:01 Pi busy: RECENT ACTIVITY: logs/ppo_floor_v19_sess_t17p50_20261206_173727.json 94s ago - waiting
+2026-12-06 17:39:40 rehearsal v19_sess_v3late_gate (v19_sess_v3late, gate) attempt 1: gate FAIL (POWERED-PPO GATE: FAIL {"reads/tick >= 2.5": true, "no stale-feedback fault ticks": true, "no overruns": false, "max feedback age / same-joi) - rest 20 s and retry | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v3late_20261206_173939.json
+2026-12-06 17:40:06 rehearsal v19_sess_t17p50_left (v19_sess_t17p50, transition): GATE PASS; SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 turn_left (Turn_Left (timer)): no stop | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_t17p50_20261206_174004.json
+2026-12-06 17:40:39 rehearsal v19_sess_t17p50_gate (v19_sess_t17p50, gate) attempt 1: gate FAIL (POWERED-PPO GATE: FAIL {"reads/tick >= 2.5": true, "no stale-feedback fault ticks": true, "no overruns": false, "max feedback age / same-joi) - rest 20 s and retry | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_t17p50_20261206_174037.json
+2026-12-06 17:41:05 rehearsal v19_sess_v4m1049k_left (v19_sess_v4m1049k, transition): GATE PASS; SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 turn_left (Turn_Left (timer)): no stop | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v4m1049k_20261206_174103.json
+2026-12-06 17:41:35 rehearsal v19_sess_v4m1049k_gate (v19_sess_v4m1049k, gate) attempt 1: gate FAIL (POWERED-PPO GATE: FAIL {"reads/tick >= 2.5": true, "no stale-feedback fault ticks": true, "no overruns": false, "max feedback age / same-joi) - rest 20 s and retry | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v4m1049k_20261206_174135.json
+2026-12-06 17:42:00 rehearsal v19_sess_v4m4693k_left (v19_sess_v4m4693k, transition): gate FAIL; SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 turn_left (Turn_Left (timer)): no stop | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v4m4693k_20261206_174159.json
+2026-12-06 17:42:21 Pi busy: BUSY: a launcher or motor test is running - waiting
+2026-12-06 17:42:53 Pi busy: RECENT ACTIVITY: logs/ppo_floor_v19_sess_t17p50_20261206_174223.json 30s ago - waiting
+2026-12-06 17:43:24 Pi busy: RECENT ACTIVITY: logs/ppo_floor_v19_sess_t17p50_20261206_174223.json 61s ago - waiting
+2026-12-06 17:43:55 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v19_sess_t17p50_20261206_174331.json 24s ago - waiting
+2026-12-06 17:44:25 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v19_sess_t17p50_20261206_174331.json 55s ago - waiting
+2026-12-06 17:44:57 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v19_sess_t17p50_20261206_174331.json 86s ago - waiting

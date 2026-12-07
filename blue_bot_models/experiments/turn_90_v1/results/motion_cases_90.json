@@ -1,0 +1,63 @@
+{
+ "nominal": {
+  "cell": "nominal",
+  "seed": 500000000,
+  "angle_deg": 90.0,
+  "label": "NOMINAL 90 deg case: nominal cell, seed 500000000, turn_left 90 deg"
+ },
+ "difficult": {
+  "cell": "grip_low",
+  "seed": 500002018,
+  "angle_deg": -90.0,
+  "label": "DIFFICULT 90 deg case: grip_low cell, seed 500002018, turn_right 90 deg",
+  "why": {
+   "cell": "grip_low",
+   "seed": 500002018,
+   "angle_deg": -90.0,
+   "score": 68.83865033844069,
+   "per_candidate": [
+    {
+     "cand": "A1",
+     "outcome": "stop",
+     "reason": "tilt",
+     "first_wrong": {
+      "phase": "start",
+      "t": 1.7200000000000015,
+      "signal": "joint tracking error > 6 deg",
+      "where": "right knee",
+      "stop_phase": "start",
+      "reason": "tilt"
+     }
+    },
+    {
+     "cand": "B2",
+     "outcome": "stop",
+     "reason": "tilt",
+     "first_wrong": {
+      "phase": "start",
+      "t": 0.28000000000000025,
+      "signal": "joint tracking error > 6 deg",
+      "where": "left hip_pitch",
+      "stop_phase": "sustain",
+      "reason": "tilt"
+     }
+    },
+    {
+     "cand": "C2",
+     "outcome": "stop",
+     "reason": "tilt",
+     "first_wrong": {
+      "phase": "start",
+      "t": 0.28000000000000025,
+      "signal": "joint tracking error > 6 deg",
+      "where": "right hip_roll",
+      "stop_phase": "sustain",
+      "reason": "tilt"
+     }
+    }
+   ]
+  }
+ },
+ "rule": "(fixed once, T90_DEV baseline pairs, offset 0):\n  nominal    nominal cell, the first standable seed, turn_left(90)\n  difficult  over the randomised cells (rand, grip_low, grip_high, stiff_slow, soft) and both directions of the baseline pairs: score =\n             10 x (how many of A1 / B2 / C2 ended in a protective stop) + the sum of their peak body tilt (deg); the highest score wins\n             (first in pool order on a tie). Chosen before P90 / C90 exist and reused for them.",
+ "pool_size": 158
+}

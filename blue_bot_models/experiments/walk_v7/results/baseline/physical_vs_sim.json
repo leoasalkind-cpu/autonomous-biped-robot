@@ -1,0 +1,51 @@
+{
+ "physical": {
+  "file": "ppo_floor_20261127_175745.json",
+  "walker": "Goal V2 (policy model_sha256 f8218cc5..., from the log)",
+  "speed": 0.025,
+  "ticks": 250,
+  "pitch_fwd_3s": 13.34963746777837,
+  "t_pitch_fwd_3s": 0.9211,
+  "pitch_back_3s": -5.357455831646936,
+  "t_pitch_back_3s": 1.9001,
+  "pitch_fwd_all": 13.34963746777837,
+  "pitch_back_all": -5.357455831646936,
+  "pitch_end": 3.6005884920778546,
+  "track_cmd_minus_readback_rms_deg": 3.744140138565086,
+  "mass": "not recorded in the log"
+ },
+ "sim_goal_v2_pi_1806": {
+  "pitch_fwd_3s": {
+   "mean": 8.059851197726665,
+   "p10": 5.0032807622650495,
+   "p90": 11.173919506026873
+  },
+  "t_pitch_fwd_3s": {
+   "mean": 0.5733333333333336,
+   "p10": 0.39000000000000007,
+   "p90": 0.6400000000000002
+  },
+  "pitch_back_3s": {
+   "mean": -1.0362775856712487,
+   "p10": -3.9828336789679026,
+   "p90": 0.0
+  },
+  "t_pitch_back_3s": {
+   "mean": 0.3525000000000002,
+   "p10": 0.02,
+   "p90": 1.2500000000000007
+  },
+  "track_cmd_minus_feedback_rms_deg": {
+   "mean": 4.405985497829755,
+   "p10": 3.892702129315425,
+   "p90": 4.983005072953624
+  },
+  "stopped": {
+   "mean": 0.1875,
+   "p10": 0.0,
+   "p90": 1.0
+  },
+  "n": 96
+ },
+ "note": "physical pitch = IMU gravity pitch relative to the first walking tick; sim uses the simulated IMU (incl. bias) the same way. Tracking: physical q_cmd - read-back (70-90 ms old); sim q_cmd - simulated delayed feedback."
+}

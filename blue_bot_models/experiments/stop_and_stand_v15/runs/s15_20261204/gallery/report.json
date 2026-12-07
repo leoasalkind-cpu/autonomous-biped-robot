@@ -1,0 +1,1846 @@
+{
+ "results": {
+  "v15_v13_width|BASELINE": {
+   "meta": {
+    "run": "v15_v13_width",
+    "kind": "baseline",
+    "zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v13/runs/v13_20261203/CL_width/checkpoints/checkpoint_4000k.zip",
+    "parent_stem": "experiments/walk_v13/runs/v13_20261203/CL_width/checkpoints/checkpoint_4000k",
+    "mode": "parent",
+    "label": "V13 v13_cl_wid_4000k + stop_and_stand_v1 scripted stop (baseline)"
+   },
+   "n_stop": 96,
+   "n_nostop": 40,
+   "success": {
+    "k": 18,
+    "rate": 0.1875,
+    "ci95": [
+     0.12202372252361303,
+     0.2770243696543969
+    ]
+   },
+   "fall": {
+    "k": 1,
+    "rate": 0.010416666666666666,
+    "ci95": [
+     0.001841122818436635,
+     0.056667554927112326
+    ]
+   },
+   "protective": {
+    "k": 1,
+    "rate": 0.010416666666666666,
+    "ci95": [
+     0.001841122818436635,
+     0.056667554927112326
+    ]
+   },
+   "protective_by_reason": {
+    "broke": 1
+   },
+   "failed_checks": {
+    "foot_slide": 77
+   },
+   "stop_dist_m": {
+    "median": 0.07420952046379213,
+    "p90": 0.08167963695382427,
+    "n": 95
+   },
+   "settle_s": {
+    "median": 1.5199999999999676,
+    "p90": 1.8199999999999612,
+    "n": 95
+   },
+   "extra_steps": {
+    "median": 2.0,
+    "p90": 2.0,
+    "n": 96
+   },
+   "peak_pitch_deg": {
+    "median": 6.437874503593737,
+    "p90": 9.674891798262966,
+    "n": 96
+   },
+   "peak_roll_deg": {
+    "median": 5.554485054741558,
+    "p90": 7.386296716790724,
+    "n": 96
+   },
+   "by_swing": {
+    "left swing": {
+     "n": 24,
+     "success": 0.16666666666666666,
+     "ci95": [
+      0.06678568000728924,
+      0.3585347038786943
+     ],
+     "stop_dist_m": 0.0735912068532012,
+     "settle_s": 1.4399999999999693,
+     "extra_steps": 2.0,
+     "falls_or_protective": 0
+    },
+    "right swing": {
+     "n": 55,
+     "success": 0.23636363636363636,
+     "ci95": [
+      0.14366521587457487,
+      0.36348618721439613
+     ],
+     "stop_dist_m": 0.07420952046379213,
+     "settle_s": 1.6999999999999647,
+     "extra_steps": 2.0,
+     "falls_or_protective": 0
+    },
+    "double support": {
+     "n": 16,
+     "success": 0.0625,
+     "ci95": [
+      0.01111905730833121,
+      0.2832926836802987
+     ],
+     "stop_dist_m": 0.07504877086850044,
+     "settle_s": 1.4899999999999687,
+     "extra_steps": 2.0,
+     "falls_or_protective": 0
+    }
+   },
+   "nostop": {
+    "completed": {
+     "k": 38,
+     "rate": 0.95,
+     "ci95": [
+      0.834958291820748,
+      0.9861796228538989
+     ]
+    },
+    "moving_completion": {
+     "k": 38,
+     "rate": 0.95
+    },
+    "travel_m": 1.0321335121750632,
+    "abs_xt_mean_m": 0.06267442796023706,
+    "head_absmean_deg": 3.372841838482901,
+    "toe_med_completed_mm_L": 20.303050825312972,
+    "toe_med_completed_mm_R": 19.05332329206714
+   }
+  },
+  "v15_v13_width|BEST": {
+   "meta": {
+    "run": "v15_v13_width",
+    "kind": "best",
+    "zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/stop_and_stand_v15/runs/s15_20261204/v15_v13_width/checkpoints/checkpoint_1000k.zip",
+    "parent_stem": "experiments/walk_v13/runs/v13_20261203/CL_width/checkpoints/checkpoint_4000k",
+    "mode": "learner",
+    "label": "v15_v13_width DEV-best checkpoint_1000k (1,000,000 steps)",
+    "checkpoint": "checkpoint_1000k",
+    "steps": 1000000
+   },
+   "n_stop": 96,
+   "n_nostop": 40,
+   "success": {
+    "k": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.03847694748481595
+    ]
+   },
+   "fall": {
+    "k": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.03847694748481595
+    ]
+   },
+   "protective": {
+    "k": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.03847694748481595
+    ]
+   },
+   "protective_by_reason": {},
+   "failed_checks": {
+    "foot_slide": 59,
+    "low_body_speed": 96,
+    "low_rotation": 28,
+    "no_liftoffs": 1
+   },
+   "stop_dist_m": {
+    "median": 0.0675152247347578,
+    "p90": 0.07871759687640928,
+    "n": 96
+   },
+   "settle_s": {
+    "median": 1.9199999999999595,
+    "p90": 2.6399999999999437,
+    "n": 96
+   },
+   "extra_steps": {
+    "median": 3.0,
+    "p90": 3.0,
+    "n": 96
+   },
+   "peak_pitch_deg": {
+    "median": 5.186442904625095,
+    "p90": 9.13963256949641,
+    "n": 96
+   },
+   "peak_roll_deg": {
+    "median": 5.250529898368993,
+    "p90": 7.33317250489722,
+    "n": 96
+   },
+   "by_swing": {
+    "left swing": {
+     "n": 24,
+     "success": 0.0,
+     "ci95": [
+      0.0,
+      0.13798057582897535
+     ],
+     "stop_dist_m": 0.06754176102484331,
+     "settle_s": 2.009999999999957,
+     "extra_steps": 3.0,
+     "falls_or_protective": 0
+    },
+    "right swing": {
+     "n": 61,
+     "success": 0.0,
+     "ci95": [
+      0.0,
+      0.05924591620194442
+     ],
+     "stop_dist_m": 0.06709321039500565,
+     "settle_s": 1.8799999999999608,
+     "extra_steps": 3.0,
+     "falls_or_protective": 0
+    },
+    "double support": {
+     "n": 11,
+     "success": 0.0,
+     "ci95": [
+      2.7755575615628914e-17,
+      0.2588400172488141
+     ],
+     "stop_dist_m": 0.06888736514620644,
+     "settle_s": 2.239999999999953,
+     "extra_steps": 2.0,
+     "falls_or_protective": 0
+    }
+   },
+   "nostop": {
+    "completed": {
+     "k": 40,
+     "rate": 1.0,
+     "ci95": [
+      0.9123754607496077,
+      1.0
+     ]
+    },
+    "moving_completion": {
+     "k": 40,
+     "rate": 1.0
+    },
+    "travel_m": 0.9312343057606196,
+    "abs_xt_mean_m": 0.06780418742587081,
+    "head_absmean_deg": 4.013486116732424,
+    "toe_med_completed_mm_L": 19.19080841913954,
+    "toe_med_completed_mm_R": 17.716506007513665
+   }
+  },
+  "v15_v13_width|FINAL": {
+   "meta": {
+    "run": "v15_v13_width",
+    "kind": "final",
+    "zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/stop_and_stand_v15/runs/s15_20261204/v15_v13_width/checkpoints/checkpoint_4000k.zip",
+    "parent_stem": "experiments/walk_v13/runs/v13_20261203/CL_width/checkpoints/checkpoint_4000k",
+    "mode": "learner",
+    "label": "v15_v13_width final checkpoint_4000k (4,000,000 steps)",
+    "checkpoint": "checkpoint_4000k",
+    "steps": 4000000
+   },
+   "n_stop": 96,
+   "n_nostop": 40,
+   "success": {
+    "k": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.03847694748481595
+    ]
+   },
+   "fall": {
+    "k": 2,
+    "rate": 0.020833333333333332,
+    "ci95": [
+     0.005731849710137293,
+     0.07280855829614466
+    ]
+   },
+   "protective": {
+    "k": 2,
+    "rate": 0.020833333333333332,
+    "ci95": [
+     0.005731849710137293,
+     0.07280855829614466
+    ]
+   },
+   "protective_by_reason": {
+    "broke": 2
+   },
+   "failed_checks": {
+    "low_body_speed": 94,
+    "foot_slide": 60,
+    "low_rotation": 2
+   },
+   "stop_dist_m": {
+    "median": 0.060175365756051195,
+    "p90": 0.07000221795374792,
+    "n": 94
+   },
+   "settle_s": {
+    "median": 1.7999999999999616,
+    "p90": 1.9599999999999582,
+    "n": 94
+   },
+   "extra_steps": {
+    "median": 2.0,
+    "p90": 3.0,
+    "n": 96
+   },
+   "peak_pitch_deg": {
+    "median": 4.880672707216663,
+    "p90": 8.937683505374215,
+    "n": 96
+   },
+   "peak_roll_deg": {
+    "median": 5.046394520915426,
+    "p90": 7.422853920558989,
+    "n": 96
+   },
+   "by_swing": {
+    "left swing": {
+     "n": 24,
+     "success": 0.0,
+     "ci95": [
+      0.0,
+      0.13798057582897535
+     ],
+     "stop_dist_m": 0.06364380507125858,
+     "settle_s": 1.5199999999999676,
+     "extra_steps": 2.0,
+     "falls_or_protective": 0
+    },
+    "right swing": {
+     "n": 55,
+     "success": 0.0,
+     "ci95": [
+      0.0,
+      0.06528714378942788
+     ],
+     "stop_dist_m": 0.05857569169609039,
+     "settle_s": 1.8399999999999617,
+     "extra_steps": 2.0,
+     "falls_or_protective": 0
+    },
+    "double support": {
+     "n": 15,
+     "success": 0.0,
+     "ci95": [
+      0.0,
+      0.20388926630434784
+     ],
+     "stop_dist_m": 0.06336672754479579,
+     "settle_s": 1.8599999999999604,
+     "extra_steps": 2.0,
+     "falls_or_protective": 0
+    }
+   },
+   "nostop": {
+    "completed": {
+     "k": 39,
+     "rate": 0.975,
+     "ci95": [
+      0.8711834051199223,
+      0.9955732825922052
+     ]
+    },
+    "moving_completion": {
+     "k": 39,
+     "rate": 0.975
+    },
+    "travel_m": 0.8168665453933664,
+    "abs_xt_mean_m": 0.08127900366068344,
+    "head_absmean_deg": 4.360453284344674,
+    "toe_med_completed_mm_L": 18.937420054998444,
+    "toe_med_completed_mm_R": 17.492120140110945
+   }
+  },
+  "v15_v13_straight|BASELINE": {
+   "meta": {
+    "run": "v15_v13_straight",
+    "kind": "baseline",
+    "zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v13/runs/v13_20261203/CL_straight/checkpoints/checkpoint_4000k.zip",
+    "parent_stem": "experiments/walk_v13/runs/v13_20261203/CL_straight/checkpoints/checkpoint_4000k",
+    "mode": "parent",
+    "label": "V13 v13_cl_str_4000k + stop_and_stand_v1 scripted stop (baseline)"
+   },
+   "n_stop": 96,
+   "n_nostop": 40,
+   "success": {
+    "k": 18,
+    "rate": 0.1875,
+    "ci95": [
+     0.12202372252361303,
+     0.2770243696543969
+    ]
+   },
+   "fall": {
+    "k": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.03847694748481595
+    ]
+   },
+   "protective": {
+    "k": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.03847694748481595
+    ]
+   },
+   "protective_by_reason": {},
+   "failed_checks": {
+    "foot_slide": 78
+   },
+   "stop_dist_m": {
+    "median": 0.07159736976836772,
+    "p90": 0.07890045181459301,
+    "n": 96
+   },
+   "settle_s": {
+    "median": 1.4899999999999687,
+    "p90": 1.7999999999999647,
+    "n": 96
+   },
+   "extra_steps": {
+    "median": 2.0,
+    "p90": 3.0,
+    "n": 96
+   },
+   "peak_pitch_deg": {
+    "median": 6.390149252519279,
+    "p90": 9.335775485152189,
+    "n": 96
+   },
+   "peak_roll_deg": {
+    "median": 5.576470835534449,
+    "p90": 7.717965778805574,
+    "n": 96
+   },
+   "by_swing": {
+    "left swing": {
+     "n": 26,
+     "success": 0.23076923076923078,
+     "ci95": [
+      0.11033699683676687,
+      0.42051925751956787
+     ],
+     "stop_dist_m": 0.07094916095218039,
+     "settle_s": 1.4399999999999693,
+     "extra_steps": 2.0,
+     "falls_or_protective": 0
+    },
+    "right swing": {
+     "n": 55,
+     "success": 0.18181818181818182,
+     "ci95": [
+      0.10187561448030712,
+      0.3033071133856924
+     ],
+     "stop_dist_m": 0.07113634160445309,
+     "settle_s": 1.5999999999999668,
+     "extra_steps": 2.0,
+     "falls_or_protective": 0
+    },
+    "double support": {
+     "n": 15,
+     "success": 0.13333333333333333,
+     "ci95": [
+      0.0373604698913593,
+      0.3788249920651624
+     ],
+     "stop_dist_m": 0.07231503522192827,
+     "settle_s": 1.4599999999999689,
+     "extra_steps": 2.0,
+     "falls_or_protective": 0
+    }
+   },
+   "nostop": {
+    "completed": {
+     "k": 40,
+     "rate": 1.0,
+     "ci95": [
+      0.9123754607496077,
+      1.0
+     ]
+    },
+    "moving_completion": {
+     "k": 40,
+     "rate": 1.0
+    },
+    "travel_m": 1.067766103165716,
+    "abs_xt_mean_m": 0.0703400200372036,
+    "head_absmean_deg": 3.7307014993526253,
+    "toe_med_completed_mm_L": 19.668186773296824,
+    "toe_med_completed_mm_R": 18.871537186878548
+   }
+  },
+  "v15_v13_straight|BEST": {
+   "meta": {
+    "run": "v15_v13_straight",
+    "kind": "best",
+    "zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/stop_and_stand_v15/runs/s15_20261204/v15_v13_straight/checkpoints/checkpoint_500k.zip",
+    "parent_stem": "experiments/walk_v13/runs/v13_20261203/CL_straight/checkpoints/checkpoint_4000k",
+    "mode": "learner",
+    "label": "v15_v13_straight DEV-best checkpoint_500k (500,000 steps)",
+    "checkpoint": "checkpoint_500k",
+    "steps": 500000
+   },
+   "n_stop": 96,
+   "n_nostop": 40,
+   "success": {
+    "k": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.03847694748481595
+    ]
+   },
+   "fall": {
+    "k": 1,
+    "rate": 0.010416666666666666,
+    "ci95": [
+     0.001841122818436635,
+     0.056667554927112326
+    ]
+   },
+   "protective": {
+    "k": 1,
+    "rate": 0.010416666666666666,
+    "ci95": [
+     0.001841122818436635,
+     0.056667554927112326
+    ]
+   },
+   "protective_by_reason": {
+    "broke": 1
+   },
+   "failed_checks": {
+    "foot_slide": 70,
+    "low_body_speed": 95,
+    "low_rotation": 27,
+    "no_liftoffs": 4,
+    "standing_within_limit": 3,
+    "hold_completed": 3
+   },
+   "stop_dist_m": {
+    "median": 0.0722632335710159,
+    "p90": 0.08332756534509114,
+    "n": 95
+   },
+   "settle_s": {
+    "median": 1.9799999999999578,
+    "p90": 3.1359999999999344,
+    "n": 95
+   },
+   "extra_steps": {
+    "median": 3.0,
+    "p90": 3.0,
+    "n": 96
+   },
+   "peak_pitch_deg": {
+    "median": 5.38304791172515,
+    "p90": 9.190842662217793,
+    "n": 96
+   },
+   "peak_roll_deg": {
+    "median": 5.545569606787115,
+    "p90": 7.748870340599936,
+    "n": 96
+   },
+   "by_swing": {
+    "left swing": {
+     "n": 27,
+     "success": 0.0,
+     "ci95": [
+      6.938893903907228e-18,
+      0.12455903714463581
+     ],
+     "stop_dist_m": 0.07748181444716458,
+     "settle_s": 1.9399999999999586,
+     "extra_steps": 2.0,
+     "falls_or_protective": 0
+    },
+    "right swing": {
+     "n": 55,
+     "success": 0.0,
+     "ci95": [
+      0.0,
+      0.06528714378942788
+     ],
+     "stop_dist_m": 0.0722632335710159,
+     "settle_s": 1.9799999999999578,
+     "extra_steps": 3.0,
+     "falls_or_protective": 0
+    },
+    "double support": {
+     "n": 13,
+     "success": 0.0,
+     "ci95": [
+      0.0,
+      0.22810184305529166
+     ],
+     "stop_dist_m": 0.07160920554401688,
+     "settle_s": 2.679999999999943,
+     "extra_steps": 3.0,
+     "falls_or_protective": 0
+    }
+   },
+   "nostop": {
+    "completed": {
+     "k": 40,
+     "rate": 1.0,
+     "ci95": [
+      0.9123754607496077,
+      1.0
+     ]
+    },
+    "moving_completion": {
+     "k": 40,
+     "rate": 1.0
+    },
+    "travel_m": 1.039189082186174,
+    "abs_xt_mean_m": 0.0813853093655535,
+    "head_absmean_deg": 4.170648570706735,
+    "toe_med_completed_mm_L": 19.955124382023662,
+    "toe_med_completed_mm_R": 18.90329759817775
+   }
+  },
+  "v15_v13_straight|FINAL": {
+   "meta": {
+    "run": "v15_v13_straight",
+    "kind": "final",
+    "zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/stop_and_stand_v15/runs/s15_20261204/v15_v13_straight/checkpoints/checkpoint_4000k.zip",
+    "parent_stem": "experiments/walk_v13/runs/v13_20261203/CL_straight/checkpoints/checkpoint_4000k",
+    "mode": "learner",
+    "label": "v15_v13_straight final checkpoint_4000k (4,000,000 steps)",
+    "checkpoint": "checkpoint_4000k",
+    "steps": 4000000
+   },
+   "n_stop": 96,
+   "n_nostop": 40,
+   "success": {
+    "k": 12,
+    "rate": 0.125,
+    "ci95": [
+     0.07297128992395069,
+     0.2058864206896613
+    ]
+   },
+   "fall": {
+    "k": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.03847694748481595
+    ]
+   },
+   "protective": {
+    "k": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.03847694748481595
+    ]
+   },
+   "protective_by_reason": {},
+   "failed_checks": {
+    "low_body_speed": 81,
+    "foot_slide": 58
+   },
+   "stop_dist_m": {
+    "median": 0.06490990113062928,
+    "p90": 0.07334162059710225,
+    "n": 96
+   },
+   "settle_s": {
+    "median": 1.6899999999999649,
+    "p90": 2.019999999999957,
+    "n": 96
+   },
+   "extra_steps": {
+    "median": 2.0,
+    "p90": 3.0,
+    "n": 96
+   },
+   "peak_pitch_deg": {
+    "median": 4.558032127841818,
+    "p90": 8.620489400275424,
+    "n": 96
+   },
+   "peak_roll_deg": {
+    "median": 5.320372612749944,
+    "p90": 7.633773713064585,
+    "n": 96
+   },
+   "by_swing": {
+    "left swing": {
+     "n": 26,
+     "success": 0.23076923076923078,
+     "ci95": [
+      0.11033699683676687,
+      0.42051925751956787
+     ],
+     "stop_dist_m": 0.06318963033854764,
+     "settle_s": 1.779999999999962,
+     "extra_steps": 2.0,
+     "falls_or_protective": 0
+    },
+    "right swing": {
+     "n": 48,
+     "success": 0.10416666666666667,
+     "ci95": [
+      0.045321050901178245,
+      0.2216768812614093
+     ],
+     "stop_dist_m": 0.0647555994034808,
+     "settle_s": 1.619999999999967,
+     "extra_steps": 2.0,
+     "falls_or_protective": 0
+    },
+    "double support": {
+     "n": 21,
+     "success": 0.047619047619047616,
+     "ci95": [
+      0.008455769471923294,
+      0.22669816586235464
+     ],
+     "stop_dist_m": 0.06677046077108428,
+     "settle_s": 1.6599999999999646,
+     "extra_steps": 2.0,
+     "falls_or_protective": 0
+    },
+    "both unloaded": {
+     "n": 1,
+     "success": 0.0,
+     "ci95": [
+      0.0,
+      0.7934567085261071
+     ],
+     "stop_dist_m": 0.059188253091009675,
+     "settle_s": 2.119999999999955,
+     "extra_steps": 3.0,
+     "falls_or_protective": 0
+    }
+   },
+   "nostop": {
+    "completed": {
+     "k": 39,
+     "rate": 0.975,
+     "ci95": [
+      0.8711834051199223,
+      0.9955732825922052
+     ]
+    },
+    "moving_completion": {
+     "k": 39,
+     "rate": 0.975
+    },
+    "travel_m": 0.8436879278018855,
+    "abs_xt_mean_m": 0.08454572515574857,
+    "head_absmean_deg": 4.233077065425542,
+    "toe_med_completed_mm_L": 17.116068370957578,
+    "toe_med_completed_mm_R": 16.073865906172994
+   }
+  },
+  "v15_v13_clearance|BASELINE": {
+   "meta": {
+    "run": "v15_v13_clearance",
+    "kind": "baseline",
+    "zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v13/runs/v13_20261203/CL_clearance/checkpoints/checkpoint_3500k.zip",
+    "parent_stem": "experiments/walk_v13/runs/v13_20261203/CL_clearance/checkpoints/checkpoint_3500k",
+    "mode": "parent",
+    "label": "V13 v13_cl_clr_3500k + stop_and_stand_v1 scripted stop (baseline)"
+   },
+   "n_stop": 96,
+   "n_nostop": 40,
+   "success": {
+    "k": 18,
+    "rate": 0.1875,
+    "ci95": [
+     0.12202372252361303,
+     0.2770243696543969
+    ]
+   },
+   "fall": {
+    "k": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.03847694748481595
+    ]
+   },
+   "protective": {
+    "k": 1,
+    "rate": 0.010416666666666666,
+    "ci95": [
+     0.001841122818436635,
+     0.056667554927112326
+    ]
+   },
+   "protective_by_reason": {
+    "heading": 1
+   },
+   "failed_checks": {
+    "foot_slide": 77
+   },
+   "stop_dist_m": {
+    "median": 0.0710077805860893,
+    "p90": 0.07727513516740432,
+    "n": 95
+   },
+   "settle_s": {
+    "median": 1.5199999999999685,
+    "p90": 1.7999999999999616,
+    "n": 95
+   },
+   "extra_steps": {
+    "median": 2.0,
+    "p90": 2.5,
+    "n": 96
+   },
+   "peak_pitch_deg": {
+    "median": 6.128461438504863,
+    "p90": 8.367511944415664,
+    "n": 96
+   },
+   "peak_roll_deg": {
+    "median": 6.4527750278261,
+    "p90": 7.8905158744499655,
+    "n": 96
+   },
+   "by_swing": {
+    "left swing": {
+     "n": 28,
+     "success": 0.03571428571428571,
+     "ci95": [
+      0.00633235649754188,
+      0.17712576118498663
+     ],
+     "stop_dist_m": 0.07018843658488919,
+     "settle_s": 1.4399999999999702,
+     "extra_steps": 2.0,
+     "falls_or_protective": 0
+    },
+    "right swing": {
+     "n": 51,
+     "success": 0.21568627450980393,
+     "ci95": [
+      0.12493811244188556,
+      0.3462662287881296
+     ],
+     "stop_dist_m": 0.07152252019568744,
+     "settle_s": 1.5799999999999663,
+     "extra_steps": 2.0,
+     "falls_or_protective": 0
+    },
+    "double support": {
+     "n": 16,
+     "success": 0.375,
+     "ci95": [
+      0.18480982554752806,
+      0.613593529020652
+     ],
+     "stop_dist_m": 0.072120186446536,
+     "settle_s": 1.4799999999999685,
+     "extra_steps": 2.0,
+     "falls_or_protective": 0
+    }
+   },
+   "nostop": {
+    "completed": {
+     "k": 40,
+     "rate": 1.0,
+     "ci95": [
+      0.9123754607496077,
+      1.0
+     ]
+    },
+    "moving_completion": {
+     "k": 40,
+     "rate": 1.0
+    },
+    "travel_m": 1.2459587964821854,
+    "abs_xt_mean_m": 0.08282230867031097,
+    "head_absmean_deg": 3.5897999876272193,
+    "toe_med_completed_mm_L": 26.03051091801392,
+    "toe_med_completed_mm_R": 24.994098877645932
+   }
+  },
+  "v15_v13_clearance|BEST": {
+   "meta": {
+    "run": "v15_v13_clearance",
+    "kind": "best",
+    "zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/stop_and_stand_v15/runs/s15_20261204/v15_v13_clearance/checkpoints/checkpoint_4000k.zip",
+    "parent_stem": "experiments/walk_v13/runs/v13_20261203/CL_clearance/checkpoints/checkpoint_3500k",
+    "mode": "learner",
+    "label": "v15_v13_clearance DEV-best checkpoint_4000k (4,000,000 steps)",
+    "checkpoint": "checkpoint_4000k",
+    "steps": 4000000
+   },
+   "n_stop": 96,
+   "n_nostop": 40,
+   "success": {
+    "k": 9,
+    "rate": 0.09375,
+    "ci95": [
+     0.050107540469390296,
+     0.16865497936202267
+    ]
+   },
+   "fall": {
+    "k": 1,
+    "rate": 0.010416666666666666,
+    "ci95": [
+     0.001841122818436635,
+     0.056667554927112326
+    ]
+   },
+   "protective": {
+    "k": 3,
+    "rate": 0.03125,
+    "ci95": [
+     0.010683876777878007,
+     0.08788826148913696
+    ]
+   },
+   "protective_by_reason": {
+    "heading": 2,
+    "broke": 1
+   },
+   "failed_checks": {
+    "low_body_speed": 82,
+    "foot_slide": 36,
+    "low_rotation": 1
+   },
+   "stop_dist_m": {
+    "median": 0.06504396638134147,
+    "p90": 0.07222247477092796,
+    "n": 93
+   },
+   "settle_s": {
+    "median": 1.6799999999999642,
+    "p90": 1.9399999999999586,
+    "n": 93
+   },
+   "extra_steps": {
+    "median": 2.0,
+    "p90": 3.0,
+    "n": 96
+   },
+   "peak_pitch_deg": {
+    "median": 4.550648471913312,
+    "p90": 10.77273281382401,
+    "n": 96
+   },
+   "peak_roll_deg": {
+    "median": 5.73990206052391,
+    "p90": 7.609838935256741,
+    "n": 96
+   },
+   "by_swing": {
+    "left swing": {
+     "n": 28,
+     "success": 0.07142857142857142,
+     "ci95": [
+      0.019811647447770794,
+      0.2264573842591786
+     ],
+     "stop_dist_m": 0.06463137934804986,
+     "settle_s": 1.6199999999999655,
+     "extra_steps": 2.0,
+     "falls_or_protective": 0
+    },
+    "right swing": {
+     "n": 51,
+     "success": 0.13725490196078433,
+     "ci95": [
+      0.06811015331542726,
+      0.25721952342631627
+     ],
+     "stop_dist_m": 0.06461963983574569,
+     "settle_s": 1.7599999999999634,
+     "extra_steps": 2.0,
+     "falls_or_protective": 0
+    },
+    "double support": {
+     "n": 14,
+     "success": 0.0,
+     "ci95": [
+      0.0,
+      0.21531701192718142
+     ],
+     "stop_dist_m": 0.06704298118996704,
+     "settle_s": 1.599999999999966,
+     "extra_steps": 2.0,
+     "falls_or_protective": 0
+    }
+   },
+   "nostop": {
+    "completed": {
+     "k": 40,
+     "rate": 1.0,
+     "ci95": [
+      0.9123754607496077,
+      1.0
+     ]
+    },
+    "moving_completion": {
+     "k": 40,
+     "rate": 1.0
+    },
+    "travel_m": 1.1248781374078565,
+    "abs_xt_mean_m": 0.09155877558669827,
+    "head_absmean_deg": 4.200513407808909,
+    "toe_med_completed_mm_L": 22.01596920707152,
+    "toe_med_completed_mm_R": 21.415518804017545
+   }
+  },
+  "v15_v14_straight|BASELINE": {
+   "meta": {
+    "run": "v15_v14_straight",
+    "kind": "baseline",
+    "zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v14/runs/v14_20261204/A_straight/checkpoints/checkpoint_5000k.zip",
+    "parent_stem": "experiments/walk_v14/runs/v14_20261204/A_straight/checkpoints/checkpoint_5000k",
+    "mode": "parent",
+    "label": "V14 Lane A best (DEV selection rule): checkpoint_5000k (5,000,000 steps) + stop_and_stand_v1 scripted stop (baseline)"
+   },
+   "n_stop": 96,
+   "n_nostop": 40,
+   "success": {
+    "k": 18,
+    "rate": 0.1875,
+    "ci95": [
+     0.12202372252361303,
+     0.2770243696543969
+    ]
+   },
+   "fall": {
+    "k": 3,
+    "rate": 0.03125,
+    "ci95": [
+     0.010683876777878007,
+     0.08788826148913696
+    ]
+   },
+   "protective": {
+    "k": 5,
+    "rate": 0.052083333333333336,
+    "ci95": [
+     0.022449269421270103,
+     0.11618632936721088
+    ]
+   },
+   "protective_by_reason": {
+    "gyro": 1,
+    "heading": 1,
+    "broke": 3
+   },
+   "failed_checks": {
+    "foot_slide": 73
+   },
+   "stop_dist_m": {
+    "median": 0.06950224828029807,
+    "p90": 0.07585325384795187,
+    "n": 91
+   },
+   "settle_s": {
+    "median": 1.5199999999999676,
+    "p90": 1.8399999999999608,
+    "n": 91
+   },
+   "extra_steps": {
+    "median": 2.0,
+    "p90": 2.0,
+    "n": 96
+   },
+   "peak_pitch_deg": {
+    "median": 5.809221044231704,
+    "p90": 7.602385992328509,
+    "n": 96
+   },
+   "peak_roll_deg": {
+    "median": 5.340465559213163,
+    "p90": 7.612876480278791,
+    "n": 96
+   },
+   "by_swing": {
+    "left swing": {
+     "n": 25,
+     "success": 0.2,
+     "ci95": [
+      0.08860454100652487,
+      0.3913133553653824
+     ],
+     "stop_dist_m": 0.06907147960232285,
+     "settle_s": 1.4399999999999702,
+     "extra_steps": 2.0,
+     "falls_or_protective": 0
+    },
+    "right swing": {
+     "n": 55,
+     "success": 0.21818181818181817,
+     "ci95": [
+      0.12945897827653213,
+      0.3437028664047817
+     ],
+     "stop_dist_m": 0.0704348798322254,
+     "settle_s": 1.539999999999968,
+     "extra_steps": 2.0,
+     "falls_or_protective": 0
+    },
+    "double support": {
+     "n": 10,
+     "success": 0.0,
+     "ci95": [
+      0.0,
+      0.2775401687666166
+     ],
+     "stop_dist_m": 0.06946644758791523,
+     "settle_s": 1.4399999999999702,
+     "extra_steps": 2.0,
+     "falls_or_protective": 0
+    },
+    "both unloaded": {
+     "n": 1,
+     "success": 1.0,
+     "ci95": [
+      0.20654329147389294,
+      1.0
+     ],
+     "stop_dist_m": 0.06950224828029807,
+     "settle_s": 1.4399999999999702,
+     "extra_steps": 2.0,
+     "falls_or_protective": 0
+    }
+   },
+   "nostop": {
+    "completed": {
+     "k": 40,
+     "rate": 1.0,
+     "ci95": [
+      0.9123754607496077,
+      1.0
+     ]
+    },
+    "moving_completion": {
+     "k": 40,
+     "rate": 1.0
+    },
+    "travel_m": 0.951590799823349,
+    "abs_xt_mean_m": 0.06415946131151647,
+    "head_absmean_deg": 3.5433532566524137,
+    "toe_med_completed_mm_L": 20.502495974109927,
+    "toe_med_completed_mm_R": 19.023671984122394
+   }
+  },
+  "v15_v14_straight|BEST": {
+   "meta": {
+    "run": "v15_v14_straight",
+    "kind": "best",
+    "zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/stop_and_stand_v15/runs/s15_20261204/v15_v14_straight/checkpoints/checkpoint_2000k.zip",
+    "parent_stem": "experiments/walk_v14/runs/v14_20261204/A_straight/checkpoints/checkpoint_5000k",
+    "mode": "learner",
+    "label": "v15_v14_straight DEV-best checkpoint_2000k (2,000,000 steps)",
+    "checkpoint": "checkpoint_2000k",
+    "steps": 2000000
+   },
+   "n_stop": 96,
+   "n_nostop": 40,
+   "success": {
+    "k": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.03847694748481595
+    ]
+   },
+   "fall": {
+    "k": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.03847694748481595
+    ]
+   },
+   "protective": {
+    "k": 4,
+    "rate": 0.041666666666666664,
+    "ci95": [
+     0.0163204434524125,
+     0.10228342507533544
+    ]
+   },
+   "protective_by_reason": {
+    "gyro": 2,
+    "heading": 2
+   },
+   "failed_checks": {
+    "foot_slide": 85,
+    "low_body_speed": 94,
+    "no_fall_or_protective_stop": 2,
+    "standing_within_limit": 2,
+    "hold_completed": 2,
+    "both_feet_loaded": 2,
+    "drift": 2,
+    "low_rotation": 2,
+    "tilt_change": 2
+   },
+   "stop_dist_m": {
+    "median": 0.07208232017672947,
+    "p90": 0.07952519690826063,
+    "n": 92
+   },
+   "settle_s": {
+    "median": 1.7799999999999625,
+    "p90": 2.3599999999999497,
+    "n": 92
+   },
+   "extra_steps": {
+    "median": 2.0,
+    "p90": 3.0,
+    "n": 96
+   },
+   "peak_pitch_deg": {
+    "median": 4.892298904616395,
+    "p90": 7.724010051257801,
+    "n": 96
+   },
+   "peak_roll_deg": {
+    "median": 5.149555011105678,
+    "p90": 7.784335281714154,
+    "n": 96
+   },
+   "by_swing": {
+    "left swing": {
+     "n": 25,
+     "success": 0.0,
+     "ci95": [
+      0.0,
+      0.13319649395317873
+     ],
+     "stop_dist_m": 0.07012641438813941,
+     "settle_s": 1.8399999999999608,
+     "extra_steps": 3.0,
+     "falls_or_protective": 2
+    },
+    "right swing": {
+     "n": 49,
+     "success": 0.0,
+     "ci95": [
+      0.0,
+      0.07270029673590504
+     ],
+     "stop_dist_m": 0.07044966530056301,
+     "settle_s": 1.779999999999962,
+     "extra_steps": 3.0,
+     "falls_or_protective": 0
+    },
+    "double support": {
+     "n": 20,
+     "success": 0.0,
+     "ci95": [
+      0.0,
+      0.16113012549493322
+     ],
+     "stop_dist_m": 0.07349098534118466,
+     "settle_s": 1.8899999999999602,
+     "extra_steps": 2.0,
+     "falls_or_protective": 0
+    }
+   },
+   "nostop": {
+    "completed": {
+     "k": 40,
+     "rate": 1.0,
+     "ci95": [
+      0.9123754607496077,
+      1.0
+     ]
+    },
+    "moving_completion": {
+     "k": 40,
+     "rate": 1.0
+    },
+    "travel_m": 1.001688748571215,
+    "abs_xt_mean_m": 0.06979679600885048,
+    "head_absmean_deg": 4.094221913173899,
+    "toe_med_completed_mm_L": 21.97364960864774,
+    "toe_med_completed_mm_R": 20.902419009010707
+   }
+  },
+  "v15_v14_straight|FINAL": {
+   "meta": {
+    "run": "v15_v14_straight",
+    "kind": "final",
+    "zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/stop_and_stand_v15/runs/s15_20261204/v15_v14_straight/checkpoints/checkpoint_4000k.zip",
+    "parent_stem": "experiments/walk_v14/runs/v14_20261204/A_straight/checkpoints/checkpoint_5000k",
+    "mode": "learner",
+    "label": "v15_v14_straight final checkpoint_4000k (4,000,000 steps)",
+    "checkpoint": "checkpoint_4000k",
+    "steps": 4000000
+   },
+   "n_stop": 96,
+   "n_nostop": 40,
+   "success": {
+    "k": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.03847694748481595
+    ]
+   },
+   "fall": {
+    "k": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.03847694748481595
+    ]
+   },
+   "protective": {
+    "k": 4,
+    "rate": 0.041666666666666664,
+    "ci95": [
+     0.0163204434524125,
+     0.10228342507533544
+    ]
+   },
+   "protective_by_reason": {
+    "tilt": 1,
+    "heading": 2,
+    "gyro": 1
+   },
+   "failed_checks": {
+    "foot_slide": 84,
+    "low_body_speed": 93,
+    "no_fall_or_protective_stop": 2,
+    "standing_within_limit": 2,
+    "hold_completed": 2,
+    "both_feet_loaded": 2,
+    "drift": 2,
+    "low_rotation": 3,
+    "tilt_change": 2
+   },
+   "stop_dist_m": {
+    "median": 0.06949766377905237,
+    "p90": 0.07581913283594029,
+    "n": 92
+   },
+   "settle_s": {
+    "median": 1.6999999999999642,
+    "p90": 2.035999999999958,
+    "n": 92
+   },
+   "extra_steps": {
+    "median": 2.0,
+    "p90": 3.0,
+    "n": 96
+   },
+   "peak_pitch_deg": {
+    "median": 4.744123701792143,
+    "p90": 8.547809821008254,
+    "n": 96
+   },
+   "peak_roll_deg": {
+    "median": 5.194649757353754,
+    "p90": 7.662888830958369,
+    "n": 96
+   },
+   "by_swing": {
+    "left swing": {
+     "n": 24,
+     "success": 0.0,
+     "ci95": [
+      0.0,
+      0.13798057582897535
+     ],
+     "stop_dist_m": 0.06847131605608739,
+     "settle_s": 1.6499999999999648,
+     "extra_steps": 2.0,
+     "falls_or_protective": 0
+    },
+    "right swing": {
+     "n": 49,
+     "success": 0.0,
+     "ci95": [
+      0.0,
+      0.07270029673590504
+     ],
+     "stop_dist_m": 0.0689238712923371,
+     "settle_s": 1.7599999999999625,
+     "extra_steps": 3.0,
+     "falls_or_protective": 2
+    },
+    "double support": {
+     "n": 20,
+     "success": 0.0,
+     "ci95": [
+      0.0,
+      0.16113012549493322
+     ],
+     "stop_dist_m": 0.0738689428920179,
+     "settle_s": 1.6899999999999644,
+     "extra_steps": 2.0,
+     "falls_or_protective": 0
+    },
+    "both unloaded": {
+     "n": 1,
+     "success": 0.0,
+     "ci95": [
+      0.0,
+      0.7934567085261071
+     ],
+     "stop_dist_m": 0.05606537673971138,
+     "settle_s": 1.4399999999999702,
+     "extra_steps": 2.0,
+     "falls_or_protective": 0
+    }
+   },
+   "nostop": {
+    "completed": {
+     "k": 40,
+     "rate": 1.0,
+     "ci95": [
+      0.9123754607496077,
+      1.0
+     ]
+    },
+    "moving_completion": {
+     "k": 40,
+     "rate": 1.0
+    },
+    "travel_m": 0.9144619921522545,
+    "abs_xt_mean_m": 0.08261075115516553,
+    "head_absmean_deg": 4.600319673284311,
+    "toe_med_completed_mm_L": 19.505033600091384,
+    "toe_med_completed_mm_R": 17.969952347203368
+   }
+  },
+  "v15_v14_clearance|BASELINE": {
+   "meta": {
+    "run": "v15_v14_clearance",
+    "kind": "baseline",
+    "zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v14/runs/v14_20261204/B_clearance/checkpoints/checkpoint_2000k.zip",
+    "parent_stem": "experiments/walk_v14/runs/v14_20261204/B_clearance/checkpoints/checkpoint_2000k",
+    "mode": "parent",
+    "label": "V14 Lane B best overall (DEV selection rule): checkpoint_2000k (2,000,000 steps) + stop_and_stand_v1 scripted stop (baseline)"
+   },
+   "n_stop": 96,
+   "n_nostop": 40,
+   "success": {
+    "k": 16,
+    "rate": 0.16666666666666666,
+    "ci95": [
+     0.10527292644504675,
+     0.25371170521149716
+    ]
+   },
+   "fall": {
+    "k": 2,
+    "rate": 0.020833333333333332,
+    "ci95": [
+     0.005731849710137293,
+     0.07280855829614466
+    ]
+   },
+   "protective": {
+    "k": 8,
+    "rate": 0.08333333333333333,
+    "ci95": [
+     0.04283011146065737,
+     0.1559006781100226
+    ]
+   },
+   "protective_by_reason": {
+    "heading": 2,
+    "tilt": 2,
+    "broke": 2,
+    "gyro": 2
+   },
+   "failed_checks": {
+    "foot_slide": 72
+   },
+   "stop_dist_m": {
+    "median": 0.06869076586131347,
+    "p90": 0.0769225166603513,
+    "n": 88
+   },
+   "settle_s": {
+    "median": 1.519999999999968,
+    "p90": 1.8199999999999614,
+    "n": 88
+   },
+   "extra_steps": {
+    "median": 2.0,
+    "p90": 3.0,
+    "n": 96
+   },
+   "peak_pitch_deg": {
+    "median": 5.737365302467829,
+    "p90": 7.140004321739409,
+    "n": 96
+   },
+   "peak_roll_deg": {
+    "median": 6.135185552031942,
+    "p90": 7.996941931267239,
+    "n": 96
+   },
+   "by_swing": {
+    "left swing": {
+     "n": 27,
+     "success": 0.07407407407407407,
+     "ci95": [
+      0.020554221697383523,
+      0.2336997729073062
+     ],
+     "stop_dist_m": 0.06918610792547715,
+     "settle_s": 1.599999999999966,
+     "extra_steps": 2.0,
+     "falls_or_protective": 0
+    },
+    "right swing": {
+     "n": 46,
+     "success": 0.17391304347826086,
+     "ci95": [
+      0.09085683568889254,
+      0.3072363234392253
+     ],
+     "stop_dist_m": 0.06865226353182766,
+     "settle_s": 1.659999999999965,
+     "extra_steps": 2.0,
+     "falls_or_protective": 0
+    },
+    "double support": {
+     "n": 15,
+     "success": 0.4,
+     "ci95": [
+      0.19824228082594664,
+      0.642535572434923
+     ],
+     "stop_dist_m": 0.06809701013962013,
+     "settle_s": 1.4799999999999685,
+     "extra_steps": 2.0,
+     "falls_or_protective": 0
+    }
+   },
+   "nostop": {
+    "completed": {
+     "k": 40,
+     "rate": 1.0,
+     "ci95": [
+      0.9123754607496077,
+      1.0
+     ]
+    },
+    "moving_completion": {
+     "k": 40,
+     "rate": 1.0
+    },
+    "travel_m": 1.2139404053606828,
+    "abs_xt_mean_m": 0.08010344764386199,
+    "head_absmean_deg": 4.0762375923171446,
+    "toe_med_completed_mm_L": 28.358076774786547,
+    "toe_med_completed_mm_R": 27.302583978314438
+   }
+  },
+  "v15_v14_clearance|BEST": {
+   "meta": {
+    "run": "v15_v14_clearance",
+    "kind": "best",
+    "zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/stop_and_stand_v15/runs/s15_20261204/v15_v14_clearance/checkpoints/checkpoint_500k.zip",
+    "parent_stem": "experiments/walk_v14/runs/v14_20261204/B_clearance/checkpoints/checkpoint_2000k",
+    "mode": "learner",
+    "label": "v15_v14_clearance DEV-best checkpoint_500k (500,000 steps)",
+    "checkpoint": "checkpoint_500k",
+    "steps": 500000
+   },
+   "n_stop": 96,
+   "n_nostop": 40,
+   "success": {
+    "k": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.03847694748481595
+    ]
+   },
+   "fall": {
+    "k": 1,
+    "rate": 0.010416666666666666,
+    "ci95": [
+     0.001841122818436635,
+     0.056667554927112326
+    ]
+   },
+   "protective": {
+    "k": 5,
+    "rate": 0.052083333333333336,
+    "ci95": [
+     0.022449269421270103,
+     0.11618632936721088
+    ]
+   },
+   "protective_by_reason": {
+    "heading": 2,
+    "broke": 1,
+    "gyro": 2
+   },
+   "failed_checks": {
+    "foot_slide": 62,
+    "low_body_speed": 91,
+    "standing_within_limit": 6,
+    "hold_completed": 6,
+    "low_rotation": 36,
+    "both_feet_loaded": 2,
+    "no_liftoffs": 3
+   },
+   "stop_dist_m": {
+    "median": 0.06757169245195611,
+    "p90": 0.07927643121781969,
+    "n": 91
+   },
+   "settle_s": {
+    "median": 2.2399999999999523,
+    "p90": 3.3999999999999284,
+    "n": 91
+   },
+   "extra_steps": {
+    "median": 2.0,
+    "p90": 3.0,
+    "n": 96
+   },
+   "peak_pitch_deg": {
+    "median": 5.33853124193606,
+    "p90": 11.098461943036128,
+    "n": 96
+   },
+   "peak_roll_deg": {
+    "median": 6.056922931818461,
+    "p90": 7.849362121190257,
+    "n": 96
+   },
+   "by_swing": {
+    "left swing": {
+     "n": 25,
+     "success": 0.0,
+     "ci95": [
+      0.0,
+      0.13319649395317873
+     ],
+     "stop_dist_m": 0.07402740738331366,
+     "settle_s": 2.0399999999999565,
+     "extra_steps": 3.0,
+     "falls_or_protective": 0
+    },
+    "right swing": {
+     "n": 47,
+     "success": 0.0,
+     "ci95": [
+      6.938893903907228e-18,
+      0.0755601711983887
+     ],
+     "stop_dist_m": 0.0651477284577262,
+     "settle_s": 2.2399999999999523,
+     "extra_steps": 3.0,
+     "falls_or_protective": 0
+    },
+    "double support": {
+     "n": 19,
+     "success": 0.0,
+     "ci95": [
+      0.0,
+      0.16818436536845052
+     ],
+     "stop_dist_m": 0.06679855905552654,
+     "settle_s": 2.639999999999947,
+     "extra_steps": 2.0,
+     "falls_or_protective": 0
+    }
+   },
+   "nostop": {
+    "completed": {
+     "k": 38,
+     "rate": 0.95,
+     "ci95": [
+      0.834958291820748,
+      0.9861796228538989
+     ]
+    },
+    "moving_completion": {
+     "k": 38,
+     "rate": 0.95
+    },
+    "travel_m": 1.199541543151798,
+    "abs_xt_mean_m": 0.0853938659064257,
+    "head_absmean_deg": 4.24016091093027,
+    "toe_med_completed_mm_L": 27.646099141271026,
+    "toe_med_completed_mm_R": 26.214274764848614
+   }
+  },
+  "v15_v14_clearance|FINAL": {
+   "meta": {
+    "run": "v15_v14_clearance",
+    "kind": "final",
+    "zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/stop_and_stand_v15/runs/s15_20261204/v15_v14_clearance/checkpoints/checkpoint_4000k.zip",
+    "parent_stem": "experiments/walk_v14/runs/v14_20261204/B_clearance/checkpoints/checkpoint_2000k",
+    "mode": "learner",
+    "label": "v15_v14_clearance final checkpoint_4000k (4,000,000 steps)",
+    "checkpoint": "checkpoint_4000k",
+    "steps": 4000000
+   },
+   "n_stop": 96,
+   "n_nostop": 40,
+   "success": {
+    "k": 13,
+    "rate": 0.13541666666666666,
+    "ci95": [
+     0.08087629796762788,
+     0.21801314290671706
+    ]
+   },
+   "fall": {
+    "k": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.03847694748481595
+    ]
+   },
+   "protective": {
+    "k": 2,
+    "rate": 0.020833333333333332,
+    "ci95": [
+     0.005731849710137293,
+     0.07280855829614466
+    ]
+   },
+   "protective_by_reason": {
+    "heading": 2
+   },
+   "failed_checks": {
+    "low_body_speed": 81,
+    "foot_slide": 56,
+    "no_liftoffs": 1
+   },
+   "stop_dist_m": {
+    "median": 0.06438282295748626,
+    "p90": 0.07362490699142679,
+    "n": 94
+   },
+   "settle_s": {
+    "median": 1.6999999999999638,
+    "p90": 1.919999999999959,
+    "n": 94
+   },
+   "extra_steps": {
+    "median": 2.0,
+    "p90": 3.0,
+    "n": 96
+   },
+   "peak_pitch_deg": {
+    "median": 4.94779022460841,
+    "p90": 9.677801768882432,
+    "n": 96
+   },
+   "peak_roll_deg": {
+    "median": 5.4260859253799865,
+    "p90": 8.133175216491567,
+    "n": 96
+   },
+   "by_swing": {
+    "left swing": {
+     "n": 21,
+     "success": 0.2857142857142857,
+     "ci95": [
+      0.13813675745628204,
+      0.49956773822837586
+     ],
+     "stop_dist_m": 0.06384879315581656,
+     "settle_s": 1.8599999999999604,
+     "extra_steps": 2.0,
+     "falls_or_protective": 0
+    },
+    "right swing": {
+     "n": 58,
+     "success": 0.1206896551724138,
+     "ci95": [
+      0.059708902448596696,
+      0.22879592278231584
+     ],
+     "stop_dist_m": 0.062469130649725854,
+     "settle_s": 1.6699999999999648,
+     "extra_steps": 2.0,
+     "falls_or_protective": 0
+    },
+    "double support": {
+     "n": 15,
+     "success": 0.0,
+     "ci95": [
+      0.0,
+      0.20388926630434784
+     ],
+     "stop_dist_m": 0.06616148500714288,
+     "settle_s": 1.6799999999999673,
+     "extra_steps": 2.0,
+     "falls_or_protective": 0
+    }
+   },
+   "nostop": {
+    "completed": {
+     "k": 37,
+     "rate": 0.925,
+     "ci95": [
+      0.8013546984090248,
+      0.9741644432281419
+     ]
+    },
+    "moving_completion": {
+     "k": 37,
+     "rate": 0.925
+    },
+    "travel_m": 1.044321311105747,
+    "abs_xt_mean_m": 0.0943541969717647,
+    "head_absmean_deg": 4.890233325947541,
+    "toe_med_completed_mm_L": 22.573036668951147,
+    "toe_med_completed_mm_R": 22.254725145024686
+   }
+  }
+ },
+ "recommendation": {
+  "policy": "v15_v14_clearance|FINAL",
+  "why": [
+   0.08087629796762788,
+   0.13541666666666666,
+   -0.020833333333333332,
+   0.925
+  ]
+ },
+ "mode": "final"
+}

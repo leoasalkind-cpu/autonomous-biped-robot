@@ -1,0 +1,890 @@
+{
+ "summary": {
+  "L_t17p50": {
+   "n_sequences": 192,
+   "completed": 110,
+   "completed_ci95": [
+    0.5021919383078801,
+    0.6407807498237528
+   ],
+   "PRES_completed": [
+    58,
+    96
+   ],
+   "TT_completed": [
+    52,
+    96
+   ],
+   "stress_nominal": {
+    "completed": 30,
+    "n": 48,
+    "early_balance_fail": 15
+   },
+   "stress_fwd": {
+    "completed": 29,
+    "n": 48,
+    "early_balance_fail": 6
+   },
+   "stress_fwd_lag": {
+    "completed": 33,
+    "n": 48,
+    "early_balance_fail": 11
+   },
+   "stress_back": {
+    "completed": 18,
+    "n": 48,
+    "early_balance_fail": 22
+   },
+   "parquet_completed": [
+    51,
+    96
+   ],
+   "mat_completed": [
+    59,
+    96
+   ],
+   "early_balance_fail": 54,
+   "seq_with_early_balance_fail": 54,
+   "seq_balance_ci95": [
+    0.22242419981820605,
+    0.3486577357868952
+   ],
+   "by_start": {
+    "initial": {
+     "n": 192,
+     "balance_fail": 4,
+     "balance_ci95": [
+      0.008130652411583922,
+      0.052334539866256934
+     ],
+     "stops": {
+      "gyro": 4
+     },
+     "pitch_max_med": 10.069551344586836,
+     "pitch_max_p95": 13.053257208998097,
+     "pitch_min_p05": -4.663151314256709,
+     "rate_max_med": 49.1094716996068,
+     "rate_max_p95": 61.41516272100661,
+     "useful_t_med": 0.36,
+     "no_useful": 0,
+     "first_step_t_med": 0.74,
+     "prog3_med": 231.12714447216425,
+     "prog6_med": 393.9496581626087,
+     "tgt_jump_med_deg": 5.032407643946694,
+     "tgt_jump_max_deg": 5.793144223452964
+    },
+    "walk_after_turn": {
+     "n": 133,
+     "balance_fail": 4,
+     "balance_ci95": [
+      0.011756335717357333,
+      0.07477875302758571
+     ],
+     "stops": {
+      "tilt": 4
+     },
+     "pitch_max_med": 10.245503576056732,
+     "pitch_max_p95": 12.987121053744259,
+     "pitch_min_p05": -4.7095156990537,
+     "rate_max_med": 50.273358917341795,
+     "rate_max_p95": 64.38014615060179,
+     "useful_t_med": 0.36,
+     "no_useful": 1,
+     "first_step_t_med": 0.48,
+     "prog3_med": 231.52641155619426,
+     "prog6_med": 521.4558400697586,
+     "tgt_jump_med_deg": 5.06743665646186,
+     "tgt_jump_max_deg": 6.803077780239337
+    },
+    "turn_L": {
+     "n": 129,
+     "balance_fail": 22,
+     "balance_ci95": [
+      0.1154052491723278,
+      0.24473494787438044
+     ],
+     "stops": {
+      "tilt": 12,
+      "gyro": 10
+     },
+     "pitch_max_med": 10.185583913818228,
+     "pitch_max_p95": 14.669936902970734,
+     "pitch_min_p05": -5.116428305069616,
+     "rate_max_med": 57.528241169477056,
+     "rate_max_p95": 72.44973975739718,
+     "useful_t_med": 1.76,
+     "no_useful": 0,
+     "first_step_t_med": 0.7,
+     "prog3_med": 5.310116419727676,
+     "prog6_med": 34.94746664910515,
+     "tgt_jump_med_deg": 5.222401064165072,
+     "tgt_jump_max_deg": 6.262906259404228
+    },
+    "turn_R": {
+     "n": 129,
+     "balance_fail": 15,
+     "balance_ci95": [
+      0.07174513554570917,
+      0.18300638807339809
+     ],
+     "stops": {
+      "tilt": 6,
+      "gyro": 9
+     },
+     "pitch_max_med": 10.706732734979292,
+     "pitch_max_p95": 13.652333285870728,
+     "pitch_min_p05": -5.894923890207604,
+     "rate_max_med": 60.71843227859871,
+     "rate_max_p95": 73.78100844226967,
+     "useful_t_med": 0.75,
+     "no_useful": 1,
+     "first_step_t_med": 0.74,
+     "prog3_med": 5.592599788623755,
+     "prog6_med": 34.0264598593177,
+     "tgt_jump_med_deg": 4.718325893078685,
+     "tgt_jump_max_deg": 6.13840344059803
+    },
+    "turn_L_after_turn": {
+     "n": 36,
+     "balance_fail": 1,
+     "balance_ci95": [
+      0.004920280295569679,
+      0.141700337350308
+     ],
+     "stops": {
+      "gyro": 1
+     },
+     "pitch_max_med": 9.909021386739584,
+     "pitch_max_p95": 12.404426161053571,
+     "pitch_min_p05": -4.7559102351606874,
+     "rate_max_med": 58.974460925619596,
+     "rate_max_p95": 75.2964456690662,
+     "useful_t_med": 2.09,
+     "no_useful": 0,
+     "first_step_t_med": 0.6,
+     "prog3_med": 4.709137733001735,
+     "prog6_med": 35.54687036263368,
+     "tgt_jump_med_deg": 5.1694927649857165,
+     "tgt_jump_max_deg": 6.5151356420972375
+    },
+    "turn_R_after_turn": {
+     "n": 36,
+     "balance_fail": 8,
+     "balance_ci95": [
+      0.11716192974839595,
+      0.38085019827859085
+     ],
+     "stops": {
+      "tilt": 4,
+      "gyro": 4
+     },
+     "pitch_max_med": 11.01341666189719,
+     "pitch_max_p95": 13.659818252510407,
+     "pitch_min_p05": -5.282807981392741,
+     "rate_max_med": 58.410919161157324,
+     "rate_max_p95": 73.2835089193494,
+     "useful_t_med": 0.74,
+     "no_useful": 0,
+     "first_step_t_med": 0.9,
+     "prog3_med": 6.552047069097718,
+     "prog6_med": 35.62346403885893,
+     "tgt_jump_med_deg": 4.566845951148384,
+     "tgt_jump_max_deg": 5.945122959100683
+    }
+   },
+   "first_fail": {
+    "turn R: gyro": 22,
+    "turn L: heading miss": 13,
+    "turn R: tilt": 12,
+    "turn L: tilt": 12,
+    "turn L: gyro": 11,
+    "turn R: heading miss": 6,
+    "walk+stop: gyro": 4,
+    "walk-away+stop: tilt": 2
+   },
+   "walk_adv_med_m": 0.44230355586180214,
+   "walk_lat_ratio_med": 0.08403533131735322,
+   "turn_strict": [
+    172,
+    330
+   ],
+   "turn_final_err_med": 1.6893141279553756,
+   "stop_hold_ok": [
+    317,
+    325
+   ]
+  },
+  "L_v3late": {
+   "n_sequences": 192,
+   "completed": 108,
+   "completed_ci95": [
+    0.49178414064771236,
+    0.6307638777508302
+   ],
+   "PRES_completed": [
+    56,
+    96
+   ],
+   "TT_completed": [
+    52,
+    96
+   ],
+   "stress_nominal": {
+    "completed": 27,
+    "n": 48,
+    "early_balance_fail": 21
+   },
+   "stress_fwd": {
+    "completed": 30,
+    "n": 48,
+    "early_balance_fail": 15
+   },
+   "stress_fwd_lag": {
+    "completed": 36,
+    "n": 48,
+    "early_balance_fail": 11
+   },
+   "stress_back": {
+    "completed": 15,
+    "n": 48,
+    "early_balance_fail": 30
+   },
+   "parquet_completed": [
+    52,
+    96
+   ],
+   "mat_completed": [
+    56,
+    96
+   ],
+   "early_balance_fail": 77,
+   "seq_with_early_balance_fail": 77,
+   "seq_balance_ci95": [
+    0.33431231492724756,
+    0.47165332260839343
+   ],
+   "by_start": {
+    "initial": {
+     "n": 192,
+     "balance_fail": 4,
+     "balance_ci95": [
+      0.008130652411583922,
+      0.052334539866256934
+     ],
+     "stops": {
+      "gyro": 4
+     },
+     "pitch_max_med": 10.069551344586836,
+     "pitch_max_p95": 13.053257208998097,
+     "pitch_min_p05": -4.663151314256709,
+     "rate_max_med": 49.1094716996068,
+     "rate_max_p95": 61.41516272100661,
+     "useful_t_med": 0.36,
+     "no_useful": 0,
+     "first_step_t_med": 0.74,
+     "prog3_med": 231.12714447216425,
+     "prog6_med": 393.9496581626087,
+     "tgt_jump_med_deg": 5.032407643946694,
+     "tgt_jump_max_deg": 5.793144223452964
+    },
+    "walk_after_turn": {
+     "n": 124,
+     "balance_fail": 4,
+     "balance_ci95": [
+      0.012614414984325008,
+      0.08001271108418476
+     ],
+     "stops": {
+      "gyro": 3,
+      "tilt": 1
+     },
+     "pitch_max_med": 10.228227608115592,
+     "pitch_max_p95": 12.889312348971275,
+     "pitch_min_p05": -3.841021372747486,
+     "rate_max_med": 50.6726288753633,
+     "rate_max_p95": 67.90084137448558,
+     "useful_t_med": 0.34,
+     "no_useful": 1,
+     "first_step_t_med": 0.62,
+     "prog3_med": 230.22381949046206,
+     "prog6_med": 523.6561195516896,
+     "tgt_jump_med_deg": 5.052194445815305,
+     "tgt_jump_max_deg": 7.008170567994154
+    },
+    "turn_L": {
+     "n": 127,
+     "balance_fail": 23,
+     "balance_ci95": [
+      0.12381720937688437,
+      0.25711362607606036
+     ],
+     "stops": {
+      "tilt": 18,
+      "gyro": 5
+     },
+     "pitch_max_med": 10.91664558152779,
+     "pitch_max_p95": 15.146755790111879,
+     "pitch_min_p05": -11.97911175771607,
+     "rate_max_med": 66.75528411852058,
+     "rate_max_p95": 86.55328631235243,
+     "useful_t_med": 0.7,
+     "no_useful": 0,
+     "first_step_t_med": 0.64,
+     "prog3_med": 21.00361943990374,
+     "prog6_med": 54.36950709381856,
+     "tgt_jump_med_deg": 5.139556243135879,
+     "tgt_jump_max_deg": 6.9037172849326724
+    },
+    "turn_R": {
+     "n": 127,
+     "balance_fail": 35,
+     "balance_ci95": [
+      0.20533541637424724,
+      0.35902331968523227
+     ],
+     "stops": {
+      "gyro": 31,
+      "tilt": 4
+     },
+     "pitch_max_med": 11.313171339881604,
+     "pitch_max_p95": 14.303888952494136,
+     "pitch_min_p05": -5.723438634314908,
+     "rate_max_med": 61.317669631381534,
+     "rate_max_p95": 76.87146908969471,
+     "useful_t_med": 1.0,
+     "no_useful": 2,
+     "first_step_t_med": 0.7,
+     "prog3_med": 19.91734962908558,
+     "prog6_med": 54.055441568505046,
+     "tgt_jump_med_deg": 4.9847533591242135,
+     "tgt_jump_max_deg": 6.175476365176572
+    },
+    "turn_L_after_turn": {
+     "n": 33,
+     "balance_fail": 3,
+     "balance_ci95": [
+      0.03140337104926305,
+      0.23572943534351032
+     ],
+     "stops": {
+      "gyro": 3
+     },
+     "pitch_max_med": 9.946781780168743,
+     "pitch_max_p95": 13.513697310802119,
+     "pitch_min_p05": -4.8053938967501795,
+     "rate_max_med": 70.50768075049439,
+     "rate_max_p95": 89.69802739235038,
+     "useful_t_med": 0.85,
+     "no_useful": 1,
+     "first_step_t_med": 0.42,
+     "prog3_med": 20.7441603271577,
+     "prog6_med": 54.97306495515883,
+     "tgt_jump_med_deg": 5.336431545158626,
+     "tgt_jump_max_deg": 6.36357383791503
+    },
+    "turn_R_after_turn": {
+     "n": 36,
+     "balance_fail": 8,
+     "balance_ci95": [
+      0.11716192974839595,
+      0.38085019827859085
+     ],
+     "stops": {
+      "tilt": 5,
+      "gyro": 3
+     },
+     "pitch_max_med": 11.424252691767705,
+     "pitch_max_p95": 14.91000335288305,
+     "pitch_min_p05": -6.294686538907998,
+     "rate_max_med": 60.22978539690945,
+     "rate_max_p95": 71.19551031885746,
+     "useful_t_med": 0.98,
+     "no_useful": 6,
+     "first_step_t_med": 0.73,
+     "prog3_med": 20.415406226018668,
+     "prog6_med": 54.612310022903834,
+     "tgt_jump_med_deg": 5.1006132721418185,
+     "tgt_jump_max_deg": 5.999595189025807
+    }
+   },
+   "first_fail": {
+    "turn R: gyro": 36,
+    "turn L: tilt": 18,
+    "turn L: gyro": 8,
+    "turn R: tilt": 8,
+    "turn L: heading miss": 7,
+    "walk+stop: gyro": 4,
+    "walk-away+stop: gyro": 1,
+    "turn R: heading miss": 1,
+    "walk-away+stop: tilt": 1
+   },
+   "walk_adv_med_m": 0.4523187203387704,
+   "walk_lat_ratio_med": 0.08794814974548451,
+   "turn_strict": [
+    160,
+    323
+   ],
+   "turn_final_err_med": 1.9806184651788998,
+   "stop_hold_ok": [
+    308,
+    316
+   ]
+  },
+  "P0_t17p50": {
+   "n_sequences": 192,
+   "completed": 119,
+   "completed_ci95": [
+    0.549412471300924,
+    0.6854712306296157
+   ],
+   "PRES_completed": [
+    57,
+    96
+   ],
+   "TT_completed": [
+    62,
+    96
+   ],
+   "stress_nominal": {
+    "completed": 30,
+    "n": 48,
+    "early_balance_fail": 16
+   },
+   "stress_fwd": {
+    "completed": 29,
+    "n": 48,
+    "early_balance_fail": 4
+   },
+   "stress_fwd_lag": {
+    "completed": 30,
+    "n": 48,
+    "early_balance_fail": 16
+   },
+   "stress_back": {
+    "completed": 30,
+    "n": 48,
+    "early_balance_fail": 3
+   },
+   "parquet_completed": [
+    60,
+    96
+   ],
+   "mat_completed": [
+    59,
+    96
+   ],
+   "early_balance_fail": 39,
+   "seq_with_early_balance_fail": 39,
+   "seq_balance_ci95": [
+    0.15230009131255312,
+    0.26559682129437
+   ],
+   "by_start": {
+    "initial": {
+     "n": 192,
+     "balance_fail": 24,
+     "balance_ci95": [
+      0.08545611724349239,
+      0.17925577236525264
+     ],
+     "stops": {
+      "tilt": 16,
+      "gyro": 8
+     },
+     "pitch_max_med": 10.14504091099688,
+     "pitch_max_p95": 13.380404939283284,
+     "pitch_min_p05": -4.663151314256709,
+     "rate_max_med": 41.5873890221042,
+     "rate_max_p95": 50.46280612366013,
+     "useful_t_med": 0.5,
+     "no_useful": 0,
+     "first_step_t_med": 0.73,
+     "prog3_med": 224.5627539318926,
+     "prog6_med": 384.7459443281919,
+     "tgt_jump_med_deg": 4.941421116340786,
+     "tgt_jump_max_deg": 5.63515902727759
+    },
+    "walk_after_turn": {
+     "n": 147,
+     "balance_fail": 1,
+     "balance_ci95": [
+      0.001201827420326599,
+      0.03752488987781927
+     ],
+     "stops": {
+      "gyro": 1
+     },
+     "pitch_max_med": 9.78099142829899,
+     "pitch_max_p95": 13.470847155749746,
+     "pitch_min_p05": -4.675615678913281,
+     "rate_max_med": 42.877551453862175,
+     "rate_max_p95": 52.256807547607515,
+     "useful_t_med": 0.48,
+     "no_useful": 0,
+     "first_step_t_med": 0.48,
+     "prog3_med": 219.1583700271382,
+     "prog6_med": 508.13111443299124,
+     "tgt_jump_med_deg": 4.837826316505001,
+     "tgt_jump_max_deg": 6.366795790411886
+    },
+    "turn_L": {
+     "n": 121,
+     "balance_fail": 6,
+     "balance_ci95": [
+      0.022921361584731133,
+      0.10397223798464317
+     ],
+     "stops": {
+      "gyro": 3,
+      "tilt": 2,
+      "broke": 1
+     },
+     "pitch_max_med": 10.302441528964966,
+     "pitch_max_p95": 13.540518656487162,
+     "pitch_min_p05": -4.817880152720414,
+     "rate_max_med": 49.02826746944324,
+     "rate_max_p95": 64.46027718743736,
+     "useful_t_med": 2.76,
+     "no_useful": 0,
+     "first_step_t_med": 0.66,
+     "prog3_med": 4.835508753964281,
+     "prog6_med": 35.53797183026189,
+     "tgt_jump_med_deg": 4.619603199499536,
+     "tgt_jump_max_deg": 6.179408896081159
+    },
+    "turn_R": {
+     "n": 122,
+     "balance_fail": 8,
+     "balance_ci95": [
+      0.03359846614270725,
+      0.12407276499230693
+     ],
+     "stops": {
+      "gyro": 2,
+      "tilt": 6
+     },
+     "pitch_max_med": 9.781138042616531,
+     "pitch_max_p95": 13.580690342044146,
+     "pitch_min_p05": -4.053361213784878,
+     "rate_max_med": 46.88271856742716,
+     "rate_max_p95": 60.55240754532236,
+     "useful_t_med": 2.55,
+     "no_useful": 0,
+     "first_step_t_med": 0.66,
+     "prog3_med": 4.242391877393073,
+     "prog6_med": 32.82222265963908,
+     "tgt_jump_med_deg": 4.71476803962023,
+     "tgt_jump_max_deg": 5.639806870476337
+    },
+    "turn_L_after_turn": {
+     "n": 37,
+     "balance_fail": 0,
+     "balance_ci95": [
+      0.0,
+      0.09406095745514377
+     ],
+     "stops": {},
+     "pitch_max_med": 9.534546807825068,
+     "pitch_max_p95": 13.116318377969515,
+     "pitch_min_p05": -4.7198939565574936,
+     "rate_max_med": 46.23932251096278,
+     "rate_max_p95": 64.14667933544055,
+     "useful_t_med": 2.8,
+     "no_useful": 0,
+     "first_step_t_med": 0.68,
+     "prog3_med": 4.519418799060638,
+     "prog6_med": 36.49429111945124,
+     "tgt_jump_med_deg": 4.790970650999571,
+     "tgt_jump_max_deg": 5.981542958572675
+    },
+    "turn_R_after_turn": {
+     "n": 39,
+     "balance_fail": 0,
+     "balance_ci95": [
+      0.0,
+      0.08966985360023902
+     ],
+     "stops": {},
+     "pitch_max_med": 10.712526204540481,
+     "pitch_max_p95": 13.01410516975116,
+     "pitch_min_p05": -5.191632107604876,
+     "rate_max_med": 48.6481565726278,
+     "rate_max_p95": 56.777583280196005,
+     "useful_t_med": 2.86,
+     "no_useful": 0,
+     "first_step_t_med": 0.7,
+     "prog3_med": 4.155082117223708,
+     "prog6_med": 34.48491696106286,
+     "tgt_jump_med_deg": 4.611217117397695,
+     "tgt_jump_max_deg": 5.332842694325296
+    }
+   },
+   "first_fail": {
+    "walk+stop: tilt": 16,
+    "turn L: heading miss": 13,
+    "turn R: gyro": 9,
+    "turn R: tilt": 9,
+    "walk+stop: gyro": 8,
+    "turn R: heading miss": 7,
+    "turn L: gyro": 4,
+    "turn R: broke": 4,
+    "turn L: tilt": 2,
+    "turn L: broke": 1
+   },
+   "walk_adv_med_m": 0.435396451305207,
+   "walk_lat_ratio_med": 0.08795763921500024,
+   "turn_strict": [
+    187,
+    319
+   ],
+   "turn_final_err_med": 1.7521400578223383,
+   "stop_hold_ok": [
+    314,
+    339
+   ]
+  },
+  "P0_v3late": {
+   "n_sequences": 192,
+   "completed": 109,
+   "completed_ci95": [
+    0.496984211861378,
+    0.6357761414037099
+   ],
+   "PRES_completed": [
+    55,
+    96
+   ],
+   "TT_completed": [
+    54,
+    96
+   ],
+   "stress_nominal": {
+    "completed": 28,
+    "n": 48,
+    "early_balance_fail": 17
+   },
+   "stress_fwd": {
+    "completed": 38,
+    "n": 48,
+    "early_balance_fail": 9
+   },
+   "stress_fwd_lag": {
+    "completed": 26,
+    "n": 48,
+    "early_balance_fail": 22
+   },
+   "stress_back": {
+    "completed": 17,
+    "n": 48,
+    "early_balance_fail": 16
+   },
+   "parquet_completed": [
+    49,
+    96
+   ],
+   "mat_completed": [
+    60,
+    96
+   ],
+   "early_balance_fail": 64,
+   "seq_with_early_balance_fail": 64,
+   "seq_balance_ci95": [
+    0.27049843060050693,
+    0.4027068536700463
+   ],
+   "by_start": {
+    "initial": {
+     "n": 192,
+     "balance_fail": 24,
+     "balance_ci95": [
+      0.08545611724349239,
+      0.17925577236525264
+     ],
+     "stops": {
+      "tilt": 16,
+      "gyro": 8
+     },
+     "pitch_max_med": 10.14504091099688,
+     "pitch_max_p95": 13.380404939283284,
+     "pitch_min_p05": -4.663151314256709,
+     "rate_max_med": 41.5873890221042,
+     "rate_max_p95": 50.46280612366013,
+     "useful_t_med": 0.5,
+     "no_useful": 0,
+     "first_step_t_med": 0.73,
+     "prog3_med": 224.5627539318926,
+     "prog6_med": 384.7459443281919,
+     "tgt_jump_med_deg": 4.941421116340786,
+     "tgt_jump_max_deg": 5.63515902727759
+    },
+    "walk_after_turn": {
+     "n": 133,
+     "balance_fail": 2,
+     "balance_ci95": [
+      0.0041334978576213245,
+      0.05317071372715991
+     ],
+     "stops": {
+      "tilt": 2
+     },
+     "pitch_max_med": 10.345777860935135,
+     "pitch_max_p95": 13.374911171760965,
+     "pitch_min_p05": -4.599968484233374,
+     "rate_max_med": 43.07701653784383,
+     "rate_max_p95": 51.68232796434285,
+     "useful_t_med": 0.46,
+     "no_useful": 0,
+     "first_step_t_med": 0.44,
+     "prog3_med": 224.07830838286037,
+     "prog6_med": 513.5117960176135,
+     "tgt_jump_med_deg": 4.888133486811614,
+     "tgt_jump_max_deg": 5.821568239600591
+    },
+    "turn_L": {
+     "n": 117,
+     "balance_fail": 6,
+     "balance_ci95": [
+      0.023712055277476288,
+      0.10738187264138609
+     ],
+     "stops": {
+      "tilt": 4,
+      "gyro": 2
+     },
+     "pitch_max_med": 10.608164791540263,
+     "pitch_max_p95": 13.89501221449824,
+     "pitch_min_p05": -4.8408439058675,
+     "rate_max_med": 54.39403495212887,
+     "rate_max_p95": 66.56528608937283,
+     "useful_t_med": 0.69,
+     "no_useful": 1,
+     "first_step_t_med": 0.45,
+     "prog3_med": 20.0522947891154,
+     "prog6_med": 54.865639081206716,
+     "tgt_jump_med_deg": 5.000785730329647,
+     "tgt_jump_max_deg": 6.345870347544802
+    },
+    "turn_R": {
+     "n": 123,
+     "balance_fail": 21,
+     "balance_ci95": [
+      0.1144659352748107,
+      0.2469423093389438
+     ],
+     "stops": {
+      "tilt": 13,
+      "gyro": 8
+     },
+     "pitch_max_med": 10.407354445762099,
+     "pitch_max_p95": 14.867321821089345,
+     "pitch_min_p05": -9.325858516803855,
+     "rate_max_med": 50.281946547437464,
+     "rate_max_p95": 65.12471620907358,
+     "useful_t_med": 1.02,
+     "no_useful": 7,
+     "first_step_t_med": 0.68,
+     "prog3_med": 20.718623982847866,
+     "prog6_med": 53.78874679367245,
+     "tgt_jump_med_deg": 5.06574303820069,
+     "tgt_jump_max_deg": 6.004663442703196
+    },
+    "turn_L_after_turn": {
+     "n": 33,
+     "balance_fail": 6,
+     "balance_ci95": [
+      0.08610651225698263,
+      0.3438856704929522
+     ],
+     "stops": {
+      "tilt": 4,
+      "gyro": 2
+     },
+     "pitch_max_med": 10.415929860063564,
+     "pitch_max_p95": 13.917385642178251,
+     "pitch_min_p05": -11.429017976980436,
+     "rate_max_med": 56.61360539699913,
+     "rate_max_p95": 68.47448886565145,
+     "useful_t_med": 0.7,
+     "no_useful": 3,
+     "first_step_t_med": 0.42,
+     "prog3_med": 22.09793546670457,
+     "prog6_med": 54.90546298873676,
+     "tgt_jump_med_deg": 4.884358029022359,
+     "tgt_jump_max_deg": 5.688320087859115
+    },
+    "turn_R_after_turn": {
+     "n": 40,
+     "balance_fail": 5,
+     "balance_ci95": [
+      0.05459419773541284,
+      0.26112420670238146
+     ],
+     "stops": {
+      "tilt": 4,
+      "gyro": 1
+     },
+     "pitch_max_med": 11.608745416420035,
+     "pitch_max_p95": 14.207713524598267,
+     "pitch_min_p05": -9.69145136806139,
+     "rate_max_med": 52.17450270113912,
+     "rate_max_p95": 67.22107255054405,
+     "useful_t_med": 1.2,
+     "no_useful": 1,
+     "first_step_t_med": 0.66,
+     "prog3_med": 19.460756746150366,
+     "prog6_med": 54.82488785118036,
+     "tgt_jump_med_deg": 4.78351304132051,
+     "tgt_jump_max_deg": 6.396859231730994
+    }
+   },
+   "first_fail": {
+    "turn R: tilt": 19,
+    "walk+stop: tilt": 16,
+    "turn L: heading miss": 9,
+    "turn R: heading miss": 8,
+    "walk+stop: gyro": 8,
+    "turn L: tilt": 8,
+    "turn R: gyro": 7,
+    "turn R: broke": 4,
+    "walk-away+stop: tilt": 2,
+    "turn L: gyro": 2
+   },
+   "walk_adv_med_m": 0.43595715092118187,
+   "walk_lat_ratio_med": 0.08636767456822127,
+   "turn_strict": [
+    154,
+    313
+   ],
+   "turn_final_err_med": 1.7059009870071502,
+   "stop_hold_ok": [
+    299,
+    325
+   ]
+  }
+ },
+ "cands": {
+  "P0_t17p50": {
+   "parent": "t17p50",
+   "blend": "B0"
+  },
+  "L_t17p50": {
+   "parent": "t17p50",
+   "blend": "B0",
+   "corr": "experiments/startup_v20/runs/s20_20261206/best/corr_960k.zip"
+  },
+  "P0_v3late": {
+   "parent": "v3late",
+   "blend": "B0"
+  },
+  "L_v3late": {
+   "parent": "v3late",
+   "blend": "B0",
+   "corr": "experiments/startup_v20/runs/s20_20261206/best/corr_960k.zip"
+  }
+ },
+ "block": "FINAL",
+ "seeds": 3,
+ "n_tasks": 768,
+ "wall_min": 10.7,
+ "built": "2026-12-06 20:57:15"
+}

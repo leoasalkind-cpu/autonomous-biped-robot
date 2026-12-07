@@ -1,0 +1,314 @@
+{
+ "candidate": {
+  "name": "B2",
+  "kind": "arc",
+  "policy": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_compare_v1/candidates/B2/arc_B2_850k.actor.npz",
+  "radius": 0.2,
+  "v2": {
+   "arc": {},
+   "sas": {
+    "inplace_s": 0.3,
+    "fade_after_brake": true,
+    "settle_hold_s": 1.0
+   },
+   "pivot": {}
+  },
+  "label": "B2 arc_B2_850k (arc R 20 cm)"
+ },
+ "case": "nominal",
+ "case_def": {
+  "cell": "nominal",
+  "seed": 500000000,
+  "angle_deg": 90.0,
+  "label": "NOMINAL 90 deg case: nominal cell, seed 500000000, turn_left 90 deg"
+ },
+ "outcome": {
+  "cand": "B2",
+  "cell": "nominal",
+  "seed": 500000000,
+  "angle_deg": 90.0,
+  "unsafe": false,
+  "unsafe_reason": "",
+  "completed": true,
+  "turn_s": 7.759999999999902,
+  "heading_err_deg": -2.5446211151051585,
+  "overshoot_deg": 0.0,
+  "max_dist_mm": 208.20487253083542,
+  "final_disp_mm": 201.06160486740168,
+  "arc_dev_max_mm": 75.5445768587046,
+  "end_err_mm": 88.12160746996956,
+  "hold_drift_mm": 1.0961262548493194,
+  "hold_yaw_drift_deg": -0.19812817921116785,
+  "hold_foot_slide_mm": 0.41791819700192995
+ },
+ "success_check_note": "the video episode holds 2.5 s; the 5 s success check is in the evaluations",
+ "failed": false,
+ "first_trouble": null,
+ "watch_items_sustained_0p2s_no_failure": [
+  {
+   "t": 0.3200000000000003,
+   "signal": "heading off the commanded heading > 10 deg",
+   "value": 10.366518707001571,
+   "where": ""
+  },
+  {
+   "t": 0.7400000000000007,
+   "signal": "body tilt > 5 deg",
+   "value": 5.247539854134589,
+   "where": ""
+  }
+ ],
+ "cascade_start_t": null,
+ "events": [
+  {
+   "t": 0.0,
+   "kind": "turn start",
+   "detail": "B2 turn +90 deg"
+  },
+  {
+   "t": 0.38000000000000034,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 0.4400000000000004,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 0.5000000000000004,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 0.6800000000000006,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 0.7800000000000007,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 1.0000000000000009,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 1.060000000000001,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 1.2600000000000011,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 1.3400000000000012,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 1.5000000000000013,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 1.5800000000000014,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 1.7200000000000015,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 1.8200000000000016,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 2.020000000000002,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 2.060000000000002,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 2.260000000000002,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 2.340000000000002,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 2.5400000000000023,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 2.6000000000000023,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 2.6800000000000024,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 2.8800000000000026,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 3.0200000000000014,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 3.08,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 3.2599999999999962,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 3.3399999999999945,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 3.55999999999999,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 3.599999999999989,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 3.779999999999985,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 3.879999999999983,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 4.059999999999979,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 4.099999999999978,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 4.219999999999976,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 4.379999999999972,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 4.5599999999999685,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 4.599999999999968,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 4.8399999999999626,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 4.919999999999961,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 5.099999999999957,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 5.159999999999956,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 5.379999999999951,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 5.399999999999951,
+   "kind": "braking",
+   "detail": "controlled stop begins (brake, amplitude fade)"
+  },
+  {
+   "t": 5.41999999999995,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 5.619999999999946,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 5.659999999999945,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 5.859999999999941,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 5.959999999999939,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 6.099999999999936,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 7.739999999999902,
+   "kind": "HOLD_HOME",
+   "detail": "settled"
+  }
+ ],
+ "video": "B2_nominal.mp4",
+ "csv": "B2_nominal_trace.csv",
+ "frames": 513,
+ "seconds": 10.26,
+ "conventions": "times in s after the turn command; joints by PHYSICAL side (deploy order); joint angle in the servo frame = true angle minus the per-servo zero offset; heading = true yaw"
+}

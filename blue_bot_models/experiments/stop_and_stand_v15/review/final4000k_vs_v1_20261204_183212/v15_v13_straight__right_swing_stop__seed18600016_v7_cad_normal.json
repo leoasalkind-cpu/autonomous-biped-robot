@@ -1,0 +1,142 @@
+{
+ "clip": "v15_v13_straight__right_swing_stop__seed18600016_v7_cad_normal",
+ "walker_run": "v15_v13_straight",
+ "episode": {
+  "seed": 18600016,
+  "placement": "v7_cad",
+  "grip": "normal",
+  "mu": 0.99529457801161,
+  "stop": {
+   "t_stop": 11.111134935770414,
+   "hold": 8.0
+  }
+ },
+ "rows": [
+  {
+   "row": "top",
+   "label": "v1 scripted stop on parent checkpoint_4000k",
+   "checkpoint_zip": "experiments/walk_v13/runs/v13_20261203/CL_straight/checkpoints/checkpoint_4000k.zip",
+   "success": 0.0,
+   "swing_at_req": "right swing",
+   "req_t": 11.119999999999852,
+   "standing_t": 12.799999999999816,
+   "settle_s": 1.6799999999999642,
+   "stop_dist_m": 0.08518633882905478,
+   "extra_steps": 2,
+   "peak_pitch_deg": 6.498053887833105,
+   "peak_roll_deg": 6.783783884849918,
+   "protective_stop": "",
+   "checks": {
+    "no_fall_or_protective_stop": true,
+    "standing_within_limit": true,
+    "hold_completed": true,
+    "both_feet_loaded": true,
+    "no_liftoffs": true,
+    "drift": true,
+    "foot_slide": false,
+    "low_rotation": true,
+    "low_body_speed": true,
+    "tilt_change": true
+   },
+   "hold": {
+    "n": 517,
+    "both_loaded": 517,
+    "drift_m": 0.0036564630274419745,
+    "slide_m": 0.009465215340186418,
+    "tilt_change_max": 0.33791864575296804,
+    "gyro_avg_max": 0.015180639743929237,
+    "speed_avg_max": 0.002831014232865235
+   }
+  },
+  {
+   "row": "bottom",
+   "label": "v15_v13_straight final checkpoint_4000k",
+   "checkpoint_zip": "experiments/stop_and_stand_v15/runs/s15_20261204/v15_v13_straight/checkpoints/checkpoint_4000k.zip",
+   "success": 1.0,
+   "swing_at_req": "right swing",
+   "req_t": 11.119999999999852,
+   "standing_t": 12.759999999999817,
+   "settle_s": 1.639999999999965,
+   "stop_dist_m": 0.06744344754452898,
+   "extra_steps": 2,
+   "peak_pitch_deg": 4.10488136821411,
+   "peak_roll_deg": 6.052577445923886,
+   "protective_stop": "",
+   "checks": {
+    "no_fall_or_protective_stop": true,
+    "standing_within_limit": true,
+    "hold_completed": true,
+    "both_feet_loaded": true,
+    "no_liftoffs": true,
+    "drift": true,
+    "foot_slide": true,
+    "low_rotation": true,
+    "low_body_speed": true,
+    "tilt_change": true
+   },
+   "hold": {
+    "n": 519,
+    "both_loaded": 519,
+    "drift_m": 0.001794985379657208,
+    "slide_m": 0.00459624191922881,
+    "tilt_change_max": 0.5447758484034957,
+    "gyro_avg_max": 0.05420744952739088,
+    "speed_avg_max": 0.007803478009601194
+   }
+  }
+ ],
+ "reproduction_check": [
+  {
+   "walker": "v1 scripted stop on parent checkpoint_4000k",
+   "reproduces_logged_row": true,
+   "logged_vs_rerun": {
+    "success": [
+     0.0,
+     0.0
+    ],
+    "req_t": [
+     11.119999999999852,
+     11.119999999999852
+    ],
+    "standing_t": [
+     12.799999999999816,
+     12.799999999999816
+    ],
+    "extra_steps": [
+     2,
+     2
+    ],
+    "protective_stop": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "walker": "v15_v13_straight final checkpoint_4000k",
+   "reproduces_logged_row": true,
+   "logged_vs_rerun": {
+    "success": [
+     1.0,
+     1.0
+    ],
+    "req_t": [
+     11.119999999999852,
+     11.119999999999852
+    ],
+    "standing_t": [
+     12.759999999999817,
+     12.759999999999817
+    ],
+    "extra_steps": [
+     2,
+     2
+    ],
+    "protective_stop": [
+     "",
+     ""
+    ]
+   }
+  }
+ ]
+}

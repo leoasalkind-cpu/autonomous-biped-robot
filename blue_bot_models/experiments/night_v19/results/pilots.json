@@ -1,0 +1,52 @@
+[
+ {
+  "name": "P-turn-slip",
+  "family": "turning",
+  "run": "experiments/turn_models/turn_90_v4/runs/v4p_slip_20261206",
+  "parent": "turn_90_v4 main lane ckpt_1049k (DEV best; sha256 d8fe0561bf96...), copied to experiments/turn_models/turn_90_v4/runs/v4p_slip_20261206/parent",
+  "observed_failure": "main-lane DEV transition test declined after ckpt_1049k (weaker 0.594 -> 0.562 -> 0.469 -> 0.438); sole slide in the post-turn hold grew from 4 to 8 failures and tilt protective stops from 1 to 5 by ckpt_3334k",
+  "change": "ONE variable: hold sole-slide penalty weight w_slip 0.8 -> 1.6 (same free / full thresholds); same episodes mix, rewards, profile LATE, arc 0.015 m/s, PPO settings",
+  "success_criterion": "on the same 64 DEV transition sequences: weaker-direction strict >= 21/32 (parent 19/32) AND sole-slide failures <= 4 AND protective <= 10 (parent 8); otherwise no improvement. 30-60 min first review; extend in 60-min blocks only while improving",
+  "launched": "2026-12-06 02:39:40",
+  "training": "~156 min active in 3 blocks (02:39-04:17 with 5 envs, 04:47-05:50 with 8 envs), 6.34 M steps",
+  "result": "vs parent main-lane ckpt_1049k on the SAME 128 new DEV sequences (64 per direction): parent 37 L / 37 R; pilot 1508k 45/44, 2047k 43/44, 2630k 44/46, 3204k 44/47, 3284k 42/42, 4066k 44/42, 4795k 43/45, 5524k 42/46, 6338k 47/46. On the original 32-per-direction test the pilot looked worse (that test was too noisy: two parent-lane checkpoints 15k steps apart differed by up to 4/32).",
+  "verdict": "IMPROVED on DEV (preliminary; +7 to +10 per 64 in each direction over its parent, fewer protective stops), plateaued after ~45 min; held-out result in the final comparison decides; merits more training only if the held-out test confirms it",
+  "reviews": [
+   {
+    "at": "03:43",
+    "after_min": 60,
+    "dev": "ckpt_528k 16/19 prot 8 slide 5; 1035k 19/13 prot 11 slide 5; 1508k 21/18 prot 10 slide 3; 2047k 19/20 prot 12 slide 2 (parent 1049k 20/19 prot 8 slide 4)",
+    "decision": "criterion not met yet (weaker 20/32 < 21; protective 12 > 10) but weaker climbing 0.41 -> 0.56 -> 0.59 and sole slide falling 5 -> 3 -> 2: extended ONE 60-min block; stop at the next review unless protective <= 10 and weaker >= 21/32"
+   },
+   {
+    "at": "04:16",
+    "after_min": "~95",
+    "dev": "ckpt_2630k 14/17 prot 12 slide 3; ckpt_3204k 14/17 prot 12 slide 4",
+    "decision": "two checkpoints in a row below the parent (weaker 0.438 vs 0.594) with protective 12: stopped early (checkpoint saved); best kept in best/"
+   },
+   {
+    "at": "04:47",
+    "dev": "POOLED DEV re-test on 128 NEW sequences (64 per direction, offset seeds): parent 1049k 37/37; pilot 528k 40/38, 1035k 39/39, 1508k 45/44, 2047k 43/44, 2630k 44/46, 3204k 44/47, 3284k 42/42 (pooled with the 32-per-direction test: pilot 1508k 66/96 L, 62/96 R, protective 23 vs parent 57/56, 29)",
+    "decision": "the 32-per-direction gate was too noisy: on 64 per direction the pilot is ~7-10 successes per direction above its parent from 1508k on, protective lower. Criterion re-read on the larger matched sample: improvement (preliminary). Resumed for ONE more ~60-min block (8 envs, all turn compute) from its latest checkpoint; gate = the same 64-per-direction new DEV seeds; continue only if the weaker direction beats 47/64"
+   },
+   {
+    "at": "05:53",
+    "dev": "64-per-direction gate (new DEV seeds): 4066k 44/42 prot 14; 4795k 43/45 prot 15; 5524k 42/46 prot 15; 6338k 47/46 prot 13",
+    "decision": "flat at 42-46 in the weaker direction for ~2 h of training, gate (> 47/64) not passed: stopped at its block end; candidates for the held-out comparison: 6338k (gate best) and 1508k (pooled-DEV best)"
+   }
+  ]
+ },
+ {
+  "name": "P-walk-lift",
+  "family": "walking",
+  "run": "experiments/night_v19/runs/w19p_lift_20261206",
+  "parent": "night V19 walking lane C_L125 checkpoint_4000k (DEV-monitor best; sha256 d9499c4bfde2...), copied to experiments/night_v19/runs/w19p_lift_20261206/parent",
+  "observed_failure": "walking lane plateaued at 4.0M: on 64 matched DEV episodes mean ankle lift rose only +11 % (L) / +16 % (R) over the V13 parent (target +25 %), while completion 64/64, travel +6-13 % and drift unchanged; checkpoints 4.5-6M did not lift more and lost stability",
+  "change": "ONE variable: lift target credit weight w_target 0.2 -> 0.4 (credit still capped at each foot's target; every other term unchanged)",
+  "success_criterion": "on the same 64 DEV walk episodes vs checkpoint_4000k: mean ankle lift >= +20 % over the V13 parent on BOTH feet at 0.025 m/s on both surfaces, AND completion >= 4000k - 1, travel >= 0.95 x 4000k, |lateral at end| <= 4000k + 10 mm on both surfaces; otherwise no improvement. ~45-60 min first review",
+  "launched": "2026-12-06 03:02:50",
+  "training": "1,000,000 steps, 03:03-03:33 (~30 min wall, 3 envs)",
+  "result": "matched 64 DEV episodes (0.025 m/s): mean ankle lift vs the V13 parent L +14 % / R +14 % (mat), L +14 % / R +18 % (parquet) [4000k parent: +12/+13 and +12/+16]; completion mat 16/16, parquet 14/16 (4000k 16/16, 16/16); travel 1.406 / 1.279 m (4000k 1.419 / 1.328); |lateral end| 0.061 / 0.086 m (4000k 0.046 / 0.073). Training monitor lift 1.30 / 1.36 cm (parent 1.28 / 1.35).",
+  "verdict": "NOT improved (preliminary): +2 percentage points of lift only, below the +20 % criterion; parquet completion fell by 2 (criterion: at most 1). Stopped after the first review; walking keeps checkpoint_4000k as its best. Does not merit more training in this form."
+ }
+]

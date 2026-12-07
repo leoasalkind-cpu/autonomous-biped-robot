@@ -1,0 +1,248 @@
+{
+ "run": "v17_20261205",
+ "stage": "finished",
+ "updated": "2026-12-05 05:39:34",
+ "supervisor_pid": 73950,
+ "deadline": "2026-12-05 06:30:00",
+ "lanes": {
+  "T_signed": {
+   "exp": "turn",
+   "steps": 12000002,
+   "until": 12000000,
+   "running": false,
+   "done": true,
+   "flagged": false,
+   "best": "checkpoint_2500k",
+   "last": "checkpoint_12000k",
+   "last_score": 0.8195186794330391,
+   "milestones": [],
+   "n_envs": 14,
+   "turn_LR": [
+    12,
+    16,
+    12,
+    16
+   ],
+   "turned_frac": 0.9947078628869276
+  },
+  "S_hybrid": {
+   "exp": "stop",
+   "steps": 5000001,
+   "until": 5000000,
+   "running": false,
+   "done": true,
+   "flagged": false,
+   "best": "checkpoint_1000k",
+   "last": "checkpoint_5000k",
+   "last_score": 0.3340875539422772,
+   "milestones": [],
+   "n_envs": 3,
+   "stop_success": [
+    6,
+    24
+   ]
+  },
+  "S_hybrid_res": {
+   "exp": "stop",
+   "steps": 5000001,
+   "until": 5000000,
+   "running": false,
+   "done": true,
+   "flagged": false,
+   "best": "checkpoint_3500k",
+   "last": "checkpoint_5000k",
+   "last_score": 0.5887931880668185,
+   "milestones": [],
+   "n_envs": 3,
+   "stop_success": [
+    8,
+    24
+   ]
+  },
+  "L_orig": {
+   "exp": "lift",
+   "steps": 400000,
+   "until": 400000,
+   "running": false,
+   "done": true,
+   "flagged": false,
+   "best": "checkpoint_200k",
+   "last": "checkpoint_400k",
+   "last_score": 0.4016272857142857,
+   "milestones": [],
+   "n_envs": 2,
+   "lift_cm_LR": [
+    1.1740338028169013,
+    0.8729357142857143
+   ]
+  },
+  "L_relax": {
+   "exp": "lift",
+   "steps": 400000,
+   "until": 400000,
+   "running": false,
+   "done": true,
+   "flagged": false,
+   "best": "checkpoint_200k",
+   "last": "checkpoint_400k",
+   "last_score": 0.4343319411764706,
+   "milestones": [],
+   "n_envs": 2,
+   "lift_cm_LR": [
+    1.1056243243243244,
+    0.9371411764705881
+   ]
+  },
+  "L_wide": {
+   "exp": "lift",
+   "steps": 400000,
+   "until": 400000,
+   "running": false,
+   "done": true,
+   "flagged": false,
+   "best": "checkpoint_400k",
+   "last": "checkpoint_400k",
+   "last_score": 0.47655964864864864,
+   "milestones": [],
+   "n_envs": 2,
+   "lift_cm_LR": [
+    0.8216194225721785,
+    0.7682054054054054
+   ]
+  },
+  "L_explore": {
+   "exp": "lift",
+   "steps": 4000000,
+   "until": 4000000,
+   "running": false,
+   "done": true,
+   "flagged": false,
+   "best": "checkpoint_500k",
+   "last": "checkpoint_4000k",
+   "last_score": 0.33043490272373544,
+   "milestones": [],
+   "n_envs": 2,
+   "lift_cm_LR": [
+    0.9863754266211605,
+    0.8265408560311285
+   ]
+  }
+ },
+ "budget": {
+  "bench_seconds": 150,
+  "env_counts": {
+   "T_signed": 12,
+   "S_hybrid": 3,
+   "S_hybrid_res": 3,
+   "L_orig": 3
+  },
+  "steps_per_s": {
+   "T_signed": 1036.5906110506744,
+   "S_hybrid": 382.1817907311774,
+   "S_hybrid_res": 382.1817907311774,
+   "L_orig": 354.88309139323616
+  },
+  "aggregate_steps_per_s": 2155.8372839062654,
+  "share": {
+   "turn": 0.48082970769130867,
+   "stop": 0.35455532157666725,
+   "lift": 0.16461497073202408
+  },
+  "target_share": {
+   "turn": 0.6,
+   "stop": 0.3,
+   "lift": 0.1
+  },
+  "note": "steps/s = simulation steps completed during the benchmark window (incl. start-up and PPO updates) / window; share = share of aggregate simulation steps",
+  "n_envs": {
+   "turn": 14,
+   "stop_each": 3,
+   "lift": 2
+  }
+ },
+ "lift_choice": {
+  "pilots": {
+   "L_orig": {
+    "checkpoint": "checkpoint_400k",
+    "lift_cm_LR": [
+     1.1740338028169013,
+     0.8729357142857143
+    ],
+    "lower_cm": 0.8729357142857143,
+    "eligible": true,
+    "why": [],
+    "balance_fail_nominal": 3,
+    "balance_fail_robust": 5
+   },
+   "L_relax": {
+    "checkpoint": "checkpoint_400k",
+    "lift_cm_LR": [
+     1.1056243243243244,
+     0.9371411764705881
+    ],
+    "lower_cm": 0.9371411764705881,
+    "eligible": true,
+    "why": [],
+    "balance_fail_nominal": 2,
+    "balance_fail_robust": 4
+   },
+   "L_wide": {
+    "checkpoint": "checkpoint_400k",
+    "lift_cm_LR": [
+     0.8216194225721785,
+     0.7682054054054054
+    ],
+    "lower_cm": 0.7682054054054054,
+    "eligible": true,
+    "why": [],
+    "balance_fail_nominal": 1,
+    "balance_fail_robust": 0
+   }
+  },
+  "gain_vs_orig_cm": {
+   "L_relax": 0.06420546218487388,
+   "L_wide": -0.10473030888030888
+  },
+  "supported": {
+   "L_relax": true,
+   "L_wide": false
+  },
+  "arm": "L_relax",
+  "explore_arm": "L_explore",
+  "rule": "a change is SUPPORTED if, at the same pilot steps on the same DEV seeds, the lower foot mean ankle lift is >= 0.05 cm above L_orig without losing eligibility (balance / moving completion vs the parent); both supported -> both combined; one -> that one; none -> both combined anyway (exploration; recorded as not supported)"
+ },
+ "events_tail": [
+  {
+   "t": "04:40:24",
+   "msg": "T_signed DONE at 12,000,002 steps"
+  },
+  {
+   "t": "04:43:25",
+   "msg": "launch L_explore (lift) -> 3,000,000 steps, 2 envs (pid 79375)"
+  },
+  {
+   "t": "04:52:55",
+   "msg": "S_hybrid_res DONE at 5,000,001 steps"
+  },
+  {
+   "t": "04:52:55",
+   "msg": "S_hybrid DONE at 5,000,001 steps"
+  },
+  {
+   "t": "05:08:55",
+   "msg": "launch L_explore (lift) -> 4,000,000 steps, 2 envs (pid 79770)"
+  },
+  {
+   "t": "05:30:56",
+   "msg": "L_explore DONE at 4,000,000 steps"
+  },
+  {
+   "t": "05:30:56",
+   "msg": "stage: held-out final + videos + gallery"
+  },
+  {
+   "t": "05:39:34",
+   "msg": "stage: finished"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "type": "composite",
+ "base_actor": "base_actor.npz",
+ "startup_actor": "startup_actor.npz",
+ "startup_k": 1.0,
+ "window_s": [
+  1.5,
+  2.5
+ ],
+ "n_base_actor": 106,
+ "formula": "a = clip(a_base + K_s*w(t)*delta + K_c*(1-w(t))*rho, -1, 1)",
+ "cruise_actor": "cruise_actor.npz",
+ "cruise_k": 1.0,
+ "operating_mps": 0.07
+}

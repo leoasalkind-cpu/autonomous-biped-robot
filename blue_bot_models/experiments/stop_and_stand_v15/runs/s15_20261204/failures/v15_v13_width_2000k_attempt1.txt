@@ -1,0 +1,82 @@
+exit code 1 before the chunk completed
+
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+[V15 v15_v13_width] fork parity vs parent (no-stop walk): {"ticks": 300, "max_action_diff": 0.0, "ok": true}
+[V15 v15_v13_width] 2026-12-04 13:15:11 parent V13 v13_cl_wid_4000k (experiments/walk_v13/runs/v13_20261203/CL_width/checkpoints/checkpoint_4000k, sha c19daac83371) | HANDOFF from parent | steps 0 -> 2,000,000 (budget 4,000,000)
+[critic warm-up] actor frozen until 102,400 steps
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+[V15 v15_v13_width checkpoint_0k 13:17:27] ELIGIBLE | score 0.394 | stop success 0/32 (v1 baseline 2/32) | protective 2 falls 0 | settle med 3.51s dist 71mm steps 2 | failed checks {'standing_within_limit': 14, 'hold_completed': 14, 'low_rotation': 16, 'low_body_speed': 32, 'both_feet_loaded': 7, 'drift': 4, 'foot_slide': 22, 'tilt_change': 4, 'no_fall_or_protective_stop': 2, 'no_liftoffs': 3} | no-stop completion 16/16 travel 1.074
+[critic warm-up] done at 102,400 steps
+[V15 v15_v13_width] 500,000 steps, 0.28 h this session, 495 steps/s
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/pool.py", line 48, in mapstar
+    return list(map(*args))
+           ^^^^^^^^^^^^^^^^
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/stop_and_stand_v15/s15/eval15.py", line 109, in run
+    s = v['s15']
+        ~^^^^^^^
+KeyError: 's15'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/stop_and_stand_v15/s15/train15.py", line 379, in <module>
+    main()
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/stop_and_stand_v15/s15/train15.py", line 357, in main
+    model.learn(total_timesteps=max(1, until - n0), callback=[Warmup(T['handoff']['critic_warmup']), sched], reset_num_timesteps=False)
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/stable_baselines3/ppo/ppo.py", line 311, in learn
+    return super().learn(
+           ^^^^^^^^^^^^^^
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/stable_baselines3/common/on_policy_algorithm.py", line 324, in learn
+    continue_training = self.collect_rollouts(self.env, callback, self.rollout_buffer, n_rollout_steps=self.n_steps)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/stable_baselines3/common/on_policy_algorithm.py", line 224, in collect_rollouts
+    if not callback.on_step():
+           ^^^^^^^^^^^^^^^^^^
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/stable_baselines3/common/callbacks.py", line 115, in on_step
+    return self._on_step()
+           ^^^^^^^^^^^^^^^
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/stable_baselines3/common/callbacks.py", line 224, in _on_step
+    continue_training = callback.on_step() and continue_training
+                        ^^^^^^^^^^^^^^^^^^
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/stable_baselines3/common/callbacks.py", line 115, in on_step
+    return self._on_step()
+           ^^^^^^^^^^^^^^^
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/stop_and_stand_v15/s15/train15.py", line 201, in _on_step
+    self._record(self.evaluate_checkpoint(self._save()))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/stop_and_stand_v15/s15/train15.py", line 141, in evaluate_checkpoint
+    rows = list(self.base_rows) + slim(self.pool.map(E15.run, self._tasks({'CAND': {'zip': f'{stem}.zip', 'parent_stem': self.parent_stem, 'mode': 'learner'}}),
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/pool.py", line 774, in get
+    raise self._value
+KeyError: 's15'

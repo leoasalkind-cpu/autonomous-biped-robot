@@ -1,0 +1,28 @@
+{
+ "written": "2026-12-01T12:17:33",
+ "frozen": "before any V10 training; v10_final.py applies it unchanged",
+ "episodes": "V10_FINAL seeds (disjoint from V10_DEV used for checkpoint choice), x {v7_shell, v7_cad}, grips vlow / low / normal / high, identical for every policy",
+ "scorecard": "v10_eval.score10 and its components; every attempted episode counts; walking and return to crouch separate",
+ "comparisons": {
+  "common reward changes": "V10-A vs frozen V9-D",
+  "friction": "V10-B vs V10-A",
+  "target size": "V10-C, V10-D, V10-E vs V10-B"
+ },
+ "parquet_ranking": {
+  "pool": "shared low- and normal-grip held-out episodes (paired vs V9-D)",
+  "gates": [
+   "walking-stop rate <= V9-D + 0.03 in low and in normal grip",
+   "retained forward progress: mean travel >= 0.9 x V9-D travel AND >= the commanded 219 mm",
+   "sideways drift not worse: paired mean change of xt_peak <= 0 and of |xt_final| <= 0",
+   "loaded-foot slip not worse: paired mean change of slip_rate <= +1 mm/s",
+   "bilateral step-through: weaker-foot through_rate >= 0.8"
+  ],
+  "order": "among candidates passing every gate, the larger paired score10 gain over V9-D (95 % interval reported); ties within 0.01 -> smaller cross-track",
+  "none": "if no candidate passes, V9-D stays first for the parquet trial (a held-out comparison may favor the parent)"
+ },
+ "videos": {
+  "episodes": "from the held-out normal-grip and low-grip episodes of the FIRST-ranked policy (V9-D if none passes)",
+  "representative": "the normal-grip episode whose score10 is closest to that policy's median normal-grip score10",
+  "failure": "among that policy's low + normal episodes, the one with the largest max(|xt_final| / 100 mm, 1 - weaker-foot through_rate); every policy is rendered on the same two episodes"
+ }
+}

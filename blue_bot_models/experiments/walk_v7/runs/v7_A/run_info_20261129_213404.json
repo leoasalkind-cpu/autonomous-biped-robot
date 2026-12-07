@@ -1,0 +1,85 @@
+{
+  "experiment": "BlueBot Walk V7 (first experiment: mass only)",
+  "parent": "V06-B3-A 300K composite (frozen)",
+  "init": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/repo/runs_v2/v06_B3_A/checkpoints/checkpoint_300k.zip with action_net zeroed; critic + reward normaliser kept",
+  "k7": 0.5,
+  "learner_std": 0.16,
+  "applied_std": 0.08,
+  "ppo": {
+    "learning_rate": 3e-05,
+    "clip_range": 0.1,
+    "target_kl": 0.01,
+    "n_epochs": 10,
+    "n_steps": 1024,
+    "batch_size": 1024,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "ent_coef": 0.0,
+    "vf_coef": 0.5,
+    "max_grad_norm": 1.0
+  },
+  "mass": {
+    "placements": [
+      "v7_shell",
+      "v7_cad"
+    ],
+    "heavy_kg": [
+      1.755,
+      1.855
+    ],
+    "p_heavy": 1.0,
+    "heavy_scale": [
+      0.98,
+      1.02
+    ]
+  },
+  "measured": {
+    "total_kg": 1.806,
+    "no_cover_kg": 1.665,
+    "cover_front_kg": 0.074,
+    "cover_back_kg": 0.067,
+    "prev_no_cover_no_lidar_kg": 1.569,
+    "lidar_camera_kg": 0.096
+  },
+  "monitor": {
+    "every": 50000,
+    "n": 16,
+    "safe_margin": 0.05,
+    "severe_margin": 0.15,
+    "pitch_margin": 1.0,
+    "travel_frac": 0.85,
+    "bad_in_row": 2,
+    "plateau_after": 500000,
+    "plateau_window": 300000,
+    "plateau_eps": 0.01
+  },
+  "parent_files": {
+    "b3a_zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/repo/runs_v2/v06_B3_A/checkpoints/checkpoint_300k.zip",
+    "b3a_vecnormalize": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/repo/runs_v2/v06_B3_A/checkpoints/checkpoint_300k_vecnormalize.pkl",
+    "b3a_config": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/repo/runs_v2/v06_B3_A/checkpoints/checkpoint_300k_config.json",
+    "a2_zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/repo/runs_v2/v06_A2_startup/checkpoints/checkpoint_400k.zip",
+    "v05a_zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/repo/runs_v2/v05_A_cons/checkpoints/checkpoint_450k.zip",
+    "v05a_vecnormalize": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/repo/runs_v2/v05_A_cons/checkpoints/checkpoint_450k_vecnormalize.pkl",
+    "v05a_curriculum": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/repo/runs_v2/v05_A_cons/checkpoints/checkpoint_450k_curriculum.json"
+  },
+  "parent_sha256": {
+    "b3a_zip": "0943781a29cff7fa5d31d7c4d63a213de62894db63ca1284f84f7e0014196533",
+    "b3a_vecnormalize": "e15d56c587f3f9b91f92259c0095e63239ad588644f651ef69be5d8af9bc78a0",
+    "b3a_config": "ed9c36921fc0fd3f0ae472999ad65caa796ba2bf94226c20a06a3e2c18757e12",
+    "a2_zip": "4c365294eb82e2be9b0b748bcbb3f71304bb9557ff15d82df74a689e18bfcdc7",
+    "v05a_zip": "12f817ad29bf7bc3722bb99d64a28e720fc032f70d01676c533b737b8c5c5c47",
+    "v05a_vecnormalize": "d300eb44e62578dfad2ca1f8decda046599e90f56b19fa7e327b6ce2cb0150e6",
+    "v05a_curriculum": "0aa8114773525cf83aa3530c8f9b7ae543e7f3d5386c27835838d91c00e6fa94"
+  },
+  "simulation_only": true,
+  "argv": [
+    "experiments/walk_v7/v7/v7_train.py",
+    "--run-dir",
+    "experiments/walk_v7/runs/v7_A",
+    "--max-steps",
+    "1500000"
+  ],
+  "cwd": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123",
+  "pid": 59856,
+  "started": "20261129_213404"
+}

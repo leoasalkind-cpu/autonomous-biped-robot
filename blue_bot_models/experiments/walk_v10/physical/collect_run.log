@@ -1,0 +1,25 @@
+[collect] verifying 3 controllers (replay, tracking, stops) ...
+[collect] held-out 20 s screen ...
+[collect] done in 2.7 min -> experiments/walk_v10/physical/export_20261201_160402
+  V10-A 2500k: v10_a_2500k = experiments/walk_v10/runs/v10_A/checkpoints/checkpoint_2500k | monitor-evaluated during training ELIGIBLE dev score10 0.720 (V9-D 0.713) | sha256 9a988e26d6a9050d | budget 7.5M / 7.5M complete
+  V10-B 6000k (PARTIAL: 6.5M of 7.5M steps): v10_b_6000k = experiments/walk_v10/runs/v10_B/checkpoints/checkpoint_6000k | monitor-evaluated during training ELIGIBLE dev score10 0.720 (V9-D 0.713) | sha256 9ae2e99916acbc53 | budget 6.5M / 7.5M PARTIAL
+  verify v10_a_2500k: open-loop action diff 1.5e-07 | closed-loop target diff 7.4e-02 rad | stops ['heading', 'tilt'] | config diffs []
+  verify v10_b_6000k: open-loop action diff 1.7e-07 | closed-loop target diff 1.3e-01 rad | stops ['heading', 'tilt'] | config diffs []
+  verify v9_b_6500k: open-loop action diff 1.7e-07 | closed-loop target diff 5.6e-02 rad | stops ['heading', 'tilt'] | config diffs []
+  | Simulation, 20 s, low + normal grip | `v10_a_2500k` | `v10_b_6000k` | `v9_b_6500k` |
+  |---|---|---|---|
+  | Walking stops (share) | 0.07 | 0.09 | 0.05 |
+  | Travel along start line, mm | 1070 | 1184 | 927 |
+  | Peak cross-track, mm | 131 | 116 | 121 |
+  | Final cross-track, mm | 117 | 101 | 103 |
+  | Max heading error, deg | 8.1 | 9.5 | 6.6 |
+  | Loaded-foot slip, mm/s | 16.3 | 17.8 | 16.2 |
+  | Swing-toe drag share | 0.095 | 0.098 | 0.089 |
+  | Swing clearance L / R median, mm | 7.7 / 7.6 | 7.9 / 7.8 | 9.2 / 8.9 |
+  | Touchdown width L / R median, mm | 79 / 79 | 75 / 75 | 81 / 80 |
+  | Landing ahead of own hip L / R, mm | 30 / 32 | 30 / 31 | 27 / 28 |
+  | Weaker-foot step-through | 0.87 | 0.91 | 0.85 |
+  | Max forward / backward pitch, deg | 8.5 / 0.9 | 7.4 / 2.1 | 7.6 / 1.0 |
+  | Return to crouch success | 0.91 | 0.80 | 0.93 |
+  | Stop reasons | tilt: 6 | gyro: 1, heading: 2, tilt: 4 | tilt: 4 |
+  archive experiments/walk_v10/physical/export_20261201_160402/BlueBot_V10_Pi_inputs_20261201_160402.tar.gz sha256 a54adafc8a8518c2

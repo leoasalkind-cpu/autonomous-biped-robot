@@ -1,0 +1,117 @@
+{
+  "params": {
+    "period": 0.5135092091068567,
+    "sway_deg": 3.2800204296546096,
+    "sway_phase": 0.1933257503703634,
+    "lift_m": 0.008568707491773601,
+    "swing_frac": 0.39670189006182005,
+    "swing_abd_deg": 2.3988250404279343,
+    "crouch_m": 0.012805535206633172,
+    "foot_fwd_m": 0.010152642477090858,
+    "ankle_offset_deg": 0.053213359289297955,
+    "stance_ext_m": 0.0011153902470050093,
+    "lift_peak": 0.45863896176986263,
+    "ramp_s": 1.0,
+    "speed_gain": 1.0
+  },
+  "report": {
+    "validation": {
+      "summary": {
+        "episodes": 20,
+        "seconds": 20.0,
+        "survival_rate": 1.0,
+        "falls": 0,
+        "hardware_stops": 0,
+        "mean_real_steps": 72.7,
+        "mean_alternating_steps": 71.7,
+        "mean_alternating_share": 1.0,
+        "alt_steps_per_s": 3.5850000000000604,
+        "scheduled_steps_per_s": 3.894769489097552,
+        "min_alt_steps_per_s": 3.5500000000000598,
+        "mean_step_clearance_mm": 13.56055699935755,
+        "min_step_clearance_mm": 5.660725104512295,
+        "steps_left": 36.3,
+        "steps_right": 36.4,
+        "mean_airtime_s": 0.20420814307457777,
+        "mean_stance_slip_speed_mps": 0.00813441090783639,
+        "max_tilt_deg": 8.61485320262227,
+        "max_impact_bw_5ms": 2.505722658048863,
+        "max_impact_raw_bw_1ms": 2.7202812099039613,
+        "mean_abs_lateral_m": 0.020316390642254878,
+        "mean_abs_forward_m": 0.005962677103814926,
+        "mean_abs_yaw_drift_deg": 1.314668149073519,
+        "episodes_with_leg_contact": 0,
+        "max_leg_overlap_mm": 0.0,
+        "min_knee_deg": 23.01248627303639,
+        "peak_torque_stall": 0.4558837101521372
+      },
+      "criteria": {
+        "no_falls_or_stops": true,
+        "repeated_alternating_steps": true,
+        "alternation": true,
+        "clearance_ge_8mm": true,
+        "both_feet_step": true,
+        "no_leg_collision": true,
+        "knee_not_hyperextended": true,
+        "upright_tilt_lt_20deg": true,
+        "low_slip": true
+      },
+      "forward_0.05_open_loop": {
+        "command_mps": 0.05,
+        "episodes": 10,
+        "survival_rate": 1.0,
+        "forward_speed_mps": 0.05288984678285134,
+        "alt_steps_per_s": 3.5950000000000606,
+        "mean_step_clearance_mm": 13.43320151350434,
+        "mean_abs_lateral_m": 0.04405769823344203,
+        "mean_abs_yaw_drift_deg": 2.216172304171903,
+        "max_tilt_deg": 7.565761901574384,
+        "falls": 0,
+        "stops": 0,
+        "note": "information only (open loop); forward walking is what the residual policy is trained for"
+      }
+    },
+    "passed": true,
+    "search_score": 0.704884371241538,
+    "robustness_probes": {
+      "action_delay_2": {
+        "survival": 1.0,
+        "alt_steps_per_s": 3.2600000000000406,
+        "clear_mm": 13.518081624132407,
+        "max_tilt_deg": 7.83905581679774
+      },
+      "latency_19ms": {
+        "survival": 1.0,
+        "alt_steps_per_s": 3.2600000000000406,
+        "clear_mm": 13.620817438408585,
+        "max_tilt_deg": 7.777103633246034
+      },
+      "kp_x0.7": {
+        "survival": 1.0,
+        "alt_steps_per_s": 3.2000000000000397,
+        "clear_mm": 11.624396142533184,
+        "max_tilt_deg": 6.219634805199722
+      },
+      "kp_x1.3": {
+        "survival": 1.0,
+        "alt_steps_per_s": 3.280000000000041,
+        "clear_mm": 15.630650819463582,
+        "max_tilt_deg": 9.808989466792976
+      },
+      "armature_1e-3": {
+        "survival": 1.0,
+        "alt_steps_per_s": 3.2600000000000406,
+        "clear_mm": 13.174567635794324,
+        "max_tilt_deg": 7.112660578628693
+      },
+      "stall_x0.85": {
+        "survival": 1.0,
+        "alt_steps_per_s": 3.2600000000000406,
+        "clear_mm": 13.499125752016871,
+        "max_tilt_deg": 7.917097251211235
+      }
+    },
+    "created": "2026-11-19T21:32:43",
+    "simulation_only": true
+  }
+}

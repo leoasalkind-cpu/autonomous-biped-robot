@@ -1,0 +1,148 @@
+{
+ "candidate": {
+  "name": "P90",
+  "kind": "pivot",
+  "policy": "experiments/turn_90_v1/candidates/P90/p90_0k.actor.npz",
+  "t90": {
+   "arc": {},
+   "sas": {},
+   "pivot": {
+    "settle_hold_s": 1.0
+   },
+   "t90": {
+    "pace_guard": true,
+    "k_net": true
+   }
+  },
+  "label": "P90 p90_0k (pivot in place)"
+ },
+ "case": "difficult",
+ "case_def": {
+  "cell": "grip_low",
+  "seed": 500002018,
+  "angle_deg": -90.0,
+  "label": "DIFFICULT 90 deg case: grip_low cell, seed 500002018, turn_right 90 deg"
+ },
+ "outcome": {
+  "cand": "P90",
+  "cell": "grip_low",
+  "seed": 500002018,
+  "angle_deg": -90.0,
+  "unsafe": true,
+  "unsafe_reason": "tilt",
+  "completed": false,
+  "turn_s": NaN,
+  "heading_err_deg": NaN,
+  "overshoot_deg": 0.0,
+  "max_dist_mm": 30.37295042744117,
+  "final_disp_mm": NaN,
+  "arc_dev_max_mm": NaN,
+  "end_err_mm": NaN,
+  "hold_drift_mm": NaN,
+  "hold_yaw_drift_deg": NaN,
+  "hold_foot_slide_mm": NaN
+ },
+ "success_check_note": "the video episode holds 2.5 s; the 5 s success check is in the evaluations",
+ "failed": true,
+ "first_trouble": {
+  "t": 1.7200000000000015,
+  "signal": "joint tracking error > 6 deg",
+  "value": 10.042292476856218,
+  "where": "right knee"
+ },
+ "trouble_order": [
+  {
+   "t": 1.7200000000000015,
+   "signal": "joint tracking error > 6 deg",
+   "value": 10.042292476856218,
+   "where": "right knee"
+  },
+  {
+   "t": 1.7400000000000015,
+   "signal": "body rotation rate > 1.5 rad/s",
+   "value": 1.53123743877282,
+   "where": ""
+  },
+  {
+   "t": 1.7600000000000016,
+   "signal": "foot slip speed > 50 mm/s",
+   "value": 56.942930218402765,
+   "where": ""
+  },
+  {
+   "t": 1.7800000000000016,
+   "signal": "heading off the commanded heading > 10 deg",
+   "value": 10.44507573464633,
+   "where": ""
+  },
+  {
+   "t": 1.8800000000000017,
+   "signal": "body tilt > 5 deg",
+   "value": 5.237104410297622,
+   "where": ""
+  }
+ ],
+ "cascade_start_t": 1.7200000000000015,
+ "events": [
+  {
+   "t": 0.0,
+   "kind": "turn start",
+   "detail": "P90 turn -90 deg"
+  },
+  {
+   "t": 1.4800000000000013,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 1.6400000000000015,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 1.7600000000000016,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 1.8600000000000017,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 1.9200000000000017,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 1.9200000000000017,
+   "kind": "braking",
+   "detail": "reset step: amplitude fade"
+  },
+  {
+   "t": 1.9800000000000018,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 2.020000000000002,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 2.040000000000002,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 2.080000000000002,
+   "kind": "protective stop",
+   "detail": "tilt"
+  }
+ ],
+ "video": "P90_difficult.mp4",
+ "csv": "P90_difficult_trace.csv",
+ "frames": 398,
+ "seconds": 7.96,
+ "conventions": "times in s after the turn command; joints by PHYSICAL side (deploy order); joint angle in the servo frame = true angle minus the per-servo zero offset; heading = true yaw"
+}

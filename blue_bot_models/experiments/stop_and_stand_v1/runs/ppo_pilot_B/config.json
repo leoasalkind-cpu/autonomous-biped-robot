@@ -1,0 +1,84 @@
+{
+ "version": "stop_and_stand_v1 PPO pilot",
+ "ppo": {
+  "lr": 0.0001,
+  "n_steps": 1024,
+  "batch": 1024,
+  "epochs": 10,
+  "clip": 0.2,
+  "target_kl": 0.02,
+  "gamma": 0.99,
+  "gae": 0.95,
+  "log_std": -2.3025850929940455,
+  "pi": [
+   128,
+   128
+  ],
+  "vf": [
+   256,
+   256
+  ],
+  "ent": 0.0
+ },
+ "plan": {
+  "p_startup": 0.2,
+  "p_cruise": 0.5,
+  "p_goal": 0.3,
+  "hold": [
+   8.0,
+   40.0
+  ],
+  "p_restart": 0.15,
+  "settle_timeout": 6.0
+ },
+ "reward": {
+  "alive": 1.0,
+  "speed": 1.0,
+  "speed_scale": 0.02,
+  "tilt": 0.5,
+  "tilt_scale": 3.0,
+  "knee": 0.5,
+  "knee_scale": 2.0,
+  "feet": 0.5,
+  "lift": 2.0,
+  "act": 0.1,
+  "standing_bonus": 2.0,
+  "slow_settle": 0.05,
+  "slow_after_s": 1.5,
+  "unsafe": -100.0,
+  "slip": 1.0,
+  "slip_scale": 0.002,
+  "drift": 1.0,
+  "drift_free": 0.002,
+  "drift_scale": 0.01
+ },
+ "k_learn": 0.3,
+ "n_actor_inputs": 125,
+ "n_priv": 13,
+ "steps": 1000000,
+ "workers": 7,
+ "every": 50000,
+ "walker": "/Users/leo/Downloads/BlueBot_models_20261123/portable/v06b3a_300k",
+ "frozen_check": {
+  "optimizer_tensors": 13,
+  "learner_parameters": 135313,
+  "param_names": [
+   "action_net.bias",
+   "action_net.weight",
+   "log_std",
+   "mlp_extractor.policy_net.0.bias",
+   "mlp_extractor.policy_net.0.weight",
+   "mlp_extractor.policy_net.2.bias",
+   "mlp_extractor.policy_net.2.weight",
+   "mlp_extractor.value_net.0.bias",
+   "mlp_extractor.value_net.0.weight",
+   "mlp_extractor.value_net.2.bias",
+   "mlp_extractor.value_net.2.weight",
+   "value_net.bias",
+   "value_net.weight"
+  ],
+  "walker_hash": "26c95a6bddb3d82d4a82fc408de65badcb5a08c0437ae3ea1867e1c735ff0b17",
+  "workers_checked": 7
+ },
+ "started": "2026-11-27 11:41:32"
+}

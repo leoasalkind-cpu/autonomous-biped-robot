@@ -1,0 +1,106 @@
+{
+ "updated": "2026-12-04 16:43:11",
+ "supervisor_pid": 21065,
+ "stage": "finished",
+ "budget_per_run": 4000000,
+ "total_steps": 20000000,
+ "total_budget": 20000000,
+ "running": {},
+ "runs": {
+  "v15_v13_width": {
+   "steps": 4000000,
+   "done": true,
+   "running": false,
+   "flagged": false,
+   "best": "checkpoint_1000k",
+   "last_monitor": "checkpoint_4000k"
+  },
+  "v15_v13_straight": {
+   "steps": 4000000,
+   "done": true,
+   "running": false,
+   "flagged": false,
+   "best": "checkpoint_500k",
+   "last_monitor": "checkpoint_4000k"
+  },
+  "v15_v13_clearance": {
+   "steps": 4000000,
+   "done": true,
+   "running": false,
+   "flagged": false,
+   "best": "checkpoint_4000k",
+   "last_monitor": "checkpoint_4000k"
+  },
+  "v15_v14_straight": {
+   "steps": 4000000,
+   "done": true,
+   "running": false,
+   "flagged": false,
+   "best": "checkpoint_2000k",
+   "last_monitor": "checkpoint_4000k"
+  },
+  "v15_v14_clearance": {
+   "steps": 4000000,
+   "done": true,
+   "running": false,
+   "flagged": false,
+   "best": "checkpoint_500k",
+   "last_monitor": "checkpoint_4000k"
+  }
+ },
+ "flagged": {},
+ "repairs_used": 1,
+ "events_tail": [
+  {
+   "t": "15:57:56",
+   "msg": "partial gallery started for ['v15_v13_straight', 'v15_v13_width'] (pid 63861)"
+  },
+  {
+   "t": "16:02:06",
+   "msg": "partial gallery built for ['v15_v13_straight', 'v15_v13_width']"
+  },
+  {
+   "t": "16:05:06",
+   "msg": "partial gallery started for ['v15_v13_clearance', 'v15_v13_straight', 'v15_v13_width'] (pid 64063)"
+  },
+  {
+   "t": "16:05:16",
+   "msg": "v15_v13_clearance -> 4,000,000 complete (exit 0)"
+  },
+  {
+   "t": "16:11:37",
+   "msg": "partial gallery built for ['v15_v13_clearance', 'v15_v13_straight', 'v15_v13_width']"
+  },
+  {
+   "t": "16:12:27",
+   "msg": "v15_v14_straight -> 4,000,000 complete (exit 0)"
+  },
+  {
+   "t": "16:12:27",
+   "msg": "partial gallery started for ['v15_v13_clearance', 'v15_v13_straight', 'v15_v13_width', 'v15_v14_straight'] (pid 64190)"
+  },
+  {
+   "t": "16:18:37",
+   "msg": "partial gallery built for ['v15_v13_clearance', 'v15_v13_straight', 'v15_v13_width', 'v15_v14_straight']"
+  },
+  {
+   "t": "16:31:48",
+   "msg": "v15_v14_clearance -> 4,000,000 complete (exit 0)"
+  },
+  {
+   "t": "16:31:48",
+   "msg": "training queue finished; flagged: none"
+  },
+  {
+   "t": "16:31:48",
+   "stage": "held-out final + videos + gallery"
+  },
+  {
+   "t": "16:43:11",
+   "stage": "finished"
+  }
+ ],
+ "eta_training_end": "16:43",
+ "eta_gallery": "17:13",
+ "aggregate_steps_per_s": 1601.5834902229394
+}

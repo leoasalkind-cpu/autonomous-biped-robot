@@ -1,0 +1,332 @@
+{
+ "events": [
+  {
+   "t": "01:19:02",
+   "msg": "supervisor start (pid 73509); training deadline 06:30"
+  },
+  {
+   "t": "01:19:02",
+   "msg": "stage: preflight"
+  },
+  {
+   "t": "01:20:25",
+   "msg": "preflight passed: loat32, current high.dtype=float64\u001b[0m ||   gym.logger.warn( || /Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: \u001b[33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64\u001b[0m ||   gym.logger.warn( || /Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: \u001b[33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64\u001b[0m ||   gym.logger.warn( || /Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: \u001b[33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64\u001b[0m ||   gym.logger.warn( || [preflight] stop on the original 96: v1 18 | V15 12 | HYBRID 57 | hold speed med v1 2.9 V15 16.4 hybrid 2.8 mm/s | handoff {'after_req_s': {'median': 0.9299999999999817, 'p90': 1.0999999999999766}, 'pre_v_max_mmps': {'median': 200.85892335077335, 'p90': 276.86850248557926}, 'post_v_max_mmps': {'median': 60.42886663660062, 'p90': 110.44747972059605}, 'post_acc_max': {'median': 1.7358560376092562, 'p90': 3.1547307291714466}, 'post_slide_mm': {'median': 2.1574641463806854, 'p90': 2.971095574527319}, 'post_steps': {'median': 0.0, 'p90': 0.0}, 'n_with_handoff': 96, 'n_post_extra_step': 0} (74s) || [preflight] lift constraint listing written (82s)"
+  },
+  {
+   "t": "01:20:25",
+   "msg": "stage: benchmark"
+  },
+  {
+   "t": "01:26:47",
+   "msg": "supervisor start (pid 73950); training deadline 06:30"
+  },
+  {
+   "t": "01:26:47",
+   "msg": "stage: benchmark"
+  },
+  {
+   "t": "01:29:17",
+   "msg": "benchmark: 2156 steps/s aggregate; measured share turn 0.48 stop 0.35 lift 0.16 -> env counts {'turn': 14, 'stop_each': 3, 'lift': 2}"
+  },
+  {
+   "t": "01:29:17",
+   "msg": "stage: training"
+  },
+  {
+   "t": "01:29:17",
+   "msg": "launch T_signed (turn) -> 1,000,000 steps, 14 envs (pid 74133)"
+  },
+  {
+   "t": "01:29:17",
+   "msg": "launch S_hybrid (stop) -> 1,000,000 steps, 3 envs (pid 74134)"
+  },
+  {
+   "t": "01:29:17",
+   "msg": "launch S_hybrid_res (stop) -> 1,000,000 steps, 3 envs (pid 74135)"
+  },
+  {
+   "t": "01:29:17",
+   "msg": "launch L_orig (lift) -> 400,000 steps, 2 envs (pid 74136)"
+  },
+  {
+   "t": "01:48:17",
+   "msg": "launch T_signed (turn) -> 2,000,000 steps, 14 envs (pid 75020)"
+  },
+  {
+   "t": "01:57:48",
+   "msg": "L_orig DONE at 400,000 steps"
+  },
+  {
+   "t": "01:58:18",
+   "msg": "launch L_relax (lift) -> 400,000 steps, 2 envs (pid 75230)"
+  },
+  {
+   "t": "02:04:48",
+   "msg": "launch T_signed (turn) -> 3,000,000 steps, 14 envs (pid 75328)"
+  },
+  {
+   "t": "02:14:48",
+   "msg": "launch S_hybrid (stop) -> 2,000,000 steps, 3 envs (pid 75503)"
+  },
+  {
+   "t": "02:14:48",
+   "msg": "launch S_hybrid_res (stop) -> 2,000,000 steps, 3 envs (pid 75504)"
+  },
+  {
+   "t": "02:20:18",
+   "msg": "launch T_signed (turn) -> 4,000,000 steps, 14 envs (pid 75609)"
+  },
+  {
+   "t": "02:21:48",
+   "msg": "L_relax DONE at 400,000 steps"
+  },
+  {
+   "t": "02:22:18",
+   "msg": "launch L_wide (lift) -> 400,000 steps, 2 envs (pid 75688)"
+  },
+  {
+   "t": "02:36:19",
+   "msg": "launch T_signed (turn) -> 5,000,000 steps, 14 envs (pid 75924)"
+  },
+  {
+   "t": "02:47:49",
+   "msg": "L_wide DONE at 400,000 steps"
+  },
+  {
+   "t": "02:48:19",
+   "msg": "lift pilots: lower-foot lift L_orig 0.87 cm, L_relax 0.94 cm, L_wide 0.77 cm -> exploratory arm = L_relax"
+  },
+  {
+   "t": "02:48:19",
+   "msg": "launch L_explore (lift) -> 1,000,000 steps, 2 envs (pid 76117)"
+  },
+  {
+   "t": "02:51:50",
+   "msg": "launch T_signed (turn) -> 6,000,000 steps, 14 envs (pid 76217)"
+  },
+  {
+   "t": "02:56:20",
+   "msg": "launch S_hybrid_res (stop) -> 3,000,000 steps, 3 envs (pid 76342)"
+  },
+  {
+   "t": "02:56:50",
+   "msg": "launch S_hybrid (stop) -> 3,000,000 steps, 3 envs (pid 76355)"
+  },
+  {
+   "t": "03:07:20",
+   "msg": "launch T_signed (turn) -> 7,000,000 steps, 14 envs (pid 76544)"
+  },
+  {
+   "t": "03:22:51",
+   "msg": "launch T_signed (turn) -> 8,000,000 steps, 14 envs (pid 76910)"
+  },
+  {
+   "t": "03:37:21",
+   "msg": "launch S_hybrid_res (stop) -> 4,000,000 steps, 3 envs (pid 77261)"
+  },
+  {
+   "t": "03:37:51",
+   "msg": "launch S_hybrid (stop) -> 4,000,000 steps, 3 envs (pid 77287)"
+  },
+  {
+   "t": "03:38:21",
+   "msg": "launch T_signed (turn) -> 9,000,000 steps, 14 envs (pid 77298)"
+  },
+  {
+   "t": "03:46:21",
+   "msg": "launch L_explore (lift) -> 2,000,000 steps, 2 envs (pid 77442)"
+  },
+  {
+   "t": "03:53:52",
+   "msg": "launch T_signed (turn) -> 10,000,000 steps, 14 envs (pid 78270)"
+  },
+  {
+   "t": "04:09:22",
+   "msg": "launch T_signed (turn) -> 11,000,000 steps, 14 envs (pid 78611)"
+  },
+  {
+   "t": "04:19:24",
+   "msg": "launch S_hybrid_res (stop) -> 5,000,000 steps, 3 envs (pid 78855)"
+  },
+  {
+   "t": "04:19:54",
+   "msg": "launch S_hybrid (stop) -> 5,000,000 steps, 3 envs (pid 78889)"
+  },
+  {
+   "t": "04:24:54",
+   "msg": "launch T_signed (turn) -> 12,000,000 steps, 14 envs (pid 79011)"
+  },
+  {
+   "t": "04:40:24",
+   "msg": "T_signed DONE at 12,000,002 steps"
+  },
+  {
+   "t": "04:43:25",
+   "msg": "launch L_explore (lift) -> 3,000,000 steps, 2 envs (pid 79375)"
+  },
+  {
+   "t": "04:52:55",
+   "msg": "S_hybrid_res DONE at 5,000,001 steps"
+  },
+  {
+   "t": "04:52:55",
+   "msg": "S_hybrid DONE at 5,000,001 steps"
+  },
+  {
+   "t": "05:08:55",
+   "msg": "launch L_explore (lift) -> 4,000,000 steps, 2 envs (pid 79770)"
+  },
+  {
+   "t": "05:30:56",
+   "msg": "L_explore DONE at 4,000,000 steps"
+  },
+  {
+   "t": "05:30:56",
+   "msg": "stage: held-out final + videos + gallery"
+  },
+  {
+   "t": "05:39:34",
+   "msg": "stage: finished"
+  }
+ ],
+ "lanes": {
+  "T_signed": {
+   "exp": "turn",
+   "until": 12000000,
+   "n_envs": 14,
+   "pid": 79011,
+   "done": true
+  },
+  "S_hybrid": {
+   "exp": "stop",
+   "until": 5000000,
+   "n_envs": 3,
+   "pid": 78889,
+   "done": true
+  },
+  "S_hybrid_res": {
+   "exp": "stop",
+   "until": 5000000,
+   "n_envs": 3,
+   "pid": 78855,
+   "done": true
+  },
+  "L_orig": {
+   "exp": "lift",
+   "until": 400000,
+   "n_envs": 2,
+   "pid": 74136,
+   "done": true
+  },
+  "L_relax": {
+   "exp": "lift",
+   "until": 400000,
+   "n_envs": 2,
+   "pid": 75230,
+   "done": true
+  },
+  "L_wide": {
+   "exp": "lift",
+   "until": 400000,
+   "n_envs": 2,
+   "pid": 75688,
+   "done": true
+  },
+  "L_explore": {
+   "exp": "lift",
+   "arm_spec": "L_relax",
+   "until": 4000000,
+   "n_envs": 2,
+   "pid": 79770,
+   "done": true
+  }
+ },
+ "retries": {},
+ "updated": "2026-12-05 05:39:34",
+ "supervisor_pid": 73950,
+ "deadline": "2026-12-05 06:30:00",
+ "stage": "finished",
+ "budget": {
+  "bench_seconds": 150,
+  "env_counts": {
+   "T_signed": 12,
+   "S_hybrid": 3,
+   "S_hybrid_res": 3,
+   "L_orig": 3
+  },
+  "steps_per_s": {
+   "T_signed": 1036.5906110506744,
+   "S_hybrid": 382.1817907311774,
+   "S_hybrid_res": 382.1817907311774,
+   "L_orig": 354.88309139323616
+  },
+  "aggregate_steps_per_s": 2155.8372839062654,
+  "share": {
+   "turn": 0.48082970769130867,
+   "stop": 0.35455532157666725,
+   "lift": 0.16461497073202408
+  },
+  "target_share": {
+   "turn": 0.6,
+   "stop": 0.3,
+   "lift": 0.1
+  },
+  "note": "steps/s = simulation steps completed during the benchmark window (incl. start-up and PPO updates) / window; share = share of aggregate simulation steps",
+  "n_envs": {
+   "turn": 14,
+   "stop_each": 3,
+   "lift": 2
+  }
+ },
+ "lift_choice": {
+  "pilots": {
+   "L_orig": {
+    "checkpoint": "checkpoint_400k",
+    "lift_cm_LR": [
+     1.1740338028169013,
+     0.8729357142857143
+    ],
+    "lower_cm": 0.8729357142857143,
+    "eligible": true,
+    "why": [],
+    "balance_fail_nominal": 3,
+    "balance_fail_robust": 5
+   },
+   "L_relax": {
+    "checkpoint": "checkpoint_400k",
+    "lift_cm_LR": [
+     1.1056243243243244,
+     0.9371411764705881
+    ],
+    "lower_cm": 0.9371411764705881,
+    "eligible": true,
+    "why": [],
+    "balance_fail_nominal": 2,
+    "balance_fail_robust": 4
+   },
+   "L_wide": {
+    "checkpoint": "checkpoint_400k",
+    "lift_cm_LR": [
+     0.8216194225721785,
+     0.7682054054054054
+    ],
+    "lower_cm": 0.7682054054054054,
+    "eligible": true,
+    "why": [],
+    "balance_fail_nominal": 1,
+    "balance_fail_robust": 0
+   }
+  },
+  "gain_vs_orig_cm": {
+   "L_relax": 0.06420546218487388,
+   "L_wide": -0.10473030888030888
+  },
+  "supported": {
+   "L_relax": true,
+   "L_wide": false
+  },
+  "arm": "L_relax",
+  "explore_arm": "L_explore",
+  "rule": "a change is SUPPORTED if, at the same pilot steps on the same DEV seeds, the lower foot mean ankle lift is >= 0.05 cm above L_orig without losing eligibility (balance / moving completion vs the parent); both supported -> both combined; one -> that one; none -> both combined anyway (exploration; recorded as not supported)"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "ok": true,
+ "checks": {
+  "P1 protected files match": {
+   "pass": true,
+   "detail": "146 files, mismatches none"
+  },
+  "P2 level floor + track width": {
+   "pass": true,
+   "detail": "floor tilt max 0 deg; track 0.1179-0.1391 m"
+  },
+  "P3 safety thresholds unchanged": {
+   "pass": true,
+   "detail": "tilt 15.0, gyro 3.0, heading 20.0, break 3.0 BW, ankle floor -19.8 deg, stall 6.0 deg / 0.6 s"
+  },
+  "P4 heading guard follows the anchored commanded heading; a 25 deg command error trips it": {
+   "pass": true,
+   "detail": "819 turn ticks, |target - (anchor + rel)| max 0.0e+00 rad, guard error max 7.3 deg (limit 20); injected fault -> stop \"heading\""
+  },
+  "P5 left/right pairs share physics, servo and IMU draws": {
+   "pass": true,
+   "detail": "friction, servo kp, IMU scale/drift/offset and the start observation identical"
+  },
+  "P6 zero-initialised learner == scripted baseline": {
+   "pass": true,
+   "detail": "max |difference| 0.0 over left and right"
+  },
+  "P7 controller / policy / reference import nothing from the simulator": {
+   "pass": true,
+   "detail": "tip_controller, tip_policy, tip_reference: NumPy + json only"
+  },
+  "P8 seed blocks disjoint from TIP_FINAL": {
+   "pass": true,
+   "detail": "{\"TIP_DEV\": [13100000, 13106000], \"TIP_SELECT\": [13300000, 13306000], \"TIP_TRAIN\": [13900000, 103900000]}"
+  },
+  "P9 throughput": {
+   "pass": true,
+   "detail": "17.7x realtime per core (16.8 s simulated in 1.0 s)"
+  }
+ },
+ "time": "2026-11-27T13:35:14"
+}

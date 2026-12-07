@@ -1,0 +1,601 @@
+{
+ "Q1": {
+  "protected_362": {
+   "n": 362,
+   "ok": true,
+   "mismatch": {}
+  },
+  "turn_compare_v1": {
+   "n": 995,
+   "ok": true,
+   "mismatch": []
+  },
+  "parents": {
+   "n": 8,
+   "ok": true,
+   "mismatch": []
+  },
+  "t90_code": {
+   "n": 7,
+   "ok": true,
+   "mismatch": [],
+   "frozen_at": "2026-11-28T10:27:30"
+  },
+  "ok": true
+ },
+ "Q2": {
+  "P90": {
+   "registered_policy": "tip_pilot_3003k.actor.npz",
+   "registered_checkpoint": "tip_pilot_3003k",
+   "copy_sha_zip": "ff1fa4ee4db9b854e2b05b9091a6828bce503cf5c80ba9b4c234615e8f1b105e",
+   "copy_sha_npz": "9339f09fb2246fc85ad290d11e073dd24ded9bd8fb25347ef6fb683bff0a080e",
+   "ok": true
+  },
+  "C90": {
+   "registered_policy": "arc_C2_1500k.actor.npz",
+   "registered_checkpoint": "arc_C2_1500k",
+   "copy_sha_zip": "2b026d029168af5489a97f131234566b974cf566a3a4efa0e6c82010fa0d0e19",
+   "copy_sha_npz": "31ba034fbefbf7797349feef822d74c782246184448f9682fdba23fb865e8049",
+   "ok": true
+  },
+  "B2_untouched": true
+ },
+ "Q3": {
+  "sas_safety": {
+   "tilt_max_deg": 15.0,
+   "gyro_max": 3.0,
+   "heading_max_deg": 20.0
+  },
+  "turn_90_v1_setting_keys": [
+   "brake_margin_deg",
+   "brake_on_heading",
+   "brake_tau_s",
+   "fade_after_brake",
+   "inplace_s",
+   "k_net",
+   "pace_guard",
+   "settle_hold_s",
+   "steer_over_deg"
+  ],
+  "safety_or_guard_keys_set": []
+ },
+ "Q4": {
+  "episodes": 8,
+  "identical": 8,
+  "cases": [
+   {
+    "case": [
+     "A1",
+     "nominal",
+     500000950,
+     15.0
+    ],
+    "identical": true
+   },
+   {
+    "case": [
+     "A1",
+     "soft",
+     500005951,
+     -45.0
+    ],
+    "identical": true
+   },
+   {
+    "case": [
+     "A1",
+     "grip_high",
+     500003952,
+     90.0
+    ],
+    "identical": true
+   },
+   {
+    "case": [
+     "A1",
+     "stiff_slow",
+     500004953,
+     -90.0
+    ],
+    "identical": true
+   },
+   {
+    "case": [
+     "C2",
+     "nominal",
+     500000950,
+     15.0
+    ],
+    "identical": true
+   },
+   {
+    "case": [
+     "C2",
+     "soft",
+     500005951,
+     -45.0
+    ],
+    "identical": true
+   },
+   {
+    "case": [
+     "C2",
+     "grip_high",
+     500003952,
+     90.0
+    ],
+    "identical": true
+   },
+   {
+    "case": [
+     "C2",
+     "stiff_slow",
+     500004953,
+     -90.0
+    ],
+    "identical": true
+   }
+  ]
+ },
+ "Q5": {
+  "trainer_preflights": {
+   "P90": {
+    "exists": true,
+    "newer_than_code_freeze": true,
+    "init_actor_max_abs_diff": 1.0883378198656146e-07,
+    "policy_state_max_abs_diff": 0.0,
+    "trainable_parameters": 136721,
+    "reload_torch_vs_numpy": 1.2594141751698373e-07,
+    "step0_reload_vs_parent": 1.679417237776537e-07,
+    "policy_moved": 0.016038751937328607,
+    "stop_rule_path": {
+     "stop_reason": "success",
+     "steps": 21504,
+     "budget": 35840
+    },
+    "step0_gate_controller": "turn_90_v1",
+    "mix": {
+     "90L": 6,
+     "90R": 5,
+     "45L": 2,
+     "15L": 1,
+     "15R": 1
+    },
+    "ok": true
+   },
+   "C90": {
+    "exists": true,
+    "newer_than_code_freeze": true,
+    "init_actor_max_abs_diff": 1.2705710056293285e-07,
+    "policy_state_max_abs_diff": 0.0,
+    "trainable_parameters": 136595,
+    "reload_torch_vs_numpy": 1.1783689339572856e-07,
+    "step0_reload_vs_parent": 1.348861741745644e-07,
+    "policy_moved": 0.018318300600882548,
+    "stop_rule_path": {
+     "stop_reason": "success",
+     "steps": 21504,
+     "budget": 35840
+    },
+    "step0_gate_controller": "turn_90_v1",
+    "mix": {
+     "15R": 4,
+     "90L": 10,
+     "45R": 3,
+     "15L": 4,
+     "90R": 16,
+     "45L": 3
+    },
+    "ok": true
+   }
+  },
+  "step0_controller_effect": {
+   "P90": {
+    "90": {
+     "A1 (parent controller)": {
+      "left": [
+       11,
+       33,
+       10
+      ],
+      "right": [
+       12,
+       33,
+       11
+      ]
+     },
+     "A1 + P90 controller": {
+      "left": [
+       27,
+       33,
+       3
+      ],
+      "right": [
+       25,
+       33,
+       2
+      ]
+     }
+    },
+    "45": {
+     "A1 (parent controller)": {
+      "left": [
+       17,
+       33,
+       8
+      ],
+      "right": [
+       18,
+       33,
+       5
+      ]
+     },
+     "A1 + P90 controller": {
+      "left": [
+       26,
+       33,
+       3
+      ],
+      "right": [
+       27,
+       33,
+       1
+      ]
+     }
+    },
+    "15": {
+     "A1 (parent controller)": {
+      "left": [
+       22,
+       33,
+       2
+      ],
+      "right": [
+       23,
+       33,
+       0
+      ]
+     },
+     "A1 + P90 controller": {
+      "left": [
+       25,
+       33,
+       3
+      ],
+      "right": [
+       27,
+       33,
+       0
+      ]
+     }
+    }
+   },
+   "C90": {
+    "90": {
+     "C2 (parent controller)": {
+      "left": [
+       10,
+       33,
+       7
+      ],
+      "right": [
+       11,
+       33,
+       4
+      ]
+     },
+     "C2 + C90 controller": {
+      "left": [
+       14,
+       33,
+       7
+      ],
+      "right": [
+       14,
+       33,
+       6
+      ]
+     }
+    },
+    "45": {
+     "C2 (parent controller)": {
+      "left": [
+       9,
+       33,
+       4
+      ],
+      "right": [
+       16,
+       33,
+       1
+      ]
+     },
+     "C2 + C90 controller": {
+      "left": [
+       21,
+       33,
+       5
+      ],
+      "right": [
+       19,
+       33,
+       1
+      ]
+     }
+    },
+    "15": {
+     "C2 (parent controller)": {
+      "left": [
+       14,
+       33,
+       3
+      ],
+      "right": [
+       19,
+       33,
+       0
+      ]
+     },
+     "C2 + C90 controller": {
+      "left": [
+       19,
+       33,
+       4
+      ],
+      "right": [
+       23,
+       33,
+       0
+      ]
+     }
+    }
+   }
+  }
+ },
+ "Q6": {
+  "simulator_modules_loaded": "[]",
+  "stderr": ""
+ },
+ "Q7": {
+  "blocks": {
+   "T90_DEV": [
+    500000000,
+    500006000
+   ],
+   "T90_SELECT": [
+    501000000,
+    501006000
+   ],
+   "T90_FINAL": [
+    502000000,
+    502006000
+   ],
+   "T90_TRAIN": [
+    510000000,
+    600000000
+   ],
+   "older (all earlier experiments)": [
+    0,
+    400000000
+   ]
+  },
+  "dev_uses": [
+   [
+    "baseline A1/B2/C2 +-90",
+    0,
+    20
+   ],
+   [
+    "controller probes",
+    200,
+    10
+   ],
+   [
+    "controller probes",
+    200,
+    10
+   ],
+   [
+    "controller probes",
+    300,
+    10
+   ],
+   [
+    "controller probes",
+    300,
+    10
+   ],
+   [
+    "controller probes",
+    200,
+    10
+   ],
+   [
+    "controller probes",
+    200,
+    10
+   ],
+   [
+    "controller probes",
+    200,
+    10
+   ],
+   [
+    "controller probes",
+    300,
+    10
+   ],
+   [
+    "controller probes",
+    400,
+    6
+   ],
+   [
+    "controller probes",
+    400,
+    6
+   ],
+   [
+    "controller probes",
+    400,
+    6
+   ],
+   [
+    "controller probes",
+    400,
+    6
+   ],
+   [
+    "preflight equivalence",
+    950,
+    4
+   ],
+   [
+    "step-0 controller effect",
+    500,
+    6
+   ],
+   [
+    "preflight equivalence",
+    950,
+    4
+   ]
+  ],
+  "final_used_by_runtime_code": false,
+  "final_mentions_are_guards": [
+   "seeds disjoint from T90_FINAL and from every earlier block; A6 every gate episode was run ",
+   "fin = b['T90_FINAL']",
+   "assert hi <= C.SEEDS['T90_TRAIN'] + C.TRAIN_SPAN and (hi <= fin[0] or fin[1] <= lo), 'A5 t",
+   "assert block != 'T90_FINAL'",
+   "\"\"\"turn_90_v1 checkpoint selection (SIMULATION ONLY; T90_SELECT seeds; T90_FINAL is never "
+  ],
+  "gate": [
+   "T90_SELECT",
+   0,
+   3
+  ],
+  "selection": [
+   "T90_SELECT",
+   100,
+   8
+  ],
+  "train_ranges": {
+   "P90": [
+    510000000,
+    550000000
+   ],
+   "C90": [
+    550000000,
+    590000000
+   ]
+  }
+ },
+ "Q8": {
+  "deck": {
+   "90L": 12,
+   "45L": 5,
+   "90R": 12,
+   "15L": 3,
+   "45R": 5,
+   "15R": 3
+  },
+  "deck_size": 40,
+  "preflight_episode_mix": {
+   "P90": {
+    "90L": 6,
+    "90R": 5,
+    "45L": 2,
+    "15L": 1,
+    "15R": 1
+   },
+   "C90": {
+    "15R": 4,
+    "90L": 10,
+    "45R": 3,
+    "15L": 4,
+    "90R": 16,
+    "45L": 3
+   }
+  }
+ },
+ "Q9": {
+  "executable": true,
+  "zsh_syntax_ok": true,
+  "dry_run": {
+   "ok": true,
+   "time": "2026-11-28T10:37:51",
+   "command": "T90_DRY=1 T90_DRY_ROOT=<scratch> nohup caffeinate -dims /bin/zsh experiments/turn_90_v1/run_turn90.sh > <scratch>/turn90.log 2>&1 &",
+   "note": "the same script and command form as the real launch; dry mode only changes budgets (2 rollouts per branch, gates and selection n=1) and writes everything under the scratch root",
+   "log": [
+    "turn_90_v1 start 2026-11-28 10:34:51 (dry=1, root /private/tmp/claude-501/-Users-leosalkind-BlueBot-turning-20261127-BlueBot-models-20261123/24e28021-b9c8-4939-8cc1-5e4158269655/scratchpad/dry1)",
+    "integrity before: protected 362 files match; turn_compare_v1 995 files match; parents 8 match; turn_90_v1 code 7 match: ALL MATCH",
+    "[P90] training start 2026-11-28 10:34:52 (14336 steps max)",
+    "[P90] training exit 0 2026-11-28 10:35:36: [p90] DONE at 14336 steps (budget); integrity matches; walker unchanged",
+    "[C90] training start 2026-11-28 10:35:36 (14336 steps max)",
+    "[C90] training exit 0 2026-11-28 10:36:12: [c90] DONE at 14336 steps (budget); integrity matches; walker unchanged",
+    "[P90] selection exit 0 2026-11-28 10:36:27: P90 = p90_0k: highest combined +-90 success on fresh T90_SELECT pairs among eligible checkpoints (5/10 = 50 %; step 0 5/10), +-90 stops 3 (step 0 3), 45 deg 7/10, 15 deg 8/10.",
+    "[P90] nominal video exit 0 2026-11-28 10:36:50",
+    "[P90] difficult video exit 0 2026-11-28 10:36:57",
+    "[C90] selection exit 0 2026-11-28 10:37:08: C90 = c90_0k: highest combined +-90 success on fresh T90_SELECT pairs among eligible checkpoints (5/10 = 50 %; step 0 5/10), +-90 stops 1 (step 0 1), 45 deg 5/10, 15 deg 5/10.",
+    "[C90] nominal video exit 0 2026-11-28 10:37:20",
+    "[C90] difficult video exit 0 2026-11-28 10:37:33",
+    "integrity after: protected 362 files match; turn_compare_v1 995 files match; parents 8 match; turn_90_v1 code 7 match: ALL MATCH",
+    "turn_90_v1 end 2026-11-28 10:37:34"
+   ],
+   "outputs": [
+    "candidates/C90/C90.json",
+    "candidates/C90/c90_0k.actor.npz",
+    "candidates/C90/c90_0k.json",
+    "candidates/C90/c90_0k.zip",
+    "candidates/P90/P90.json",
+    "candidates/P90/p90_0k.actor.npz",
+    "candidates/P90/p90_0k.json",
+    "candidates/P90/p90_0k.zip",
+    "results/C90_selection.json",
+    "results/P90_selection.json",
+    "results/motion_videos/C90_difficult/C90_difficult.mp4",
+    "results/motion_videos/C90_difficult/C90_difficult_trace.csv",
+    "results/motion_videos/C90_difficult/review.json",
+    "results/motion_videos/C90_nominal/C90_nominal.mp4",
+    "results/motion_videos/C90_nominal/C90_nominal_trace.csv",
+    "results/motion_videos/C90_nominal/review.json",
+    "results/motion_videos/P90_difficult/P90_difficult.mp4",
+    "results/motion_videos/P90_difficult/P90_difficult_trace.csv",
+    "results/motion_videos/P90_difficult/review.json",
+    "results/motion_videos/P90_nominal/P90_nominal.mp4",
+    "results/motion_videos/P90_nominal/P90_nominal_trace.csv",
+    "results/motion_videos/P90_nominal/review.json",
+    "runs/C90/DONE.json",
+    "runs/C90/config.json",
+    "runs/C90/gates.jsonl",
+    "runs/C90/train_log.csv",
+    "runs/P90/DONE.json",
+    "runs/P90/config.json",
+    "runs/P90/gates.jsonl",
+    "runs/P90/train_log.csv",
+    "runs/logs/C90.difficult.video.log",
+    "runs/logs/C90.nominal.video.log",
+    "runs/logs/C90.select.log",
+    "runs/logs/C90.train.log",
+    "runs/logs/P90.difficult.video.log",
+    "runs/logs/P90.nominal.video.log",
+    "runs/logs/P90.select.log",
+    "runs/logs/P90.train.log",
+    "runs/logs/integrity_after.log",
+    "runs/logs/integrity_before.log",
+    "turn90.log"
+   ]
+  }
+ },
+ "pass": {
+  "Q1": true,
+  "Q2": true,
+  "Q3": true,
+  "Q4": true,
+  "Q5": true,
+  "Q6": true,
+  "Q7": true,
+  "Q8": true,
+  "Q9": true
+ }
+}

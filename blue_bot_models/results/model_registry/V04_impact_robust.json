@@ -1,0 +1,258 @@
+{
+ "id": "V04",
+ "version": "V04-1",
+ "name": "V04 Impact-Aware Robust Walking",
+ "status": "evaluated",
+ "created": "2026-11-22",
+ "simulation_only": true,
+ "code": "v04_impact_robust/",
+ "launch": "nohup caffeinate -i -m -s bash v04_impact_robust/run_v04.sh > runs_v2/v04_sequence.log 2>&1 &",
+ "parents": {
+  "goal_v2": {
+   "checkpoint": "runs_v2/walk_v2_goal2_5m/best_goal_policy/final_model.zip",
+   "sha256": "f8218cc570ecffe05279d50c877266f1623b33432ef944af6ed030f44333b44a",
+   "vecnormalize": "runs_v2/walk_v2_goal2_5m/best_goal_policy/vecnormalize.pkl",
+   "vecnormalize_sha256": "e8a7af48f9f2720ac4aae382a422f22b32d1a6da4f586dd6884fbc8f948d29a4",
+   "curriculum": "runs_v2/walk_v2_goal2_5m/best_goal_policy/curriculum.json"
+  },
+  "juan_500k": {
+   "checkpoint": "runs_v2/juan_50m_measured/checkpoints/checkpoint_500k.zip",
+   "sha256": "3e207f080e0ad31b9ac50b199347754e40e6aaa27987f215921e7104c93c1011",
+   "vecnormalize": "runs_v2/juan_50m_measured/checkpoints/checkpoint_500k_vecnormalize.pkl",
+   "vecnormalize_sha256": "71cd8c6b5eb6821007bb3b35c3abf9a3d4b2a19033a43c04312b336c4cf35540",
+   "curriculum": "runs_v2/juan_50m_measured/checkpoints/checkpoint_500k_curriculum.json"
+  }
+ },
+ "arms": {
+  "V04-A_v2": {
+   "parent": "goal_v2",
+   "gait": "Goal V2 SteppingReference, crouch 12.8 mm",
+   "run_dir": "runs_v2/v04_A_v2",
+   "timesteps": 500000
+  },
+  "V04-B_j500": {
+   "parent": "juan_500k",
+   "gait": "JuanReference (retargeted), crouch 9 mm",
+   "run_dir": "runs_v2/v04_B_j500",
+   "timesteps": 500000
+  }
+ },
+ "interface": {
+  "obs": 137,
+  "actor_obs": 106,
+  "action": 8,
+  "migration": "none (identical in both parents)"
+ },
+ "objective": {
+  "kept": "Goal V2 reward and stops (15 deg tilt, 3 BW impact, 5 ms filter), joint limits, -19.8 deg ankle floor, hardware model, V03 correlated stiff/slow actuator randomization, CoM -35..+25 mm, SU startup terms",
+  "new_per_touchdown": {
+   "hard": "10 x ramp((peak-2.0)/1.0)^2",
+   "transfer": "4 x ramp((40-DS ms)/40)",
+   "descent": "1 x ramp((|vz|-350)/200)"
+  },
+  "new_bounded": {
+   "v04_pitch": "after 2 s, |pitch|>7 deg, |rate|>40 deg/s, cap 0.05",
+   "v04_slip": "stance slip >15 mm/s, cap 0.03"
+  },
+  "training_mix": "short startup episodes 15 % (V03: 40 %)"
+ },
+ "ppo": {
+  "lr": 3e-05,
+  "clip": 0.1,
+  "target_kl": 0.01,
+  "epochs": 5,
+  "rollout": 20480,
+  "batch": 4096,
+  "init_std": 0.08,
+  "critic_warmup": 40960
+ },
+ "evaluation": {
+  "seeds": {
+   "V04_DEV": 3100000,
+   "V04_SELECT": 3300000,
+   "V04_FINAL (locked)": 3600000
+  },
+  "cells": 13,
+  "gate": "v04_impact_robust/v04_eval.py advance_decision",
+  "report": "v04_impact_robust/results/LATEST_REVIEW.txt -> REVIEW.md, review.json"
+ },
+ "predecessors": {
+  "V03-pilot-1": {
+   "result": "no arm passed the safety gate (locked V03_FINAL): unsafe att_j500 0.244, att_v2 0.185, base_j500 0.208 vs Goal V2 0.131 / Juan 500K 0.213",
+   "review": "v03_balance_juan/results/pilot_review_20261122_012546"
+  }
+ },
+ "results": {
+  "V04-A_v2": {
+   "checkpoint": "/Users/leosalkind/Downloads/blue_bot_rl_mac/runs_v2/v04_A_v2/checkpoints/checkpoint_500k.zip",
+   "vecnormalize": "/Users/leosalkind/Downloads/blue_bot_rl_mac/runs_v2/v04_A_v2/checkpoints/checkpoint_500k_vecnormalize.pkl",
+   "sha256": "113a951920f95876e09e800b17c619c5736ac3bc54425d91e0cba2e6d9f6b930",
+   "flag": null,
+   "v05_eligible": true,
+   "failed_conditions": [],
+   "final": {
+    "unsafe_all": 0.13846153846153847,
+    "unsafe_stress": 0.145,
+    "unsafe_stiff_slow": 0.2,
+    "unsafe_stiff_only": 0.025,
+    "unsafe_slow_only": 0.15,
+    "unsafe_early": 0.08076923076923077,
+    "unsafe_late": 0.057692307692307696,
+    "unsafe_sequence": 0.125,
+    "broke_rate": 0.0,
+    "hard25_per_td": 0.0015693331380385428,
+    "hard25_eps": 0.07307692307692308,
+    "peak_med_bw": 1.477,
+    "peak_p90_bw": 1.873,
+    "peak_p99_bw": 2.2470999999999983,
+    "peak_max_bw": 2.908,
+    "ds_med_ms": 43.0,
+    "ds_lt30_frac": 0.10110251540278871,
+    "touchdowns": 47791.0,
+    "su_stop": 0.08541666666666667,
+    "su_fwd_pitch_deg": 5.47376553225311,
+    "su_back_pitch_deg": 2.5148345534618413,
+    "su_pitch_rate_dps": 47.717458400838886,
+    "first_step_success": 0.8270833333333333,
+    "slip_mm_s": 12.996566933367625,
+    "edge_frac": 0.18239256222692232,
+    "avg_speed_mps": 0.04674451352084527,
+    "forward_m": 1.0888499554285427,
+    "step_len_mm": 12.94835231444589,
+    "cadence_steps_s": 3.220089877793434,
+    "reached_1m": 0.4125,
+    "time_to_1m_s": 17.18919191919162
+   }
+  },
+  "V04-B_j500": {
+   "checkpoint": "/Users/leosalkind/Downloads/blue_bot_rl_mac/runs_v2/v04_B_j500/checkpoints/checkpoint_500k.zip",
+   "vecnormalize": "/Users/leosalkind/Downloads/blue_bot_rl_mac/runs_v2/v04_B_j500/checkpoints/checkpoint_500k_vecnormalize.pkl",
+   "sha256": "52fe87f67b93c3d311e1cd53d0a8a3311230a822a90974f7a5d250e61ee9a646",
+   "flag": null,
+   "v05_eligible": false,
+   "failed_conditions": [
+    "unsafe_all <= Goal V2 + 0.02",
+    "paired CI upper (cand - Goal V2) <= +0.04",
+    "stiff/slow unsafe <= Goal V2 + 0.05",
+    "significantly safer than Juan 500K (paired CI upper < 0)",
+    "stiff/slow unsafe <= Juan 500K - 0.15",
+    "3 BW stops (broke) <= 0.02 of episodes",
+    "hard landings (> 2.5 BW) <= 1.0 % of touchdowns",
+    "late failures <= best baseline + 0.01"
+   ],
+   "final": {
+    "unsafe_all": 0.2423076923076923,
+    "unsafe_stress": 0.2775,
+    "unsafe_stiff_slow": 0.575,
+    "unsafe_stiff_only": 0.125,
+    "unsafe_slow_only": 0.35,
+    "unsafe_early": 0.07692307692307693,
+    "unsafe_late": 0.16538461538461538,
+    "unsafe_sequence": 0.075,
+    "broke_rate": 0.08846153846153847,
+    "hard25_per_td": 0.0371102698271081,
+    "hard25_eps": 0.5961538461538461,
+    "peak_med_bw": 1.754,
+    "peak_p90_bw": 2.291,
+    "peak_p99_bw": 2.725,
+    "peak_max_bw": 3.458,
+    "ds_med_ms": 40.5,
+    "ds_lt30_frac": 0.149444140696191,
+    "touchdowns": 41471.0,
+    "su_stop": 0.08125,
+    "su_fwd_pitch_deg": 5.647983331262791,
+    "su_back_pitch_deg": 2.334184131189076,
+    "su_pitch_rate_dps": 47.278115479213376,
+    "first_step_success": 0.86875,
+    "slip_mm_s": 12.75890593387957,
+    "edge_frac": 0.18950380250568302,
+    "avg_speed_mps": 0.05594721325932412,
+    "forward_m": 1.0913326919991921,
+    "step_len_mm": 13.149939015597901,
+    "cadence_steps_s": 3.3845484989560815,
+    "reached_1m": 0.4270833333333333,
+    "time_to_1m_s": 15.196780487804622
+   }
+  }
+ },
+ "history": [
+  {
+   "time": "2026-11-22",
+   "event": "prepared; preflight ALL PASS; dry runs OK; nothing trained"
+  },
+  {
+   "time": "2026-11-22 13:16:31",
+   "review": "/Users/leosalkind/Downloads/blue_bot_rl_mac/v04_impact_robust/results/review_20261122_125827"
+  }
+ ],
+ "review": "/Users/leosalkind/Downloads/blue_bot_rl_mac/v04_impact_robust/results/review_20261122_125827",
+ "strongest": "V04-A_v2",
+ "baselines_final": {
+  "goal_v2": {
+   "unsafe_all": 0.15,
+   "unsafe_stress": 0.16,
+   "unsafe_stiff_slow": 0.225,
+   "unsafe_stiff_only": 0.05,
+   "unsafe_slow_only": 0.15,
+   "unsafe_early": 0.09423076923076923,
+   "unsafe_late": 0.05576923076923077,
+   "unsafe_sequence": 0.1,
+   "broke_rate": 0.0019230769230769232,
+   "hard25_per_td": 0.0014304345996886702,
+   "hard25_eps": 0.075,
+   "peak_med_bw": 1.464,
+   "peak_p90_bw": 1.862,
+   "peak_p99_bw": 2.253,
+   "peak_max_bw": 3.222,
+   "ds_med_ms": 43.0,
+   "ds_lt30_frac": 0.09973753280839895,
+   "touchdowns": 47538.0,
+   "su_stop": 0.09999999999999999,
+   "su_fwd_pitch_deg": 5.254484528041131,
+   "su_back_pitch_deg": 2.7168223450443607,
+   "su_pitch_rate_dps": 47.965205458916486,
+   "first_step_success": 0.8270833333333333,
+   "slip_mm_s": 13.195733665789032,
+   "edge_frac": 0.19436158905209713,
+   "avg_speed_mps": 0.04483852083964726,
+   "forward_m": 1.0689211680058004,
+   "step_len_mm": 11.604397139607288,
+   "cadence_steps_s": 3.2653465837304014,
+   "reached_1m": 0.3875,
+   "time_to_1m_s": 17.312365591397548
+  },
+  "juan_500k": {
+   "unsafe_all": 0.25384615384615383,
+   "unsafe_stress": 0.2775,
+   "unsafe_stiff_slow": 0.525,
+   "unsafe_stiff_only": 0.15,
+   "unsafe_slow_only": 0.425,
+   "unsafe_early": 0.07307692307692308,
+   "unsafe_late": 0.18076923076923077,
+   "unsafe_sequence": 0.1,
+   "broke_rate": 0.11346153846153846,
+   "hard25_per_td": 0.041180559003127636,
+   "hard25_eps": 0.6115384615384616,
+   "peak_med_bw": 1.75,
+   "peak_p90_bw": 2.3034999999999997,
+   "peak_p99_bw": 2.741,
+   "peak_max_bw": 3.594,
+   "ds_med_ms": 39.75,
+   "ds_lt30_frac": 0.15155958411090376,
+   "touchdowns": 40286.0,
+   "su_stop": 0.07708333333333334,
+   "su_fwd_pitch_deg": 5.664496920603752,
+   "su_back_pitch_deg": 2.305230652575178,
+   "su_pitch_rate_dps": 47.02718354705894,
+   "first_step_success": 0.8875,
+   "slip_mm_s": 12.853566641829367,
+   "edge_frac": 0.1860776313485536,
+   "avg_speed_mps": 0.05811249516488941,
+   "forward_m": 1.101332191297737,
+   "step_len_mm": 13.20271091191563,
+   "cadence_steps_s": 3.3995629251359074,
+   "reached_1m": 0.43125,
+   "time_to_1m_s": 14.874299516907962
+  }
+ }
+}

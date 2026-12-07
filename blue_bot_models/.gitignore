@@ -1,0 +1,13 @@
+# blue_bot_models/: re-include project files that the repository-wide Python template ignores (training / supervisor logs, the exact
+# environment record in env/), and keep machine-local or third-party payloads out if this folder is ever re-copied.
+!*.log
+!env/
+!env/**
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+*.pid
+*.whl
+runtime/cpython-*.tar.gz
+agent_test_1_using_real_data/

@@ -1,0 +1,131 @@
+{
+ "scenario": "repeat_restart",
+ "cell": "nominal",
+ "seed": 12600900,
+ "standable": true,
+ "stop_requested": true,
+ "unsafe_before_stop": false,
+ "unsafe_after_stop": false,
+ "unsafe_reason": "",
+ "unsafe_t": null,
+ "settle_s": 1.4399999999999702,
+ "travel_after_stop_m": 0.03327012633542641,
+ "goal_err_m": NaN,
+ "lateral_err_m": 0.029793567600668862,
+ "drift_m": 0.0003394190154727602,
+ "foot_slide_m": 2.7215027094254963e-05,
+ "liftoffs_standing": 0,
+ "both_loaded_frac": 1.0,
+ "pitch_change_deg": 0.11653657758167812,
+ "roll_change_deg": -0.0008486794558501004,
+ "knee_asym_deg": 0.008988839453034792,
+ "restart_ok": true,
+ "stayed_standing": true,
+ "report_both_loaded": true,
+ "stop_phase": 0.3716994147699104,
+ "stop_swing_sim": "left",
+ "v_cmd_at_stop": 0.07,
+ "odo_err_m": -0.025916480480519755,
+ "est_at_stop_m": 0.4082612100000016,
+ "fwd_at_stop_m": 0.43417769048052135,
+ "distance_m": null,
+ "est_cmd_at_stop_m": 0.4082612100000016,
+ "est_kin_at_stop_m": 0.5373656594850614,
+ "stop_reason": "stop_and_stand",
+ "fwd_final_m": 0.46744781681594777,
+ "restart_err_m": 0.05018428035427902,
+ "episode_s": 25.29999999999955,
+ "events": [
+  {
+   "t": 0.0,
+   "kind": "walk_start",
+   "command_id": "A",
+   "distance_m": 1.0
+  },
+  {
+   "t": 0.0,
+   "kind": "move_forward",
+   "command_id": "A",
+   "accepted": true,
+   "why": "started from standing",
+   "mode": "walking"
+  },
+  {
+   "t": 7.38,
+   "kind": "stop_begin",
+   "reason": "stop_and_stand",
+   "v_cmd": 0.07
+  },
+  {
+   "t": 7.38,
+   "kind": "stop_and_stand",
+   "command_id": "S1",
+   "accepted": true,
+   "why": "walking goal cancelled, controlled stop begun",
+   "mode": "stopping"
+  },
+  {
+   "t": 7.7,
+   "kind": "stop_and_stand",
+   "command_id": "S2",
+   "accepted": true,
+   "why": "already stopping: no change",
+   "mode": "stopping"
+  },
+  {
+   "t": 8.82,
+   "kind": "standing",
+   "settle_s": 1.44
+  },
+  {
+   "t": 9.4,
+   "kind": "move_forward",
+   "command_id": "A",
+   "accepted": false,
+   "why": "duplicate command_id (already received / cancelled / completed)",
+   "mode": "standing"
+  },
+  {
+   "t": 10.4,
+   "kind": "stop_and_stand",
+   "command_id": "S3",
+   "accepted": true,
+   "why": "already standing: no change",
+   "mode": "standing"
+  },
+  {
+   "t": 10.4,
+   "kind": "stop_and_stand",
+   "command_id": "S1",
+   "accepted": false,
+   "why": "duplicate command_id",
+   "mode": "standing"
+  },
+  {
+   "t": 13.84,
+   "kind": "walk_start",
+   "command_id": "B",
+   "distance_m": 0.25
+  },
+  {
+   "t": 13.84,
+   "kind": "move_forward",
+   "command_id": "B",
+   "accepted": true,
+   "why": "started from standing",
+   "mode": "walking"
+  },
+  {
+   "t": 18.84,
+   "kind": "stop_begin",
+   "reason": "goal",
+   "v_cmd": 0.07
+  },
+  {
+   "t": 20.28,
+   "kind": "standing",
+   "settle_s": 1.44
+  }
+ ],
+ "video": "experiments/stop_and_stand_v1/results/video_baseline/stop_and_stand_v1_stop_hold_restart.mp4"
+}

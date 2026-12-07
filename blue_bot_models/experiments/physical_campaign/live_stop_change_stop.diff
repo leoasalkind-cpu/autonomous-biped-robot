@@ -1,0 +1,57 @@
+--- /private/tmp/claude-501/-Users-leosalkind-BlueBot-turning-20261127-BlueBot-models-20261123/24e28021-b9c8-4939-8cc1-5e4158269655/scratchpad/stop_before_live.py	2026-12-06 00:41:32
++++ experiments/walk_v13/physical/pi_controller_ism330/bluebot_deploy/stop.py	2026-12-06 00:41:32
+@@ -105,7 +105,7 @@
+         self.HO = actor.spec.get('handoff')
+         if self.HO is not None and self.HO.get('kind') != 'delay':
+             raise ValueError(f"handoff kind {self.HO.get('kind')!r}: only the fixed delay runs on the Pi (no foot-load signal)")
+-        self.stop_at = float(stop_at_s)
++        self.stop_at = float('inf') if stop_at_s is None else float(stop_at_s)      # None = live requests only (request_stop)
+         if self.stop_at < MIN_STOP_AT_S:
+             raise ValueError(f'stop at {self.stop_at:g} s refused: at least {MIN_STOP_AT_S:g} s of walking first')
+         self.n_avg = max(1, int(round(self.S['settle_avg_s'] / self.dt)))
+@@ -115,10 +115,23 @@
+         self.req_t, self.fade, self.beta, self.standing = None, 0.0, 0.0, False
+         self.lam, self.handoff_t, self.brake_v = 1.0, None, 0.0
+         self._gwin, self._settle = deque(maxlen=self.n_avg), 0.0
+-        self.stop_log = {'stop_at_s': self.stop_at, 'request_t': None, 'request_cmd_mps': None, 'handoff_t': None, 'standing_t': None,
+-                         'settle_s': None, 'fade_done_t': None, 'blend_done_t': None,
+-                         'handoff': dict(self.HO) if self.HO else None}
++        self._pending = None
++        self.stop_log = {'stop_at_s': None if self.stop_at == float('inf') else self.stop_at, 'request_t': None, 'request_cmd_mps': None,
++                         'handoff_t': None, 'standing_t': None, 'settle_s': None, 'fade_done_t': None, 'blend_done_t': None,
++                         'handoff': dict(self.HO) if self.HO else None, 'source': None, 'received_t': None, 'deferred_to_min_walk': False,
++                         'receipt_to_braking_s': None, 'ignored_requests': []}
+ 
++    # ------------------------------------------------------------------ live requests (keyboard / agent; bluebot_deploy/commands.py)
++    def request_stop(self, source):
++        """Stop_and_Stand() from the command handler (any thread). Latched at the next observation (<= 1 tick); a request in the first
++        MIN_STOP_AT_S of walking (start-up hand-over and command ramp) waits until then. Later requests are ignored and logged."""
++        if self.req_t is not None or self._pending is not None:
++            self.stop_log['ignored_requests'].append({'source': source, 't': round(self.t, 4)})
++            return False
++        self.stop_log['received_t'] = round(self.t, 4)
++        self._pending = (str(source), float(self.t))
++        return True
++
+     # ------------------------------------------------------------------ overrides
+     def start(self, grav, gyro, q, qd, yaw, command_mps=0.0, phase0=0.0):
+         self._reset_stop()
+@@ -193,7 +206,17 @@
+                 self.standing = True
+                 self.stop_log['standing_t'] = round(self.t, 4)
+                 self.stop_log['settle_s'] = round(self.t - self.req_t, 4)
+-        if self.req_t is None and self.t >= self.stop_at - 1e-9:                      # REQUEST: visible in this observation
++        due_timer = self.t >= self.stop_at - 1e-9
++        due_live = self._pending is not None and self.t >= MIN_STOP_AT_S - 1e-9
++        if self.req_t is None and (due_timer or due_live):                          # REQUEST: visible in this observation
++            if self._pending is not None:
++                src, t_rx = self._pending
++                self.stop_log['deferred_to_min_walk'] = t_rx < MIN_STOP_AT_S - 1e-9
++            else:
++                src, t_rx = 'timer', self.t
++                self.stop_log['received_t'] = round(self.t, 4)
++            self.stop_log['source'] = src
++            self.stop_log['receipt_to_braking_s'] = round(self.t - t_rx, 4)     # the brake acts in the very next act() (this tick)
+             self.req_t = self.t
+             self.brake_v = self.cmd
+             self.stop_log['request_t'] = round(self.t, 4)

@@ -1,0 +1,77 @@
+[V15 supervisor 2026-12-04 04:58:22] supervisor pid 20990 (caffeinate pid 20994); deadline 2026-12-05 04:58
+[V15 supervisor 2026-12-04 04:58:22] STAGE waiting for V14 (both lanes finished + selected checkpoints written and loadable)
+[V15 supervisor 2026-12-04 04:58:22] waiting for V14: stage 'training', 2,000,000 / 60,000,000 steps; V14 supervisor alive
+[V15 supervisor] already running as pid 20990 - nothing started (safe to rerun)
+[V15 supervisor 2026-12-04 04:59:40] supervisor pid 21065 (caffeinate pid 21069); deadline 2026-12-05 04:58
+[V15 supervisor 2026-12-04 04:59:40] STAGE waiting for V14 (both lanes finished + selected checkpoints written and loadable)
+[V15 supervisor 2026-12-04 04:59:40] waiting for V14: stage 'training', 2,000,000 / 60,000,000 steps; V14 supervisor alive
+[V15 supervisor 2026-12-04 05:29:40] waiting for V14: stage 'training', 6,000,000 / 60,000,000 steps; V14 supervisor alive
+[V15 supervisor 2026-12-04 05:59:41] waiting for V14: stage 'training', 9,000,000 / 60,000,000 steps; V14 supervisor alive
+[V15 supervisor 2026-12-04 06:29:41] waiting for V14: stage 'training', 13,000,000 / 60,000,000 steps; V14 supervisor alive
+[V15 supervisor 2026-12-04 06:59:42] waiting for V14: stage 'training', 17,000,000 / 60,000,000 steps; V14 supervisor alive
+[V15 supervisor 2026-12-04 07:29:42] waiting for V14: stage 'training', 19,000,000 / 60,000,000 steps; V14 supervisor alive
+[V15 supervisor 2026-12-04 07:59:42] waiting for V14: stage 'training', 22,000,000 / 60,000,000 steps; V14 supervisor alive
+[V15 supervisor 2026-12-04 08:00:43] 08:00 status written to experiments/stop_and_stand_v15/runs/s15_20261204/STATUS_0800.md
+[V15 supervisor 2026-12-04 08:29:43] waiting for V14: stage 'training', 26,000,000 / 60,000,000 steps; V14 supervisor alive
+[V15 supervisor 2026-12-04 08:59:43] waiting for V14: stage 'training', 31,000,000 / 60,000,000 steps; V14 supervisor alive
+[V15 supervisor 2026-12-04 09:29:44] waiting for V14: stage 'training', 34,000,000 / 60,000,000 steps; V14 supervisor alive
+[V15 supervisor 2026-12-04 09:59:44] waiting for V14: stage 'training', 37,000,000 / 60,000,000 steps; V14 supervisor alive
+[V15 supervisor 2026-12-04 10:29:45] waiting for V14: stage 'training', 41,000,000 / 60,000,000 steps; V14 supervisor alive
+[V15 supervisor 2026-12-04 10:59:45] waiting for V14: stage 'training', 45,000,000 / 60,000,000 steps; V14 supervisor alive
+[V15 supervisor 2026-12-04 11:29:45] waiting for V14: stage 'training', 47,000,000 / 60,000,000 steps; V14 supervisor alive
+[V15 supervisor 2026-12-04 11:59:46] waiting for V14: stage 'training', 51,000,000 / 60,000,000 steps; V14 supervisor alive
+[V15 supervisor 2026-12-04 12:29:46] waiting for V14: stage 'training', 54,000,000 / 60,000,000 steps; V14 supervisor alive
+[V15 supervisor 2026-12-04 12:59:47] waiting for V14: stage 'training', 58,000,000 / 60,000,000 steps; V14 supervisor alive
+[V15 supervisor 2026-12-04 13:11:49] parents recorded (path + sha256) in parents.json; all five present
+[V15 supervisor 2026-12-04 13:11:49] frozen into the run: config15.json (success rules, reward, command distribution, budget)
+[V15 supervisor 2026-12-04 13:11:49] STAGE preflight (parity + one stop episode per parent)
+[V15 supervisor 2026-12-04 13:11:58] preflight v15_v13_width: PASS (parity {'ticks': 400, 'max_action_diff': 0.0, 'ok': True})
+[V15 supervisor 2026-12-04 13:12:08] preflight v15_v13_straight: PASS (parity {'ticks': 400, 'max_action_diff': 0.0, 'ok': True})
+[V15 supervisor 2026-12-04 13:12:17] preflight v15_v13_clearance: PASS (parity {'ticks': 400, 'max_action_diff': 0.0, 'ok': True})
+[V15 supervisor 2026-12-04 13:12:27] preflight v15_v14_straight: PASS (parity {'ticks': 400, 'max_action_diff': 0.0, 'ok': True})
+[V15 supervisor 2026-12-04 13:12:36] preflight v15_v14_clearance: PASS (parity {'ticks': 400, 'max_action_diff': 0.0, 'ok': True})
+[V15 supervisor 2026-12-04 13:12:36] STAGE benchmark (3 runs in parallel, no monitor, ~4 min)
+[V15 supervisor 2026-12-04 13:15:04] budget 4,000,000 steps per run (chunks of 2,000,000); benchmark ['492', '489', '491'] steps/s per lane; 3 lanes; training ETA 5.3 h (~2026-12-04 18:35)
+[V15 supervisor 2026-12-04 13:15:04] STAGE training
+[V15 supervisor 2026-12-04 13:15:04] launch v15_v13_width -> 2,000,000 steps (pid 31388)
+[V15 supervisor 2026-12-04 13:15:24] launch v15_v13_straight -> 2,000,000 steps (pid 31425)
+[V15 supervisor 2026-12-04 13:16:54] FAILURE v15_v13_straight -> 2,000,000 (exit code 1 before the chunk completed); attempt 1; traceback + log tail -> experiments/stop_and_stand_v15/runs/s15_20261204/failures/v15_v13_straight_2000k_attempt1.txt
+[V15 supervisor 2026-12-04 13:16:54] v15_v13_straight: one local retry from its latest valid checkpoint
+[V15 supervisor 2026-12-04 13:16:54] launch v15_v13_straight -> 2,000,000 steps (pid 31508)
+[V15 supervisor 2026-12-04 13:18:24] FAILURE v15_v13_straight -> 2,000,000 (exit code 1 before the chunk completed); attempt 2; traceback + log tail -> experiments/stop_and_stand_v15/runs/s15_20261204/failures/v15_v13_straight_2000k_attempt2.txt
+[V15 supervisor 2026-12-04 13:18:24] STAGE Claude repair session 1/2 for v15_v13_straight
+[V15 supervisor 2026-12-04 13:21:57] repair session 1: fix smoke-tested OK -> requeued
+[V15 supervisor 2026-12-04 13:21:57] STAGE training
+[V15 supervisor 2026-12-04 13:21:57] launch v15_v13_straight -> 2,000,000 steps (pid 31700)
+[V15 supervisor 2026-12-04 13:32:07] FAILURE v15_v13_width -> 2,000,000 (exit code 1 before the chunk completed); attempt 1; traceback + log tail -> experiments/stop_and_stand_v15/runs/s15_20261204/failures/v15_v13_width_2000k_attempt1.txt
+[V15 supervisor 2026-12-04 13:32:07] v15_v13_width: one local retry from its latest valid checkpoint
+[V15 supervisor 2026-12-04 13:32:08] launch v15_v13_width -> 2,000,000 steps (pid 31929)
+[V15 supervisor 2026-12-04 13:32:58] launch v15_v13_clearance -> 2,000,000 steps (pid 32028)
+[V15 supervisor 2026-12-04 14:08:30] v15_v13_width -> 2,000,000 complete (exit 0)
+[V15 supervisor 2026-12-04 14:08:30] launch v15_v14_straight -> 2,000,000 steps (pid 33075)
+[V15 supervisor 2026-12-04 14:15:30] v15_v13_straight -> 2,000,000 complete (exit 0)
+[V15 supervisor 2026-12-04 14:15:30] launch v15_v14_clearance -> 2,000,000 steps (pid 33206)
+[V15 supervisor 2026-12-04 14:18:50] v15_v13_clearance -> 2,000,000 complete (exit 0)
+[V15 supervisor 2026-12-04 14:18:50] launch v15_v13_width -> 4,000,000 steps (pid 33271)
+[V15 supervisor 2026-12-04 15:00:22] v15_v14_straight -> 2,000,000 complete (exit 0)
+[V15 supervisor 2026-12-04 15:00:22] launch v15_v13_straight -> 4,000,000 steps (pid 34188)
+[V15 supervisor 2026-12-04 15:09:13] v15_v14_clearance -> 2,000,000 complete (exit 0)
+[V15 supervisor 2026-12-04 15:09:13] launch v15_v13_clearance -> 4,000,000 steps (pid 34383)
+[V15 supervisor 2026-12-04 15:16:03] partial gallery started for ['v15_v13_width'] (pid 34472)
+[V15 supervisor 2026-12-04 15:16:13] v15_v13_width -> 4,000,000 complete (exit 0)
+[V15 supervisor 2026-12-04 15:16:13] launch v15_v14_straight -> 4,000,000 steps (pid 34485)
+[V15 supervisor 2026-12-04 15:19:44] partial gallery built for ['v15_v13_width']
+[V15 supervisor 2026-12-04 15:57:36] v15_v13_straight -> 4,000,000 complete (exit 0)
+[V15 supervisor 2026-12-04 15:57:36] launch v15_v14_clearance -> 4,000,000 steps (pid 63835)
+[V15 supervisor 2026-12-04 15:57:56] partial gallery started for ['v15_v13_straight', 'v15_v13_width'] (pid 63861)
+[V15 supervisor 2026-12-04 16:02:06] partial gallery built for ['v15_v13_straight', 'v15_v13_width']
+[V15 supervisor 2026-12-04 16:05:06] partial gallery started for ['v15_v13_clearance', 'v15_v13_straight', 'v15_v13_width'] (pid 64063)
+[V15 supervisor 2026-12-04 16:05:16] v15_v13_clearance -> 4,000,000 complete (exit 0)
+[V15 supervisor 2026-12-04 16:11:37] partial gallery built for ['v15_v13_clearance', 'v15_v13_straight', 'v15_v13_width']
+[V15 supervisor 2026-12-04 16:12:27] v15_v14_straight -> 4,000,000 complete (exit 0)
+[V15 supervisor 2026-12-04 16:12:27] partial gallery started for ['v15_v13_clearance', 'v15_v13_straight', 'v15_v13_width', 'v15_v14_straight'] (pid 64190)
+[V15 supervisor 2026-12-04 16:18:37] partial gallery built for ['v15_v13_clearance', 'v15_v13_straight', 'v15_v13_width', 'v15_v14_straight']
+[V15 supervisor 2026-12-04 16:31:48] v15_v14_clearance -> 4,000,000 complete (exit 0)
+[V15 supervisor 2026-12-04 16:31:48] training queue finished; flagged: none
+[V15 supervisor 2026-12-04 16:31:48] STAGE held-out final + videos + gallery
+[V15 supervisor 2026-12-04 16:43:11] STAGE finished

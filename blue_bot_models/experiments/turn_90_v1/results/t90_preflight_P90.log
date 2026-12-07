@@ -1,0 +1,309 @@
+[p90] P90 warm start from parents/P90/tip_pilot_3003k.zip (policy state identical; actor max |diff| vs parent export 1.1e-07; 136721 trainable parameters); controller {"pace_guard": true, "k_net": true}; walker frozen in 7 workers; integrity {'protected_362': 362, 'turn_compare_v1': 995, 'parents': 8, 't90_code': 7, 'ok': True}
+[p90] step 0 (parent policy + new controller) gate: +-90 success 4/6, stops 0, 45: 6/6, 15: 6/6
+[p90] p90_7k: +-90 success L 2/3 R 2/3 (best 0.67), stops 0, 45 6/6, 15 6/6, turn median 31.7 s, 409.8 steps/s, mix {'90L': 4, '90R': 4, '45L': 2, '15R': 1}
+[p90] p90_14k: +-90 success L 2/3 R 2/3 (best 0.67), stops 0, 45 6/6, 15 5/6, turn median 34.5 s, 408.0 steps/s, mix {'90L': 6, '90R': 5, '45L': 2, '15L': 1, '15R': 1}
+[p90] DONE at 14336 steps (budget); integrity matches; walker unchanged
+[p90] P90 warm start from parents/P90/tip_pilot_3003k.zip (policy state identical; actor max |diff| vs parent export 1.1e-07; 136721 trainable parameters); controller {"pace_guard": true, "k_net": true}; walker frozen in 7 workers; integrity {'protected_362': 362, 'turn_compare_v1': 995, 'parents': 8, 't90_code': 7, 'ok': True}
+[p90] step 0 (parent policy + new controller) gate: +-90 success 4/6, stops 0, 45: 6/6, 15: 6/6
+[p90] p90_7k: +-90 success L 2/3 R 2/3 (best 0.67), stops 0, 45 6/6, 15 6/6, turn median 31.7 s, 437.0 steps/s, mix {'90L': 4, '90R': 4, '45L': 2, '15R': 1}
+[p90] p90_14k: +-90 success L 2/3 R 2/3 (best 0.67), stops 0, 45 6/6, 15 5/6, turn median 34.5 s, 420.3 steps/s, mix {'90L': 6, '90R': 5, '45L': 2, '15L': 1, '15R': 1}
+[p90] p90_21k: +-90 success L 3/3 R 3/3 (best 1.00), stops 0, 45 6/6, 15 6/6, turn median 35.2 s, 449.7 steps/s, mix {'90L': 7, '90R': 7, '45L': 2, '15L': 1, '15R': 1}  -> STOP (success)
+[p90] DONE at 21504 steps (success); integrity matches; walker unchanged
+{
+ "branch": "P90",
+ "steps": 14336,
+ "wall_s": 50.37106513977051,
+ "checkpoints": [
+  "p90_0k.zip",
+  "p90_7k.zip",
+  "p90_14k.zip"
+ ],
+ "gates_logged": 3,
+ "step0_gate": {
+  "90": {
+   "left": {
+    "n": 3,
+    "success": 2,
+    "success_rate": 0.6666666666666666,
+    "stops": 0,
+    "stop_rate": 0.0,
+    "stop_reasons": {},
+    "heading_miss": 1,
+    "hold_fail": 0,
+    "no_hold": 0,
+    "heading_abs_err_p95_deg": 3.3736239102162715,
+    "turn_s_median": 32.31999999999961,
+    "turn_s_p95": 34.04799999999988,
+    "time_to_qualified_s_median": 37.68999999999967,
+    "time_to_qualified_s_p95": 39.08499999999989,
+    "clearance_radius_p95_mm": 200.6677003754365,
+    "swept_area_cm2_p95": 660.6080000000002,
+    "end_err_mm_p95": null,
+    "excluded_not_standable": 3
+   },
+   "right": {
+    "n": 3,
+    "success": 2,
+    "success_rate": 0.6666666666666666,
+    "stops": 0,
+    "stop_rate": 0.0,
+    "stop_reasons": {},
+    "heading_miss": 1,
+    "hold_fail": 0,
+    "no_hold": 0,
+    "heading_abs_err_p95_deg": 8.689039545767407,
+    "turn_s_median": 25.479999999999524,
+    "turn_s_p95": 80.79399999999963,
+    "time_to_qualified_s_median": 29.88999999999954,
+    "time_to_qualified_s_p95": 30.420999999999527,
+    "clearance_radius_p95_mm": 285.49439843645064,
+    "swept_area_cm2_p95": 770.1840000000002,
+    "end_err_mm_p95": null,
+    "excluded_not_standable": 3
+   },
+   "both": {
+    "n": 6,
+    "success": 4,
+    "success_rate": 0.6666666666666666,
+    "stops": 0,
+    "stop_rate": 0.0,
+    "stop_reasons": {},
+    "heading_miss": 2,
+    "hold_fail": 0,
+    "no_hold": 0,
+    "heading_abs_err_p95_deg": 7.9468856846675315,
+    "turn_s_median": 31.729999999999517,
+    "turn_s_p95": 73.7649999999997,
+    "time_to_qualified_s_median": 33.30999999999948,
+    "time_to_qualified_s_p95": 38.774999999999835,
+    "clearance_radius_p95_mm": 272.29711688888875,
+    "swept_area_cm2_p95": 755.4200000000002,
+    "end_err_mm_p95": null,
+    "excluded_not_standable": 6
+   }
+  },
+  "45": {
+   "left": {
+    "n": 3,
+    "success": 3,
+    "success_rate": 1.0,
+    "stops": 0,
+    "stop_rate": 0.0,
+    "stop_reasons": {},
+    "heading_miss": 0,
+    "hold_fail": 0,
+    "no_hold": 0,
+    "heading_abs_err_p95_deg": 2.1106065325465044,
+    "turn_s_median": 17.799999999999688,
+    "turn_s_p95": 21.561999999999607,
+    "time_to_qualified_s_median": 22.799999999999688,
+    "time_to_qualified_s_p95": 26.561999999999607,
+    "clearance_radius_p95_mm": NaN,
+    "swept_area_cm2_p95": NaN,
+    "end_err_mm_p95": null,
+    "excluded_not_standable": 3
+   },
+   "right": {
+    "n": 3,
+    "success": 3,
+    "success_rate": 1.0,
+    "stops": 0,
+    "stop_rate": 0.0,
+    "stop_reasons": {},
+    "heading_miss": 0,
+    "hold_fail": 0,
+    "no_hold": 0,
+    "heading_abs_err_p95_deg": 1.0271864940598483,
+    "turn_s_median": 27.09999999999949,
+    "turn_s_p95": 51.90400000000274,
+    "time_to_qualified_s_median": 32.09999999999949,
+    "time_to_qualified_s_p95": 56.90400000000274,
+    "clearance_radius_p95_mm": NaN,
+    "swept_area_cm2_p95": NaN,
+    "end_err_mm_p95": null,
+    "excluded_not_standable": 3
+   },
+   "both": {
+    "n": 6,
+    "success": 6,
+    "success_rate": 1.0,
+    "stops": 0,
+    "stop_rate": 0.0,
+    "stop_reasons": {},
+    "heading_miss": 0,
+    "hold_fail": 0,
+    "no_hold": 0,
+    "heading_abs_err_p95_deg": 2.0391093332982653,
+    "turn_s_median": 19.889999999999645,
+    "turn_s_p95": 47.7700000000022,
+    "time_to_qualified_s_median": 24.889999999999645,
+    "time_to_qualified_s_p95": 52.7700000000022,
+    "clearance_radius_p95_mm": NaN,
+    "swept_area_cm2_p95": NaN,
+    "end_err_mm_p95": null,
+    "excluded_not_standable": 6
+   }
+  },
+  "15": {
+   "left": {
+    "n": 3,
+    "success": 3,
+    "success_rate": 1.0,
+    "stops": 0,
+    "stop_rate": 0.0,
+    "stop_reasons": {},
+    "heading_miss": 0,
+    "hold_fail": 0,
+    "no_hold": 0,
+    "heading_abs_err_p95_deg": 1.2478401656491973,
+    "turn_s_median": 6.879999999999919,
+    "turn_s_p95": 6.915999999999919,
+    "time_to_qualified_s_median": 11.879999999999919,
+    "time_to_qualified_s_p95": 11.915999999999919,
+    "clearance_radius_p95_mm": NaN,
+    "swept_area_cm2_p95": NaN,
+    "end_err_mm_p95": null,
+    "excluded_not_standable": 3
+   },
+   "right": {
+    "n": 3,
+    "success": 3,
+    "success_rate": 1.0,
+    "stops": 0,
+    "stop_rate": 0.0,
+    "stop_reasons": {},
+    "heading_miss": 0,
+    "hold_fail": 0,
+    "no_hold": 0,
+    "heading_abs_err_p95_deg": 0.8799072606433567,
+    "turn_s_median": 14.359999999999761,
+    "turn_s_p95": 19.471999999999653,
+    "time_to_qualified_s_median": 19.35999999999976,
+    "time_to_qualified_s_p95": 24.471999999999653,
+    "clearance_radius_p95_mm": NaN,
+    "swept_area_cm2_p95": NaN,
+    "end_err_mm_p95": null,
+    "excluded_not_standable": 3
+   },
+   "both": {
+    "n": 6,
+    "success": 6,
+    "success_rate": 1.0,
+    "stops": 0,
+    "stop_rate": 0.0,
+    "stop_reasons": {},
+    "heading_miss": 0,
+    "hold_fail": 0,
+    "no_hold": 0,
+    "heading_abs_err_p95_deg": 1.2455252449632925,
+    "turn_s_median": 6.899999999999919,
+    "turn_s_p95": 18.61999999999967,
+    "time_to_qualified_s_median": 11.899999999999919,
+    "time_to_qualified_s_p95": 23.61999999999967,
+    "clearance_radius_p95_mm": NaN,
+    "swept_area_cm2_p95": NaN,
+    "end_err_mm_p95": null,
+    "excluded_not_standable": 6
+   }
+  },
+  "controller": "turn_90_v1"
+ },
+ "init_check": {
+  "init_actor_max_abs_diff_vs_parent_npz": 1.0883378198656146e-07,
+  "policy_state_max_abs_diff_vs_parent_zip": 0.0,
+  "trainable_parameters": 136721,
+  "log_std": [
+   -2.1554999351501465,
+   -2.154900074005127,
+   -2.1807000637054443,
+   -2.190000057220459,
+   -2.1554999351501465,
+   -2.154900074005127,
+   -2.1807000637054443,
+   -2.190000057220459
+  ]
+ },
+ "controller_settings": {
+  "arc": {},
+  "sas": {},
+  "pivot": {
+   "settle_hold_s": 1.0
+  },
+  "t90": {
+   "pace_guard": true,
+   "k_net": true
+  }
+ },
+ "seed_ranges": {
+  "train": [
+   510000000,
+   550000000
+  ],
+  "gate": [
+   "T90_SELECT",
+   0,
+   3,
+   2
+  ],
+  "blocks": {
+   "T90_DEV": [
+    500000000,
+    500006000
+   ],
+   "T90_SELECT": [
+    501000000,
+    501006000
+   ],
+   "T90_FINAL": [
+    502000000,
+    502006000
+   ],
+   "T90_TRAIN": [
+    510000000,
+    600000000
+   ],
+   "older (all earlier experiments)": [
+    0,
+    400000000
+   ]
+  }
+ },
+ "integrity": {
+  "protected_362": 362,
+  "turn_compare_v1": 995,
+  "parents": 8,
+  "t90_code": 7,
+  "ok": true
+ },
+ "episode_mix_after_2_rollouts": {
+  "90L": 6,
+  "90R": 5,
+  "45L": 2,
+  "15L": 1,
+  "15R": 1
+ },
+ "done": {
+  "steps": 14336,
+  "branch": "P90",
+  "stop_reason": "budget",
+  "best_gate_success_90": 0.6666666666666666,
+  "walker_hash": "26c95a6bddb3d82d4a82fc408de65badcb5a08c0437ae3ea1867e1c735ff0b17",
+  "integrity": "match",
+  "finished": "2026-11-28 10:28:29"
+ },
+ "reload_torch_vs_numpy_max_abs": 1.2594141751698373e-07,
+ "step0_reload_vs_parent_npz_max_abs": 1.679417237776537e-07,
+ "policy_moved_from_parent": 0.016038751937328607,
+ "stop_rule_path": {
+  "stop_reason": "success",
+  "steps": 21504,
+  "budget": 35840
+ },
+ "integrity_after": {
+  "protected_362": 362,
+  "turn_compare_v1": 995,
+  "parents": 8,
+  "t90_code": 7,
+  "ok": true
+ }
+}

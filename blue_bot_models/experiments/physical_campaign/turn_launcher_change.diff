@@ -1,0 +1,182 @@
+--- launcher_backup_20261205_pre_stop/ppo_suspended_test.post_lift_pre_turn.py	2026-12-05 19:32:10
++++ pi_controller_ism330/ppo_suspended_test.py	2026-12-05 19:32:10
+@@ -52,8 +52,14 @@
+ from bluebot_deploy.single_bus import SingleBusSensors  # noqa: E402
+ from motor_test import STALL_LAG_DEG, STALL_TIME_S, Run  # noqa: E402
+ from bluebot_deploy.homing import execute_home, hold, hold_until_enter, plan_home  # noqa: E402
++from bluebot_deploy.heading_watchdog import heading_check  # noqa: E402
+ 
+ MAX_SECONDS, MAX_COMMAND, MOVE_MS, BLEND_S, WATCHDOG_S = 10.0, 0.025, 20, 1.0, 0.3
++TURN_DEG = {'left': 90.0, 'right': -90.0}         # + = left / CCW (launcher yaw convention)
++# PROPOSAL (pending operator review): a 90 deg turn + K3 finish + stop + hold needs ~25-30 s (V18: command -> brake median 8.6 s, max
++# 18.7 s; brake -> standing <= 4 s; hold 5 s). Turn walkers only may run up to TURN_MAX_SECONDS; every other walker keeps
++# floor_limits.json max_seconds (15 s).
++TURN_MAX_SECONDS = 30.0
+ FLOOR_SPEEDS = (0.025, 0.05)   # floor trial: only these two, both inside the trained command range [0, 0.05]
+ # Position staleness for THIS test only. deploy_config's 60 ms assumes a full 8-servo sweep every tick; on one bus
+ # with 50 Hz writes each joint is re-read every 2.7-4 ticks (53-80 ms, sim max 65 ms), so 60 ms would trip by
+@@ -128,6 +134,8 @@
+         self.composite = (self.walker_dir / 'controller.json').exists()
+         from bluebot_deploy.stop import is_stop_bundle, load_actor
+         self.stop_walker = self.composite and is_stop_bundle(self.walker_dir)   # 2026-12-05: Stop_and_Stand() bundle (v15_stop)
++        from bluebot_deploy.turn import is_turn_bundle
++        self.turn_walker = self.composite and is_turn_bundle(self.walker_dir)   # 2026-12-05: Turn(+-90) + K3 finish bundle (v17_turn)
+         if self.composite:                                   # V13 composite bundle: identity = hash over all its files
+             self.actor_path = self.walker_dir / 'residual_actor.npz'
+             self.actor_sha256 = load_actor(self.walker_dir).bundle_sha256
+@@ -199,7 +207,11 @@
+ 
+     def ppo_loop(self, seconds, command, rehearse):
+         cfg, sm, sens = self.cfg, self.sm, self.sensors
+-        if self.stop_walker:                             # Stop_and_Stand() at --stop-at s of walking (bluebot_deploy/stop.py)
++        if self.turn_walker:                             # Turn(+-90) at --turn-at s, K3 finish, hybrid stop (bluebot_deploy/turn.py)
++            from bluebot_deploy.turn import TurnComposite, TurnWalkController
++            ctl = TurnWalkController(cfg, TurnComposite(self.walker_dir), TURN_DEG[self.args.turn], self.args.turn_at)
++            self.stop_ctl = ctl
++        elif self.stop_walker:                           # Stop_and_Stand() at --stop-at s of walking (bluebot_deploy/stop.py)
+             from bluebot_deploy.stop import StopComposite, StopWalkController
+             ctl = StopWalkController(cfg, StopComposite(self.walker_dir), self.args.stop_at)
+             self.stop_ctl = ctl
+@@ -293,13 +305,13 @@
+                     g = np.asarray(imu['gravity_robot'])
+                     tilt = math.degrees(math.acos(float(np.clip(-g[2] / np.linalg.norm(g), -1, 1))))
+                     gyro = float(np.linalg.norm(imu['gyro_robot']))
+-                    yaw_err = abs(math.degrees((ctl.yaw - ctl.heading_target + math.pi) % (2 * math.pi) - math.pi))
++                    yaw_err, heading_ref, heading_fault = heading_check(ctl, FLOOR['max_heading_error_deg'])   # reference: see heading_watchdog.py
+                     if tilt > FLOOR['max_tilt_deg']:
+                         faults.append(f'floor: tilt {tilt:.1f} deg > {FLOOR["max_tilt_deg"]}')
+                     if gyro > FLOOR['max_gyro_rad_s']:
+                         faults.append(f'floor: body rotation {gyro:.2f} rad/s > {FLOOR["max_gyro_rad_s"]} (fall / impact)')
+-                    if yaw_err > FLOOR['max_heading_error_deg']:
+-                        faults.append(f'floor: heading off by {yaw_err:.0f} deg > {FLOOR["max_heading_error_deg"]} (slip / spin)')
++                    if heading_fault:
++                        faults.append(heading_fault)
+                 if prev_q_cmd is not None and not rehearse:          # dashboard stall rule on the newest reads
+                     err = np.degrees(np.abs(state['q'] - prev_q_cmd))
+                     for i in range(8):
+@@ -357,8 +369,10 @@
+         self.log['ppo'] = {'ticks': len(self.ticks), 'overruns': overruns, 'faults': faults_seen[:50],
+                            'fault_ticks': len(faults_seen), 'stale_fault_ticks': stale,
+                            'seconds': time.perf_counter() - t_start}
+-        if self.stop_walker:
++        if self.stop_walker or self.turn_walker:
+             self.log['stop'] = stop_record(self)
++        if self.turn_walker:
++            self.log['turn'] = dict(self.stop_ctl.turn_log)
+         return prev_q_cmd
+ 
+ 
+@@ -374,6 +388,29 @@
+             f"for {S['settle_hold_s']:g} s; then hold until t = {args.seconds:g} s, home, TORQUE OFF. Every safety stop is unchanged.")
+ 
+ 
++def turn_text(L, ticks):
++    """completion line for a turn run (IMU yaw; + = left)."""
++    fe = [t['stop'].get('err_final_deg') for t in ticks if (t.get('stop') or {}).get('state') == 'standing' and t['stop'].get('err_final_deg') is not None]
++    hold_ok = bool(fe) and max(abs(x) for x in fe) <= 5.0
++    return (f"commanded {L['turn_deg']:+g} deg at t = {L['command_t']} s (yaw {L['h_cmd_deg']} -> target {L['h_final_deg']} deg); profile done "
++            f"{L['profile_done_t']} s; brake {L['brake_t']} s{' (finish TIMEOUT)' if L['brake_timeout'] else ''}, error at brake "
++            f"{L['err_at_brake_deg']} deg; heading error while standing " + (f"{min(fe):+.1f}..{max(fe):+.1f} deg -> within +-5 deg: "
++            f"{'YES' if hold_ok else 'NO'}" if fe else 'n/a (standing not reached)'))
++
++
++def turn_plan_text(r, args):
++    from bluebot_deploy.turn import TurnComposite
++    sp = TurnComposite(r.walker_dir).spec
++    T, F, HO = sp['turn'], sp['finish'], sp['handoff']
++    return (f"TURN {args.turn.upper()} 90 deg: walk until t = {args.turn_at:g} s, then the turn is commanded automatically: the heading target "
++            f"rotates {'LEFT (CCW, +)' if args.turn == 'left' else 'RIGHT (CW, -)'} by 90 deg from the yaw at the command on a minimum-jerk profile "
++            f"({90 / T['turn_rate_dps']:.0f} s at {T['turn_rate_dps']:g} deg/s, <= {T['lead_deg']:g} deg ahead of the measured heading) while walking at "
++            f"{args.command} m/s; then closed-loop heading correction (PI, <= {F['clamp_deg']:g} deg) until the 0.5 s mean error is within "
++            f"{F['tol_deg']:g} deg and the yaw rate <= {F['rate_dps']:g} deg/s (timeout {90 / T['min_rate_dps'] + T['extra_s']:g} s after the command); "
++            f"then STOP (brake, reference fade, stand controller, handoff after {HO['delay_s']:g} s) and hold until t = {args.seconds:g} s. "
++            f"HEADING WATCHDOG reference = the commanded heading trajectory (> 20 deg away -> TORQUE OFF). Every other safety stop unchanged.")
++
++
+ def stop_record(r):
+     """Stop_and_Stand() record (also written when a safety stop ends the run early: called from main's finally)."""
+     from bluebot_deploy.stop import stop_outcome
+@@ -608,6 +645,8 @@
+     ap.add_argument('--command', type=float, default=0.0, help=f'forward speed m/s, 0..{MAX_COMMAND} (0 = step in place)')
+     ap.add_argument('--stop-at', type=float, default=None, help='Stop_and_Stand() walkers only (required for them): walking time in s '
+                     'at which the stop is commanded (>= 3 s; at least 4 s before the end of the run)')
++    ap.add_argument('--turn', choices=tuple(TURN_DEG), default=None, help='turn walkers only (required for them): 90 deg left or right')
++    ap.add_argument('--turn-at', type=float, default=None, help='turn walkers: walking time in s at which the turn is commanded (default 3)')
+     ap.add_argument('--enable-motion', action='store_true', help='powered test (otherwise rehearsal: nothing moves)')
+     ap.add_argument('--floor', action='store_true', help=f'FLOOR TRIAL: {FLOOR["max_seconds"]:.0f} s max with fall-arrest '
+                     'support (floor_limits.json)')
+@@ -640,9 +679,11 @@
+     if args.floor:                                   # fixed trial: floor_limits.json duration (default and max 15 s) at 0.025 m/s
+         if args.floor_seconds is None:                       # 2026-12-04: default = floor_limits.json default_seconds
+             args.floor_seconds = float(FLOOR['default_seconds'])
+-        if args.floor_seconds > FLOOR['max_seconds']:         # refused (no longer silently capped)
+-            raise SystemExit(f"--floor-seconds {args.floor_seconds:g} refused: above floor_limits.json max_seconds "
+-                             f"{FLOOR['max_seconds']:g} s")
++        from bluebot_deploy.turn import is_turn_bundle
++        max_s = TURN_MAX_SECONDS if is_turn_bundle(WALKER_DIR / args.walker) else FLOOR['max_seconds']
++        if args.floor_seconds > max_s:                        # refused (no longer silently capped)
++            raise SystemExit(f"--floor-seconds {args.floor_seconds:g} refused: above the maximum {max_s:g} s"
++                             + (' for turn walkers' if max_s != FLOOR['max_seconds'] else ' (floor_limits.json max_seconds)'))
+         args.seconds, args.command = max(args.floor_seconds, 0.5), args.floor_speed
+     args.speed_dps = min(args.speed_dps, 30.0)
+     r = PPORun(args)
+@@ -658,7 +699,19 @@
+         if args.command <= 0.0:
+             raise SystemExit('Stop_and_Stand() walkers: give a walking command (e.g. --command 0.025) so there is a walk to stop')
+     elif args.stop_at is not None:
+-        raise SystemExit(f'--stop-at is only for Stop_and_Stand() walkers ({args.walker} is a walking-only bundle)')
++        raise SystemExit(f'--stop-at is only for Stop_and_Stand() walkers ({args.walker} is not one)')
++    if r.turn_walker:
++        if args.turn is None:
++            raise SystemExit(f'{args.walker} is a turn walker: give --turn left or --turn right')
++        args.turn_at = 3.0 if args.turn_at is None else args.turn_at
++        need = 1.5 if not args.enable_motion else 21.0      # powered: finish timeout T_max (17 s) + standing (<= 4 s) after the command
++        if not 3.0 <= args.turn_at <= args.seconds - need:
++            raise SystemExit(f'--turn-at {args.turn_at:g} refused: needs 3 s <= turn-at <= run length - {need:g} s ({args.seconds:g} - {need:g})'
++                             + (' (the turn, its finish timeout and the stop must fit; use --floor-seconds 30)' if args.enable_motion else ''))
++        if args.command <= 0.0:
++            raise SystemExit('turn walkers: give a walking command (e.g. --command 0.025)')
++    elif args.turn is not None or args.turn_at is not None:
++        raise SystemExit(f'--turn / --turn-at are only for turn walkers ({args.walker} is not one)')
+     rehearse = not args.enable_motion
+     r.log['mode'] = ('ppo_rehearsal' if rehearse else 'home_only' if args.home_only else 'ppo_floor' if args.floor
+                      else 'ppo_suspended')
+@@ -669,12 +722,14 @@
+                        'command_accel_mps2': r.cfg.get('command_accel_mps2'), 'yaw_source': r.cfg.get('yaw_source')}
+     r.log['reference'] = dict(r.reference_record)
+     r.log['trial'] = {'cover': args.cover, 'mass_kg': args.mass_kg, 'note': args.trial_note,
+-                      'command_mps': args.command, 'seconds': args.seconds, 'stop_at_s': args.stop_at}
++                      'command_mps': args.command, 'seconds': args.seconds, 'stop_at_s': args.stop_at, 'turn': args.turn, 'turn_at_s': args.turn_at}
+     print(f"WALKER {args.walker}: {r.cfg.get('source_run')} (actor sha256 {r.actor_sha256[:12]}), trained operating "
+           f"{r.cfg.get('operating_mps')} m/s; this run: {args.command} m/s for {args.seconds:.1f} s, ramp "
+           f"{r.cfg.get('command_accel_mps2')} m/s^2" + (f"; cover: {args.cover}; mass {args.mass_kg} kg" if args.floor else ''))
+     if r.stop_walker:
+         print(stop_plan_text(r, args), flush=True)
++    if r.turn_walker:
++        print(turn_plan_text(r, args), flush=True)
+     rr = r.reference_record
+     print(f"stepping reference swing lift: {1000 * rr['effective_lift_m']:.2f} mm" + (
+         f" (APPROVED per-walker override of the shared {1000 * rr['shared_lift_m']:.2f} mm, bundle {rr['approved_bundle_sha256'][:12]})"
+@@ -795,8 +850,10 @@
+             log_imu_attempts(r)
+         except Exception as e:   # noqa: BLE001 - diagnostics must never cost the log itself
+             r.log['imu_attempts_error'] = f'{type(e).__name__}: {e}'
+-        if r.stop_walker and 'stop' not in r.log:
++        if (r.stop_walker or r.turn_walker) and 'stop' not in r.log:
+             r.log['stop'] = stop_record(r)
++        if r.turn_walker and 'turn' not in r.log and getattr(r, 'stop_ctl', None) is not None:
++            r.log['turn'] = dict(r.stop_ctl.turn_log)
+         r.log['summary'] = summarize(r, rehearse)
+         stops = [e.get('reason') for e in r.log['events'] if e.get('event') == 'STOPPED']
+         r.log['stop_reason'] = stops[0] if stops else next((e.get('reason') for e in r.log['events']
+@@ -824,7 +881,9 @@
+             print('servo delay:', s['servo_delay_estimate'] if isinstance(s['servo_delay_estimate'], str)
+                   else json.dumps(s['servo_delay_estimate']))
+             print(f"POWERED-PPO GATE: {'PASS' if g['pass'] else 'FAIL'} " + json.dumps(g['checks']))
+-        if r.stop_walker and isinstance(r.log.get('stop'), dict) and 'outcome' in r.log['stop']:
++        if r.turn_walker and isinstance(r.log.get('turn'), dict):
++            print('TURN: ' + turn_text(r.log['turn'], r.ticks))
++        if (r.stop_walker or r.turn_walker) and isinstance(r.log.get('stop'), dict) and 'outcome' in r.log['stop']:
+             print('STOP_AND_STAND: ' + r.log['stop']['outcome']['text'])
+         print(f'log: {out}')
+         r.sensors.close()

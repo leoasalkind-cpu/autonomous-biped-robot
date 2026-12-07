@@ -1,0 +1,23 @@
+[V17 lift/L_explore] 2026-12-05 02:48:23 START from /Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v14/runs/v14_20261204/B_clearance/checkpoints/checkpoint_13000k.zip | steps 0 -> 1,000,000 (budget 4,000,000) | n_envs 2
+[V17 lift/L_explore checkpoint_0k 02:49:10] ELIGIBLE score 0.428 | lift L/R 1.15/0.91 cm (parent 1.15/0.91) | balance fail nominal 1 robust 4
+[critic warm-up] done at 102,400 steps
+[V17 lift/L_explore checkpoint_500k 03:17:33] ELIGIBLE score 0.413 | lift L/R 1.10/0.89 cm (parent 1.15/0.91) | balance fail nominal 3 robust 4
+[V17 lift/L_explore checkpoint_1000k 03:45:59] ELIGIBLE score 0.412 | lift L/R 1.11/0.88 cm (parent 1.15/0.91) | balance fail nominal 3 robust 4
+[V17 lift/L_explore] STOPPING (chunk): chunk 1000k reached
+[V17 lift/L_explore] 1,000,000 steps, 0.96 h, 289 steps/s
+[V17 lift/L_explore] 2026-12-05 03:46:25 RESUME checkpoint_1000k | steps 1,000,000 -> 2,000,000 (budget 4,000,000) | n_envs 2
+[V17 lift/L_explore checkpoint_1500k 04:15:33] NOT_ELIGIBLE score 0.406 | lift L/R 1.05/0.89 cm (parent 1.15/0.91) | balance fail nominal 4 robust 4 | nominal balance failures > parent + 0.15
+[V17 lift/L_explore checkpoint_2000k 04:43:16] NOT_ELIGIBLE score 0.390 | lift L/R 1.06/0.83 cm (parent 1.15/0.91) | balance fail nominal 4 robust 5 | nominal balance failures > parent + 0.15
+[V17 lift/L_explore] STOPPING (chunk): chunk 2000k reached
+[V17 lift/L_explore] 2,000,000 steps, 0.95 h, 293 steps/s
+[V17 lift/L_explore] 2026-12-05 04:43:28 RESUME checkpoint_2000k | steps 2,000,000 -> 3,000,000 (budget 4,000,000) | n_envs 2
+[V17 lift/L_explore checkpoint_2500k 04:57:44] NOT_ELIGIBLE score 0.378 | lift L/R 1.03/0.86 cm (parent 1.15/0.91) | balance fail nominal 5 robust 5 | nominal balance failures > parent + 0.15
+[V17 lift/L_explore checkpoint_3000k 05:08:34] ELIGIBLE score 0.394 | lift L/R 1.02/0.81 cm (parent 1.15/0.91) | balance fail nominal 3 robust 5
+[V17 lift/L_explore] STOPPING (chunk): chunk 3000k reached
+[V17 lift/L_explore] 3,000,000 steps, 0.42 h, 664 steps/s
+[V17 lift/L_explore] 2026-12-05 05:08:58 RESUME checkpoint_3000k | steps 3,000,000 -> 4,000,000 (budget 4,000,000) | n_envs 2
+[V17 lift/L_explore checkpoint_3500k 05:19:49] NOT_ELIGIBLE score 0.397 | lift L/R 1.01/0.81 cm (parent 1.15/0.91) | balance fail nominal 4 robust 3 | nominal balance failures > parent + 0.15
+[V17 lift/L_explore checkpoint_4000k 05:30:39] NOT_ELIGIBLE score 0.330 | lift L/R 0.99/0.83 cm (parent 1.15/0.91) | balance fail nominal 6 robust 8 | nominal balance failures > parent + 0.15
+[V17 lift/L_explore] STOPPING (budget): budget 4000k reached
+[V17 lift/L_explore] 4,000,000 steps, 0.36 h, 768 steps/s
+[V17 lift/L_explore] DONE {"arm": "L_explore", "stopped": "budget 4000k reached", "stop_kind": "budget", "steps": 4000000, "budget": 4000000, "best": {"checkpoint": "checkpoint_500k", "score": 0.41285038834951454, "steps": 500000}, "final": "checkpoint_4000k", "milestones": {}, "finished": "2026-12-05T05:30:40"}

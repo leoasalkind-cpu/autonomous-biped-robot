@@ -1,0 +1,343 @@
+{
+ "candidate": {
+  "name": "C2",
+  "kind": "arc",
+  "policy": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_compare_v1/candidates/C2/arc_C2_1500k.actor.npz",
+  "radius": 0.3,
+  "v2": {
+   "arc": {},
+   "sas": {
+    "inplace_s": 0.3,
+    "fade_after_brake": true,
+    "settle_hold_s": 1.0
+   },
+   "pivot": {}
+  },
+  "label": "C2 arc_C2_1500k (arc R 30 cm)"
+ },
+ "case": "difficult",
+ "case_def": {
+  "cell": "grip_low",
+  "seed": 500002018,
+  "angle_deg": -90.0,
+  "label": "DIFFICULT 90 deg case: grip_low cell, seed 500002018, turn_right 90 deg"
+ },
+ "outcome": {
+  "cand": "C2",
+  "cell": "grip_low",
+  "seed": 500002018,
+  "angle_deg": -90.0,
+  "unsafe": true,
+  "unsafe_reason": "tilt",
+  "completed": false,
+  "turn_s": NaN,
+  "heading_err_deg": NaN,
+  "overshoot_deg": 0.0,
+  "max_dist_mm": 126.03790816178945,
+  "final_disp_mm": NaN,
+  "arc_dev_max_mm": NaN,
+  "end_err_mm": NaN,
+  "hold_drift_mm": NaN,
+  "hold_yaw_drift_deg": NaN,
+  "hold_foot_slide_mm": NaN
+ },
+ "success_check_note": "the video episode holds 2.5 s; the 5 s success check is in the evaluations",
+ "failed": true,
+ "first_trouble": {
+  "t": 0.28000000000000025,
+  "signal": "joint tracking error > 6 deg",
+  "value": 6.707005440142075,
+  "where": "right hip_roll"
+ },
+ "trouble_order": [
+  {
+   "t": 0.28000000000000025,
+   "signal": "joint tracking error > 6 deg",
+   "value": 6.707005440142075,
+   "where": "right hip_roll"
+  },
+  {
+   "t": 0.30000000000000027,
+   "signal": "foot slip speed > 50 mm/s",
+   "value": 52.60856472795454,
+   "where": ""
+  },
+  {
+   "t": 0.40000000000000036,
+   "signal": "body tilt > 5 deg",
+   "value": 5.167472360462759,
+   "where": ""
+  },
+  {
+   "t": 0.40000000000000036,
+   "signal": "heading off the commanded heading > 10 deg",
+   "value": 10.026764241445157,
+   "where": ""
+  },
+  {
+   "t": 0.5200000000000005,
+   "signal": "body rotation rate > 1.5 rad/s",
+   "value": 1.5680094693274698,
+   "where": ""
+  },
+  {
+   "t": 4.47999999999997,
+   "signal": "both feet unloaded",
+   "value": 1.0,
+   "where": ""
+  }
+ ],
+ "cascade_start_t": 0.28000000000000025,
+ "events": [
+  {
+   "t": 0.0,
+   "kind": "turn start",
+   "detail": "C2 turn -90 deg"
+  },
+  {
+   "t": 0.16000000000000014,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 0.18000000000000016,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 0.26000000000000023,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 0.28000000000000025,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 0.3200000000000003,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 0.5000000000000004,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 0.5600000000000005,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 0.7400000000000007,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 0.8000000000000007,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 1.0000000000000009,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 1.040000000000001,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 1.2800000000000011,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 1.3000000000000012,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 1.5400000000000014,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 1.5600000000000014,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 1.8000000000000016,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 1.8200000000000016,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 2.040000000000002,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 2.060000000000002,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 2.300000000000002,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 2.320000000000002,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 2.5600000000000023,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 2.6000000000000023,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 2.8000000000000025,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 2.8400000000000025,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 3.0600000000000005,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 3.0999999999999996,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 3.3399999999999945,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 3.359999999999994,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 3.55999999999999,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 3.6199999999999886,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 3.8199999999999843,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 3.8599999999999834,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 4.079999999999979,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 4.119999999999978,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 4.359999999999973,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 4.399999999999972,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 4.47999999999997,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 4.49999999999997,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 4.579999999999968,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 4.639999999999967,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 4.799999999999963,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 4.879999999999962,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 5.119999999999957,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 5.159999999999956,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 5.399999999999951,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 5.459999999999949,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 5.479999999999949,
+   "kind": "protective stop",
+   "detail": "tilt"
+  }
+ ],
+ "video": "C2_difficult.mp4",
+ "csv": "C2_difficult_trace.csv",
+ "frames": 796,
+ "seconds": 15.92,
+ "conventions": "times in s after the turn command; joints by PHYSICAL side (deploy order); joint angle in the servo frame = true angle minus the per-servo zero offset; heading = true yaw"
+}

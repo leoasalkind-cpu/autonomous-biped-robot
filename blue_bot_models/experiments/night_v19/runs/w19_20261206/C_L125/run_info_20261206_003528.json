@@ -1,0 +1,37 @@
+{
+ "lane": "C_L125",
+ "loaded_from": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v13/runs/v13_20261203/CL_clearance/checkpoints/checkpoint_3500k.zip",
+ "resumed": false,
+ "ppo": {
+  "learning_rate": 3e-05,
+  "clip_range": 0.1,
+  "target_kl": 0.01,
+  "n_epochs": 10,
+  "n_steps": 1365,
+  "batch_size": 512,
+  "gamma": 0.99,
+  "gae_lambda": 0.95,
+  "ent_coef": 0.0,
+  "vf_coef": 0.5,
+  "max_grad_norm": 1.0
+ },
+ "argv": [
+  "train16.py",
+  "--run",
+  "w19_20261206",
+  "--name",
+  "C_L125",
+  "--until",
+  "3000000",
+  "--n-envs",
+  "3",
+  "--workers",
+  "1",
+  "--monitor-seeds",
+  "4"
+ ],
+ "pid": 24570,
+ "until": 3000000,
+ "env_seed": 16,
+ "simulation_only": true
+}

@@ -1,0 +1,362 @@
+{
+ "pivot_pace": [
+  [
+   "A1",
+   null
+  ],
+  [
+   "pace guard",
+   {
+    "arc": {},
+    "sas": {},
+    "pivot": {},
+    "t90": {
+     "pace_guard": true
+    }
+   }
+  ]
+ ],
+ "pivot_combo": [
+  [
+   "A1",
+   null
+  ],
+  [
+   "pace + return",
+   {
+    "arc": {},
+    "sas": {},
+    "pivot": {
+     "fade_s": 0.6,
+     "blend_s": 0.4
+    },
+    "t90": {
+     "pace_guard": true
+    }
+   }
+  ],
+  [
+   "pace + return + net gain",
+   {
+    "arc": {},
+    "sas": {},
+    "pivot": {
+     "fade_s": 0.6,
+     "blend_s": 0.4
+    },
+    "t90": {
+     "pace_guard": true,
+     "k_net": true
+    }
+   }
+  ],
+  [
+   "all four",
+   {
+    "arc": {},
+    "sas": {},
+    "pivot": {
+     "fade_s": 0.6,
+     "blend_s": 0.4,
+     "settle_hold_s": 1.0
+    },
+    "t90": {
+     "pace_guard": true,
+     "k_net": true
+    }
+   }
+  ]
+ ],
+ "pivot_combo2": [
+  [
+   "pace guard",
+   {
+    "arc": {},
+    "sas": {},
+    "pivot": {},
+    "t90": {
+     "pace_guard": true
+    }
+   }
+  ],
+  [
+   "pace + net gain + settle",
+   {
+    "arc": {},
+    "sas": {},
+    "pivot": {
+     "settle_hold_s": 1.0
+    },
+    "t90": {
+     "pace_guard": true,
+     "k_net": true
+    }
+   }
+  ]
+ ],
+ "arc_combo": [],
+ "arc2": [
+  [
+   "C2",
+   null
+  ],
+  [
+   "in-place 1.0 s",
+   {
+    "arc": {},
+    "sas": {
+     "inplace_s": 1.0,
+     "fade_after_brake": true,
+     "settle_hold_s": 1.0
+    },
+    "pivot": {},
+    "t90": {}
+   }
+  ],
+  [
+   "brake at target-2",
+   {
+    "arc": {},
+    "sas": {
+     "inplace_s": 0.3,
+     "fade_after_brake": true,
+     "settle_hold_s": 1.0
+    },
+    "pivot": {},
+    "t90": {
+     "brake_on_heading": true,
+     "brake_tau_s": 0.0,
+     "brake_margin_deg": 2.0
+    }
+   }
+  ],
+  [
+   "over10 + brake target-2",
+   {
+    "arc": {},
+    "sas": {
+     "inplace_s": 0.3,
+     "fade_after_brake": true,
+     "settle_hold_s": 1.0
+    },
+    "pivot": {},
+    "t90": {
+     "brake_on_heading": true,
+     "brake_tau_s": 0.0,
+     "brake_margin_deg": 2.0,
+     "steer_over_deg": 10.0
+    }
+   }
+  ],
+  [
+   "over10 + brake target-4",
+   {
+    "arc": {},
+    "sas": {
+     "inplace_s": 0.3,
+     "fade_after_brake": true,
+     "settle_hold_s": 1.0
+    },
+    "pivot": {},
+    "t90": {
+     "brake_on_heading": true,
+     "brake_tau_s": 0.0,
+     "brake_margin_deg": 4.0,
+     "steer_over_deg": 10.0
+    }
+   }
+  ],
+  [
+   "over10 + brake tau0.3",
+   {
+    "arc": {},
+    "sas": {
+     "inplace_s": 0.3,
+     "fade_after_brake": true,
+     "settle_hold_s": 1.0
+    },
+    "pivot": {},
+    "t90": {
+     "brake_on_heading": true,
+     "brake_tau_s": 0.3,
+     "steer_over_deg": 10.0
+    }
+   }
+  ],
+  [
+   "over10 + target-2 + inpl1.0",
+   {
+    "arc": {},
+    "sas": {
+     "inplace_s": 1.0,
+     "fade_after_brake": true,
+     "settle_hold_s": 1.0
+    },
+    "pivot": {},
+    "t90": {
+     "brake_on_heading": true,
+     "brake_tau_s": 0.0,
+     "brake_margin_deg": 2.0,
+     "steer_over_deg": 10.0
+    }
+   }
+  ]
+ ],
+ "arc3": [
+  [
+   "target-2 + inpl1.0",
+   {
+    "arc": {},
+    "sas": {
+     "inplace_s": 1.0,
+     "fade_after_brake": true,
+     "settle_hold_s": 1.0
+    },
+    "pivot": {},
+    "t90": {
+     "brake_on_heading": true,
+     "brake_tau_s": 0.0,
+     "brake_margin_deg": 2.0
+    }
+   }
+  ],
+  [
+   "target-2 + inpl1.5",
+   {
+    "arc": {},
+    "sas": {
+     "inplace_s": 1.5,
+     "fade_after_brake": true,
+     "settle_hold_s": 1.0
+    },
+    "pivot": {},
+    "t90": {
+     "brake_on_heading": true,
+     "brake_tau_s": 0.0,
+     "brake_margin_deg": 2.0
+    }
+   }
+  ],
+  [
+   "target-3 + inpl1.5",
+   {
+    "arc": {},
+    "sas": {
+     "inplace_s": 1.5,
+     "fade_after_brake": true,
+     "settle_hold_s": 1.0
+    },
+    "pivot": {},
+    "t90": {
+     "brake_on_heading": true,
+     "brake_tau_s": 0.0,
+     "brake_margin_deg": 3.0
+    }
+   }
+  ],
+  [
+   "over5 + target-2 + inpl1.0",
+   {
+    "arc": {},
+    "sas": {
+     "inplace_s": 1.0,
+     "fade_after_brake": true,
+     "settle_hold_s": 1.0
+    },
+    "pivot": {},
+    "t90": {
+     "brake_on_heading": true,
+     "brake_tau_s": 0.0,
+     "brake_margin_deg": 2.0,
+     "steer_over_deg": 5.0
+    }
+   }
+  ],
+  [
+   "over5 + target-3 + inpl1.5",
+   {
+    "arc": {},
+    "sas": {
+     "inplace_s": 1.5,
+     "fade_after_brake": true,
+     "settle_hold_s": 1.0
+    },
+    "pivot": {},
+    "t90": {
+     "brake_on_heading": true,
+     "brake_tau_s": 0.0,
+     "brake_margin_deg": 3.0,
+     "steer_over_deg": 5.0
+    }
+   }
+  ]
+ ],
+ "arc_confirm": [
+  [
+   "C2",
+   null
+  ],
+  [
+   "C90 controller",
+   {
+    "arc": {},
+    "sas": {
+     "inplace_s": 1.0,
+     "fade_after_brake": true,
+     "settle_hold_s": 1.0
+    },
+    "pivot": {},
+    "t90": {
+     "brake_on_heading": true,
+     "brake_tau_s": 0.0,
+     "brake_margin_deg": 2.0,
+     "steer_over_deg": 5.0
+    }
+   }
+  ]
+ ],
+ "pivot_reg": [
+  [
+   "A1",
+   null
+  ],
+  [
+   "P90 controller",
+   {
+    "arc": {},
+    "sas": {},
+    "pivot": {
+     "settle_hold_s": 1.0
+    },
+    "t90": {
+     "pace_guard": true,
+     "k_net": true
+    }
+   }
+  ]
+ ],
+ "arc_reg": [
+  [
+   "C2",
+   null
+  ],
+  [
+   "C90 controller",
+   {
+    "arc": {},
+    "sas": {
+     "inplace_s": 1.0,
+     "fade_after_brake": true,
+     "settle_hold_s": 1.0
+    },
+    "pivot": {},
+    "t90": {
+     "brake_on_heading": true,
+     "brake_tau_s": 0.0,
+     "brake_margin_deg": 2.0,
+     "steer_over_deg": 5.0
+    }
+   }
+  ]
+ ]
+}

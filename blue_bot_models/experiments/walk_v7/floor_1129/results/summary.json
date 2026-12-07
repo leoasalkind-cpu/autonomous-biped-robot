@@ -1,0 +1,387 @@
+{
+ "onsets_s": {
+  "pitch": 0.5,
+  "roll": null,
+  "gyro_x": null,
+  "gyro_y": 0.38,
+  "gyro_z": 0.22,
+  "cmd_L_hip_roll": 0.42,
+  "cmd_L_hip_pitch": null,
+  "cmd_L_knee": 0.42,
+  "cmd_L_ankle": 0.44,
+  "cmd_R_hip_roll": null,
+  "cmd_R_hip_pitch": null,
+  "cmd_R_knee": 0.3,
+  "cmd_R_ankle": 0.3,
+  "track_L_hip_roll": null,
+  "track_L_hip_pitch": null,
+  "track_L_knee": null,
+  "track_L_ankle": null,
+  "track_R_hip_roll": null,
+  "track_R_hip_pitch": null,
+  "track_R_knee": null,
+  "track_R_ankle": null
+ },
+ "sides": {
+  "pitch": 1,
+  "roll": 0,
+  "gyro_x": 0,
+  "gyro_y": 1,
+  "gyro_z": 1,
+  "cmd_L_hip_roll": -1,
+  "cmd_L_hip_pitch": 0,
+  "cmd_L_knee": -1,
+  "cmd_L_ankle": 1,
+  "cmd_R_hip_roll": 0,
+  "cmd_R_hip_pitch": 0,
+  "cmd_R_knee": -1,
+  "cmd_R_ankle": 1,
+  "track_L_hip_roll": 0,
+  "track_L_hip_pitch": 0,
+  "track_L_knee": 0,
+  "track_L_ankle": 0,
+  "track_R_hip_roll": 0,
+  "track_R_hip_pitch": 0,
+  "track_R_knee": 0,
+  "track_R_ankle": 0
+ },
+ "track_first_outside_per_run": {
+  "track_L_hip_roll": [
+   null,
+   null
+  ],
+  "track_L_hip_pitch": [
+   null,
+   null
+  ],
+  "track_L_knee": [
+   null,
+   [
+    0.0827,
+    -1
+   ]
+  ],
+  "track_L_ankle": [
+   null,
+   null
+  ],
+  "track_R_hip_roll": [
+   null,
+   null
+  ],
+  "track_R_hip_pitch": [
+   null,
+   null
+  ],
+  "track_R_knee": [
+   null,
+   null
+  ],
+  "track_R_ankle": [
+   null,
+   null
+  ]
+ },
+ "meta": [
+  {
+   "file": "ppo_floor_goal_v2_20261129_181342_0136543124",
+   "start": "2026-11-29T18:12:53",
+   "startup": "auto_home",
+   "first_tick_iso": "2026-11-29T18:13:41",
+   "walking_ticks": 33,
+   "fault_t": 0.6601,
+   "fault_k": 33,
+   "fault": [
+    "floor: tilt 15.1 deg > 15.0"
+   ],
+   "fault_imu_age_ms": 3.1,
+   "fault_phase": 0.2853,
+   "fault_imu_t": 0.6575000000000273,
+   "fault_imu_tilt_deg": 15.12002596764767,
+   "fault_imu_pitch_deg": 15.106815130391553,
+   "fault_imu_roll_deg": 0.6622918758716098,
+   "static": {
+    "max_joint_error_deg": 0.7199719387800382,
+    "worst_joint": "left_hip_pitch",
+    "tilt_deg": 1.9040105740630777,
+    "gyro_rad_s": 0.01789094595348782
+   },
+   "start_q_meas_minus_home_deg": [
+    -0.24,
+    -0.48,
+    -0.24,
+    -0.72,
+    0.0,
+    -0.24,
+    0.24,
+    -0.48
+   ],
+   "start_pitch_deg": 1.8396662464441569,
+   "start_roll_deg": -0.4930273584026486,
+   "imu_rotation_fit": {
+    "R_sensor_to_robot": [
+     [
+      0.99318,
+      -0.07662,
+      0.08788
+     ],
+     [
+      0.08004,
+      0.99614,
+      -0.03606
+     ],
+     [
+      -0.08478,
+      0.04285,
+      0.99548
+     ]
+    ],
+    "max_angle_err_deg": 0.5592525083872467,
+    "max_gyro_err": 0.0005441124780950213,
+    "max_time_match_ms": 0.08000000011021413
+   },
+   "imu_non_ok": [
+    [
+     0.09498999999999999,
+     "repeat"
+    ]
+   ],
+   "imu_read_ms_p50_max": [
+    1.7650000000000001,
+    6.97
+   ],
+   "feedback_age_at_tick_ms": {
+    "p50": 26.9,
+    "p95": 57.7,
+    "max": 58.0
+   },
+   "same_joint_read_gap_ms": {
+    "p50": 59.85909499997888,
+    "p95": 60.12422869993088,
+    "max": 60.73667000009664
+   },
+   "per_joint_feedback_hz": {
+    "8": 17.4,
+    "7": 17.6,
+    "6": 17.4,
+    "5": 17.6,
+    "4": 17.4,
+    "3": 17.4,
+    "2": 17.6,
+    "1": 17.4
+   },
+   "policy_hz": 49.99218872051242,
+   "gate": {
+    "checks": {
+     "reads/tick >= 2.5": true,
+     "no stale-feedback fault ticks": false,
+     "no overruns": false,
+     "max feedback age / same-joint gap <= 120 ms": true,
+     "no bus errors": true
+    },
+    "pass": false,
+    "max_age_or_gap_ms": 60.73667000009664
+   },
+   "n_status_reads": 6,
+   "servo_errors": 0,
+   "imu_freshness": {
+    "mode": "original",
+    "config": null,
+    "imu_max_age_s": 0.05
+   }
+  },
+  {
+   "file": "ppo_floor_goal_v2_20261129_182608_045910_798102be37",
+   "start": "2026-11-29T18:25:48",
+   "startup": "manual_home",
+   "first_tick_iso": "2026-11-29T18:26:07",
+   "walking_ticks": 34,
+   "fault_t": 0.6801,
+   "fault_k": 34,
+   "fault": [
+    "floor: tilt 15.1 deg > 15.0"
+   ],
+   "fault_imu_age_ms": 1.5,
+   "fault_phase": 0.3242,
+   "fault_imu_t": 0.6790999999998348,
+   "fault_imu_tilt_deg": 15.139278718014683,
+   "fault_imu_pitch_deg": 15.117868370738163,
+   "fault_imu_roll_deg": 0.843612803811696,
+   "static": {
+    "max_joint_error_deg": 0.7199719387800382,
+    "worst_joint": "left_ankle",
+    "tilt_deg": 1.8881992364163023,
+    "gyro_rad_s": 0.004081513457228244
+   },
+   "start_q_meas_minus_home_deg": [
+    -0.24,
+    -0.72,
+    -0.24,
+    -0.72,
+    0.24,
+    -0.24,
+    0.24,
+    0.23
+   ],
+   "start_pitch_deg": 1.7707612491050755,
+   "start_roll_deg": -0.6649336708476036,
+   "imu_rotation_fit": {
+    "R_sensor_to_robot": [
+     [
+      0.99318,
+      -0.07658,
+      0.08788
+     ],
+     [
+      0.08,
+      0.99614,
+      -0.03606
+     ],
+     [
+      -0.08478,
+      0.04285,
+      0.99548
+     ]
+    ],
+    "max_angle_err_deg": 0.5753445050735202,
+    "max_gyro_err": 0.0004923120400108305,
+    "max_time_match_ms": 0.07000000034634857
+   },
+   "imu_non_ok": [
+    [
+     -0.9163300000000001,
+     "repeat"
+    ]
+   ],
+   "imu_read_ms_p50_max": [
+    2.81,
+    7.79
+   ],
+   "feedback_age_at_tick_ms": {
+    "p50": 26.85,
+    "p95": 57.245,
+    "max": 59.2
+   },
+   "same_joint_read_gap_ms": {
+    "p50": 59.380128999691806,
+    "p95": 60.79909889986084,
+    "max": 61.47913899985724
+   },
+   "per_joint_feedback_hz": {
+    "8": 17.4,
+    "7": 17.6,
+    "6": 17.4,
+    "5": 17.6,
+    "4": 17.6,
+    "3": 17.4,
+    "2": 17.6,
+    "1": 17.4
+   },
+   "policy_hz": 49.992425390092414,
+   "gate": {
+    "checks": {
+     "reads/tick >= 2.5": true,
+     "no stale-feedback fault ticks": false,
+     "no overruns": false,
+     "max feedback age / same-joint gap <= 120 ms": true,
+     "no bus errors": true
+    },
+    "pass": false,
+    "max_age_or_gap_ms": 61.47913899985724
+   },
+   "n_status_reads": 6,
+   "servo_errors": 0,
+   "imu_freshness": {
+    "mode": "original",
+    "config": null,
+    "imu_max_age_s": 0.05
+   }
+  }
+ ],
+ "matched": {
+  "run A 18:13:41": {
+   "floor_tilt_deg": 1.4033118703970175,
+   "start_pitch_roll_sim": [
+    1.8396662464442775,
+    -0.4930273584018446
+   ],
+   "start_q_minus_home_deg": [
+    -0.02,
+    -0.16,
+    0.14,
+    -0.51,
+    0.03,
+    -0.16,
+    0.14,
+    -0.51
+   ],
+   "stop": null,
+   "stop_t": null,
+   "mass_kg": 1.806
+  },
+  "run B 18:26:07": {
+   "floor_tilt_deg": 1.417916284437287,
+   "start_pitch_roll_sim": [
+    1.770761248747757,
+    -0.6649336709667693
+   ],
+   "start_q_minus_home_deg": [
+    -0.04,
+    -0.16,
+    0.15,
+    -0.5,
+    0.05,
+    -0.15,
+    0.15,
+    -0.51
+   ],
+   "stop": null,
+   "stop_t": null,
+   "mass_kg": 1.806
+  }
+ },
+ "ensemble": {
+  "n": 96,
+  "stops_by_1p5s": 14,
+  "stop_t": [
+   0.10000000000000009,
+   0.10000000000000009,
+   0.22000000000000014,
+   0.22000000000000014,
+   0.5599999999999383,
+   0.5599999999999383,
+   0.5799999999999361,
+   0.5799999999999361,
+   0.20000000000000018,
+   0.20000000000000018,
+   0.20000000000000012,
+   0.20000000000000012,
+   0.46000000000000035,
+   0.46000000000000035
+  ],
+  "stops_by_0p8s": 14
+ },
+ "sim_swings_matched": [
+  [
+   [
+    0.19999999999997797,
+    0.2999999999999692
+   ],
+   "load_l"
+  ],
+  [
+   [
+    0.6599999999999273,
+    0.8199999999999119
+   ],
+   "load_l"
+  ],
+  [
+   [
+    0.39999999999995595,
+    0.5999999999999361
+   ],
+   "load_r"
+  ]
+ ]
+}

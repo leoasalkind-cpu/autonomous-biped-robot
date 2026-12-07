@@ -1,0 +1,52 @@
+{
+ "experiment": "BlueBot Walk V10",
+ "branch": "B",
+ "label": "V10-B gap 16 mm, expanded mu",
+ "init": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v10/results/resume_test/runs/v10_B/checkpoints/checkpoint_20k.zip",
+ "init_sha256": "4eae168726ab2354b3bba329185d843a8040d5bcd07458ca5bd72cf35b00bb4d",
+ "resumed": true,
+ "ppo": {
+  "learning_rate": 3e-05,
+  "clip_range": 0.1,
+  "target_kl": 0.01,
+  "n_epochs": 10,
+  "n_steps": 512,
+  "batch_size": 512,
+  "gamma": 0.99,
+  "gae_lambda": 0.95,
+  "ent_coef": 0.0,
+  "vf_coef": 0.5,
+  "max_grad_norm": 1.0
+ },
+ "critic_warmup": 8192,
+ "arm_diff_vs_A": [
+  [
+   "friction_kind",
+   "original",
+   "expanded"
+  ]
+ ],
+ "friction": "expanded",
+ "shares": {
+  "steps": 0.3131578947368421,
+  "progress": 0.26842105263157895,
+  "grip": 0.13421052631578947,
+  "straight": 0.13421052631578947,
+  "startup": 0.15
+ },
+ "simulation_only": true,
+ "argv": [
+  "experiments/walk_v10/v10/v10_train.py",
+  "--branch",
+  "B",
+  "--run-dir",
+  "experiments/walk_v10/results/resume_test/runs/v10_B",
+  "--max-steps",
+  "45000",
+  "--config",
+  "experiments/walk_v10/results/resume_test/runs/config_used.json"
+ ],
+ "pid": 97975,
+ "started": "20261201_122441",
+ "config": "experiments/walk_v10/results/resume_test/runs/config_used.json"
+}

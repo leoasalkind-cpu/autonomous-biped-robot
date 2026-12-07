@@ -1,0 +1,81 @@
+{
+ "tag": "V4P-slip",
+ "parent_zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/runs/v4p_slip_20261206/parent/ckpt_1049k.zip",
+ "parent_sha256": "d8fe0561bf9601b73624b196f2977dd3b8c7cfecdfa1859c10e30eb03ce3c43b",
+ "profile": "LATE",
+ "v_turn": 0.015,
+ "train_overrides": {
+  "reward": {
+   "w_head_hold": 0.4,
+   "head_free_deg": 1.0,
+   "head_full_deg": 5.0
+  },
+  "train": {
+   "p_90": 1.0,
+   "p_noturn": 0.0,
+   "angle_deg": [
+    90.0,
+    90.0
+   ]
+  }
+ },
+ "stop_reward": {
+  "w_slip": 1.6,
+  "slip_free_mmps": 1.0,
+  "slip_full_mmps": 15.0,
+  "w_speed": 1.0,
+  "speed_full": 0.015
+ },
+ "rew4": {
+  "w_plan": 0.3,
+  "plan_free_deg": 3.0,
+  "plan_full_deg": 15.0,
+  "near_deg": 20.0,
+  "w_over": 0.6,
+  "over_free_deg": 1.0,
+  "over_full_deg": 8.0,
+  "w_spin": 0.4,
+  "spin_free_dps": 4.0,
+  "spin_full_dps": 20.0,
+  "w_reach": 30.0,
+  "reach_deg": 3.0,
+  "reach_rate_dps": 5.0,
+  "w_partial": 100.0,
+  "partial_deg": 10.0,
+  "w_in5": 0.3
+ },
+ "train_spec": {
+  "p": {
+   "rest_turn": 0.5,
+   "walk_turn": 0.2,
+   "walkaway": 0.2,
+   "plain": 0.1
+  },
+  "p_away_after_turn": 0.5
+ },
+ "seed": 5500,
+ "ppo": {
+  "lr": 3e-05,
+  "clip": 0.1,
+  "kl": 0.01,
+  "epochs": 10,
+  "rollout": 4096,
+  "batch": 512,
+  "gamma": 0.99,
+  "lambda": 0.95
+ },
+ "warmup": 102400,
+ "selection_from": "results/frozen_dev_summary.json (speed LATE, radius Rtight) + results/frozen_dev_combo_LATE_Rtight.json",
+ "hashes": {
+  "T17": "5c6ffcfe5701d5abeb7bf0dee8a51afa6653766e2ebbc31e8d3c43b7d5b2fdbf",
+  "S17": "37310a42d998937dd0459dd57142242e3d2d1ccce16895df0bd6504cfb9dcd80",
+  "V3": "7b804a1121f4e8880c6cf28bc03f90871af325685425101a517bf58d2ae3ff60",
+  "V3_vecnorm": "99d361c4dc63c45f2e07756ffd5bfff961a7e407c047ef57378fec98974ec050",
+  "W_CLR": "c218db63c7f07fe94315362b876dc9f16997e0c9dfa05dfffe54affacbec2644",
+  "W_STR": "e5bf6d770b7505978b36c56533d5872923efe883871a948ff58bdc1e0406b3ed"
+ },
+ "created": "2026-12-06 02:39:40",
+ "pilot": {
+  "one_variable": "hold sole-slide penalty weight w_slip 0.8 -> 1.6 (V15 stop reward after the brake: turn holds and walk-away holds); everything else = main lane"
+ }
+}

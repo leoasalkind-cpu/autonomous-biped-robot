@@ -1,0 +1,751 @@
+{
+  "robot": "Blue Bot",
+  "export_kind": "model-verified (geometry + perturbation) servo->MJCF mapping",
+  "generated_utc": "2026-11-19T20:28:01+00:00",
+  "model_file": "/home/leo/blue_bot_calibration/blue_bot_juan_ankle_minus45.xml",
+  "source_calibration_file": "/home/leo/blue_bot_calibration/blue_bot_joint_calibration.json",
+  "source_calibration_modified_utc": "2026-11-19T19:47:56+00:00",
+  "frame": {
+    "forward": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "up": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "right": [
+      -1.0,
+      0.0,
+      0.0
+    ]
+  },
+  "neutral_assumption": "recorded straight-leg neutral counts == MJCF qpos 0 (straight leg, verified in model)",
+  "ankle_forward_meaning": "dorsiflexion (toe up / shin forward over foot)",
+  "degrees_per_count": 0.24,
+  "range_settings": {
+    "manufacturer_range_deg": [
+      0.0,
+      240.0
+    ],
+    "endpoint_buffer_deg": 20.0,
+    "initial_range_counts": [
+      84,
+      916
+    ],
+    "initial_range_deg": [
+      20.16,
+      219.84
+    ],
+    "limit_margin_deg": 3.0,
+    "limit_margin_counts": 13,
+    "note": "The endpoint buffer protects the servo only; it does not guarantee clearance from covers or the leg structure."
+  },
+  "range_meaning": {
+    "range_*": "measured mechanical limits in MJCF joint space",
+    "permitted_*": "measured limits minus 3 deg (13 count) safety margin",
+    "model_range_deg": "range currently written in the MJCF (not changed)"
+  },
+  "formulas": {
+    "qpos_rad": "direction_sign * (counts - neutral_counts) * 0.24 * pi / 180",
+    "counts": "neutral_counts + direction_sign * degrees(qpos_rad) / 0.24"
+  },
+  "complete": true,
+  "flags": [
+    "MJCF joint names disagree with geometry (forward=-Y, up=+Z => right = -X): left_hip_roll is physically right hip_roll, left_hip_pitch is physically right hip_pitch, left_knee is physically right knee, left_ankle is physically right ankle, right_hip_roll is physically left hip_roll, right_hip_pitch is physically left hip_pitch, right_knee is physically left knee, right_ankle is physically left ankle",
+    "ID 1 (left_ankle): model range -45.00..25.00 deg reaches beyond the measured mechanical limits -25.92..28.08 deg",
+    "ID 2 (left_knee): model range -90.00..90.00 deg reaches beyond the measured mechanical limits -75.36..88.80 deg",
+    "ID 3 (left_hip_pitch): permitted -79.92..78.96 deg exceeds model range -45.00..45.00 deg",
+    "ID 4 (left_hip_roll): permitted -13.44..66.24 deg exceeds model range -15.00..15.00 deg",
+    "ID 5 (right_ankle): model range -45.00..25.00 deg reaches beyond the measured mechanical limits -29.52..24.24 deg",
+    "ID 6 (right_knee): permitted -91.20..67.68 deg exceeds model range -90.00..90.00 deg",
+    "ID 6 (right_knee): model range -90.00..90.00 deg reaches beyond the measured mechanical limits -94.32..70.80 deg",
+    "ID 7 (right_hip_pitch): permitted -63.12..81.12 deg exceeds model range -45.00..45.00 deg",
+    "ID 8 (right_hip_roll): permitted -67.92..16.32 deg exceeds model range -15.00..15.00 deg"
+  ],
+  "uncertain": [],
+  "joints": [
+    {
+      "servo_id": 1,
+      "physical_joint": "right_ankle",
+      "mjcf_joint": "left_ankle",
+      "mjcf_name_matches_geometry": false,
+      "mjcf_body": "left_foot",
+      "hip_lateral_position_m": 0.0655,
+      "verified_direction": "increasing counts = forward",
+      "mjcf_axis_local": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "mjcf_axis_world": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "perturbation": {
+        "delta_rad": 0.001,
+        "recovered_rotation_world": [
+          1.0,
+          -6.4e-05,
+          0.000241
+        ],
+        "agreement_with_axis": 1.0,
+        "plus_q_physical_motion": "backward",
+        "child_centroid_velocity_m_per_rad": {
+          "forward": -0.00633,
+          "right": 0.0,
+          "up": -0.013
+        }
+      },
+      "direction_sign": -1,
+      "neutral_counts": 491,
+      "neutral_qpos_rad": 0.0,
+      "raw_limit_counts": [
+        374,
+        599
+      ],
+      "endpoints_counts": {
+        "forward": 599,
+        "backward": 374
+      },
+      "endpoint_provenance": {
+        "forward": {
+          "saved_as": "max_forward",
+          "source": "measured"
+        },
+        "backward": {
+          "saved_as": "max_backward",
+          "source": "measured"
+        }
+      },
+      "permitted_counts": [
+        387,
+        586
+      ],
+      "safety_margin_counts": 13,
+      "model_range_deg": [
+        -45.0,
+        25.0
+      ],
+      "complete": true,
+      "endpoints_qpos_deg": {
+        "forward": -25.92,
+        "backward": 28.08
+      },
+      "range_deg": [
+        -25.92,
+        28.08
+      ],
+      "range_rad": [
+        -0.45239,
+        0.49009
+      ],
+      "permitted_qpos_deg": [
+        -22.8,
+        24.96
+      ],
+      "permitted_qpos_rad": [
+        -0.39794,
+        0.43563
+      ]
+    },
+    {
+      "servo_id": 2,
+      "physical_joint": "right_knee",
+      "mjcf_joint": "left_knee",
+      "mjcf_name_matches_geometry": false,
+      "mjcf_body": "left_shin",
+      "hip_lateral_position_m": 0.0655,
+      "verified_direction": "increasing counts = backward",
+      "mjcf_axis_local": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "mjcf_axis_world": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "perturbation": {
+        "delta_rad": 0.001,
+        "recovered_rotation_world": [
+          1.0,
+          5.5e-05,
+          0.000186
+        ],
+        "agreement_with_axis": 1.0,
+        "plus_q_physical_motion": "backward",
+        "child_centroid_velocity_m_per_rad": {
+          "forward": -0.0742,
+          "right": 0.0,
+          "up": -0.00776
+        }
+      },
+      "direction_sign": 1,
+      "neutral_counts": 430,
+      "neutral_qpos_rad": 0.0,
+      "raw_limit_counts": [
+        116,
+        800
+      ],
+      "endpoints_counts": {
+        "backward": 800,
+        "forward": 116
+      },
+      "endpoint_provenance": {
+        "backward": {
+          "saved_as": "max_forward",
+          "source": "manual_edit"
+        },
+        "forward": {
+          "saved_as": "max_backward",
+          "source": "measured"
+        }
+      },
+      "permitted_counts": [
+        129,
+        787
+      ],
+      "safety_margin_counts": 13,
+      "model_range_deg": [
+        -90.0,
+        90.0
+      ],
+      "complete": true,
+      "endpoints_qpos_deg": {
+        "backward": 88.8,
+        "forward": -75.36
+      },
+      "range_deg": [
+        -75.36,
+        88.8
+      ],
+      "range_rad": [
+        -1.31528,
+        1.54985
+      ],
+      "permitted_qpos_deg": [
+        -72.24,
+        85.68
+      ],
+      "permitted_qpos_rad": [
+        -1.26083,
+        1.4954
+      ]
+    },
+    {
+      "servo_id": 3,
+      "physical_joint": "right_hip_pitch",
+      "mjcf_joint": "left_hip_pitch",
+      "mjcf_name_matches_geometry": false,
+      "mjcf_body": "left_thigh",
+      "hip_lateral_position_m": 0.0655,
+      "verified_direction": "increasing counts = forward",
+      "mjcf_axis_local": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "mjcf_axis_world": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "perturbation": {
+        "delta_rad": 0.001,
+        "recovered_rotation_world": [
+          1.0,
+          -4.3e-05,
+          4.4e-05
+        ],
+        "agreement_with_axis": 1.0,
+        "plus_q_physical_motion": "backward",
+        "child_centroid_velocity_m_per_rad": {
+          "forward": -0.11646,
+          "right": 0.0,
+          "up": -0.00551
+        }
+      },
+      "direction_sign": -1,
+      "neutral_counts": 461,
+      "neutral_qpos_rad": 0.0,
+      "raw_limit_counts": [
+        119,
+        807
+      ],
+      "endpoints_counts": {
+        "forward": 807,
+        "backward": 119
+      },
+      "endpoint_provenance": {
+        "forward": {
+          "saved_as": "max_forward",
+          "source": "measured"
+        },
+        "backward": {
+          "saved_as": "max_backward",
+          "source": "measured"
+        }
+      },
+      "permitted_counts": [
+        132,
+        794
+      ],
+      "safety_margin_counts": 13,
+      "model_range_deg": [
+        -45.0,
+        45.0
+      ],
+      "complete": true,
+      "endpoints_qpos_deg": {
+        "forward": -83.04,
+        "backward": 82.08
+      },
+      "range_deg": [
+        -83.04,
+        82.08
+      ],
+      "range_rad": [
+        -1.44932,
+        1.43257
+      ],
+      "permitted_qpos_deg": [
+        -79.92,
+        78.96
+      ],
+      "permitted_qpos_rad": [
+        -1.39487,
+        1.37811
+      ]
+    },
+    {
+      "servo_id": 4,
+      "physical_joint": "right_hip_roll",
+      "mjcf_joint": "left_hip_roll",
+      "mjcf_name_matches_geometry": false,
+      "mjcf_body": "left_hip_carrier",
+      "hip_lateral_position_m": 0.0655,
+      "verified_direction": "increasing counts = right",
+      "mjcf_axis_local": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "mjcf_axis_world": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "perturbation": {
+        "delta_rad": 0.001,
+        "recovered_rotation_world": [
+          4e-05,
+          1.0,
+          -9.1e-05
+        ],
+        "agreement_with_axis": 1.0,
+        "plus_q_physical_motion": "right",
+        "child_centroid_velocity_m_per_rad": {
+          "forward": 0.0,
+          "right": 0.14749,
+          "up": 0.0052
+        }
+      },
+      "direction_sign": 1,
+      "neutral_counts": 375,
+      "neutral_qpos_rad": 0.0,
+      "raw_limit_counts": [
+        306,
+        664
+      ],
+      "endpoints_counts": {
+        "right": 664,
+        "left": 306
+      },
+      "endpoint_provenance": {
+        "right": {
+          "saved_as": "max_forward",
+          "source": "measured"
+        },
+        "left": {
+          "saved_as": "max_backward",
+          "source": "measured"
+        }
+      },
+      "permitted_counts": [
+        319,
+        651
+      ],
+      "safety_margin_counts": 13,
+      "model_range_deg": [
+        -15.0,
+        15.0
+      ],
+      "complete": true,
+      "endpoints_qpos_deg": {
+        "right": 69.36,
+        "left": -16.56
+      },
+      "range_deg": [
+        -16.56,
+        69.36
+      ],
+      "range_rad": [
+        -0.28903,
+        1.21056
+      ],
+      "permitted_qpos_deg": [
+        -13.44,
+        66.24
+      ],
+      "permitted_qpos_rad": [
+        -0.23457,
+        1.15611
+      ]
+    },
+    {
+      "servo_id": 5,
+      "physical_joint": "left_ankle",
+      "mjcf_joint": "right_ankle",
+      "mjcf_name_matches_geometry": false,
+      "mjcf_body": "right_foot",
+      "hip_lateral_position_m": -0.0655,
+      "verified_direction": "increasing counts = forward",
+      "mjcf_axis_local": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "mjcf_axis_world": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "perturbation": {
+        "delta_rad": 0.001,
+        "recovered_rotation_world": [
+          1.0,
+          6.3e-05,
+          -0.000241
+        ],
+        "agreement_with_axis": 1.0,
+        "plus_q_physical_motion": "backward",
+        "child_centroid_velocity_m_per_rad": {
+          "forward": -0.0063,
+          "right": 0.0,
+          "up": -0.013
+        }
+      },
+      "direction_sign": -1,
+      "neutral_counts": 630,
+      "neutral_qpos_rad": 0.0,
+      "raw_limit_counts": [
+        529,
+        753
+      ],
+      "endpoints_counts": {
+        "forward": 753,
+        "backward": 529
+      },
+      "endpoint_provenance": {
+        "forward": {
+          "saved_as": "max_forward",
+          "source": "measured"
+        },
+        "backward": {
+          "saved_as": "max_backward",
+          "source": "measured"
+        }
+      },
+      "permitted_counts": [
+        542,
+        740
+      ],
+      "safety_margin_counts": 13,
+      "model_range_deg": [
+        -45.0,
+        25.0
+      ],
+      "complete": true,
+      "endpoints_qpos_deg": {
+        "forward": -29.52,
+        "backward": 24.24
+      },
+      "range_deg": [
+        -29.52,
+        24.24
+      ],
+      "range_rad": [
+        -0.51522,
+        0.42307
+      ],
+      "permitted_qpos_deg": [
+        -26.4,
+        21.12
+      ],
+      "permitted_qpos_rad": [
+        -0.46077,
+        0.36861
+      ]
+    },
+    {
+      "servo_id": 6,
+      "physical_joint": "left_knee",
+      "mjcf_joint": "right_knee",
+      "mjcf_name_matches_geometry": false,
+      "mjcf_body": "right_shin",
+      "hip_lateral_position_m": -0.0655,
+      "verified_direction": "increasing counts = backward",
+      "mjcf_axis_local": [
+        1.0,
+        -0.0,
+        0.0
+      ],
+      "mjcf_axis_world": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "perturbation": {
+        "delta_rad": 0.001,
+        "recovered_rotation_world": [
+          1.0,
+          -5.5e-05,
+          -0.000186
+        ],
+        "agreement_with_axis": 1.0,
+        "plus_q_physical_motion": "backward",
+        "child_centroid_velocity_m_per_rad": {
+          "forward": -0.07417,
+          "right": 0.0,
+          "up": -0.00776
+        }
+      },
+      "direction_sign": 1,
+      "neutral_counts": 531,
+      "neutral_qpos_rad": 0.0,
+      "raw_limit_counts": [
+        138,
+        826
+      ],
+      "endpoints_counts": {
+        "backward": 826,
+        "forward": 138
+      },
+      "endpoint_provenance": {
+        "backward": {
+          "saved_as": "max_forward",
+          "source": "measured"
+        },
+        "forward": {
+          "saved_as": "max_backward",
+          "source": "measured"
+        }
+      },
+      "permitted_counts": [
+        151,
+        813
+      ],
+      "safety_margin_counts": 13,
+      "model_range_deg": [
+        -90.0,
+        90.0
+      ],
+      "complete": true,
+      "endpoints_qpos_deg": {
+        "backward": 70.8,
+        "forward": -94.32
+      },
+      "range_deg": [
+        -94.32,
+        70.8
+      ],
+      "range_rad": [
+        -1.64619,
+        1.23569
+      ],
+      "permitted_qpos_deg": [
+        -91.2,
+        67.68
+      ],
+      "permitted_qpos_rad": [
+        -1.59174,
+        1.18124
+      ]
+    },
+    {
+      "servo_id": 7,
+      "physical_joint": "left_hip_pitch",
+      "mjcf_joint": "right_hip_pitch",
+      "mjcf_name_matches_geometry": false,
+      "mjcf_body": "right_thigh",
+      "hip_lateral_position_m": -0.0655,
+      "verified_direction": "increasing counts = backward",
+      "mjcf_axis_local": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "mjcf_axis_world": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "perturbation": {
+        "delta_rad": 0.001,
+        "recovered_rotation_world": [
+          1.0,
+          4.7e-05,
+          -3.7e-05
+        ],
+        "agreement_with_axis": 1.0,
+        "plus_q_physical_motion": "backward",
+        "child_centroid_velocity_m_per_rad": {
+          "forward": -0.11645,
+          "right": 0.0,
+          "up": -0.00489
+        }
+      },
+      "direction_sign": 1,
+      "neutral_counts": 376,
+      "neutral_qpos_rad": 0.0,
+      "raw_limit_counts": [
+        100,
+        727
+      ],
+      "endpoints_counts": {
+        "backward": 727,
+        "forward": 100
+      },
+      "endpoint_provenance": {
+        "backward": {
+          "saved_as": "max_forward",
+          "source": "measured"
+        },
+        "forward": {
+          "saved_as": "max_backward",
+          "source": "manual_edit"
+        }
+      },
+      "permitted_counts": [
+        113,
+        714
+      ],
+      "safety_margin_counts": 13,
+      "model_range_deg": [
+        -45.0,
+        45.0
+      ],
+      "complete": true,
+      "endpoints_qpos_deg": {
+        "backward": 84.24,
+        "forward": -66.24
+      },
+      "range_deg": [
+        -66.24,
+        84.24
+      ],
+      "range_rad": [
+        -1.15611,
+        1.47027
+      ],
+      "permitted_qpos_deg": [
+        -63.12,
+        81.12
+      ],
+      "permitted_qpos_rad": [
+        -1.10165,
+        1.41581
+      ]
+    },
+    {
+      "servo_id": 8,
+      "physical_joint": "left_hip_roll",
+      "mjcf_joint": "right_hip_roll",
+      "mjcf_name_matches_geometry": false,
+      "mjcf_body": "right_hip_carrier",
+      "hip_lateral_position_m": -0.0655,
+      "verified_direction": "increasing counts = right",
+      "mjcf_axis_local": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "mjcf_axis_world": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "perturbation": {
+        "delta_rad": 0.001,
+        "recovered_rotation_world": [
+          -7.5e-05,
+          1.0,
+          6e-06
+        ],
+        "agreement_with_axis": 1.0,
+        "plus_q_physical_motion": "right",
+        "child_centroid_velocity_m_per_rad": {
+          "forward": 0.0,
+          "right": 0.14749,
+          "up": -0.00516
+        }
+      },
+      "direction_sign": 1,
+      "neutral_counts": 566,
+      "neutral_qpos_rad": 0.0,
+      "raw_limit_counts": [
+        270,
+        647
+      ],
+      "endpoints_counts": {
+        "right": 647,
+        "left": 270
+      },
+      "endpoint_provenance": {
+        "right": {
+          "saved_as": "max_forward",
+          "source": "measured"
+        },
+        "left": {
+          "saved_as": "max_backward",
+          "source": "measured"
+        }
+      },
+      "permitted_counts": [
+        283,
+        634
+      ],
+      "safety_margin_counts": 13,
+      "model_range_deg": [
+        -15.0,
+        15.0
+      ],
+      "complete": true,
+      "endpoints_qpos_deg": {
+        "right": 19.44,
+        "left": -71.04
+      },
+      "range_deg": [
+        -71.04,
+        19.44
+      ],
+      "range_rad": [
+        -1.23988,
+        0.33929
+      ],
+      "permitted_qpos_deg": [
+        -67.92,
+        16.32
+      ],
+      "permitted_qpos_rad": [
+        -1.18543,
+        0.28484
+      ]
+    }
+  ]
+}

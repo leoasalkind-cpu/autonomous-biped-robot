@@ -1,0 +1,666 @@
+{
+ "package": "BlueBot_models_20261123",
+ "built": "2026-11-23 10:40:52",
+ "simulation_only_results": true,
+ "models": {
+  "goal_v2": {
+   "title": "Goal V2",
+   "status": "reference baseline (deployed earlier as deploy/walk_v2_goal2_pi)",
+   "kind": "single",
+   "operating_command_mps": 0.05,
+   "source_checkpoint": "runs_v2/walk_v2_goal2_5m/best_goal_policy/final_model.zip",
+   "files_sha256": {
+    "runs_v2/walk_v2_goal2_5m/best_goal_policy/final_model.zip": "f8218cc570ecffe05279d50c877266f1623b33432ef944af6ed030f44333b44a",
+    "runs_v2/walk_v2_goal2_5m/best_goal_policy/vecnormalize.pkl": "e8a7af48f9f2720ac4aae382a422f22b32d1a6da4f586dd6884fbc8f948d29a4",
+    "runs_v2/walk_v2_goal2_5m/best_goal_policy/config_v2.json": "d15c0db49276892710bbbbb5f438a6f7b0d23c198f251bafa88c5e20299fe048",
+    "runs_v2/walk_v2_goal2_5m/best_goal_policy/curriculum.json": "c795275711c0410cd21885d1e0984a4d6d4229f21ddf96ff0d41a940fc01c897",
+    "runs_v2/walk_v2_goal2_5m/best_goal_policy/selection.json": "c167895c10a78543ee0542a9073d3118aa822616c958048e3b5d9b630b2e9cf1"
+   },
+   "dependencies": {},
+   "portable": {
+    "actor.npz": "af5f3cd99d965bce5c9e757f9058c76de36005737b6afaf2fe278d35f93e1a71",
+    "controller.json": "7d40e986e672c7c93477217d6edc7fc5d0d70198c5df6f046f6e1740af197e50",
+    "test_vectors.npz": "59570e7d7edcfdf200ef00c7ac4b75aec33d531203cb9776da75964745328711"
+   },
+   "export_info": {
+    "base": {
+     "actor_obs_dim": 106,
+     "layers": [
+      [
+       256,
+       106
+      ],
+      [
+       128,
+       256
+      ],
+      [
+       64,
+       128
+      ],
+      [
+       8,
+       64
+      ]
+     ],
+     "normalised": true,
+     "mirror": true,
+     "std": 0.042917653918266296
+    }
+   },
+   "measured_simulation": {
+    "V06-B3 locked final (V06B3_FINAL seeds, 40 / goal cell), command 0.050": {
+     "legacy": {
+      "cruise_mps": 0.056430682803472215,
+      "cruise_ratio": 1.1286136560694444,
+      "unsafe_goal": 0.1625,
+      "unsafe_stiffslow3": 0.2333333333333333,
+      "unsafe_late": 0.08333333333333333,
+      "broke_rate": 0.0020833333333333333,
+      "hard25_per_td": 0.0019165050337120162,
+      "peak_p99_bw": 2.272,
+      "ds_med_ms": 43.0,
+      "st_surge_mm_06": 23.686215985824592,
+      "st_pitch_max": 4.912725842606764,
+      "ho_rate_p_peak": 36.71368365150459,
+      "step_len_mm": 12.036217997740255,
+      "cadence_steps_s": 3.325306469831895,
+      "reached_1m": 0.41041666666666665,
+      "time_to_1m_s": 17.515025380710355,
+      "speed_ratio_p99": 0.724956922851306,
+      "tau_ratio_p99": 0.4394525063880103
+     },
+     "robot": {
+      "cruise_mps": 0.05789629452046178,
+      "cruise_ratio": 1.1579258904092355,
+      "unsafe_goal": 0.062034739454094295,
+      "unsafe_stiffslow3": 0.0784313725490196,
+      "unsafe_late": 0.052109181141439205,
+      "broke_rate": 0.0024813895781637717,
+      "hard25_per_td": 0.0013435509554140127,
+      "peak_p99_bw": 2.218,
+      "ds_med_ms": 45.0,
+      "st_surge_mm_06": 40.922262906477904,
+      "st_pitch_max": 8.097589281927727,
+      "ho_rate_p_peak": 35.31771117857249,
+      "step_len_mm": 15.6120681934208,
+      "cadence_steps_s": 3.4204540493326077,
+      "reached_1m": 0.43672456575682383,
+      "time_to_1m_s": 17.221363636363336,
+      "speed_ratio_p99": 0.7309186606000974,
+      "tau_ratio_p99": 0.4303763305324208
+     }
+    },
+    "V06-B3 locked final (V06B3_FINAL seeds, 40 / goal cell), command 0.070 (matched comparison)": {
+     "legacy": {
+      "cruise_mps": 0.06939744889620889,
+      "cruise_ratio": 0.9913921270886984,
+      "unsafe_goal": 0.18541666666666667,
+      "unsafe_stiffslow3": 0.26666666666666666,
+      "unsafe_late": 0.09375,
+      "broke_rate": 0.0020833333333333333,
+      "hard25_per_td": 0.001896171782913955,
+      "peak_p99_bw": 2.257,
+      "ds_med_ms": 43.0,
+      "st_surge_mm_06": 23.780001228599613,
+      "st_pitch_max": 4.851888083118903,
+      "ho_rate_p_peak": 35.84480496598032,
+      "step_len_mm": 12.915057561828133,
+      "cadence_steps_s": 3.290058502906423,
+      "reached_1m": 0.4479166666666667,
+      "time_to_1m_s": 14.619348837209058,
+      "speed_ratio_p99": 0.7311540066344987,
+      "tau_ratio_p99": 0.4389403052182048
+     },
+     "robot": {
+      "cruise_mps": 0.07196558505946735,
+      "cruise_ratio": 1.0280797865638192,
+      "unsafe_goal": 0.08436724565756824,
+      "unsafe_stiffslow3": 0.1372549019607843,
+      "unsafe_late": 0.07196029776674938,
+      "broke_rate": 0.0024813895781637717,
+      "hard25_per_td": 0.0011341945835292816,
+      "peak_p99_bw": 2.226,
+      "ds_med_ms": 45.25,
+      "st_surge_mm_06": 41.08614541040281,
+      "st_pitch_max": 8.057591301629682,
+      "ho_rate_p_peak": 34.9939948449046,
+      "step_len_mm": 17.742289342676727,
+      "cadence_steps_s": 3.3968633365403758,
+      "reached_1m": 0.5012406947890818,
+      "time_to_1m_s": 14.343168316831445,
+      "speed_ratio_p99": 0.739304004765475,
+      "tau_ratio_p99": 0.4300200482339098
+     }
+    }
+   }
+  },
+  "v04a_500k": {
+   "title": "V04-A 500K",
+   "status": "reference (V04 impact-robust; passed the V05 gate)",
+   "kind": "single",
+   "operating_command_mps": 0.05,
+   "source_checkpoint": "runs_v2/v04_A_v2/checkpoints/checkpoint_500k.zip",
+   "files_sha256": {
+    "runs_v2/v04_A_v2/checkpoints/checkpoint_500k.zip": "113a951920f95876e09e800b17c619c5736ac3bc54425d91e0cba2e6d9f6b930",
+    "runs_v2/v04_A_v2/checkpoints/checkpoint_500k_vecnormalize.pkl": "03d863b5c6e4d708fc6d59d6ac8299687fbfa852c24a90961bcfc4f95ed03595",
+    "runs_v2/v04_A_v2/checkpoints/checkpoint_500k_config.json": "94c46c0bb80f35bda922c2913c9f650f239334812997f252b3761d916565452e",
+    "runs_v2/v04_A_v2/checkpoints/checkpoint_500k_curriculum.json": "60e2a8645218a98a5599785bf93c1e87b7036d2895b947a8047b0483ea73b200"
+   },
+   "dependencies": {},
+   "portable": {
+    "actor.npz": "871a314fead236b1e84aad766b54e881eeba22984c5143ad8010e5c1aba2cba2",
+    "controller.json": "7d40e986e672c7c93477217d6edc7fc5d0d70198c5df6f046f6e1740af197e50",
+    "test_vectors.npz": "64c041648e1e022ca8fef49a88ee8f8f3e649028a6e9068ecc72f3085f5f0ff6"
+   },
+   "export_info": {
+    "base": {
+     "actor_obs_dim": 106,
+     "layers": [
+      [
+       256,
+       106
+      ],
+      [
+       128,
+       256
+      ],
+      [
+       64,
+       128
+      ],
+      [
+       8,
+       64
+      ]
+     ],
+     "normalised": true,
+     "mirror": true,
+     "std": 0.07959629595279694
+    }
+   },
+   "measured_simulation": {
+    "V06-B3 locked final (V06B3_FINAL seeds, 40 / goal cell), command 0.070 (matched comparison)": {
+     "legacy": {
+      "cruise_mps": 0.07161695711551772,
+      "cruise_ratio": 1.0230993873645386,
+      "unsafe_goal": 0.17291666666666666,
+      "unsafe_stiffslow3": 0.25,
+      "unsafe_late": 0.09375,
+      "broke_rate": 0.0020833333333333333,
+      "hard25_per_td": 0.0019252691576947436,
+      "peak_p99_bw": 2.265,
+      "ds_med_ms": 42.0,
+      "st_surge_mm_06": 24.26730474927148,
+      "st_pitch_max": 5.03612528722183,
+      "ho_rate_p_peak": 35.46407522822138,
+      "step_len_mm": 14.142518764933905,
+      "cadence_steps_s": 3.2592850619653833,
+      "reached_1m": 0.4479166666666667,
+      "time_to_1m_s": 14.275627906976506,
+      "speed_ratio_p99": 0.7246568674183355,
+      "tau_ratio_p99": 0.4324573231362795
+     },
+     "robot": {
+      "cruise_mps": 0.07363084987404588,
+      "cruise_ratio": 1.0518692839149408,
+      "unsafe_goal": 0.07196029776674938,
+      "unsafe_stiffslow3": 0.1176470588235294,
+      "unsafe_late": 0.062034739454094295,
+      "broke_rate": 0.0,
+      "hard25_per_td": 0.0008571823586340384,
+      "peak_p99_bw": 2.2233600000000004,
+      "ds_med_ms": 45.0,
+      "st_surge_mm_06": 40.69341170805911,
+      "st_pitch_max": 8.165223773143806,
+      "ho_rate_p_peak": 34.37310800798675,
+      "step_len_mm": 18.089698036553944,
+      "cadence_steps_s": 3.3283110225465995,
+      "reached_1m": 0.5062034739454094,
+      "time_to_1m_s": 14.087549019607609,
+      "speed_ratio_p99": 0.7301236977449292,
+      "tau_ratio_p99": 0.4215865358972425
+     }
+    },
+    "V05 locked final (V05_FINAL seeds, 40 / cell, legacy start), command 0.050": {
+     "cruise_mps": 0.05683725381600746,
+     "cruise_ratio": 1.1367450763201492,
+     "unsafe_goal": 0.16458333333333333,
+     "unsafe_late": 0.08846153846153847,
+     "broke_rate": 0.0019230769230769232,
+     "hard25_per_td": 0.001306253160289904,
+     "peak_p99_bw": 2.258,
+     "ds_med_ms": 41.0,
+     "step_len_mm": 13.130254459965135,
+     "cadence_steps_s": 3.268028954766798,
+     "reached_1m": 0.40625,
+     "time_to_1m_s": 17.37805128205098,
+     "speed_ratio_p99": 0.7235894233656296,
+     "tau_ratio_p99": 0.4319054105540657,
+     "unsafe_all": 0.1596153846153846
+    }
+   }
+  },
+  "v05a_450k": {
+   "title": "V05-A 450K",
+   "status": "promoted V05 model; FROZEN BASE of the V06 composites",
+   "kind": "single",
+   "operating_command_mps": 0.065,
+   "source_checkpoint": "runs_v2/v05_A_cons/checkpoints/checkpoint_450k.zip",
+   "files_sha256": {
+    "runs_v2/v05_A_cons/checkpoints/checkpoint_450k.zip": "12f817ad29bf7bc3722bb99d64a28e720fc032f70d01676c533b737b8c5c5c47",
+    "runs_v2/v05_A_cons/checkpoints/checkpoint_450k_vecnormalize.pkl": "d300eb44e62578dfad2ca1f8decda046599e90f56b19fa7e327b6ce2cb0150e6",
+    "runs_v2/v05_A_cons/checkpoints/checkpoint_450k_config.json": "7aba2284205702b25d20a63a24133717c4370f571a953c1f4b229c41a312977c",
+    "runs_v2/v05_A_cons/checkpoints/checkpoint_450k_curriculum.json": "0aa8114773525cf83aa3530c8f9b7ae543e7f3d5386c27835838d91c00e6fa94"
+   },
+   "dependencies": {},
+   "portable": {
+    "actor.npz": "40597612fa821a1acf04785ce471dcb23e877296a140041ef0abb84f6c6a1978",
+    "controller.json": "b1165f79a449f1f4113954df64008dd4b5a830bce22428790108adf86c562e71",
+    "test_vectors.npz": "6dfcedd09c8273882867247e7a0e6b41c8b547a0dd1e86e4337cedf3e77646a6"
+   },
+   "export_info": {
+    "base": {
+     "actor_obs_dim": 106,
+     "layers": [
+      [
+       256,
+       106
+      ],
+      [
+       128,
+       256
+      ],
+      [
+       64,
+       128
+      ],
+      [
+       8,
+       64
+      ]
+     ],
+     "normalised": true,
+     "mirror": true,
+     "std": 0.07903628051280975
+    }
+   },
+   "measured_simulation": {
+    "V06-B3 locked final (V06B3_FINAL seeds, 40 / goal cell), command 0.070 (matched comparison)": {
+     "legacy": {
+      "cruise_mps": 0.07236603000047047,
+      "cruise_ratio": 1.0338004285781495,
+      "unsafe_goal": 0.14166666666666666,
+      "unsafe_stiffslow3": 0.19166666666666665,
+      "unsafe_late": 0.07083333333333333,
+      "broke_rate": 0.0,
+      "hard25_per_td": 0.0019937694704049843,
+      "peak_p99_bw": 2.266,
+      "ds_med_ms": 42.25,
+      "st_surge_mm_06": 22.844461328152523,
+      "st_pitch_max": 4.9865437130281665,
+      "ho_rate_p_peak": 35.419831313821945,
+      "step_len_mm": 15.477660438611187,
+      "cadence_steps_s": 3.219689727107689,
+      "reached_1m": 0.48125,
+      "time_to_1m_s": 14.38943722943699,
+      "speed_ratio_p99": 0.7261964798578375,
+      "tau_ratio_p99": 0.42982171733591396
+     },
+     "robot": {
+      "cruise_mps": 0.07452786275242225,
+      "cruise_ratio": 1.0646837536060318,
+      "unsafe_goal": 0.05459057071960298,
+      "unsafe_stiffslow3": 0.06862745098039215,
+      "unsafe_late": 0.04962779156327544,
+      "broke_rate": 0.0,
+      "hard25_per_td": 0.0007497292644322883,
+      "peak_p99_bw": 2.216,
+      "ds_med_ms": 45.0,
+      "st_surge_mm_06": 39.57655130886699,
+      "st_pitch_max": 7.887239625569999,
+      "ho_rate_p_peak": 34.44904597185152,
+      "step_len_mm": 18.570841490239438,
+      "cadence_steps_s": 3.311874793227527,
+      "reached_1m": 0.5384615384615384,
+      "time_to_1m_s": 13.990783410138018,
+      "speed_ratio_p99": 0.7294981363658897,
+      "tau_ratio_p99": 0.41902497190872745
+     }
+    },
+    "V05 locked final (V05_FINAL seeds, 40 / cell, legacy start), command 0.065": {
+     "cruise_mps": 0.06943802568742494,
+     "cruise_ratio": 1.068277318268076,
+     "unsafe_goal": 0.16041666666666668,
+     "unsafe_late": 0.08125,
+     "broke_rate": 0.0,
+     "hard25_per_td": 0.0013820137196271075,
+     "peak_p99_bw": 2.283,
+     "ds_med_ms": 42.0,
+     "step_len_mm": 15.439915398387493,
+     "cadence_steps_s": 3.213470711092117,
+     "reached_1m": 0.475,
+     "time_to_1m_s": 15.03473684210501,
+     "speed_ratio_p99": 0.7295959144698129,
+     "tau_ratio_p99": 0.42810291003151124,
+     "unsafe_all": 0.16041666666666668
+    }
+   }
+  },
+  "v06a2_400k": {
+   "title": "V06-A2 400K",
+   "status": "promoted (stable startup); its startup correction is FROZEN inside V06-B3-A",
+   "kind": "composite",
+   "operating_command_mps": 0.065,
+   "source_checkpoint": "runs_v2/v06_A2_startup/checkpoints/checkpoint_400k.zip",
+   "files_sha256": {
+    "runs_v2/v06_A2_startup/checkpoints/checkpoint_400k.zip": "4c365294eb82e2be9b0b748bcbb3f71304bb9557ff15d82df74a689e18bfcdc7",
+    "runs_v2/v06_A2_startup/checkpoints/checkpoint_400k_vecnormalize.pkl": "bc909ef5280317b65cca7ba2468d097771b5120836250b693131e1fdf61a3afe",
+    "runs_v2/v06_A2_startup/checkpoints/checkpoint_400k_config.json": "8acbebfad2d79d0563d8acec4e28419dca4aca718278b6f26f8a4d6d55c58b13",
+    "runs_v2/v06_A2_startup/checkpoints/checkpoint_400k_v06.json": "e3970fd16e8eb792c6000d8ab0481e6e302fdf4cd98c8e3d22920ff6e756fa41"
+   },
+   "dependencies": {
+    "frozen_base": {
+     "model": "v05a_450k",
+     "files": {
+      "runs_v2/v05_A_cons/checkpoints/checkpoint_450k.zip": "12f817ad29bf7bc3722bb99d64a28e720fc032f70d01676c533b737b8c5c5c47",
+      "runs_v2/v05_A_cons/checkpoints/checkpoint_450k_vecnormalize.pkl": "d300eb44e62578dfad2ca1f8decda046599e90f56b19fa7e327b6ce2cb0150e6",
+      "runs_v2/v05_A_cons/checkpoints/checkpoint_450k_config.json": "7aba2284205702b25d20a63a24133717c4370f571a953c1f4b229c41a312977c",
+      "runs_v2/v05_A_cons/checkpoints/checkpoint_450k_curriculum.json": "0aa8114773525cf83aa3530c8f9b7ae543e7f3d5386c27835838d91c00e6fa94"
+     }
+    }
+   },
+   "portable": {
+    "base_actor.npz": "40597612fa821a1acf04785ce471dcb23e877296a140041ef0abb84f6c6a1978",
+    "controller.json": "3ebd729c0681da10ddee8dca78baeb097f7d35cb981476b188ffe8912dcba733",
+    "startup_actor.npz": "5340f676e577bf0225cb822bd1188530e848bc6bc77c1ad246a11b1f4b0913b7",
+    "test_vectors.npz": "dd9a93a44de0f22a155f1416ed94b73f3d5a90993b95a068877ff0d31d6d5954"
+   },
+   "export_info": {
+    "base": {
+     "actor_obs_dim": 106,
+     "layers": [
+      [
+       256,
+       106
+      ],
+      [
+       128,
+       256
+      ],
+      [
+       64,
+       128
+      ],
+      [
+       8,
+       64
+      ]
+     ],
+     "normalised": true,
+     "mirror": true,
+     "std": 0.07903628051280975
+    },
+    "startup": {
+     "actor_obs_dim": 116,
+     "layers": [
+      [
+       128,
+       116
+      ],
+      [
+       64,
+       128
+      ],
+      [
+       8,
+       64
+      ]
+     ],
+     "normalised": false,
+     "mirror": true,
+     "std": 0.08898603916168213
+    }
+   },
+   "measured_simulation": {
+    "V06-B3 locked final (V06B3_FINAL seeds, 40 / goal cell), command 0.065": {
+     "legacy": {
+      "cruise_mps": 0.06966445805726863,
+      "cruise_ratio": 1.0717608931887481,
+      "unsafe_goal": 0.12083333333333333,
+      "unsafe_stiffslow3": 0.16666666666666666,
+      "unsafe_late": 0.06458333333333334,
+      "broke_rate": 0.0020833333333333333,
+      "hard25_per_td": 0.0014518704931520108,
+      "peak_p99_bw": 2.256,
+      "ds_med_ms": 43.0,
+      "st_surge_mm_06": 6.957454849288506,
+      "st_pitch_max": 3.248475093415571,
+      "ho_rate_p_peak": 31.300037207557406,
+      "step_len_mm": 13.862003134874813,
+      "cadence_steps_s": 3.1836462031074935,
+      "reached_1m": 0.48125,
+      "time_to_1m_s": 14.619134199133955,
+      "speed_ratio_p99": 0.7182559020372427,
+      "tau_ratio_p99": 0.4187034758382294
+     },
+     "robot": {
+      "cruise_mps": 0.07089660589672019,
+      "cruise_ratio": 1.090717013795695,
+      "unsafe_goal": 0.04218362282878412,
+      "unsafe_stiffslow3": 0.06862745098039215,
+      "unsafe_late": 0.03970223325062035,
+      "broke_rate": 0.0,
+      "hard25_per_td": 0.0009359944941500344,
+      "peak_p99_bw": 2.216520000000004,
+      "ds_med_ms": 45.0,
+      "st_surge_mm_06": 18.625219173445796,
+      "st_pitch_max": 5.431067373716957,
+      "ho_rate_p_peak": 31.255337262955333,
+      "step_len_mm": 18.548913118581098,
+      "cadence_steps_s": 3.317864907303051,
+      "reached_1m": 0.5607940446650124,
+      "time_to_1m_s": 14.413982300884715,
+      "speed_ratio_p99": 0.7235283489643524,
+      "tau_ratio_p99": 0.41498790654243584
+     }
+    },
+    "V06-B3 locked final (V06B3_FINAL seeds, 40 / goal cell), command 0.070 (matched comparison)": {
+     "legacy": {
+      "cruise_mps": 0.07290810743298552,
+      "cruise_ratio": 1.0415443918997929,
+      "unsafe_goal": 0.12916666666666668,
+      "unsafe_stiffslow3": 0.17499999999999996,
+      "unsafe_late": 0.06875,
+      "broke_rate": 0.0,
+      "hard25_per_td": 0.0016650099403578528,
+      "peak_p99_bw": 2.248,
+      "ds_med_ms": 43.0,
+      "st_surge_mm_06": 6.9747702862313785,
+      "st_pitch_max": 3.2337521686853816,
+      "ho_rate_p_peak": 31.199386572331523,
+      "step_len_mm": 13.453817916855412,
+      "cadence_steps_s": 3.174523417647192,
+      "reached_1m": 0.4875,
+      "time_to_1m_s": 14.145641025640792,
+      "speed_ratio_p99": 0.7210526600799466,
+      "tau_ratio_p99": 0.41853730314364246
+     },
+     "robot": {
+      "cruise_mps": 0.07446593943285905,
+      "cruise_ratio": 1.063799134755129,
+      "unsafe_goal": 0.05707196029776675,
+      "unsafe_stiffslow3": 0.08823529411764706,
+      "unsafe_late": 0.05459057071960298,
+      "broke_rate": 0.0,
+      "hard25_per_td": 0.000991894802471235,
+      "peak_p99_bw": 2.217,
+      "ds_med_ms": 45.5,
+      "st_surge_mm_06": 18.660518013996576,
+      "st_pitch_max": 5.4027361110008485,
+      "ho_rate_p_peak": 31.11993186103309,
+      "step_len_mm": 19.260598229658232,
+      "cadence_steps_s": 3.3080521506538565,
+      "reached_1m": 0.5558312655086849,
+      "time_to_1m_s": 13.79133928571406,
+      "speed_ratio_p99": 0.7260736990743132,
+      "tau_ratio_p99": 0.415332960978623
+     }
+    }
+   }
+  },
+  "v06b3a_300k": {
+   "title": "V06-B3-A 300K",
+   "status": "BEST PROMOTED SIMULATION MODEL (passed all 10 mastery criteria at 0.070 m/s on the V06-B3 locked final)",
+   "kind": "composite",
+   "operating_command_mps": 0.07,
+   "source_checkpoint": "runs_v2/v06_B3_A/checkpoints/checkpoint_300k.zip",
+   "files_sha256": {
+    "runs_v2/v06_B3_A/checkpoints/checkpoint_300k.zip": "0943781a29cff7fa5d31d7c4d63a213de62894db63ca1284f84f7e0014196533",
+    "runs_v2/v06_B3_A/checkpoints/checkpoint_300k_vecnormalize.pkl": "e15d56c587f3f9b91f92259c0095e63239ad588644f651ef69be5d8af9bc78a0",
+    "runs_v2/v06_B3_A/checkpoints/checkpoint_300k_config.json": "ed9c36921fc0fd3f0ae472999ad65caa796ba2bf94226c20a06a3e2c18757e12",
+    "runs_v2/v06_B3_A/checkpoints/checkpoint_300k_b3.json": "e12374956d02fd8eb94bc72fcbdb2627609983f82adde091c6940d33c2f06f41"
+   },
+   "dependencies": {
+    "frozen_base": {
+     "model": "v05a_450k",
+     "files": {
+      "runs_v2/v05_A_cons/checkpoints/checkpoint_450k.zip": "12f817ad29bf7bc3722bb99d64a28e720fc032f70d01676c533b737b8c5c5c47",
+      "runs_v2/v05_A_cons/checkpoints/checkpoint_450k_vecnormalize.pkl": "d300eb44e62578dfad2ca1f8decda046599e90f56b19fa7e327b6ce2cb0150e6",
+      "runs_v2/v05_A_cons/checkpoints/checkpoint_450k_config.json": "7aba2284205702b25d20a63a24133717c4370f571a953c1f4b229c41a312977c",
+      "runs_v2/v05_A_cons/checkpoints/checkpoint_450k_curriculum.json": "0aa8114773525cf83aa3530c8f9b7ae543e7f3d5386c27835838d91c00e6fa94"
+     }
+    },
+    "frozen_startup": {
+     "model": "v06a2_400k",
+     "files": {
+      "runs_v2/v06_A2_startup/checkpoints/checkpoint_400k.zip": "4c365294eb82e2be9b0b748bcbb3f71304bb9557ff15d82df74a689e18bfcdc7",
+      "runs_v2/v06_A2_startup/checkpoints/checkpoint_400k_vecnormalize.pkl": "bc909ef5280317b65cca7ba2468d097771b5120836250b693131e1fdf61a3afe",
+      "runs_v2/v06_A2_startup/checkpoints/checkpoint_400k_config.json": "8acbebfad2d79d0563d8acec4e28419dca4aca718278b6f26f8a4d6d55c58b13",
+      "runs_v2/v06_A2_startup/checkpoints/checkpoint_400k_v06.json": "e3970fd16e8eb792c6000d8ab0481e6e302fdf4cd98c8e3d22920ff6e756fa41"
+     }
+    }
+   },
+   "portable": {
+    "base_actor.npz": "40597612fa821a1acf04785ce471dcb23e877296a140041ef0abb84f6c6a1978",
+    "controller.json": "3fceba820acc68552a0d310c0460cb21ed2c6d0920cc3d7548547144cb23e264",
+    "cruise_actor.npz": "971e5f23c010d4521744bd64eb26b3d0b257a1d88e1e884b8d7a19ae1067b264",
+    "startup_actor.npz": "5340f676e577bf0225cb822bd1188530e848bc6bc77c1ad246a11b1f4b0913b7",
+    "test_vectors.npz": "cfff385a223bfeba08994e990ebb31a6a367c40caba19175c3f3dca925e92bdc"
+   },
+   "export_info": {
+    "base": {
+     "actor_obs_dim": 106,
+     "layers": [
+      [
+       256,
+       106
+      ],
+      [
+       128,
+       256
+      ],
+      [
+       64,
+       128
+      ],
+      [
+       8,
+       64
+      ]
+     ],
+     "normalised": true,
+     "mirror": true,
+     "std": 0.07903628051280975
+    },
+    "startup": {
+     "actor_obs_dim": 116,
+     "layers": [
+      [
+       128,
+       116
+      ],
+      [
+       64,
+       128
+      ],
+      [
+       8,
+       64
+      ]
+     ],
+     "normalised": false,
+     "mirror": true,
+     "std": 0.08898603916168213
+    },
+    "cruise": {
+     "actor_obs_dim": 116,
+     "layers": [
+      [
+       128,
+       116
+      ],
+      [
+       64,
+       128
+      ],
+      [
+       8,
+       64
+      ]
+     ],
+     "normalised": false,
+     "mirror": true,
+     "std": 0.07930533587932587
+    }
+   },
+   "measured_simulation": {
+    "V06-B3 locked final (V06B3_FINAL seeds, 40 / goal cell), command 0.070": {
+     "legacy": {
+      "cruise_mps": 0.0748356054841699,
+      "cruise_ratio": 1.0690800783452838,
+      "unsafe_goal": 0.11875,
+      "unsafe_stiffslow3": 0.15833333333333333,
+      "unsafe_late": 0.058333333333333334,
+      "broke_rate": 0.0,
+      "hard25_per_td": 0.0010842705128851682,
+      "peak_p99_bw": 2.2,
+      "ds_med_ms": 43.0,
+      "st_surge_mm_06": 6.9747702862313785,
+      "st_pitch_max": 3.237847459006622,
+      "ho_rate_p_peak": 29.981788082114253,
+      "step_len_mm": 14.978355865094352,
+      "cadence_steps_s": 3.179365349592973,
+      "reached_1m": 0.5104166666666666,
+      "time_to_1m_s": 13.732734693877326,
+      "speed_ratio_p99": 0.7129240708244582,
+      "tau_ratio_p99": 0.4154275088995237
+     },
+     "robot": {
+      "cruise_mps": 0.07660753015437466,
+      "cruise_ratio": 1.0943932879196379,
+      "unsafe_goal": 0.05459057071960298,
+      "unsafe_stiffslow3": 0.08823529411764706,
+      "unsafe_late": 0.052109181141439205,
+      "broke_rate": 0.0,
+      "hard25_per_td": 0.00048645091138008987,
+      "peak_p99_bw": 2.166540000000001,
+      "ds_med_ms": 46.0,
+      "st_surge_mm_06": 18.660518013996576,
+      "st_pitch_max": 5.405644270353488,
+      "ho_rate_p_peak": 29.961747429135574,
+      "step_len_mm": 20.082020368768262,
+      "cadence_steps_s": 3.31122920418814,
+      "reached_1m": 0.5682382133995038,
+      "time_to_1m_s": 13.525589519650435,
+      "speed_ratio_p99": 0.7206819941801234,
+      "tau_ratio_p99": 0.4124627657161117
+     }
+    }
+   }
+  }
+ },
+ "not_promoted": {
+  "V06-C 0.075": "overnight progressive acceleration plateaued at 600K steps without mastering 0.075 m/s; NO checkpoint of it is included or promoted. Results only: results/V06C_review_NOT_PROMOTED/, results/V06C_run_NOT_PROMOTED/."
+ }
+}

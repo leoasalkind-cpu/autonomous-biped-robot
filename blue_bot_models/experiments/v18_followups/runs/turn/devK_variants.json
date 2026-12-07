@@ -1,0 +1,68 @@
+{
+ "K1_PI+turnpol_handoff": {
+  "fin": {
+   "kind": "closed",
+   "win_s": 0.5,
+   "tol_deg": 2.0,
+   "rate_dps": 5.0,
+   "bias_deg": 0.0,
+   "hold_s": 0.1,
+   "kp": 0.5,
+   "ki": 0.5,
+   "clamp_deg": 8.0
+  },
+  "stop": {
+   "kind": "turn_handoff",
+   "k_post": 0.15,
+   "handoff_s": 0.3,
+   "trigger": {
+    "kind": "delay",
+    "delay_s": 0.8
+   }
+  }
+ },
+ "K2_PIbias-1+turnpol_handoff": {
+  "fin": {
+   "kind": "closed",
+   "win_s": 0.5,
+   "tol_deg": 2.0,
+   "rate_dps": 5.0,
+   "bias_deg": -1.0,
+   "hold_s": 0.1,
+   "kp": 0.5,
+   "ki": 0.5,
+   "clamp_deg": 8.0
+  },
+  "stop": {
+   "kind": "turn_handoff",
+   "k_post": 0.15,
+   "handoff_s": 0.3,
+   "trigger": {
+    "kind": "delay",
+    "delay_s": 0.8
+   }
+  }
+ },
+ "K3_PI+hybrid_stop": {
+  "fin": {
+   "kind": "closed",
+   "win_s": 0.5,
+   "tol_deg": 2.0,
+   "rate_dps": 5.0,
+   "bias_deg": 0.0,
+   "hold_s": 0.1,
+   "kp": 0.5,
+   "ki": 0.5,
+   "clamp_deg": 8.0
+  },
+  "stop": {
+   "kind": "hybrid",
+   "k_post": 0.15,
+   "handoff_s": 0.3,
+   "trigger": {
+    "kind": "delay",
+    "delay_s": 0.8
+   }
+  }
+ }
+}

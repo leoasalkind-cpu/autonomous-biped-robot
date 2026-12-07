@@ -1,0 +1,537 @@
+{
+ "candidate": {
+  "name": "P90",
+  "kind": "pivot",
+  "policy": "experiments/turn_90_v1/candidates/P90/p90_0k.actor.npz",
+  "t90": {
+   "arc": {},
+   "sas": {},
+   "pivot": {
+    "settle_hold_s": 1.0
+   },
+   "t90": {
+    "pace_guard": true,
+    "k_net": true
+   }
+  },
+  "label": "P90 p90_0k (pivot in place)"
+ },
+ "case": "nominal",
+ "case_def": {
+  "cell": "nominal",
+  "seed": 500000000,
+  "angle_deg": 90.0,
+  "label": "NOMINAL 90 deg case: nominal cell, seed 500000000, turn_left 90 deg"
+ },
+ "outcome": {
+  "cand": "P90",
+  "cell": "nominal",
+  "seed": 500000000,
+  "angle_deg": 90.0,
+  "unsafe": false,
+  "unsafe_reason": "",
+  "completed": true,
+  "turn_s": 24.179999999999552,
+  "heading_err_deg": 0.775526893395238,
+  "overshoot_deg": 0.9427637911352917,
+  "max_dist_mm": 126.20813054960348,
+  "final_disp_mm": 94.20856284448269,
+  "arc_dev_max_mm": NaN,
+  "end_err_mm": NaN,
+  "hold_drift_mm": 2.5824630221000024,
+  "hold_yaw_drift_deg": 0.06544903093729647,
+  "hold_foot_slide_mm": 1.239082590618017
+ },
+ "success_check_note": "the video episode holds 2.5 s; the 5 s success check is in the evaluations",
+ "failed": false,
+ "first_trouble": null,
+ "watch_items_sustained_0p2s_no_failure": [],
+ "cascade_start_t": null,
+ "events": [
+  {
+   "t": 0.0,
+   "kind": "turn start",
+   "detail": "P90 turn +90 deg"
+  },
+  {
+   "t": 1.160000000000001,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 1.2600000000000011,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 1.5400000000000014,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 1.6400000000000015,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 1.7000000000000015,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 1.9000000000000017,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 1.9200000000000017,
+   "kind": "braking",
+   "detail": "reset step: amplitude fade"
+  },
+  {
+   "t": 1.9400000000000017,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 2.160000000000002,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 2.220000000000002,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 2.300000000000002,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 4.399999999999972,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 4.49999999999997,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 4.779999999999964,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 4.879999999999962,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 4.93999999999996,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 5.139999999999956,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 5.159999999999956,
+   "kind": "braking",
+   "detail": "reset step: amplitude fade"
+  },
+  {
+   "t": 5.179999999999955,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 5.399999999999951,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 5.459999999999949,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 5.539999999999948,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 7.179999999999914,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 7.279999999999911,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 7.5599999999999055,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 7.659999999999903,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 7.719999999999902,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 7.919999999999898,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 7.939999999999897,
+   "kind": "braking",
+   "detail": "reset step: amplitude fade"
+  },
+  {
+   "t": 7.959999999999897,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 8.179999999999893,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 8.239999999999892,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 8.33999999999989,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 9.939999999999856,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 10.039999999999853,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 10.319999999999848,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 10.419999999999845,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 10.479999999999844,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 10.67999999999984,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 10.69999999999984,
+   "kind": "braking",
+   "detail": "reset step: amplitude fade"
+  },
+  {
+   "t": 10.719999999999839,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 10.939999999999834,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 10.999999999999833,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 11.099999999999831,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 12.759999999999796,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 12.859999999999793,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 12.939999999999792,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 12.97999999999979,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 13.119999999999788,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 13.239999999999785,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 13.299999999999784,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 13.49999999999978,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 13.51999999999978,
+   "kind": "braking",
+   "detail": "reset step: amplitude fade"
+  },
+  {
+   "t": 13.539999999999779,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 13.759999999999774,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 13.819999999999773,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 13.91999999999977,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 15.659999999999734,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 15.759999999999732,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 15.83999999999973,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 15.879999999999729,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 16.019999999999726,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 16.139999999999723,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 16.199999999999722,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 16.37999999999972,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 16.419999999999717,
+   "kind": "braking",
+   "detail": "reset step: amplitude fade"
+  },
+  {
+   "t": 16.439999999999717,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 16.659999999999712,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 16.69999999999971,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 16.79999999999971,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 18.479999999999674,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 18.57999999999967,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 18.63999999999967,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 18.69999999999967,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 18.839999999999666,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 18.959999999999663,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 19.019999999999662,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 19.19999999999966,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 19.239999999999657,
+   "kind": "braking",
+   "detail": "reset step: amplitude fade"
+  },
+  {
+   "t": 19.259999999999657,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 19.479999999999652,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 19.51999999999965,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 19.61999999999965,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 21.299999999999613,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 21.359999999999612,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 21.619999999999607,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 21.759999999999604,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 21.799999999999603,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 21.9999999999996,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 22.039999999999598,
+   "kind": "braking",
+   "detail": "reset step: amplitude fade"
+  },
+  {
+   "t": 22.059999999999597,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 22.279999999999593,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 22.33999999999959,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 22.43999999999959,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 24.159999999999553,
+   "kind": "HOLD_HOME",
+   "detail": "settled"
+  }
+ ],
+ "video": "P90_nominal.mp4",
+ "csv": "P90_nominal_trace.csv",
+ "frames": 1334,
+ "seconds": 26.68,
+ "conventions": "times in s after the turn command; joints by PHYSICAL side (deploy order); joint angle in the servo frame = true angle minus the per-servo zero offset; heading = true yaw"
+}

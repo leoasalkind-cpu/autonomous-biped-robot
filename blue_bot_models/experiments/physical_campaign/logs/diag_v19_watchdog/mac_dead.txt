@@ -1,0 +1,44 @@
+*** SIMULATED servo bus: no hardware is used ***
+WALKER v17_turn_k3_2500k: experiments/night_v17/runs/v17_20261205/T_signed/checkpoints/checkpoint_2500k (actor sha256 32525bbada15), trained operating 0.025 m/s; this run: 0.025 m/s for 30.0 s, ramp 0.01 m/s^2; cover: both; mass 1.76 kg
+TURN RIGHT 90 deg: walk until t = 3 s, then the turn is commanded automatically: the heading target rotates RIGHT (CW, -) by 90 deg from the yaw at the command on a minimum-jerk profile (6 s at 15 deg/s, <= 10 deg ahead of the measured heading) while walking at 0.025 m/s; then closed-loop heading correction (PI, <= 8 deg) until the 0.5 s mean error is within 2 deg and the yaw rate <= 5 deg/s (timeout 17 s after the command); then STOP (brake, reference fade, stand controller, handoff after 0.8 s) and hold until t = 30 s. HEADING WATCHDOG (> 20 deg -> TORQUE OFF): starting yaw until the command, then the PLANNED turn (anchored at the command, advanced by the clock, independent of the measured yaw), then the commanded final heading. Turn success = +-5 deg for the whole hold + quiet hold (scored separately). Every other safety stop unchanged.
+stepping reference swing lift: 8.57 mm (shared)
+FLOOR TRIAL PLAN (pick up after IMU calibration): IMU calibration now, resting still, nothing powered -> pick up and suspend, feet clear -> Enter 1: fresh joint + IMU checks, home, hold the crouch -> lower onto the start line -> Enter 2: static check 2 s (tilt <= 10 deg, joints <= 4 deg) -> walk: PPO 30.0 s at 0.025 m/s (command ramped at 0.01 m/s^2 as in training); immediate TORQUE OFF on tilt > 15.0 deg, body rotation > 3.0 rad/s, heading error > 20.0 deg, joint > 6.0 deg behind for 0.6 s, stale IMU/servo data, temperature, watchdog; then home, TORQUE OFF.
+prerequisites (latest rehearsal of this walker (name + actor sha256) passed its gate; suspended run optional): fake | informational: fake
+IMU start-up calibration: ? samples, gyro bias ? deg/s, |a| ? g (robot still)
+IMU calibrated — you can pick up Blue Bot now.
+Suspend Blue Bot with its feet clear, then press Enter to home. (nothing is powered; max 300 s; Ctrl+C to cancel)
+current joints (deg): left_hip_roll(ID8) +2.9, left_hip_pitch(ID7) -9.1, left_knee(ID6) +26.9, left_ankle(ID5) -9.1, right_hip_roll(ID4) +2.9, right_hip_pitch(ID3) -9.1, right_knee(ID2) +26.9, right_ankle(ID1) -9.1
+temperatures (C): ID8 40, ID7 40, ID6 40, ID5 40, ID4 40, ID3 40, ID2 40, ID1 40
+
+HOMING PLAN (read-only; nothing has moved):
+   ID joint             current    home correction      safe window  margin
+    8 left_hip_roll        +2.9    +0.0       -2.9   -64.1.. +11.3     8.4
+    7 left_hip_pitch       -9.1   -12.0       -2.9   -61.0.. +76.8    51.8
+    6 left_knee           +26.9   +24.0       -2.9    +2.2.. +65.5    24.7
+    5 left_ankle           -9.1   -12.0       -2.9   -19.7.. +19.0    10.6
+    4 right_hip_roll       +2.9    +0.0       -2.9   -11.3.. +64.1    14.2
+    3 right_hip_pitch      -9.1   -12.0       -2.9   -61.0.. +76.8    51.8
+    2 right_knee          +26.9   +24.0       -2.9    +2.2.. +65.5    24.7
+    1 right_ankle          -9.1   -12.0       -2.9   -19.7.. +19.0    10.6
+  largest correction 2.9 deg -> 2.0 s at <= 15 deg/s; final tolerance 2.4 deg
+fresh IMU: tilt 3.7 deg, rotation 0.01 rad/s, sample age 4 ms (same reader and gyro bias as at calibration)
+AUTHORIZED for this run by the command line (--enable-motion + BLUEBOT_MOTION_ENABLE=I_ACCEPT_THE_RISK); proceeding while the automatic checks pass. Ctrl+C or the servo-power switch stops it.
+HOMING: 2.0 s gradual move to the crouch, then 0.8 s settle and read-back
+HOMING read-back: ID8 +0.0, ID7 +0.0, ID6 +0.0, ID5 +0.0, ID4 +0.0, ID3 +0.0, ID2 +0.0, ID1 +0.0 deg (max 0.0, tolerance 2.4)
+HOMING VERIFIED: all 8 joints at the calibrated crouch
+Lower robot onto floor, then press Enter to start the static check. (holding the crouch; max 90 s, then abort; Ctrl+C or the power switch to abort)
+static check: max joint error 0.0 deg (left_hip_pitch), tilt 3.8 deg, gyro 0.00 rad/s
+walking: 30.0 s, command ramping to 0.025 m/s
+IMU freshness: ORIGINAL single rule (50 ms)
+IMU bus /dev/i2c-1: unknown (None; default bus 1)
+STOPPED: SAFETY STOP: stale servo 7 (left_hip_pitch) 131 ms
+TORQUE OFF (end of run): MOVE_STOP + release sent to all 8; read back: STILL ON [] / not reported [7]
+
+181 ticks at 50.0 Hz, overruns None; position reads/tick 5.66; measured per-joint feedback min 35.5 Hz {8: 35.5, 7: 36.2, 6: 36.0, 5: 35.6, 4: 35.5, 3: 35.5, 2: 35.5, 1: 35.5}; position read p50 1.9 ms p90 6.5 ms
+bus time %: {'write': 16.5, 'position': 80.2, 'status': 3.2, 'idle_or_overhead': 0.1, 'wire_occupancy_of_writes': 34.6, 'saturated': True}; write wait p99 5.2 ms; CPU per tick p99 (ms): obs 0.6, infer 0.9, safety 0.6, log 0.1
+feedback age at tick p95 25 ms, max age/gap 108 ms; stale fault ticks None
+servo delay: {"left_hip_roll(ID8)": {"delay_ms": 25, "rms_err_deg_at_delay": 0.12}, "left_hip_pitch(ID7)": {"delay_ms": 25, "rms_err_deg_at_delay": 0.2}, "left_knee(ID6)": {"delay_ms": 25, "rms_err_deg_at_delay": 0.29}, "left_ankle(ID5)": {"delay_ms": 25, "rms_err_deg_at_delay": 0.16}, "right_hip_roll(ID4)": {"delay_ms": 25, "rms_err_deg_at_delay": 0.2}, "right_hip_pitch(ID3)": {"delay_ms": 25, "rms_err_deg_at_delay": 0.15}, "right_knee(ID2)": {"delay_ms": 25, "rms_err_deg_at_delay": 0.23}, "right_ankle(ID1)": {"delay_ms": 25, "rms_err_deg_at_delay": 0.21}}
+POWERED-PPO GATE: FAIL {"reads/tick >= 2.5": true, "no stale-feedback fault ticks": false, "no overruns": false, "max feedback age / same-joint gap <= 120 ms": true, "no bus errors": true}
+TURN: commanded -90 deg at t = 3.0 s (yaw -10.01 -> final -100.01 deg); profile done None s; brake None s; max |tracking error| vs plan 0.78 deg (limit 20); hold heading error n/a deg (limit +-5); stop reason: SAFETY STOP: stale servo 7 (left_hip_pitch) 131 ms; TURN NOT SUCCESSFUL: braked after the turn (finish reached or timed out), finish reached (not the timeout), standing reached and held to the end without a safety stop, heading within +-5 deg of the commanded final heading for the whole hold, quiet hold (Pi-measured stop checks). From the video: no foot lift-off, soles slide <= 5 mm, torso drift <= 30 mm.
+STOP_AND_STAND: request at t = - s; handoff - s; standing at - s (- s after the request, limit 4 s); held 0.0 s, 0.5 s mean rotation max - rad/s (limit 0.1), tilt change max - deg (limit 3); Pi-measured part FAIL ['stop commanded', 'standing within 4 s of the request', 'held to the end without a safety stop', '0.5 s mean rotation <= 0.1 rad/s while standing', 'tilt change <= 3 deg while standing']. From the video: no foot lift-off, each sole slides <= 5 mm, torso drift <= 30 mm.
+log: /Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v13/physical/pi_controller_ism330/logs/ppo_floor_v17_turn_k3_2500k_20261206_155030.json

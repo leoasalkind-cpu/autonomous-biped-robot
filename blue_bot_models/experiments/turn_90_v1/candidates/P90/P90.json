@@ -1,0 +1,27 @@
+{
+ "candidate": "P90",
+ "kind": "pivot",
+ "checkpoint": "p90_0k",
+ "policy": "p90_0k.actor.npz",
+ "source_run": "experiments/turn_90_v1/runs/P90",
+ "t90": {
+  "arc": {},
+  "sas": {},
+  "pivot": {
+   "settle_hold_s": 1.0
+  },
+  "t90": {
+   "pace_guard": true,
+   "k_net": true
+  }
+ },
+ "controller": "turn_90_v1",
+ "parent": "A1",
+ "parent_checkpoint": "parents/P90/tip_pilot_3003k.zip",
+ "why": "p90_0k: highest combined +-90 success on fresh T90_SELECT pairs among eligible checkpoints (58/80 = 72 %; step 0 58/80), +-90 stops 12 (step 0 12), 45 deg 33/40, 15 deg 36/40.",
+ "label": "P90 p90_0k (pivot in place)",
+ "sha256": {
+  ".zip": "c61a0d6351be92ebae0486fca97bd23f0f0c05257106a64f01c5794d4713a467",
+  ".actor.npz": "9339f09fb2246fc85ad290d11e073dd24ded9bd8fb25347ef6fb683bff0a080e"
+ }
+}

@@ -1,0 +1,93 @@
+--- /private/tmp/claude-501/-Users-leosalkind-BlueBot-turning-20261127-BlueBot-models-20261123/24e28021-b9c8-4939-8cc1-5e4158269655/scratchpad/launcher_before_live.py	2026-12-06 00:41:32
++++ experiments/walk_v13/physical/pi_controller_ism330/ppo_suspended_test.py	2026-12-06 00:42:00
+@@ -264,6 +264,16 @@
+         cmd_dist = 0.0                           # commanded distance: integral of the commanded speed (m), NOT measured
+         sens.start_bus()                         # from here on only the bus thread touches the serial port
+         self.imu_window = [time.monotonic(), None]   # the IMU attempts of this window are logged AFTER torque off
++        live = None
++        if getattr(self.args, 'live_stop', False) and self.stop_walker:
++            from bluebot_deploy.commands import CommandHandler, FifoListener, KeyboardListener, FIFO
++            self.cmd_handler = CommandHandler(ctl)
++            live = (KeyboardListener(self.cmd_handler), FifoListener(self.cmd_handler))
++            for L in live:
++                L.__enter__()
++            print(f"LIVE STOP armed: press 's' (no Enter), or from another terminal: python3 bluebot_command.py Stop_and_Stand  (FIFO {FIFO}; "
++                  f"keyboard {'on' if live[0].active else 'OFF: stdin is not a terminal'})", flush=True)
++        shown = None
+         try:
+             t_start = next_t = time.perf_counter()
+             for k in range(n):
+@@ -290,6 +300,12 @@
+                                                       'note': 'tick t = 0: the first walking targets are computed and sent'}
+                 target, info = ctl.act()
+                 t_act = time.perf_counter()
++                if live is not None:                             # live display: STOP received -> braking -> standing (printed on change only)
++                    ph = ctl.phase_name
++                    if ph != shown:
++                        if ph != 'walk':
++                            print(f"  {'braking' if ph == 'stopping' else ph} at t = {ctl.t:.2f} s (request from {ctl.stop_log.get('source')})", flush=True)
++                        shown = ph
+                 blend = min(k * dt / self.blend_s, 1.0) if self.blend_s > 0 else 1.0
+                 counts, q_safe, events = sm.safe_targets(self.home + (target - self.home) * blend)
+                 win = np.array([np.clip(c, *self.win.by_id[int(sid)]) for c, sid in zip(counts, sm.ids)], int)
+@@ -363,6 +379,10 @@
+                     if spare < -0.1:
+                         next_t = time.perf_counter()
+         finally:
++            if live is not None:
++                for L in live:
++                    L.__exit__(None, None, None)
++                self.log['commands'] = list(self.cmd_handler.events)
+             sens.stop_bus()
+             self.imu_window[1] = time.monotonic()
+         stale = sum(any('stale' in f for f in x['faults']) for x in faults_seen)
+@@ -382,7 +402,11 @@
+     S, HO = sp['stop'], sp.get('handoff')
+     ho = (f"; handoff {HO['delay_s']:g} s after the request: the learner's share fades over {HO['handoff_s']:g} s to {HO['k_post']:g} "
+           f"(v1 stand controller does the rest)" if HO else '; no handoff (V15: the learner keeps full authority)')
+-    return (f"STOP_AND_STAND: walk until t = {args.stop_at:g} s, then STOP is commanded automatically: command brakes to 0 at "
++    when = (f"walk until t = {args.stop_at:g} s, then STOP is commanded automatically" if args.stop_at is not None else
++            "LIVE STOP: walk until YOU press 's' (no Enter) or an agent runs `python3 bluebot_command.py Stop_and_Stand`")
++    if args.stop_at is not None and getattr(args, 'live_stop', False):
++        when += " (or earlier: 's' key / agent Stop_and_Stand(); the first request wins)"
++    return (f"STOP_AND_STAND: {when}: command brakes to 0 at "
+             f"{S['brake_decel']:g} m/s^2, stepping reference fades out over {S['fade_s']:g} s, action cross-fades over {S['blend_s']:g} s to the "
+             f"stand controller{ho}. 'Standing' = 0.5 s mean IMU rate < {S['settle_gyro']:g} rad/s and every joint < {S['settle_qd']:g} rad/s "
+             f"for {S['settle_hold_s']:g} s; then hold until t = {args.seconds:g} s, home, TORQUE OFF. Every safety stop is unchanged.")
+@@ -662,6 +686,9 @@
+     ap.add_argument('--command', type=float, default=0.0, help=f'forward speed m/s, 0..{MAX_COMMAND} (0 = step in place)')
+     ap.add_argument('--stop-at', type=float, default=None, help='Stop_and_Stand() walkers only (required for them): walking time in s '
+                     'at which the stop is commanded (>= 3 s; at least 4 s before the end of the run)')
++    ap.add_argument('--live-stop', action='store_true', help="Stop_and_Stand() walkers: STOP when you press 's' (no Enter) or an agent runs "
++                    "`python3 bluebot_command.py Stop_and_Stand`; --stop-at becomes optional (if both are given, the first request wins). "
++                    "Requests in the first 3 s of walking wait until 3 s. Ctrl+C, safety stops and the timeout are unchanged.")
+     ap.add_argument('--turn', choices=tuple(TURN_DEG), default=None, help='turn walkers only (required for them): 90 deg left or right')
+     ap.add_argument('--turn-at', type=float, default=None, help='turn walkers: walking time in s at which the turn is commanded (default 3)')
+     ap.add_argument('--enable-motion', action='store_true', help='powered test (otherwise rehearsal: nothing moves)')
+@@ -706,17 +733,21 @@
+     r = PPORun(args)
+     if r.stop_walker:
+         from bluebot_deploy.stop import MIN_STOP_AT_S
+-        if args.stop_at is None:
+-            raise SystemExit(f'{args.walker} is a Stop_and_Stand() walker: give --stop-at <seconds of walking> (e.g. 6)')
++        if args.stop_at is None and not args.live_stop:
++            raise SystemExit(f'{args.walker} is a Stop_and_Stand() walker: give --stop-at <seconds of walking> (e.g. 6) and/or --live-stop')
+         margin = 4.0 if args.enable_motion else 1.5      # powered: time to reach standing and hold it; rehearsal (nothing moves):
+-        if not MIN_STOP_AT_S <= args.stop_at <= args.seconds - margin:  # request, brake, fade, blend and handoff all run
++        if args.live_stop and args.seconds < MIN_STOP_AT_S + margin:
++            raise SystemExit(f'--live-stop refused: the run ({args.seconds:g} s) must leave {MIN_STOP_AT_S:g} s of walking + {margin:g} s after a stop')
++        if args.stop_at is not None and not MIN_STOP_AT_S <= args.stop_at <= args.seconds - margin:  # request, brake, fade, blend and handoff all run
+             raise SystemExit(f'--stop-at {args.stop_at:g} refused: needs {MIN_STOP_AT_S:g} s <= stop-at <= run length - {margin:g} s '
+                              f'({args.seconds:g} - {margin:g} = {args.seconds - margin:g} s)' + (' so standing can be reached and held'
+                                                                                                if args.enable_motion else ''))
+         if args.command <= 0.0:
+             raise SystemExit('Stop_and_Stand() walkers: give a walking command (e.g. --command 0.025) so there is a walk to stop')
+-    elif args.stop_at is not None:
+-        raise SystemExit(f'--stop-at is only for Stop_and_Stand() walkers ({args.walker} is not one)')
++    elif args.stop_at is not None or args.live_stop:
++        raise SystemExit(f'--stop-at / --live-stop are only for Stop_and_Stand() walkers ({args.walker} is not one)')
++    if args.live_stop and r.turn_walker:
++        raise SystemExit('--live-stop is not available for turn walkers (their stop follows the turn automatically)')
+     if r.turn_walker:
+         if args.turn is None:
+             raise SystemExit(f'{args.walker} is a turn walker: give --turn left or --turn right')

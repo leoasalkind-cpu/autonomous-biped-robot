@@ -1,0 +1,42 @@
+{
+ "started": "2026-12-06 00:10",
+ "deadline": "2026-12-06 12:10",
+ "cutoff": "2026-12-06 05:53",
+ "cutoff_doc": "benchmarks: DEV transition test 64 sequences = 43 s on 9 workers (~6 s CPU each); presentation sequence ~10 s CPU; walk episode 1.7 s; stop attempt ~3.5 s. Final: turn ~900 sequences / 5 workers ~18 min || walk ~5 min || stop ~15 min, then presentation ~14 min, clips ~3 min, report ~1 min => ~40 min + margin; cutoff = deadline 12:10 - 75 min | moved forward at 05:53: every lane plateaued (turn main, walk, walk pilot, turn pilot; stop frozen passed), no follow-up with evidence of further gain",
+ "turn": {
+  "run": "v4_20261206",
+  "profile": "LATE",
+  "v_turn": 0.015,
+  "n_envs": 5,
+  "hours0": 3.0,
+  "parent_dev": {
+   "weaker": 0.531,
+   "protective": 7,
+   "source": "V3 best frozen at LATE + 0.015 m/s, DEV"
+  }
+ },
+ "walk": {
+  "run": "w19_20261206",
+  "lane": "C_L125",
+  "n_envs": 3,
+  "chunk": 1500000,
+  "chunk_min": 50
+ },
+ "checkpoint_now_dirs": [
+  "experiments/turn_models/turn_90_v4/runs/v4_20261206",
+  "experiments/turn_models/turn_90_v4/runs/v4p_slip_20261206"
+ ],
+ "compute_split": "turn 5 envs (~55-60 %), walk 3 envs (~30 %), evaluation / stop / sequence 1-2 workers (~10-15 %)",
+ "turn_pilots": [
+  {
+   "run": "v4p_slip_20261206",
+   "profile": "LATE",
+   "v_turn": 0.015,
+   "seeds": 16,
+   "offset": 100,
+   "workers": 4,
+   "tag": "_dev16o100"
+  }
+ ],
+ "cutoff_original": "2026-12-06 10:55"
+}

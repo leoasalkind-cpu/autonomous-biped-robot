@@ -1,0 +1,66 @@
+{
+ "steps": 14336,
+ "wall_s": 24.59760594367981,
+ "steps_per_s_incl_updates_and_gates": 582.8209474053933,
+ "checkpoints": [
+  "tip_pilot_14k.zip",
+  "tip_pilot_7k.zip"
+ ],
+ "gates_logged": 3,
+ "baseline_gate": {
+  "left_pass": false,
+  "right_pass": false,
+  "fails": {
+   "left": [
+    "T3_max_dist_p95_mm",
+    "T4_slip_p95_mm",
+    "T4_footprint_p95_mm",
+    "T6_turn_time_p95_s",
+    "T6_yaw_drift_p95_deg",
+    "T6_foot_slide_p95_mm"
+   ],
+   "right": [
+    "T3_max_dist_p95_mm",
+    "T4_slip_p95_mm",
+    "T4_footprint_p95_mm",
+    "T5_unsafe_rate",
+    "T6_hold_rate",
+    "T6_foot_slide_p95_mm"
+   ]
+  }
+ },
+ "done": {
+  "steps": 14336,
+  "protected_match": true,
+  "walker_hash": "26c95a6bddb3d82d4a82fc408de65badcb5a08c0437ae3ea1867e1c735ff0b17",
+  "mastered": {},
+  "final_stage_deg": 15.0,
+  "finished": "2026-11-27 13:31:41"
+ },
+ "output_layer_nonzero_after_training": true,
+ "files": [
+  "DONE.json",
+  "checkpoints/tip_pilot_14k.actor.npz",
+  "checkpoints/tip_pilot_14k.json",
+  "checkpoints/tip_pilot_14k.zip",
+  "checkpoints/tip_pilot_7k.actor.npz",
+  "checkpoints/tip_pilot_7k.json",
+  "checkpoints/tip_pilot_7k.zip",
+  "config.json",
+  "gates.jsonl",
+  "train_log.csv"
+ ],
+ "torch_vs_numpy_max_abs": 0.0,
+ "mastery_path": {
+  "mastered": {
+   "15": "tip_pilot_14k"
+  },
+  "stage_after": 45.0,
+  "mastered_files": [
+   "mastered/turn_15deg/tip_pilot_14k.actor.npz",
+   "mastered/turn_15deg/tip_pilot_14k.json",
+   "mastered/turn_15deg/tip_pilot_14k.zip"
+  ]
+ },
+ "A3_protected_match_after": true
+}

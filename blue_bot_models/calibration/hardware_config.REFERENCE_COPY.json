@@ -1,0 +1,33 @@
+{
+  "servo_bus": {
+    "port": "/dev/ttyUSB0",
+    "baud": 115200,
+    "timeout_s": 0.02,
+    "flush_after_write": false
+  },
+  "imu": {
+    "i2c_address": "0x28",
+    "sensor_to_robot": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "gyro_units": "rad/s",
+    "heading_units": "deg",
+    "yaw_sign": -1,
+    "frame_verified": false,
+    "note": "BNO055 mounting NOT verified. Run orientation_test.py --live (robot's own LEFT = servo IDs 5-8 leg). Never flip a single axis: sensor_to_robot must be a proper rotation (det +1; the loader refuses others). Set frame_verified true by hand only after two consecutive PASS results."
+  }
+}

@@ -1,0 +1,338 @@
+{
+ "experiment": "V06 Stable Startup + Progressive Acceleration",
+ "version": "V06",
+ "status": "V06-B3-A 300K promoted (0.070 mastered); V06-C prepared",
+ "created": "2026-11-22",
+ "directory": "v06_stable_start/",
+ "simulation_only": true,
+ "parent": {
+  "name": "V05-A 450K (promoted, V05 locked final)",
+  "files": {
+   "zip": "runs_v2/v05_A_cons/checkpoints/checkpoint_450k.zip",
+   "vecnormalize": "runs_v2/v05_A_cons/checkpoints/checkpoint_450k_vecnormalize.pkl",
+   "curriculum": "runs_v2/v05_A_cons/checkpoints/checkpoint_450k_curriculum.json",
+   "config": "runs_v2/v05_A_cons/checkpoints/checkpoint_450k_config.json"
+  },
+  "sha256": {
+   "zip": "12f817ad29bf7bc3722bb99d64a28e720fc032f70d01676c533b737b8c5c5c47",
+   "vecnormalize": "d300eb44e62578dfad2ca1f8decda046599e90f56b19fa7e327b6ce2cb0150e6",
+   "curriculum": "0aa8114773525cf83aa3530c8f9b7ae543e7f3d5386c27835838d91c00e6fa94",
+   "config": "7aba2284205702b25d20a63a24133717c4370f571a953c1f4b229c41a312977c"
+  }
+ },
+ "stages": {
+  "V06-A": {
+   "name": "Stable Startup pilot",
+   "run_dir": "runs_v2/v06_A_startup",
+   "architecture": "frozen V05-A 450K + learned startup correction, active 0-2.5 s (K 0.6, cosine fade 1.5-2.5 s); after 2.5 s exactly V05-A",
+   "budget_learner_steps": 500000,
+   "checkpoint_every": 50000,
+   "ppo": {
+    "lr": 3e-05,
+    "clip": 0.1,
+    "target_kl": 0.01,
+    "epochs": 5,
+    "rollout": 4096,
+    "batch": 1024,
+    "applied_std": 0.09
+   },
+   "seeds": {
+    "V06_PROBE (diagnosis)": 5000000,
+    "V06_DEV": 5100000,
+    "V06_SELECT": 5300000,
+    "V06_FINAL (locked)": 5600000
+   },
+   "launch": "nohup caffeinate -i -m -s bash v06_stable_start/run_v06a.sh > runs_v2/v06a_sequence.log 2>&1 &"
+  },
+  "V06-B": {
+   "name": "Progressive speed 0.065 -> 0.070 -> 0.075 (-> 0.080 optional)",
+   "run_dir": "runs_v2/v06_B_speed",
+   "status": "SUPERSEDED by V06-B2 (never trained; its launcher now refuses)",
+   "seeds": {
+    "V06B_DEV": 5700000,
+    "V06B_SELECT": 5800000,
+    "V06B_FINAL (locked)": 5900000
+   }
+  },
+  "V06-A2": {
+   "name": "Startup controller with early-motion / weight-transfer objective",
+   "run_dir": "runs_v2/v06_A2_startup",
+   "status": "prepared (not trained)",
+   "architecture": "frozen V05-A 450K + learned startup correction (0-2.5 s), gain K 1.0, actor initialised from V06-A 350K (output rescaled 0.6/1.0), critic from V05-A",
+   "init_actor": {
+    "path": "runs_v2/v06_A_startup/checkpoints/checkpoint_350k.zip",
+    "sha256": "ab723fefb60a457b01a1d8f1eb894e874c773c68fe71a2b2be8961e56f499c1f"
+   },
+   "budget_learner_steps": 400000,
+   "allowed": [
+    300000,
+    500000
+   ],
+   "checkpoint_every": 50000,
+   "progress_stops": {
+    "150k": "surge <= 0.85 x V05-A",
+    "300k": "surge <= 0.70 x V05-A"
+   },
+   "ppo": {
+    "lr": 3e-05,
+    "clip": 0.1,
+    "target_kl": 0.01,
+    "epochs": 10,
+    "rollout": 4096,
+    "batch": 512,
+    "applied_std": 0.09
+   },
+   "seeds": {
+    "V06A2_PROBE (diagnosis)": 6000000,
+    "V06A2_DEV": 6100000,
+    "V06A2_SELECT": 6300000,
+    "V06A2_FINAL (locked)": 6600000
+   },
+   "gate": "V06-A gate unchanged (v06_post.gate_a) + handover stability (fade-out 1.4-3.0 s vs V05-A)",
+   "launch": "nohup caffeinate -i -m -s bash v06_stable_start/a2/run_v06a2.sh > runs_v2/v06a2_sequence_<stamp>.log 2>&1 &"
+  },
+  "V06-B2": {
+   "name": "Progressive speed: trainable cruising residual on frozen V05-A + frozen V06-A2 startup correction",
+   "directory": "v06_stable_start/b/",
+   "run_dir": "runs_v2/v06_B2_speed",
+   "status": "trained 350k; stopped; not promoted (postmortem: results/pm_b2.md)",
+   "parent": {
+    "name": "V06-A2 400K (promoted 2026-11-22, review_A2_20261122_191956)",
+    "files": {
+     "a2_zip": "runs_v2/v06_A2_startup/checkpoints/checkpoint_400k.zip",
+     "a2_vecnormalize": "runs_v2/v06_A2_startup/checkpoints/checkpoint_400k_vecnormalize.pkl",
+     "a2_config": "runs_v2/v06_A2_startup/checkpoints/checkpoint_400k_config.json",
+     "a2_v06": "runs_v2/v06_A2_startup/checkpoints/checkpoint_400k_v06.json",
+     "base_zip": "runs_v2/v05_A_cons/checkpoints/checkpoint_450k.zip",
+     "base_vecnormalize": "runs_v2/v05_A_cons/checkpoints/checkpoint_450k_vecnormalize.pkl",
+     "v06a_passed": "v06_stable_start/results/V06A_PASSED.json"
+    },
+    "sha256": {
+     "a2_zip": "4c365294eb82e2be9b0b748bcbb3f71304bb9557ff15d82df74a689e18bfcdc7",
+     "a2_vecnormalize": "bc909ef5280317b65cca7ba2468d097771b5120836250b693131e1fdf61a3afe",
+     "a2_config": "8acbebfad2d79d0563d8acec4e28419dca4aca718278b6f26f8a4d6d55c58b13",
+     "a2_v06": "e3970fd16e8eb792c6000d8ab0481e6e302fdf4cd98c8e3d22920ff6e756fa41",
+     "base_zip": "12f817ad29bf7bc3722bb99d64a28e720fc032f70d01676c533b737b8c5c5c47",
+     "base_vecnormalize": "d300eb44e62578dfad2ca1f8decda046599e90f56b19fa7e327b6ce2cb0150e6",
+     "v06a_passed": "a7fe180533a96100eac6960388a71aaefbfa1006e706ff37a2b3238d02940c8a"
+    }
+   },
+   "frozen": [
+    "V05-A 450K actor + its VecNormalize",
+    "V06-A2 400K startup correction (K 1.0, window 0-2.5 s)"
+   ],
+   "trainable": "cruising residual rho, gated by (1 - w(t)), K_c 1.0, zero-initialised output, critic from V05-A",
+   "stages": [
+    "0.065 hold 50k",
+    "0.070",
+    "0.075",
+    "0.080 optional (--allow-080 / ALLOW_080=1)"
+   ],
+   "budget": {
+    "pilot": 600000,
+    "extension": "new directory via --init-from, up to 1,000,000"
+   },
+   "ppo": {
+    "lr": 3e-05,
+    "clip": 0.1,
+    "target_kl": 0.01,
+    "epochs": 10,
+    "rollout": 8192,
+    "batch": 1024,
+    "applied_std": 0.08
+   },
+   "seeds": {
+    "V06B_PROBE (speed probe)": 7000000,
+    "V06B2_DEV": 7100000,
+    "V06B2_SELECT": 7300000,
+    "V06B2_FINAL (locked)": 7600000,
+    "retired, never used": "5.7M / 5.8M / 5.9M (old V06-B)"
+   },
+   "launch": "nohup caffeinate -i -m -s bash v06_stable_start/b/run_v06b2.sh > runs_v2/v06b2_sequence_<stamp>.log 2>&1 &"
+  },
+  "V06-B3": {
+   "name": "0.070 m/s mastery - three independent experiments (A: V06-B2 200K, B: V06-A2 400K fresh residual, C: V06-B2 150K + failure-prioritised actuator randomisation)",
+   "directory": "v06_stable_start/b3/",
+   "run_dirs": {
+    "A": "runs_v2/v06_B3_A",
+    "B": "runs_v2/v06_B3_B",
+    "C": "runs_v2/v06_B3_C"
+   },
+   "status": "evaluated: A 300K passed 0.070 mastery on the locked final; B and C did not",
+   "files": {
+    "a2_zip": "runs_v2/v06_A2_startup/checkpoints/checkpoint_400k.zip",
+    "a2_vecnormalize": "runs_v2/v06_A2_startup/checkpoints/checkpoint_400k_vecnormalize.pkl",
+    "a2_config": "runs_v2/v06_A2_startup/checkpoints/checkpoint_400k_config.json",
+    "base_zip": "runs_v2/v05_A_cons/checkpoints/checkpoint_450k.zip",
+    "base_vecnormalize": "runs_v2/v05_A_cons/checkpoints/checkpoint_450k_vecnormalize.pkl",
+    "v06a_passed": "v06_stable_start/results/V06A_PASSED.json",
+    "b2_200k_zip": "runs_v2/v06_B2_speed/checkpoints/checkpoint_200k.zip",
+    "b2_200k_vecnormalize": "runs_v2/v06_B2_speed/checkpoints/checkpoint_200k_vecnormalize.pkl",
+    "b2_150k_zip": "runs_v2/v06_B2_speed/checkpoints/checkpoint_150k.zip",
+    "b2_150k_vecnormalize": "runs_v2/v06_B2_speed/checkpoints/checkpoint_150k_vecnormalize.pkl"
+   },
+   "sha256": {
+    "a2_zip": "4c365294eb82e2be9b0b748bcbb3f71304bb9557ff15d82df74a689e18bfcdc7",
+    "a2_vecnormalize": "bc909ef5280317b65cca7ba2468d097771b5120836250b693131e1fdf61a3afe",
+    "a2_config": "8acbebfad2d79d0563d8acec4e28419dca4aca718278b6f26f8a4d6d55c58b13",
+    "base_zip": "12f817ad29bf7bc3722bb99d64a28e720fc032f70d01676c533b737b8c5c5c47",
+    "base_vecnormalize": "d300eb44e62578dfad2ca1f8decda046599e90f56b19fa7e327b6ce2cb0150e6",
+    "v06a_passed": "a7fe180533a96100eac6960388a71aaefbfa1006e706ff37a2b3238d02940c8a",
+    "b2_200k_zip": "3e54a2bb53655b1b76b2925d144851a524905a6210a2441b31ce6fd2faeda484",
+    "b2_200k_vecnormalize": "112c467e53eb37b6e586ab06c524b24f9ce7a52d44dd80013b29d4fd849dca47",
+    "b2_150k_zip": "c56970b817bb48cb0ce5c538f44db74f7af4e412db37d51dd6ca8382ae768c4c",
+    "b2_150k_vecnormalize": "d6d7ae5bddba46c9adc2020b74eb079a8f7a91f4204c8a57484ccde151b4a4ce"
+   },
+   "frozen": [
+    "V05-A 450K + VecNormalize",
+    "V06-A2 400K startup correction"
+   ],
+   "trainable": "cruising residual (1 - w(t)) gated, K_c 1.0",
+   "budget": {
+    "initial": 500000,
+    "chunk": 250000,
+    "max": 3000000
+   },
+   "seeds": {
+    "V06B3_PM (postmortem)": 8000000,
+    "V06B3_DEV": 8100000,
+    "V06B3_SELECT": 8300000,
+    "V06B3_FINAL (locked)": 8600000
+   },
+   "launch": "nohup caffeinate -i -m -s bash v06_stable_start/b3/run_v06b3.sh > runs_v2/v06b3_sequence_<stamp>.log 2>&1 &",
+   "c_init_note": "proposed C start 100K rejected: postmortem legacy unsafe +0.026 [+0.004, +0.049] and late failures vs V06-A2 at 0.070 (n 192); 150K: unsafe +0.016 [-0.007, +0.038], cruise +0.0010 [+0.0007, +0.0013]"
+  },
+  "V06-C": {
+   "name": "Progressive acceleration overnight: 0.070 -> 0.075 -> 0.080 -> 0.085 -> 0.090, mastery-gated, within-episode speed transitions",
+   "directory": "v06_stable_start/c/",
+   "run_dir": "runs_v2/v06_C_accel",
+   "status": "prepared (not trained)",
+   "files": {
+    "b3a_zip": "runs_v2/v06_B3_A/checkpoints/checkpoint_300k.zip",
+    "b3a_vecnormalize": "runs_v2/v06_B3_A/checkpoints/checkpoint_300k_vecnormalize.pkl",
+    "b3a_config": "runs_v2/v06_B3_A/checkpoints/checkpoint_300k_config.json",
+    "a2_zip": "runs_v2/v06_A2_startup/checkpoints/checkpoint_400k.zip",
+    "a2_vecnormalize": "runs_v2/v06_A2_startup/checkpoints/checkpoint_400k_vecnormalize.pkl",
+    "base_zip": "runs_v2/v05_A_cons/checkpoints/checkpoint_450k.zip",
+    "base_vecnormalize": "runs_v2/v05_A_cons/checkpoints/checkpoint_450k_vecnormalize.pkl",
+    "v06a_passed": "v06_stable_start/results/V06A_PASSED.json"
+   },
+   "sha256": {
+    "b3a_zip": "0943781a29cff7fa5d31d7c4d63a213de62894db63ca1284f84f7e0014196533",
+    "b3a_vecnormalize": "e15d56c587f3f9b91f92259c0095e63239ad588644f651ef69be5d8af9bc78a0",
+    "b3a_config": "ed9c36921fc0fd3f0ae472999ad65caa796ba2bf94226c20a06a3e2c18757e12",
+    "a2_zip": "4c365294eb82e2be9b0b748bcbb3f71304bb9557ff15d82df74a689e18bfcdc7",
+    "a2_vecnormalize": "bc909ef5280317b65cca7ba2468d097771b5120836250b693131e1fdf61a3afe",
+    "base_zip": "12f817ad29bf7bc3722bb99d64a28e720fc032f70d01676c533b737b8c5c5c47",
+    "base_vecnormalize": "d300eb44e62578dfad2ca1f8decda046599e90f56b19fa7e327b6ce2cb0150e6",
+    "v06a_passed": "a7fe180533a96100eac6960388a71aaefbfa1006e706ff37a2b3238d02940c8a"
+   },
+   "parent": "V06-B3-A checkpoint_300k",
+   "frozen": [
+    "V05-A 450K + VecNormalize",
+    "V06-A2 400K startup correction"
+   ],
+   "trainable": "cruising residual",
+   "mastered_snapshots": "runs_v2/v06_C_accel/mastered/v0.0XX/ (never overwritten)",
+   "budget": {
+    "train_hours_default": 6.5,
+    "max_steps": 6000000,
+    "per_stage": {
+     "initial": 500000,
+     "chunk": 250000,
+     "max": 2000000
+    }
+   },
+   "seeds": {
+    "V06C_PROBE": 9000000,
+    "V06C_DEV": 9100000,
+    "V06C_SELECT": 9300000,
+    "V06C_FINAL (locked)": 9600000
+   },
+   "launch": "nohup caffeinate -i -m -s bash v06_stable_start/c/run_v06c.sh > runs_v2/v06c_sequence_<stamp>.log 2>&1 &"
+  }
+ },
+ "unchanged": [
+  "15 deg tilt stop",
+  "3 BW impact stop",
+  "joint limits",
+  "-19.8 deg ankle floor",
+  "50 ms IMU freshness (Pi)",
+  "V04 touchdown objective",
+  "correlated actuator randomization",
+  "CoM / IMU-offset / latency randomization"
+ ],
+ "previous_versions_preserved": true,
+ "results": {
+  "V06-A": {
+   "status": "not promoted (gate failed)",
+   "review": "/Users/leosalkind/Downloads/blue_bot_rl_mac/v06_stable_start/results/review_20261122_174443",
+   "selected": "checkpoint_350k",
+   "spec": [
+    "v06",
+    "/Users/leosalkind/Downloads/blue_bot_rl_mac/runs_v2/v06_A_startup/checkpoints/checkpoint_350k.zip",
+    "/Users/leosalkind/Downloads/blue_bot_rl_mac/runs_v2/v05_A_cons/checkpoints/checkpoint_450k.zip",
+    "/Users/leosalkind/Downloads/blue_bot_rl_mac/runs_v2/v05_A_cons/checkpoints/checkpoint_450k_vecnormalize.pkl"
+   ],
+   "gate_failures": [
+    "startup: forward surge -50 %",
+    "startup: forward pitch peak -2 deg"
+   ],
+   "evaluated": "20261122_174443"
+  },
+  "V06-A2": {
+   "status": "promoted",
+   "review": "/Users/leosalkind/Downloads/blue_bot_rl_mac/v06_stable_start/results/review_A2_20261122_191956",
+   "selected": "checkpoint_400k",
+   "spec": [
+    "v06",
+    "/Users/leosalkind/Downloads/blue_bot_rl_mac/runs_v2/v06_A2_startup/checkpoints/checkpoint_400k.zip",
+    "/Users/leosalkind/Downloads/blue_bot_rl_mac/runs_v2/v05_A_cons/checkpoints/checkpoint_450k.zip",
+    "/Users/leosalkind/Downloads/blue_bot_rl_mac/runs_v2/v05_A_cons/checkpoints/checkpoint_450k_vecnormalize.pkl",
+    1.0
+   ],
+   "gate_failures": [],
+   "evaluated": "20261122_191956"
+  },
+  "V06-B2": {
+   "status": "stopped at 350k (guard: one 3 BW stop in 48 dev episodes); no stage passed; not promoted",
+   "review": "/Users/leosalkind/Downloads/blue_bot_rl_mac/v06_stable_start/results/review_B2_20261122_203907",
+   "evaluated": "20261122_203907",
+   "run": "runs_v2/v06_B2_speed"
+  },
+  "V06-B3": {
+   "review": "/Users/leosalkind/Downloads/blue_bot_rl_mac/v06_stable_start/results/review_B3_20261123_000843",
+   "evaluated": "20261123_000843",
+   "strongest": "A",
+   "experiments": {
+    "A": {
+     "selected": "checkpoint_300k",
+     "run": "/Users/leosalkind/Downloads/blue_bot_rl_mac/runs_v2/v06_B3_A",
+     "stop_kind": "plateau",
+     "locked_final_mastery_0.070": true
+    },
+    "B": {
+     "selected": "checkpoint_700k",
+     "run": "/Users/leosalkind/Downloads/blue_bot_rl_mac/runs_v2/v06_B3_B",
+     "stop_kind": "plateau",
+     "locked_final_mastery_0.070": false
+    },
+    "C": {
+     "selected": "checkpoint_500k",
+     "run": "/Users/leosalkind/Downloads/blue_bot_rl_mac/runs_v2/v06_B3_C",
+     "stop_kind": "plateau",
+     "locked_final_mastery_0.070": false
+    }
+   }
+  },
+  "V06-C": {
+   "review": "/Users/leosalkind/Downloads/blue_bot_rl_mac/v06_stable_start/results/review_C_20261123_032301",
+   "evaluated": "20261123_032301",
+   "best": {
+    "v": 0.07,
+    "zip": "/Users/leosalkind/Downloads/blue_bot_rl_mac/runs_v2/v06_B3_A/checkpoints/checkpoint_300k.zip"
+   },
+   "confirmed": []
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "candidate": "C2",
+ "kind": "arc",
+ "source_run": "runs/C2",
+ "checkpoint": "arc_C2_1500k",
+ "policy": "arc_C2_1500k.actor.npz",
+ "v2": {
+  "arc": {},
+  "sas": {
+   "inplace_s": 0.3,
+   "fade_after_brake": true,
+   "settle_hold_s": 1.0
+  },
+  "pivot": {}
+ },
+ "controller": "turn_compare_v1 phase2",
+ "warm_start": "candidates/C1/arc_C_300k.zip",
+ "why": "arc_C2_1500k: lowest protective-stop rate on the CMP_DEV selection pairs (3.3 %, last checkpoint arc_C2_3003k: 5.0 %), 14 failed arc criteria (left + right), worse-direction heading p95 8.0 deg. Phase 2 controller {\"arc\": {}, \"sas\": {\"inplace_s\": 0.3, \"fade_after_brake\": true, \"settle_hold_s\": 1.0}, \"pivot\": {}}.",
+ "radius_m": 0.3
+}

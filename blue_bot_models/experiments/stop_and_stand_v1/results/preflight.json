@@ -1,0 +1,35 @@
+{
+ "P1 protected files unchanged": {
+  "pass": true,
+  "detail": "56 files; package changed 0, added ['repo/v06_stable_start/results/V06A_PASSED.json']"
+ },
+ "P2 pass criteria frozen": {
+  "pass": true,
+  "detail": "frozen 2026-11-25T11:44:26"
+ },
+ "P3 controller unit tests": {
+  "pass": true,
+  "detail": "UNIT TESTS OK: 20/20"
+ },
+ "P4 closed-loop walking == recorded V06-B3-A episode": {
+  "pass": true,
+  "detail": "500 ticks, max |action - recorded SB3 action| 9.84e-07, max |obs - recorded obs| 5.8e-06 (NumPy vs torch float32 rounding fed back through the action history; package verifier tolerance 1e-4)"
+ },
+ "P5 cells build, stop rules armed (15 deg / 3 rad/s / 20 deg); standability recorded": {
+  "pass": true,
+  "detail": "nominal: standable True, m_shell: standable True, m_cad: standable True, com_fwd15: standable True, com_fwd22: standable True, com_back15: standable False, stiff_slow: standable True (non-standable starts are excluded from scoring, as in V06 reviews)"
+ },
+ "P6 one stop episode per cell runs end to end": {
+  "pass": true,
+  "detail": "7 episodes, 88 simulated s in 5 s wall = x16.39 real time per core; standing reported 5/7; unsafe ['tilt', 'gyro']"
+ },
+ "throughput": {
+  "sim_s": 87.81999999999874,
+  "wall_s": 5.359363794326782,
+  "realtime_factor_per_core": 16.386273328368123,
+  "ticks_per_s_per_core": 819.3136664184062
+ },
+ "torch_available": true,
+ "ok": true,
+ "time": "2026-11-27 11:17:57"
+}

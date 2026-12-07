@@ -1,0 +1,40 @@
+
+===== 2026-12-06 00:35:27 start walk_train_3000k: /Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python experiments/night_v19/n19/walk19.py train --run w19_20261206 --until 3000000 --n-envs 3 --workers 1 --monitor-seeds 4
+[V16 C_L125] fork parity vs parent: {"weights_max_abs_diff": 0.0, "same_tensors": true, "ticks": 300, "max_action_diff": 0.0, "ok": true}
+[V16 C_L125] 2026-12-06 00:35:31 parent V13 CL clearance checkpoint_3500k | target 1 cm mean ankle lift | HANDOFF from parent | steps 0 -> 3,000,000
+[critic warm-up] actor frozen until 102,400 steps
+[V16 C_L125 checkpoint_0k 00:36:21] ELIGIBLE | score 0.820 (balance_q 0.925 moving 0.94 lift_q 0.656) | ankle lift mean L/R 1.19/1.27 cm (target 1) peak 1.75/1.87 completed 0.99 | nominal: bal-fail 0/16 falls 0 travel 1.303 |xt| 88mm | robust: bal-fail 2/16 (parent 2/16)
+[critic warm-up] done at 102,402 steps
+[V16 C_L125 checkpoint_500k 00:50:04] ELIGIBLE | score 0.844 (balance_q 0.963 moving 0.97 lift_q 0.664) | ankle lift mean L/R 1.21/1.34 cm (target 1) peak 1.78/1.97 completed 0.98 | nominal: bal-fail 0/16 falls 0 travel 1.330 |xt| 95mm | robust: bal-fail 1/16 (parent 2/16)
+[V16 C_L125 checkpoint_1000k 01:03:00] ELIGIBLE | score 0.862 (balance_q 1.000 moving 1.00 lift_q 0.654) | ankle lift mean L/R 1.19/1.34 cm (target 1) peak 1.77/2.00 completed 0.98 | nominal: bal-fail 0/16 falls 0 travel 1.287 |xt| 87mm | robust: bal-fail 0/16 (parent 2/16)
+[V16 C_L125 checkpoint_1500k 01:15:41] ELIGIBLE | score 0.861 (balance_q 1.000 moving 1.00 lift_q 0.653) | ankle lift mean L/R 1.19/1.35 cm (target 1) peak 1.78/2.01 completed 0.97 | nominal: bal-fail 0/16 falls 0 travel 1.259 |xt| 92mm | robust: bal-fail 0/16 (parent 2/16)
+[V16 C_L125 checkpoint_2000k 01:26:05] ELIGIBLE | score 0.860 (balance_q 1.000 moving 1.00 lift_q 0.651) | ankle lift mean L/R 1.19/1.36 cm (target 1) peak 1.78/2.04 completed 0.96 | nominal: bal-fail 0/16 falls 0 travel 1.249 |xt| 86mm | robust: bal-fail 0/16 (parent 2/16)
+[V16 C_L125 checkpoint_2500k 01:36:34] ELIGIBLE | score 0.869 (balance_q 1.000 moving 1.00 lift_q 0.673) | ankle lift mean L/R 1.24/1.38 cm (target 1) peak 1.85/2.07 completed 0.97 | nominal: bal-fail 0/16 falls 0 travel 1.248 |xt| 87mm | robust: bal-fail 0/16 (parent 2/16)
+[V16 C_L125 checkpoint_3000k 01:47:11] NOT_ELIGIBLE | score 0.753 (balance_q 0.800 moving 0.81 lift_q 0.676) | ankle lift mean L/R 1.25/1.39 cm (target 1) peak 1.86/2.09 completed 0.97 | nominal: bal-fail 2/16 falls 0 travel 1.131 |xt| 74mm | robust: bal-fail 4/16 (parent 2/16) | nominal moving completion 0.88 < parent 1.00 - 0.05
+[V16 C_L125] STOPPING (block): block 3000k reached
+[V16 C_L125] 3,000,000 steps, 1.19 h this session, 698 steps/s
+
+===== 2026-12-06 01:47:35 start walk_train_3000k: /Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python experiments/night_v19/n19/walk19.py train --run w19_20261206 --until 3000000 --n-envs 3 --workers 1 --monitor-seeds 4
+[V16 C_L125] already at 3,000,000 >= 3,000,000 steps
+
+===== 2026-12-06 01:48:35 start walk_train_4500k: /Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python experiments/night_v19/n19/walk19.py train --run w19_20261206 --until 4500000 --n-envs 3 --workers 1 --monitor-seeds 4
+[V16 C_L125] 2026-12-06 01:48:38 parent V13 CL clearance checkpoint_3500k | target 1 cm mean ankle lift | RESUME from checkpoint_3000k | steps 3,000,000 -> 4,500,000
+[V16 C_L125 checkpoint_3500k 01:59:23] ELIGIBLE | score 0.874 (balance_q 1.000 moving 1.00 lift_q 0.686) | ankle lift mean L/R 1.27/1.36 cm (target 1) peak 1.89/2.06 completed 0.98 | nominal: bal-fail 0/16 falls 0 travel 1.291 |xt| 76mm | robust: bal-fail 0/16 (parent 2/16)
+[V16 C_L125 checkpoint_4000k 02:10:47] ELIGIBLE | score 0.875 (balance_q 1.000 moving 1.00 lift_q 0.688) | ankle lift mean L/R 1.28/1.35 cm (target 1) peak 1.91/2.04 completed 0.98 | nominal: bal-fail 0/16 falls 0 travel 1.298 |xt| 72mm | robust: bal-fail 0/16 (parent 2/16)
+[V16 C_L125 checkpoint_4500k 02:21:24] NOT_ELIGIBLE | score 0.860 (balance_q 0.975 moving 0.97 lift_q 0.691) | ankle lift mean L/R 1.29/1.39 cm (target 1) peak 1.92/2.08 completed 0.97 | nominal: bal-fail 1/16 falls 0 travel 1.236 |xt| 62mm | robust: bal-fail 0/16 (parent 2/16) | nominal moving completion 0.94 < parent 1.00 - 0.05
+[V16 C_L125] STOPPING (block): block 4500k reached
+[V16 C_L125] 4,500,000 steps, 0.55 h this session, 763 steps/s
+
+===== 2026-12-06 02:22:06 start walk_train_6000k: /Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python experiments/night_v19/n19/walk19.py train --run w19_20261206 --until 6000000 --n-envs 3 --workers 1 --monitor-seeds 4
+[V16 C_L125] 2026-12-06 02:22:09 parent V13 CL clearance checkpoint_3500k | target 1 cm mean ankle lift | RESUME from checkpoint_4500k | steps 4,500,000 -> 6,000,000
+[V16 C_L125 checkpoint_5000k 02:32:25] NOT_ELIGIBLE | score 0.798 (balance_q 0.887 moving 0.84 lift_q 0.686) | ankle lift mean L/R 1.28/1.35 cm (target 1) peak 1.90/2.02 completed 0.97 | nominal: bal-fail 3/16 falls 0 travel 1.101 |xt| 64mm | robust: bal-fail 1/16 (parent 2/16) | nominal moving completion 0.75 < parent 1.00 - 0.05
+[V16 C_L125 checkpoint_5500k 02:44:08] NOT_ELIGIBLE | score 0.805 (balance_q 0.887 moving 0.88 lift_q 0.687) | ankle lift mean L/R 1.28/1.35 cm (target 1) peak 1.91/2.02 completed 0.97 | nominal: bal-fail 3/16 falls 0 travel 1.172 |xt| 60mm | robust: bal-fail 1/16 (parent 2/16) | nominal moving completion 0.81 < parent 1.00 - 0.05
+[V16 C_L125 checkpoint_6000k 02:59:21] ELIGIBLE | score 0.872 (balance_q 1.000 moving 1.00 lift_q 0.681) | ankle lift mean L/R 1.26/1.31 cm (target 1) peak 1.88/1.98 completed 0.98 | nominal: bal-fail 0/16 falls 0 travel 1.297 |xt| 67mm | robust: bal-fail 0/16 (parent 2/16)
+[V16 C_L125] STOPPING (block): block 6000k reached
+[V16 C_L125] 6,000,000 steps, 0.62 h this session, 672 steps/s
+
+===== 2026-12-06 02:59:43 start walk_train_6000k: /Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python experiments/night_v19/n19/walk19.py train --run w19_20261206 --until 6000000 --n-envs 3 --workers 1 --monitor-seeds 4
+[V16 C_L125] already at 6,000,000 >= 6,000,000 steps
+
+===== 2026-12-06 03:00:43 start walk_train_7500k: /Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python experiments/night_v19/n19/walk19.py train --run w19_20261206 --until 7500000 --n-envs 3 --workers 1 --monitor-seeds 4
+[V16 C_L125] 2026-12-06 03:00:46 parent V13 CL clearance checkpoint_3500k | target 1 cm mean ankle lift | RESUME from checkpoint_6000k | steps 6,000,000 -> 7,500,000

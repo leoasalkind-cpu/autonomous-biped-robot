@@ -1,0 +1,191 @@
+{
+ "version": "turn_90_v1 PPO",
+ "branch": "C90",
+ "kind": "arc",
+ "radius_m": 0.3,
+ "parent": "C2",
+ "parent_checkpoint": "parents/C90/arc_C2_1500k.zip",
+ "parent_sha256": "2b026d029168af5489a97f131234566b974cf566a3a4efa0e6c82010fa0d0e19",
+ "init_check": {
+  "init_actor_max_abs_diff_vs_parent_npz": 1.2705710056293285e-07,
+  "policy_state_max_abs_diff_vs_parent_zip": 0.0,
+  "trainable_parameters": 136595,
+  "log_std": [
+   -2.0376999378204346,
+   -2.0318000316619873,
+   -2.078000068664551,
+   -2.1182000637054443,
+   -2.0376999378204346,
+   -2.0318000316619873,
+   -2.078000068664551,
+   -2.1182000637054443,
+   -2.0039000511169434
+  ]
+ },
+ "controller_version": "turn_90_v1",
+ "controller_settings": {
+  "arc": {},
+  "sas": {
+   "inplace_s": 1.0,
+   "fade_after_brake": true,
+   "settle_hold_s": 1.0
+  },
+  "pivot": {},
+  "t90": {
+   "brake_on_heading": true,
+   "brake_tau_s": 0.0,
+   "brake_margin_deg": 2.0,
+   "steer_over_deg": 5.0
+  }
+ },
+ "ppo": {
+  "lr": 0.0001,
+  "n_steps": 1024,
+  "batch": 1024,
+  "epochs": 10,
+  "clip": 0.2,
+  "target_kl": 0.02,
+  "gamma": 0.99,
+  "gae": 0.95,
+  "log_std": -1.8971199848858813,
+  "pi": [
+   128,
+   128
+  ],
+  "vf": [
+   256,
+   256
+  ],
+  "ent": 0.0
+ },
+ "base_reward": {
+  "progress": 2.0,
+  "progress_scale_deg": 1.0,
+  "path": 0.5,
+  "path_free": 0.01,
+  "path_scale": 0.03,
+  "slip": 0.3,
+  "slip_scale": 0.02,
+  "tilt": 0.3,
+  "tilt_scale": 4.0,
+  "act": 0.05,
+  "time": 0.02,
+  "hold_bonus": 20.0,
+  "hold_err_deg": 2.0,
+  "hold_drift": 10.0,
+  "hold_drift_scale": 0.005,
+  "unsafe": -100.0,
+  "timeout": -20.0
+ },
+ "hold_reward": {
+  "post_hold_s": 5.0,
+  "slide_w": 10.0,
+  "slide_scale_mm": 3.0,
+  "success_bonus": 10.0
+ },
+ "plan": {
+  "pre_hold_s": 0.5,
+  "timeout_pad_s": 10.0
+ },
+ "mix": {
+  "90.0": 0.6,
+  "45.0": 0.25,
+  "15.0": 0.15
+ },
+ "deck": 40,
+ "jitter": {
+  "90.0": [
+   1.0,
+   1.0
+  ],
+  "45.0": [
+   0.8,
+   1.2
+  ],
+  "15.0": [
+   0.8,
+   1.2
+  ]
+ },
+ "gate": {
+  "every": 100000,
+  "n90": 3,
+  "nreg": 2,
+  "workers": 7,
+  "block": "T90_SELECT",
+  "offset": 0
+ },
+ "stop_rules": {
+  "success_rate": 0.95,
+  "success_consecutive": 3,
+  "plateau_gates": 15,
+  "plateau_min_frac": 0.5,
+  "collapse_margin": 0.15,
+  "collapse_consecutive": 3
+ },
+ "steps": 4000000,
+ "workers": 7,
+ "seed_ranges": {
+  "train": [
+   550000000,
+   590000000
+  ],
+  "gate": [
+   "T90_SELECT",
+   0,
+   3,
+   2
+  ],
+  "blocks": {
+   "T90_DEV": [
+    500000000,
+    500006000
+   ],
+   "T90_SELECT": [
+    501000000,
+    501006000
+   ],
+   "T90_FINAL": [
+    502000000,
+    502006000
+   ],
+   "T90_TRAIN": [
+    510000000,
+    600000000
+   ],
+   "older (all earlier experiments)": [
+    0,
+    400000000
+   ]
+  }
+ },
+ "frozen_check": {
+  "optimizer_tensors": 13,
+  "learner_parameters": 136595,
+  "param_names": [
+   "action_net.bias",
+   "action_net.weight",
+   "log_std",
+   "mlp_extractor.policy_net.0.bias",
+   "mlp_extractor.policy_net.0.weight",
+   "mlp_extractor.policy_net.2.bias",
+   "mlp_extractor.policy_net.2.weight",
+   "mlp_extractor.value_net.0.bias",
+   "mlp_extractor.value_net.0.weight",
+   "mlp_extractor.value_net.2.bias",
+   "mlp_extractor.value_net.2.weight",
+   "value_net.bias",
+   "value_net.weight"
+  ],
+  "walker_hash": "26c95a6bddb3d82d4a82fc408de65badcb5a08c0437ae3ea1867e1c735ff0b17",
+  "workers_checked": 7
+ },
+ "integrity": {
+  "protected_362": 362,
+  "turn_compare_v1": 995,
+  "parents": 8,
+  "t90_code": 7,
+  "ok": true
+ },
+ "started": "2026-11-28 11:45:51"
+}

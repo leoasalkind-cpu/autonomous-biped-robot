@@ -1,0 +1,38 @@
+{
+ "_doc": "Stop and Stand V15 (SIMULATION ONLY, local MuJoCo). Five independent runs, one Stop_and_Stand() descendant per walking parent. Every episode starts walking with the parent's own gait (exact parent at step 0); Stop_and_Stand() arrives at an unpredictable time (left swing, right swing, double support) or not at all. The transition reuses the stop_and_stand_v1 pieces that passed (command brake, reference-amplitude fade, cross-fade to the stand controller, its 'standing' test); the learner (the parent's residual network, extended with stop inputs whose weights start at zero) shapes the step-out, foot placement and active balance through the hold. Protective stops (tilt 15 deg, rotation 3 rad/s, heading 20 deg, fall, 3 BW break) are the environment's own rules and are independent of the command. Robot: 1.76 kg with both covers, the existing 50 Hz controller, the calibrated actuator / bus model (simulated delay 65-85 ms vs physical 70-90 ms, nothing added), Pi floor profile ramp to 0.025 m/s.",
+ "runs": {
+  "v15_v13_width":     {"parent": {"kind": "fixed", "stem": "experiments/walk_v13/runs/v13_20261203/CL_width/checkpoints/checkpoint_4000k", "zip_sha256": "c19daac833712ee4a2d61a9dce90b2cb5a6fb735061f23de4a3ddb69eb99ca6a", "label": "V13 v13_cl_wid_4000k"}},
+  "v15_v13_straight":  {"parent": {"kind": "fixed", "stem": "experiments/walk_v13/runs/v13_20261203/CL_straight/checkpoints/checkpoint_4000k", "zip_sha256": "e5bf6d770b7505978b36c56533d5872923efe883871a948ff58bdc1e0406b3ed", "label": "V13 v13_cl_str_4000k"}},
+  "v15_v13_clearance": {"parent": {"kind": "fixed", "stem": "experiments/walk_v13/runs/v13_20261203/CL_clearance/checkpoints/checkpoint_3500k", "zip_sha256": "c218db63c7f07fe94315362b876dc9f16997e0c9dfa05dfffe54affacbec2644", "label": "V13 v13_cl_clr_3500k"}},
+  "v15_v14_straight":  {"parent": {"kind": "v14_best", "v14_run": "v14_20261204", "lane": "A_straight", "label": "V14 Lane A best (DEV selection rule)"}},
+  "v15_v14_clearance": {"parent": {"kind": "v14_best", "v14_run": "v14_20261204", "lane": "B_clearance", "label": "V14 Lane B best overall (DEV selection rule)", "keep_also": "highest_reliable_clearance"}}
+ },
+ "order": ["v15_v13_width", "v15_v13_straight", "v15_v13_clearance", "v15_v14_straight", "v15_v14_clearance"],
+ "robot": {"mass_kg": 1.76, "covers": "both", "train_heavy_kg": [1.71, 1.81], "train_heavy_scale": [0.98, 1.02], "placements": ["v7_shell", "v7_cad"]},
+ "walk": {"v": 0.025, "accel": 0.010, "nostop_seconds": 15.0},
+ "stop": {
+  "p_nostop": 0.2, "t_stop_s": [1.5, 13.0], "hold_s": [3.0, 12.0], "settle_max_s": 4.0,
+  "scripted_v1": {"brake_decel": 0.5, "fade_s": 0.45, "blend_s": 0.4, "stand_kd_pitch": 0.02, "stand_limit": 0.3, "settle_gyro": 0.10, "settle_qd": 0.30, "settle_avg_s": 0.5, "settle_hold_s": 0.5,
+                  "_doc": "stop_and_stand_v1 baseline_params (DEV-tuned variant L): brake 0.5 m/s^2, reference fade 0.45 s starting at once, cross-fade 0.4 s to the stand controller (home crouch + ankle pitch-rate damping kd 0.02), 'standing' = 0.5 s mean IMU rate < 0.10 rad/s and every servo speed < 0.30 rad/s for 0.5 s"},
+  "k_learn_stand": 0.3,
+  "_doc": "TRAINING DISTRIBUTION (identical for all five runs): with p_nostop the episode is a normal 15 s walk (Pi profile + return to crouch); otherwise Stop_and_Stand() arrives at a uniform walking time in t_stop_s (any gait phase; classified afterwards by the true foot contacts), and the episode continues for settle_max_s + a uniform hold in hold_s. REQUEST VISIBILITY: the request is latched when the next control tick's observation is assembled; that tick's policy input already carries it (latency <= one 20 ms tick, the same as on the Pi where the command is read at the start of a tick) and the command brake starts on that same tick."
+ },
+ "success": {
+  "frozen": "2026-12-04 before any V15 training or evaluation",
+  "rules": {"settle_max_s": 4.0, "hold_both_feet_loaded_min": 0.99, "hold_liftoffs_max": 0, "hold_drift_max_m": 0.03, "hold_foot_slide_max_m": 0.005, "hold_gyro_avg_max_rad_s": 0.10,
+            "hold_body_speed_avg_max_m_s": 0.01, "hold_tilt_change_max_deg": 3.0, "no_fall_or_protective_stop": true, "hold_must_complete": true},
+  "_doc": "A stop is SUCCESSFUL only if all hold: no fall / protective stop / early end before the hold completes; the stop_and_stand_v1 'standing' test is met within settle_max_s (4.0 s = v1 C3 max) of the request; then for the whole measured hold (standing reached -> episode end, >= the drawn hold): both feet loaded (each above the environment's loaded threshold, as v1) >= 99 % of ticks (v1 C5), 0 lift-offs (v1 C4), torso drift <= 30 mm (v1 C4 long-hold max), each sole's slide <= 5 mm (v1 C4), 0.5 s mean IMU rate <= 0.10 rad/s and 0.5 s mean torso speed <= 10 mm/s throughout, torso tilt change <= 3 deg (v1 C5). A settling step before 'standing' is allowed (counted, not failed). Stopping distance, settle time, extra steps, peak pitch / roll are reported for every stop.",
+  "v1_reference": "experiments/stop_and_stand_v1/results/PASS_CRITERIA.json (frozen 2026-11-25)"
+ },
+ "reward": {"w_alive": 1.0, "w_rate": 0.4, "rate_full": 0.6, "w_tilt": 0.4, "tilt_free_deg": 2.0, "tilt_full_deg": 8.0, "w_speed": 0.3, "speed_full": 0.05, "speed_after_s": 1.0,
+            "w_slip": 0.4, "slip_free_mmps": 3.0, "slip_full_mmps": 30.0, "w_lift": 0.5, "w_stand": 0.5, "w_travel": 30.0, "travel_free_m": 0.05, "travel_full_m": 0.15,
+            "success_bonus": 100.0, "fail_penalty": -100.0, "charge_remaining": 1.0,
+            "_doc": "after the request (replaces the walking scorer): per tick w_alive - w_rate min(1, (|IMU rate| / rate_full)^2) - w_tilt c2(tilt change) - w_speed min(1, (torso speed / speed_full)^2) after speed_after_s - w_slip c2(loaded-sole speed) - w_lift (a foot unloaded after 'standing') + w_stand while the v1 'standing' test holds; once, at 'standing': - w_travel c2(travel since the request, free, full) (a short stop is good, a slammed stop is paid for in the rate / tilt / fall terms); end: + success_bonus if the frozen success rules hold, fail_penalty - charge_remaining x remaining ticks on a fall / protective stop (ending early never pays). Before the request and in no-stop episodes the walking reward is the V13 shared base + V14 balance terms (identical for all five runs)."},
+ "train": {"budget_steps": 4000000, "chunk_steps": 2000000, "monitor_every": 500000, "monitor_seeds": 8, "n_envs": 8, "workers": 3, "seed": 15, "max_lanes": 3, "lanes_while_v14_alive": 2,
+           "ppo": {"lr": 3e-05, "clip": 0.1, "kl": 0.01, "epochs": 10, "rollout": 4096, "batch": 512, "gamma": 0.99, "lambda": 0.95, "kl_stop": 0.04},
+           "handoff": {"reset_optimizer": true, "fresh_reward_normaliser": true, "critic_warmup": 102400}},
+ "select": {"w_success": 0.6, "w_walk": 0.25, "w_safety": 0.15, "min_nostop_completion_drop": 0.1, "min_nostop_travel_frac": 0.8,
+            "_doc": "DEV seeds: score = 0.6 stop success rate + 0.25 no-stop walk quality (moving completion x min(1, travel / parent travel)) + 0.15 (1 - fall / protective-stop rate over all episodes); eligible if no-stop moving completion >= parent - 0.10 and no-stop travel >= 0.8 x parent."},
+ "eval": {"seeds": {"DEV": 18100000, "FINAL": 18600000, "CHECK": 18050000}, "grips": {"low": [0.4, 0.5], "normal": [0.725, 1.2]},
+          "final": {"stop_seeds": 24, "nostop_seeds": 10, "t_stop_s": [3.0, 12.0], "hold_s": 8.0}, "monitor": {"t_stop_s": [3.0, 12.0], "hold_s": 6.0}}
+}

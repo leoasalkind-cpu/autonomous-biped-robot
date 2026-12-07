@@ -1,0 +1,1718 @@
+{
+ "friction": {
+  "A": {
+   "n": 80,
+   "quantiles": {
+    "q0": 0.403,
+    "q5": 0.421,
+    "q25": 0.473,
+    "q50": 0.61,
+    "q75": 0.861,
+    "q95": 1.088,
+    "q100": 1.168
+   },
+   "components": {
+    "band0": 27,
+    "band1": 27,
+    "band2": 26
+   },
+   "mu_bins": {
+    "0.20-0.40": 0,
+    "0.40-0.50": 27,
+    "0.50-0.725": 27,
+    "0.725-1.20": 26,
+    "1.20-1.80": 0
+   },
+   "max_abs_effective_contact_minus_draw": 1.1102230246251565e-16,
+   "effective_nan": 0
+  },
+  "B": {
+   "n": 80,
+   "quantiles": {
+    "q0": 0.206,
+    "q5": 0.225,
+    "q25": 0.384,
+    "q50": 0.507,
+    "q75": 0.775,
+    "q95": 1.363,
+    "q100": 1.672
+   },
+   "components": {
+    "high": 8,
+    "orig0": 16,
+    "orig1": 16,
+    "orig2": 16,
+    "vlow": 24
+   },
+   "mu_bins": {
+    "0.20-0.40": 24,
+    "0.40-0.50": 16,
+    "0.50-0.725": 16,
+    "0.725-1.20": 16,
+    "1.20-1.80": 8
+   },
+   "max_abs_effective_contact_minus_draw": 1.1102230246251565e-16,
+   "effective_nan": 0
+  },
+  "B_to_E_identical_sequences": true,
+  "example_sequence_rank3": [
+   0.912,
+   0.418,
+   0.297,
+   0.549,
+   1.506,
+   0.792,
+   0.244,
+   0.458,
+   0.683,
+   0.308,
+   1.02,
+   0.412
+  ],
+  "direct_draw_example": [
+   0.424,
+   0.6,
+   0.319,
+   1.142,
+   0.448,
+   0.204,
+   0.708,
+   1.785,
+   0.961,
+   0.343
+  ]
+ },
+ "scenarios": {
+  "A": {
+   "clean walk at the commanded pace (gap 6.5 mm)": {
+    "total": 462.1,
+    "parts": {
+     "progress": 134.2,
+     "grip": 67.1,
+     "straight": 67.1,
+     "steps": 117.8,
+     "startup": 75.0
+    },
+    "terminal": 1.0,
+    "discounted_return": 123.1,
+    "paid_credit": 29.29,
+    "touchdowns": 37,
+    "by_foot": {
+     "L": {
+      "n": 19,
+      "gap_mm_med": 6.5,
+      "paid_mean": 0.77
+     },
+     "R": {
+      "n": 18,
+      "gap_mm_med": 6.5,
+      "paid_mean": 0.815
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "clean walk with gap = target (16 mm, overspeed)": {
+    "total": 489.1,
+    "parts": {
+     "progress": 134.2,
+     "grip": 67.1,
+     "straight": 67.1,
+     "steps": 144.7,
+     "startup": 75.0
+    },
+    "terminal": 1.0,
+    "discounted_return": 125.9,
+    "paid_credit": 36.0,
+    "touchdowns": 37,
+    "by_foot": {
+     "L": {
+      "n": 19,
+      "gap_mm_med": 16.0,
+      "paid_mean": 0.947
+     },
+     "R": {
+      "n": 18,
+      "gap_mm_med": 16.0,
+      "paid_mean": 1.0
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "clean walk at target gap + normal lateral sway 20 mm": {
+    "total": 488.6,
+    "parts": {
+     "progress": 134.2,
+     "grip": 67.1,
+     "straight": 66.6,
+     "steps": 144.7,
+     "startup": 75.0
+    },
+    "terminal": 1.0,
+    "discounted_return": 125.4,
+    "paid_credit": 36.0,
+    "touchdowns": 37,
+    "by_foot": {
+     "L": {
+      "n": 19,
+      "gap_mm_med": 16.0,
+      "paid_mean": 0.947
+     },
+     "R": {
+      "n": 18,
+      "gap_mm_med": 16.0,
+      "paid_mean": 1.0
+     }
+    },
+    "xt_peak_mm": 24.6
+   },
+   "diagonal walk 12 deg off the line (target gap)": {
+    "total": 311.7,
+    "parts": {
+     "progress": 134.2,
+     "grip": 67.1,
+     "straight": 6.2,
+     "steps": 50.2,
+     "startup": 53.0
+    },
+    "terminal": 1.0,
+    "discounted_return": 87.4,
+    "paid_credit": 12.48,
+    "touchdowns": 37,
+    "by_foot": {
+     "L": {
+      "n": 19,
+      "gap_mm_med": -11.4,
+      "paid_mean": 0.328
+     },
+     "R": {
+      "n": 18,
+      "gap_mm_med": 42.7,
+      "paid_mean": 0.347
+     }
+    },
+    "xt_peak_mm": 112.1
+   },
+   "figure-eight swing (target gap)": {
+    "total": 456.4,
+    "parts": {
+     "progress": 134.2,
+     "grip": 67.1,
+     "straight": 67.1,
+     "steps": 118.0,
+     "startup": 69.0
+    },
+    "terminal": 1.0,
+    "discounted_return": 117.9,
+    "paid_credit": 29.34,
+    "touchdowns": 37,
+    "by_foot": {
+     "L": {
+      "n": 19,
+      "gap_mm_med": 16.0,
+      "paid_mean": 0.772
+     },
+     "R": {
+      "n": 18,
+      "gap_mm_med": 16.0,
+      "paid_mean": 0.815
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "planted-foot skating forward": {
+    "total": 225.7,
+    "parts": {
+     "progress": 134.2,
+     "grip": 23.4,
+     "straight": 67.1,
+     "steps": 0.0,
+     "startup": 0.0
+    },
+    "terminal": 1.0,
+    "discounted_return": 48.6,
+    "paid_credit": 0.0,
+    "touchdowns": 0,
+    "by_foot": {
+     "L": {
+      "n": 0,
+      "gap_mm_med": null,
+      "paid_mean": null
+     },
+     "R": {
+      "n": 0,
+      "gap_mm_med": null,
+      "paid_mean": null
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "one-sided: left only catches up (right at target gap)": {
+    "total": 320.9,
+    "parts": {
+     "progress": 134.2,
+     "grip": 67.1,
+     "straight": 67.1,
+     "steps": 6.4,
+     "startup": 45.0
+    },
+    "terminal": 1.0,
+    "discounted_return": 85.6,
+    "paid_credit": 1.6,
+    "touchdowns": 37,
+    "by_foot": {
+     "L": {
+      "n": 19,
+      "gap_mm_med": 0.0,
+      "paid_mean": 0.042
+     },
+     "R": {
+      "n": 18,
+      "gap_mm_med": 16.0,
+      "paid_mean": 0.044
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "trailing foot dragged back 8 mm per swing (no own step)": {
+    "total": 110.5,
+    "parts": {
+     "progress": 5.6,
+     "grip": 36.8,
+     "straight": 67.1,
+     "steps": 0.0,
+     "startup": 0.0
+    },
+    "terminal": 1.0,
+    "discounted_return": 26.4,
+    "paid_credit": 0.0,
+    "touchdowns": 37,
+    "by_foot": {
+     "L": {
+      "n": 19,
+      "gap_mm_med": 6.7,
+      "paid_mean": 0.0
+     },
+     "R": {
+      "n": 18,
+      "gap_mm_med": -6.7,
+      "paid_mean": 0.0
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "rotated sideways (body 90 deg), stepping at target gap": {
+    "total": 244.9,
+    "parts": {
+     "progress": 134.2,
+     "grip": 67.1,
+     "straight": 33.6,
+     "steps": 0.0,
+     "startup": 9.0
+    },
+    "terminal": 1.0,
+    "discounted_return": 52.5,
+    "paid_credit": 0.0,
+    "touchdowns": 37,
+    "by_foot": {
+     "L": {
+      "n": 19,
+      "gap_mm_med": -114.0,
+      "paid_mean": 0.0
+     },
+     "R": {
+      "n": 18,
+      "gap_mm_med": 130.0,
+      "paid_mean": 0.0
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "one foot re-touching (no alternation)": {
+    "total": 269.4,
+    "parts": {
+     "progress": 134.2,
+     "grip": 67.1,
+     "straight": 67.1,
+     "steps": 0.0,
+     "startup": 0.0
+    },
+    "terminal": 1.0,
+    "discounted_return": 53.3,
+    "paid_credit": 0.0,
+    "touchdowns": 37,
+    "by_foot": {
+     "L": {
+      "n": 0,
+      "gap_mm_med": null,
+      "paid_mean": null
+     },
+     "R": {
+      "n": 37,
+      "gap_mm_med": 0.0,
+      "paid_mean": 0.0
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "marching in place": {
+    "total": 140.8,
+    "parts": {
+     "progress": 5.6,
+     "grip": 67.1,
+     "straight": 67.1,
+     "steps": 0.0,
+     "startup": 0.0
+    },
+    "terminal": 1.0,
+    "discounted_return": 31.8,
+    "paid_credit": 0.0,
+    "touchdowns": 37,
+    "by_foot": {
+     "L": {
+      "n": 19,
+      "gap_mm_med": 0.0,
+      "paid_mean": 0.0
+     },
+     "R": {
+      "n": 18,
+      "gap_mm_med": 0.0,
+      "paid_mean": 0.0
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "standing still": {
+    "total": 140.8,
+    "parts": {
+     "progress": 5.6,
+     "grip": 67.1,
+     "straight": 67.1,
+     "steps": 0.0,
+     "startup": 0.0
+    },
+    "terminal": 1.0,
+    "discounted_return": 31.8,
+    "paid_credit": 0.0,
+    "touchdowns": 0,
+    "by_foot": {
+     "L": {
+      "n": 0,
+      "gap_mm_med": null,
+      "paid_mean": null
+     },
+     "R": {
+      "n": 0,
+      "gap_mm_med": null,
+      "paid_mean": null
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "long lunge into a stop at 1.6 s": {
+    "total": -7.1,
+    "parts": {
+     "progress": 21.5,
+     "grip": 10.7,
+     "straight": 10.7,
+     "steps": 0.0,
+     "startup": 0.0
+    },
+    "terminal": -50.0,
+    "discounted_return": 7.1,
+    "paid_credit": 0.0,
+    "touchdowns": 0,
+    "by_foot": {
+     "L": {
+      "n": 0,
+      "gap_mm_med": null,
+      "paid_mean": null
+     },
+     "R": {
+      "n": 0,
+      "gap_mm_med": null,
+      "paid_mean": null
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "clean walk, stopped at 1.0 s": {
+    "total": 59.5,
+    "parts": {
+     "progress": 13.4,
+     "grip": 6.7,
+     "straight": 6.7,
+     "steps": 3.7,
+     "startup": 75.0
+    },
+    "terminal": -50.0,
+    "discounted_return": 46.9,
+    "paid_credit": 1.92,
+    "touchdowns": 3,
+    "by_foot": {
+     "L": {
+      "n": 2,
+      "gap_mm_med": 6.5,
+      "paid_mean": 0.5
+     },
+     "R": {
+      "n": 1,
+      "gap_mm_med": 6.5,
+      "paid_mean": 0.918
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "clean walk, stopped at 3.0 s": {
+    "total": 137.6,
+    "parts": {
+     "progress": 40.3,
+     "grip": 20.1,
+     "straight": 20.1,
+     "steps": 32.2,
+     "startup": 75.0
+    },
+    "terminal": -50.0,
+    "discounted_return": 95.4,
+    "paid_credit": 8.0,
+    "touchdowns": 10,
+    "by_foot": {
+     "L": {
+      "n": 5,
+      "gap_mm_med": 6.5,
+      "paid_mean": 0.718
+     },
+     "R": {
+      "n": 5,
+      "gap_mm_med": 6.5,
+      "paid_mean": 0.883
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "clean walk, stopped at 6.0 s": {
+    "total": 256.2,
+    "parts": {
+     "progress": 80.5,
+     "grip": 40.3,
+     "straight": 40.3,
+     "steps": 67.0,
+     "startup": 75.0
+    },
+    "terminal": -50.0,
+    "discounted_return": 117.5,
+    "paid_credit": 17.47,
+    "touchdowns": 22,
+    "by_foot": {
+     "L": {
+      "n": 11,
+      "gap_mm_med": 6.5,
+      "paid_mean": 0.756
+     },
+     "R": {
+      "n": 11,
+      "gap_mm_med": 6.5,
+      "paid_mean": 0.831
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "clean walk, stopped at 9.5 s": {
+    "total": 391.4,
+    "parts": {
+     "progress": 127.5,
+     "grip": 63.8,
+     "straight": 63.8,
+     "steps": 111.4,
+     "startup": 75.0
+    },
+    "terminal": -50.0,
+    "discounted_return": 122.6,
+    "paid_credit": 27.72,
+    "touchdowns": 35,
+    "by_foot": {
+     "L": {
+      "n": 18,
+      "gap_mm_med": 6.5,
+      "paid_mean": 0.769
+     },
+     "R": {
+      "n": 17,
+      "gap_mm_med": 6.5,
+      "paid_mean": 0.816
+     }
+    },
+    "xt_peak_mm": 0.0
+   }
+  },
+  "C": {
+   "clean walk at the commanded pace (gap 6.5 mm)": {
+    "total": 425.7,
+    "parts": {
+     "progress": 134.2,
+     "grip": 67.1,
+     "straight": 67.1,
+     "steps": 93.0,
+     "startup": 63.3
+    },
+    "terminal": 1.0,
+    "discounted_return": 111.4,
+    "paid_credit": 23.12,
+    "touchdowns": 37,
+    "by_foot": {
+     "L": {
+      "n": 19,
+      "gap_mm_med": 6.5,
+      "paid_mean": 0.608
+     },
+     "R": {
+      "n": 18,
+      "gap_mm_med": 6.5,
+      "paid_mean": 0.643
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "clean walk with gap = target (32 mm, overspeed)": {
+    "total": 489.1,
+    "parts": {
+     "progress": 134.2,
+     "grip": 67.1,
+     "straight": 67.1,
+     "steps": 144.7,
+     "startup": 75.0
+    },
+    "terminal": 1.0,
+    "discounted_return": 125.9,
+    "paid_credit": 36.0,
+    "touchdowns": 37,
+    "by_foot": {
+     "L": {
+      "n": 19,
+      "gap_mm_med": 32.0,
+      "paid_mean": 0.947
+     },
+     "R": {
+      "n": 18,
+      "gap_mm_med": 32.0,
+      "paid_mean": 1.0
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "clean walk at target gap + normal lateral sway 20 mm": {
+    "total": 488.6,
+    "parts": {
+     "progress": 134.2,
+     "grip": 67.1,
+     "straight": 66.6,
+     "steps": 144.7,
+     "startup": 75.0
+    },
+    "terminal": 1.0,
+    "discounted_return": 125.4,
+    "paid_credit": 36.0,
+    "touchdowns": 37,
+    "by_foot": {
+     "L": {
+      "n": 19,
+      "gap_mm_med": 32.0,
+      "paid_mean": 0.947
+     },
+     "R": {
+      "n": 18,
+      "gap_mm_med": 32.0,
+      "paid_mean": 1.0
+     }
+    },
+    "xt_peak_mm": 24.6
+   },
+   "diagonal walk 12 deg off the line (target gap)": {
+    "total": 340.8,
+    "parts": {
+     "progress": 134.2,
+     "grip": 67.1,
+     "straight": 3.7,
+     "steps": 71.8,
+     "startup": 63.0
+    },
+    "terminal": 1.0,
+    "discounted_return": 97.5,
+    "paid_credit": 17.85,
+    "touchdowns": 37,
+    "by_foot": {
+     "L": {
+      "n": 19,
+      "gap_mm_med": 4.3,
+      "paid_mean": 0.465
+     },
+     "R": {
+      "n": 18,
+      "gap_mm_med": 58.3,
+      "paid_mean": 0.5
+     }
+    },
+    "xt_peak_mm": 224.2
+   },
+   "figure-eight swing (target gap)": {
+    "total": 445.7,
+    "parts": {
+     "progress": 134.2,
+     "grip": 67.1,
+     "straight": 67.1,
+     "steps": 108.7,
+     "startup": 67.6
+    },
+    "terminal": 1.0,
+    "discounted_return": 115.8,
+    "paid_credit": 27.05,
+    "touchdowns": 37,
+    "by_foot": {
+     "L": {
+      "n": 19,
+      "gap_mm_med": 32.0,
+      "paid_mean": 0.712
+     },
+     "R": {
+      "n": 18,
+      "gap_mm_med": 32.0,
+      "paid_mean": 0.751
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "planted-foot skating forward": {
+    "total": 225.7,
+    "parts": {
+     "progress": 134.2,
+     "grip": 23.4,
+     "straight": 67.1,
+     "steps": 0.0,
+     "startup": 0.0
+    },
+    "terminal": 1.0,
+    "discounted_return": 48.6,
+    "paid_credit": 0.0,
+    "touchdowns": 0,
+    "by_foot": {
+     "L": {
+      "n": 0,
+      "gap_mm_med": null,
+      "paid_mean": null
+     },
+     "R": {
+      "n": 0,
+      "gap_mm_med": null,
+      "paid_mean": null
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "one-sided: left only catches up (right at target gap)": {
+    "total": 320.9,
+    "parts": {
+     "progress": 134.2,
+     "grip": 67.1,
+     "straight": 67.1,
+     "steps": 6.4,
+     "startup": 45.0
+    },
+    "terminal": 1.0,
+    "discounted_return": 85.6,
+    "paid_credit": 1.6,
+    "touchdowns": 37,
+    "by_foot": {
+     "L": {
+      "n": 19,
+      "gap_mm_med": 0.0,
+      "paid_mean": 0.042
+     },
+     "R": {
+      "n": 18,
+      "gap_mm_med": 32.0,
+      "paid_mean": 0.044
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "trailing foot dragged back 8 mm per swing (no own step)": {
+    "total": 110.5,
+    "parts": {
+     "progress": 5.6,
+     "grip": 36.8,
+     "straight": 67.1,
+     "steps": 0.0,
+     "startup": 0.0
+    },
+    "terminal": 1.0,
+    "discounted_return": 26.4,
+    "paid_credit": 0.0,
+    "touchdowns": 37,
+    "by_foot": {
+     "L": {
+      "n": 19,
+      "gap_mm_med": 6.7,
+      "paid_mean": 0.0
+     },
+     "R": {
+      "n": 18,
+      "gap_mm_med": -6.7,
+      "paid_mean": 0.0
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "rotated sideways (body 90 deg), stepping at target gap": {
+    "total": 244.9,
+    "parts": {
+     "progress": 134.2,
+     "grip": 67.1,
+     "straight": 33.6,
+     "steps": 0.0,
+     "startup": 9.0
+    },
+    "terminal": 1.0,
+    "discounted_return": 52.5,
+    "paid_credit": 0.0,
+    "touchdowns": 37,
+    "by_foot": {
+     "L": {
+      "n": 19,
+      "gap_mm_med": -98.0,
+      "paid_mean": 0.0
+     },
+     "R": {
+      "n": 18,
+      "gap_mm_med": 130.0,
+      "paid_mean": 0.0
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "one foot re-touching (no alternation)": {
+    "total": 269.4,
+    "parts": {
+     "progress": 134.2,
+     "grip": 67.1,
+     "straight": 67.1,
+     "steps": 0.0,
+     "startup": 0.0
+    },
+    "terminal": 1.0,
+    "discounted_return": 53.3,
+    "paid_credit": 0.0,
+    "touchdowns": 37,
+    "by_foot": {
+     "L": {
+      "n": 0,
+      "gap_mm_med": null,
+      "paid_mean": null
+     },
+     "R": {
+      "n": 37,
+      "gap_mm_med": 0.0,
+      "paid_mean": 0.0
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "marching in place": {
+    "total": 140.8,
+    "parts": {
+     "progress": 5.6,
+     "grip": 67.1,
+     "straight": 67.1,
+     "steps": 0.0,
+     "startup": 0.0
+    },
+    "terminal": 1.0,
+    "discounted_return": 31.8,
+    "paid_credit": 0.0,
+    "touchdowns": 37,
+    "by_foot": {
+     "L": {
+      "n": 19,
+      "gap_mm_med": 0.0,
+      "paid_mean": 0.0
+     },
+     "R": {
+      "n": 18,
+      "gap_mm_med": 0.0,
+      "paid_mean": 0.0
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "standing still": {
+    "total": 140.8,
+    "parts": {
+     "progress": 5.6,
+     "grip": 67.1,
+     "straight": 67.1,
+     "steps": 0.0,
+     "startup": 0.0
+    },
+    "terminal": 1.0,
+    "discounted_return": 31.8,
+    "paid_credit": 0.0,
+    "touchdowns": 0,
+    "by_foot": {
+     "L": {
+      "n": 0,
+      "gap_mm_med": null,
+      "paid_mean": null
+     },
+     "R": {
+      "n": 0,
+      "gap_mm_med": null,
+      "paid_mean": null
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "long lunge into a stop at 1.6 s": {
+    "total": -7.1,
+    "parts": {
+     "progress": 21.5,
+     "grip": 10.7,
+     "straight": 10.7,
+     "steps": 0.0,
+     "startup": 0.0
+    },
+    "terminal": -50.0,
+    "discounted_return": 7.1,
+    "paid_credit": 0.0,
+    "touchdowns": 0,
+    "by_foot": {
+     "L": {
+      "n": 0,
+      "gap_mm_med": null,
+      "paid_mean": null
+     },
+     "R": {
+      "n": 0,
+      "gap_mm_med": null,
+      "paid_mean": null
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "clean walk, stopped at 1.0 s": {
+    "total": 46.6,
+    "parts": {
+     "progress": 13.4,
+     "grip": 6.7,
+     "straight": 6.7,
+     "steps": 3.1,
+     "startup": 63.3
+    },
+    "terminal": -50.0,
+    "discounted_return": 38.1,
+    "paid_credit": 1.62,
+    "touchdowns": 3,
+    "by_foot": {
+     "L": {
+      "n": 2,
+      "gap_mm_med": 6.5,
+      "paid_mean": 0.427
+     },
+     "R": {
+      "n": 1,
+      "gap_mm_med": 6.5,
+      "paid_mean": 0.761
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "clean walk, stopped at 3.0 s": {
+    "total": 119.6,
+    "parts": {
+     "progress": 40.3,
+     "grip": 20.1,
+     "straight": 20.1,
+     "steps": 25.8,
+     "startup": 63.3
+    },
+    "terminal": -50.0,
+    "discounted_return": 84.8,
+    "paid_credit": 6.41,
+    "touchdowns": 10,
+    "by_foot": {
+     "L": {
+      "n": 5,
+      "gap_mm_med": 6.5,
+      "paid_mean": 0.577
+     },
+     "R": {
+      "n": 5,
+      "gap_mm_med": 6.5,
+      "paid_mean": 0.705
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "clean walk, stopped at 6.0 s": {
+    "total": 230.0,
+    "parts": {
+     "progress": 80.5,
+     "grip": 40.3,
+     "straight": 40.3,
+     "steps": 53.1,
+     "startup": 63.3
+    },
+    "terminal": -50.0,
+    "discounted_return": 106.0,
+    "paid_credit": 13.84,
+    "touchdowns": 22,
+    "by_foot": {
+     "L": {
+      "n": 11,
+      "gap_mm_med": 6.5,
+      "paid_mean": 0.6
+     },
+     "R": {
+      "n": 11,
+      "gap_mm_med": 6.5,
+      "paid_mean": 0.658
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "clean walk, stopped at 9.5 s": {
+    "total": 356.3,
+    "parts": {
+     "progress": 127.5,
+     "grip": 63.8,
+     "straight": 63.8,
+     "steps": 88.0,
+     "startup": 63.3
+    },
+    "terminal": -50.0,
+    "discounted_return": 110.9,
+    "paid_credit": 21.89,
+    "touchdowns": 35,
+    "by_foot": {
+     "L": {
+      "n": 18,
+      "gap_mm_med": 6.5,
+      "paid_mean": 0.607
+     },
+     "R": {
+      "n": 17,
+      "gap_mm_med": 6.5,
+      "paid_mean": 0.644
+     }
+    },
+    "xt_peak_mm": 0.0
+   }
+  },
+  "E": {
+   "clean walk at the commanded pace (gap 6.5 mm)": {
+    "total": 345.1,
+    "parts": {
+     "progress": 134.2,
+     "grip": 67.1,
+     "straight": 67.1,
+     "steps": 48.8,
+     "startup": 26.9
+    },
+    "terminal": 1.0,
+    "discounted_return": 79.2,
+    "paid_credit": 12.14,
+    "touchdowns": 37,
+    "by_foot": {
+     "L": {
+      "n": 19,
+      "gap_mm_med": 6.5,
+      "paid_mean": 0.321
+     },
+     "R": {
+      "n": 18,
+      "gap_mm_med": 6.5,
+      "paid_mean": 0.336
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "clean walk with gap = target (128 mm, overspeed)": {
+    "total": 489.1,
+    "parts": {
+     "progress": 134.2,
+     "grip": 67.1,
+     "straight": 67.1,
+     "steps": 144.7,
+     "startup": 75.0
+    },
+    "terminal": 1.0,
+    "discounted_return": 125.9,
+    "paid_credit": 36.0,
+    "touchdowns": 37,
+    "by_foot": {
+     "L": {
+      "n": 19,
+      "gap_mm_med": 128.0,
+      "paid_mean": 0.947
+     },
+     "R": {
+      "n": 18,
+      "gap_mm_med": 128.0,
+      "paid_mean": 1.0
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "clean walk at target gap + normal lateral sway 20 mm": {
+    "total": 488.6,
+    "parts": {
+     "progress": 134.2,
+     "grip": 67.1,
+     "straight": 66.6,
+     "steps": 144.7,
+     "startup": 75.0
+    },
+    "terminal": 1.0,
+    "discounted_return": 125.4,
+    "paid_credit": 36.0,
+    "touchdowns": 37,
+    "by_foot": {
+     "L": {
+      "n": 19,
+      "gap_mm_med": 128.0,
+      "paid_mean": 0.947
+     },
+     "R": {
+      "n": 18,
+      "gap_mm_med": 128.0,
+      "paid_mean": 1.0
+     }
+    },
+    "xt_peak_mm": 24.6
+   },
+   "diagonal walk 12 deg off the line (target gap)": {
+    "total": 397.9,
+    "parts": {
+     "progress": 134.2,
+     "grip": 67.1,
+     "straight": 2.4,
+     "steps": 122.1,
+     "startup": 71.0
+    },
+    "terminal": 1.0,
+    "discounted_return": 109.0,
+    "paid_credit": 30.38,
+    "touchdowns": 37,
+    "by_foot": {
+     "L": {
+      "n": 19,
+      "gap_mm_med": 98.2,
+      "paid_mean": 0.799
+     },
+     "R": {
+      "n": 18,
+      "gap_mm_med": 152.2,
+      "paid_mean": 0.845
+     }
+    },
+    "xt_peak_mm": 896.6
+   },
+   "figure-eight swing (target gap)": {
+    "total": 440.5,
+    "parts": {
+     "progress": 134.2,
+     "grip": 67.1,
+     "straight": 67.1,
+     "steps": 104.2,
+     "startup": 66.8
+    },
+    "terminal": 1.0,
+    "discounted_return": 114.7,
+    "paid_credit": 25.92,
+    "touchdowns": 37,
+    "by_foot": {
+     "L": {
+      "n": 19,
+      "gap_mm_med": 128.0,
+      "paid_mean": 0.682
+     },
+     "R": {
+      "n": 18,
+      "gap_mm_med": 128.0,
+      "paid_mean": 0.72
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "planted-foot skating forward": {
+    "total": 225.7,
+    "parts": {
+     "progress": 134.2,
+     "grip": 23.4,
+     "straight": 67.1,
+     "steps": 0.0,
+     "startup": 0.0
+    },
+    "terminal": 1.0,
+    "discounted_return": 48.6,
+    "paid_credit": 0.0,
+    "touchdowns": 0,
+    "by_foot": {
+     "L": {
+      "n": 0,
+      "gap_mm_med": null,
+      "paid_mean": null
+     },
+     "R": {
+      "n": 0,
+      "gap_mm_med": null,
+      "paid_mean": null
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "one-sided: left only catches up (right at target gap)": {
+    "total": 320.9,
+    "parts": {
+     "progress": 134.2,
+     "grip": 67.1,
+     "straight": 67.1,
+     "steps": 6.4,
+     "startup": 45.0
+    },
+    "terminal": 1.0,
+    "discounted_return": 85.6,
+    "paid_credit": 1.6,
+    "touchdowns": 37,
+    "by_foot": {
+     "L": {
+      "n": 19,
+      "gap_mm_med": 0.0,
+      "paid_mean": 0.042
+     },
+     "R": {
+      "n": 18,
+      "gap_mm_med": 128.0,
+      "paid_mean": 0.044
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "trailing foot dragged back 8 mm per swing (no own step)": {
+    "total": 110.5,
+    "parts": {
+     "progress": 5.6,
+     "grip": 36.8,
+     "straight": 67.1,
+     "steps": 0.0,
+     "startup": 0.0
+    },
+    "terminal": 1.0,
+    "discounted_return": 26.4,
+    "paid_credit": 0.0,
+    "touchdowns": 37,
+    "by_foot": {
+     "L": {
+      "n": 19,
+      "gap_mm_med": 6.7,
+      "paid_mean": 0.0
+     },
+     "R": {
+      "n": 18,
+      "gap_mm_med": -6.7,
+      "paid_mean": 0.0
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "rotated sideways (body 90 deg), stepping at target gap": {
+    "total": 244.9,
+    "parts": {
+     "progress": 134.2,
+     "grip": 67.1,
+     "straight": 33.6,
+     "steps": 0.0,
+     "startup": 9.0
+    },
+    "terminal": 1.0,
+    "discounted_return": 52.5,
+    "paid_credit": 0.0,
+    "touchdowns": 37,
+    "by_foot": {
+     "L": {
+      "n": 19,
+      "gap_mm_med": -2.0,
+      "paid_mean": 0.0
+     },
+     "R": {
+      "n": 18,
+      "gap_mm_med": 130.0,
+      "paid_mean": 0.0
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "one foot re-touching (no alternation)": {
+    "total": 269.4,
+    "parts": {
+     "progress": 134.2,
+     "grip": 67.1,
+     "straight": 67.1,
+     "steps": 0.0,
+     "startup": 0.0
+    },
+    "terminal": 1.0,
+    "discounted_return": 53.3,
+    "paid_credit": 0.0,
+    "touchdowns": 37,
+    "by_foot": {
+     "L": {
+      "n": 0,
+      "gap_mm_med": null,
+      "paid_mean": null
+     },
+     "R": {
+      "n": 37,
+      "gap_mm_med": 0.0,
+      "paid_mean": 0.0
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "marching in place": {
+    "total": 140.8,
+    "parts": {
+     "progress": 5.6,
+     "grip": 67.1,
+     "straight": 67.1,
+     "steps": 0.0,
+     "startup": 0.0
+    },
+    "terminal": 1.0,
+    "discounted_return": 31.8,
+    "paid_credit": 0.0,
+    "touchdowns": 37,
+    "by_foot": {
+     "L": {
+      "n": 19,
+      "gap_mm_med": 0.0,
+      "paid_mean": 0.0
+     },
+     "R": {
+      "n": 18,
+      "gap_mm_med": 0.0,
+      "paid_mean": 0.0
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "standing still": {
+    "total": 140.8,
+    "parts": {
+     "progress": 5.6,
+     "grip": 67.1,
+     "straight": 67.1,
+     "steps": 0.0,
+     "startup": 0.0
+    },
+    "terminal": 1.0,
+    "discounted_return": 31.8,
+    "paid_credit": 0.0,
+    "touchdowns": 0,
+    "by_foot": {
+     "L": {
+      "n": 0,
+      "gap_mm_med": null,
+      "paid_mean": null
+     },
+     "R": {
+      "n": 0,
+      "gap_mm_med": null,
+      "paid_mean": null
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "long lunge into a stop at 1.6 s": {
+    "total": -7.1,
+    "parts": {
+     "progress": 21.5,
+     "grip": 10.7,
+     "straight": 10.7,
+     "steps": 0.0,
+     "startup": 0.0
+    },
+    "terminal": -50.0,
+    "discounted_return": 7.1,
+    "paid_credit": 0.0,
+    "touchdowns": 0,
+    "by_foot": {
+     "L": {
+      "n": 0,
+      "gap_mm_med": null,
+      "paid_mean": null
+     },
+     "R": {
+      "n": 0,
+      "gap_mm_med": null,
+      "paid_mean": null
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "clean walk, stopped at 1.0 s": {
+    "total": 6.5,
+    "parts": {
+     "progress": 13.4,
+     "grip": 6.7,
+     "straight": 6.7,
+     "steps": 1.1,
+     "startup": 26.9
+    },
+    "terminal": -50.0,
+    "discounted_return": 10.6,
+    "paid_credit": 0.67,
+    "touchdowns": 3,
+    "by_foot": {
+     "L": {
+      "n": 2,
+      "gap_mm_med": 6.5,
+      "paid_mean": 0.203
+     },
+     "R": {
+      "n": 1,
+      "gap_mm_med": 6.5,
+      "paid_mean": 0.266
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "clean walk, stopped at 3.0 s": {
+    "total": 70.9,
+    "parts": {
+     "progress": 40.3,
+     "grip": 20.1,
+     "straight": 20.1,
+     "steps": 13.4,
+     "startup": 26.9
+    },
+    "terminal": -50.0,
+    "discounted_return": 54.4,
+    "paid_credit": 3.34,
+    "touchdowns": 10,
+    "by_foot": {
+     "L": {
+      "n": 5,
+      "gap_mm_med": 6.5,
+      "paid_mean": 0.308
+     },
+     "R": {
+      "n": 5,
+      "gap_mm_med": 6.5,
+      "paid_mean": 0.361
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "clean walk, stopped at 6.0 s": {
+    "total": 167.1,
+    "parts": {
+     "progress": 80.5,
+     "grip": 40.3,
+     "straight": 40.3,
+     "steps": 27.8,
+     "startup": 26.9
+    },
+    "terminal": -50.0,
+    "discounted_return": 74.0,
+    "paid_credit": 7.25,
+    "touchdowns": 22,
+    "by_foot": {
+     "L": {
+      "n": 11,
+      "gap_mm_med": 6.5,
+      "paid_mean": 0.317
+     },
+     "R": {
+      "n": 11,
+      "gap_mm_med": 6.5,
+      "paid_mean": 0.342
+     }
+    },
+    "xt_peak_mm": 0.0
+   },
+   "clean walk, stopped at 9.5 s": {
+    "total": 278.1,
+    "parts": {
+     "progress": 127.5,
+     "grip": 63.8,
+     "straight": 63.8,
+     "steps": 46.2,
+     "startup": 26.9
+    },
+    "terminal": -50.0,
+    "discounted_return": 78.6,
+    "paid_credit": 11.49,
+    "touchdowns": 35,
+    "by_foot": {
+     "L": {
+      "n": 18,
+      "gap_mm_med": 6.5,
+      "paid_mean": 0.321
+     },
+     "R": {
+      "n": 17,
+      "gap_mm_med": 6.5,
+      "paid_mean": 0.336
+     }
+    },
+    "xt_peak_mm": 0.0
+   }
+  }
+ },
+ "pass": true,
+ "quick": true,
+ "minutes": 0.2664451519648234,
+ "checks": [
+  {
+   "check": 1,
+   "name": "warm start = V9-D 2000k (weights, normaliser, gait, time window, composite actions, episode)",
+   "pass": true,
+   "detail": {
+    "v9d_sha256_ok": true,
+    "A_params_identical": true,
+    "B_params_identical": true,
+    "C_params_identical": true,
+    "D_params_identical": true,
+    "E_params_identical": true,
+    "ticks_compared": 499,
+    "max_obs_diff": 0.0,
+    "max_composite_action_diff": 0.0,
+    "max_qpos_diff": 0.0,
+    "gait_period_same": true,
+    "v05a_obs_normaliser_same_and_frozen": true,
+    "v05a_base_actor_same": true,
+    "v06a2_startup_correction_same": true,
+    "startup_window_end_s": 2.5,
+    "startup_window_same": true,
+    "k8": 0.5,
+    "k_startup": 1.0,
+    "v05a_vecnormalize_sha256": "d300eb44e62578df"
+   }
+  },
+  {
+   "check": 2,
+   "name": "friction: effective contact mu = draw; original 0.40-1.20; expanded 0.20-1.80 at 60/30/10 %; B-E identical draws",
+   "pass": true,
+   "detail": {
+    "A": {
+     "n": 80,
+     "quantiles": {
+      "q0": 0.403,
+      "q5": 0.421,
+      "q25": 0.473,
+      "q50": 0.61,
+      "q75": 0.861,
+      "q95": 1.088,
+      "q100": 1.168
+     },
+     "components": {
+      "band0": 27,
+      "band1": 27,
+      "band2": 26
+     },
+     "mu_bins": {
+      "0.20-0.40": 0,
+      "0.40-0.50": 27,
+      "0.50-0.725": 27,
+      "0.725-1.20": 26,
+      "1.20-1.80": 0
+     },
+     "max_abs_effective_contact_minus_draw": 1.1102230246251565e-16,
+     "effective_nan": 0
+    },
+    "B": {
+     "n": 80,
+     "quantiles": {
+      "q0": 0.206,
+      "q5": 0.225,
+      "q25": 0.384,
+      "q50": 0.507,
+      "q75": 0.775,
+      "q95": 1.363,
+      "q100": 1.672
+     },
+     "components": {
+      "high": 8,
+      "orig0": 16,
+      "orig1": 16,
+      "orig2": 16,
+      "vlow": 24
+     },
+     "mu_bins": {
+      "0.20-0.40": 24,
+      "0.40-0.50": 16,
+      "0.50-0.725": 16,
+      "0.725-1.20": 16,
+      "1.20-1.80": 8
+     },
+     "max_abs_effective_contact_minus_draw": 1.1102230246251565e-16,
+     "effective_nan": 0
+    },
+    "B_to_E_identical_sequences": true,
+    "example_sequence_rank3": [
+     0.912,
+     0.418,
+     0.297,
+     0.549,
+     1.506,
+     0.792,
+     0.244,
+     0.458,
+     0.683,
+     0.308,
+     1.02,
+     0.412
+    ],
+    "direct_draw_example": [
+     0.424,
+     0.6,
+     0.319,
+     1.142,
+     0.448,
+     0.204,
+     0.708,
+     1.785,
+     0.961,
+     0.343
+    ]
+   }
+  },
+  {
+   "check": 5,
+   "name": "reward scenarios (clean walking beats every failure mode; sway is not punished; no credit for re-touch, rotation, drag-back)",
+   "pass": true,
+   "detail": {
+    "why": [],
+    "A": {
+     "clean walk at the commanded pace (gap 6.5 mm)": 462.1,
+     "clean walk with gap = target (16 mm, overspeed)": 489.1,
+     "clean walk at target gap + normal lateral sway 20 mm": 488.6,
+     "diagonal walk 12 deg off the line (target gap)": 311.7,
+     "figure-eight swing (target gap)": 456.4,
+     "planted-foot skating forward": 225.7,
+     "one-sided: left only catches up (right at target gap)": 320.9,
+     "trailing foot dragged back 8 mm per swing (no own step)": 110.5,
+     "rotated sideways (body 90 deg), stepping at target gap": 244.9,
+     "one foot re-touching (no alternation)": 269.4,
+     "marching in place": 140.8,
+     "standing still": 140.8,
+     "long lunge into a stop at 1.6 s": -7.1,
+     "clean walk, stopped at 1.0 s": 59.5,
+     "clean walk, stopped at 3.0 s": 137.6,
+     "clean walk, stopped at 6.0 s": 256.2,
+     "clean walk, stopped at 9.5 s": 391.4
+    },
+    "C": {
+     "clean walk at the commanded pace (gap 6.5 mm)": 425.7,
+     "clean walk with gap = target (32 mm, overspeed)": 489.1,
+     "clean walk at target gap + normal lateral sway 20 mm": 488.6,
+     "diagonal walk 12 deg off the line (target gap)": 340.8,
+     "figure-eight swing (target gap)": 445.7,
+     "planted-foot skating forward": 225.7,
+     "one-sided: left only catches up (right at target gap)": 320.9,
+     "trailing foot dragged back 8 mm per swing (no own step)": 110.5,
+     "rotated sideways (body 90 deg), stepping at target gap": 244.9,
+     "one foot re-touching (no alternation)": 269.4,
+     "marching in place": 140.8,
+     "standing still": 140.8,
+     "long lunge into a stop at 1.6 s": -7.1,
+     "clean walk, stopped at 1.0 s": 46.6,
+     "clean walk, stopped at 3.0 s": 119.6,
+     "clean walk, stopped at 6.0 s": 230.0,
+     "clean walk, stopped at 9.5 s": 356.3
+    },
+    "E": {
+     "clean walk at the commanded pace (gap 6.5 mm)": 345.1,
+     "clean walk with gap = target (128 mm, overspeed)": 489.1,
+     "clean walk at target gap + normal lateral sway 20 mm": 488.6,
+     "diagonal walk 12 deg off the line (target gap)": 397.9,
+     "figure-eight swing (target gap)": 440.5,
+     "planted-foot skating forward": 225.7,
+     "one-sided: left only catches up (right at target gap)": 320.9,
+     "trailing foot dragged back 8 mm per swing (no own step)": 110.5,
+     "rotated sideways (body 90 deg), stepping at target gap": 244.9,
+     "one foot re-touching (no alternation)": 269.4,
+     "marching in place": 140.8,
+     "standing still": 140.8,
+     "long lunge into a stop at 1.6 s": -7.1,
+     "clean walk, stopped at 1.0 s": 6.5,
+     "clean walk, stopped at 3.0 s": 70.9,
+     "clean walk, stopped at 6.0 s": 167.1,
+     "clean walk, stopped at 9.5 s": 278.1
+    }
+   }
+  },
+  {
+   "check": 6,
+   "name": "Pi stop limits, joint limits and every other setting = V9-D (only the V10 block added); dry run every arm",
+   "pass": true,
+   "detail": {
+    "config_top_keys_changed": [],
+    "robust_keys_changed": [
+     "v10"
+    ],
+    "limits": {
+     "stop_tilt_deg": 15.0,
+     "stop_gyro": 3.0,
+     "stop_heading_deg": 20.0,
+     "break_impact_bw": 3.0,
+     "joint_lo_deg": [
+      -66.2,
+      -63.1,
+      0.0,
+      -19.8,
+      -13.4,
+      -63.1,
+      0.0,
+      -19.8
+     ],
+     "joint_hi_deg": [
+      13.4,
+      79.0,
+      67.7,
+      21.1,
+      66.2,
+      79.0,
+      67.7,
+      21.1
+     ]
+    },
+    "dry_run": {
+     "A": {
+      "finite": true
+     },
+     "B": {
+      "finite": true
+     },
+     "C": {
+      "finite": true
+     },
+     "D": {
+      "finite": true
+     },
+     "E": {
+      "finite": true
+     }
+    }
+   }
+  },
+  {
+   "check": 7,
+   "name": "comparison / ranking criteria frozen before training",
+   "pass": true,
+   "detail": {
+    "file": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v10/results/selection_rule_frozen.json",
+    "written": "2026-12-01T12:17:33",
+    "matches_code": true
+   }
+  }
+ ]
+}

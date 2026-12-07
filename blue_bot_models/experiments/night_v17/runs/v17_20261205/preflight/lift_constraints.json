@@ -1,0 +1,88 @@
+{
+ "CLIP_AN_ACTION": [
+  "the composite action a = clip(a_base + k_s w d_s + 0.5 e, -1, 1): +-1 unit = +-0.25 rad around the reference gait (residual_scale 0.25); the learner alone spans +-0.125 rad",
+  "servo targets clipped to the measured joint ranges (joint_lo / joint_hi)",
+  "reference gait clipping to joint ranges",
+  "actuator model: stall torque 3.43 Nm with speed-dependent torque limit (no-load speed 5.8 rad/s), action / bus delay, low-pass action filter 0.6"
+ ],
+ "END_AN_EPISODE": [
+  "tilt > 15 deg",
+  "IMU rate > 3 rad/s",
+  "heading error > 20 deg (vs heading target)",
+  "fall (bad contact, gravity z > -0.6, CoM < half height)",
+  "impact > 3 body weights / loaded overspeed / leg penetration (break)"
+ ],
+ "REWARD_ONLY": [
+  "V8: lag / ahead (progress), stance slip, drag, lateral, heading, attitude, effort / smoothness",
+  "V04 hardware: impact, servo overload, servo load, joint-limit proximity, leg collision, backdrive",
+  "V9/V11: step credit (gap, hip placement, clearance, air, load) x path / heading gates, swing path lateral / reverse (departure from the old swing path), scrape",
+  "V13: clearance credit, slip, drag, splay, transfer, impact",
+  "V14: pitch / sustained lean / rate near the tilt limit, balance-stop extra",
+  "V16: ankle-lift target / weak foot / pair, incomplete swing, scrape, impact, swing duration, stance slip, keep moving, recovery"
+ ],
+ "measured_parent_4_episodes": {
+  "ticks": 3000,
+  "composite_action_clipped_share": 0.06545833333333333,
+  "joint_range_clipping_pct_sum": 0,
+  "reward_component_sums_per_episode": {
+   "v16.incomplete": 0.0,
+   "v16.scrape": -1.9256595341507126,
+   "v16.impact": -15.251232552689759,
+   "v16.dur": -0.013099724722105861,
+   "v16.slip": -0.5605743750839658,
+   "v16.still": 0.0
+  }
+ },
+ "pilots": {
+  "L_orig": {
+   "_doc": "the V16 B-family setup (reward paid toward 5 cm)"
+  },
+  "L_relax": {
+   "scales": {
+    "v8.reward.w_slip": 0.25,
+    "v8.reward.w_drag": 0.25,
+    "v8.reward.w_att": 0.25,
+    "v8.reward.w_e": 0.25,
+    "v8.reward.w_e_smooth": 0.25,
+    "v10.hardware.w_v04": 0.25,
+    "v10.hardware.w_e_smooth": 0.25,
+    "v10.steps.path.w_lat": 0.25,
+    "v10.steps.path.w_rev": 0.25,
+    "v10.grip.w_scrape": 0.25,
+    "v10.v13.clear13.slip.w": 0.25,
+    "v10.v13.clear13.drag_w": 0.25,
+    "v10.v16.lift.reward.w_impact": 0.25,
+    "v10.v16.lift.reward.w_slip": 0.25,
+    "v10.v16.lift.reward.w_dur": 0.25,
+    "v10.v16.lift.reward.w_scrape": 0.25
+   },
+   "_doc": "shaping costs at 1/4: foot slip and drag (V8, V13, V16), attitude / effort / smoothness (V8), the V04 hardware penalties (impact, servo overload / load, joint-limit proximity, leg collision, backdrive - penalties only: the servo model and joint ranges are unchanged), departure from the old swing path (V9 path lateral / reverse), toe scrape, swing duration"
+  },
+  "L_wide": {
+   "extra_rad": 0.25,
+   "_doc": "the learner deviation from the frozen parent output also drives an extra +-0.25 rad beyond the +-1 action clip (learner authority +-0.125 -> +-0.375 rad around the reference; step 0 = parent)"
+  },
+  "L_both": {
+   "scales": {
+    "v8.reward.w_slip": 0.25,
+    "v8.reward.w_drag": 0.25,
+    "v8.reward.w_att": 0.25,
+    "v8.reward.w_e": 0.25,
+    "v8.reward.w_e_smooth": 0.25,
+    "v10.hardware.w_v04": 0.25,
+    "v10.hardware.w_e_smooth": 0.25,
+    "v10.steps.path.w_lat": 0.25,
+    "v10.steps.path.w_rev": 0.25,
+    "v10.grip.w_scrape": 0.25,
+    "v10.v13.clear13.slip.w": 0.25,
+    "v10.v13.clear13.drag_w": 0.25,
+    "v10.v16.lift.reward.w_impact": 0.25,
+    "v10.v16.lift.reward.w_slip": 0.25,
+    "v10.v16.lift.reward.w_dur": 0.25,
+    "v10.v16.lift.reward.w_scrape": 0.25
+   },
+   "extra_rad": 0.25,
+   "_doc": "L_relax + L_wide combined"
+  }
+ }
+}

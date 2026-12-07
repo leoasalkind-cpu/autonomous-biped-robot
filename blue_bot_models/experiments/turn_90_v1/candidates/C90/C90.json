@@ -1,0 +1,32 @@
+{
+ "candidate": "C90",
+ "kind": "arc",
+ "checkpoint": "c90_0k",
+ "policy": "c90_0k.actor.npz",
+ "source_run": "experiments/turn_90_v1/runs/C90",
+ "t90": {
+  "arc": {},
+  "sas": {
+   "inplace_s": 1.0,
+   "fade_after_brake": true,
+   "settle_hold_s": 1.0
+  },
+  "pivot": {},
+  "t90": {
+   "brake_on_heading": true,
+   "brake_tau_s": 0.0,
+   "brake_margin_deg": 2.0,
+   "steer_over_deg": 5.0
+  }
+ },
+ "controller": "turn_90_v1",
+ "parent": "C2",
+ "parent_checkpoint": "parents/C90/arc_C2_1500k.zip",
+ "why": "c90_0k: highest combined +-90 success on fresh T90_SELECT pairs among eligible checkpoints (45/80 = 56 %; step 0 45/80), +-90 stops 7 (step 0 7), 45 deg 24/40, 15 deg 24/40.",
+ "label": "C90 c90_0k (arc R 30 cm)",
+ "sha256": {
+  ".zip": "96bb24e5ca3bd65923beeca1d0d6db3d06c5f7cde31c68f40aa1565fa62a85f2",
+  ".actor.npz": "31ba034fbefbf7797349feef822d74c782246184448f9682fdba23fb865e8049"
+ },
+ "radius_m": 0.3
+}

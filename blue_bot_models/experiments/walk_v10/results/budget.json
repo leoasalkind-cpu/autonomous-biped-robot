@@ -1,0 +1,16 @@
+{
+ "steps_per_arm": 7500000,
+ "measured_steps_per_s": 1483.8,
+ "measured": "2026-12-01 12:1x V10-E 160k steps, no monitor (results/bench.log); V9 ran 1,427-1,455 steps/s incl. monitors vs its 1,378 benchmark",
+ "monitor_eval_s_per_72_episodes": 22.9,
+ "rule": "about 8 h total incl. evaluation and videos; five equal budgets",
+ "estimate_hours": {
+  "pre-integrity + quick preflight": 0.02,
+  "training (5 x 7.5M at 1,484 steps/s)": 7.02,
+  "dev monitors (16 per arm x ~13 s, 40 episodes each)": 0.29,
+  "held-out final (<= 7 policies x 320 episodes)": 0.2,
+  "videos (2 episodes x 7 walkers, parallel)": 0.05,
+  "post-integrity": 0.01,
+  "total": 7.59
+ }
+}

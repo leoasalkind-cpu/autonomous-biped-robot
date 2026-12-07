@@ -1,0 +1,5474 @@
+{
+ "turn": {
+  "pols": {
+   "BASE": {
+    "zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v13/runs/v13_20261203/CL_straight/checkpoints/checkpoint_4000k.zip",
+    "mode": "parent",
+    "kind": "baseline",
+    "label": "scripted baseline (parent + heading reference + v1 stop)"
+   },
+   "T_BEST": {
+    "zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/night_v17/runs/v17_20261205/T_signed/checkpoints/checkpoint_2500k.zip",
+    "mode": "learner",
+    "kind": "best",
+    "label": "T_signed DEV-best checkpoint_2500k"
+   },
+   "T_FINAL": {
+    "zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/night_v17/runs/v17_20261205/T_signed/checkpoints/checkpoint_12000k.zip",
+    "mode": "learner",
+    "kind": "final",
+    "label": "T_signed final checkpoint_12000k"
+   }
+  },
+  "summary": {
+   "BASE": {
+    "left": {
+     "n": 48,
+     "success": {
+      "k": 26,
+      "rate": 0.5416666666666666,
+      "ci95": [
+       0.4029083309494732,
+       0.6742497814544648
+      ]
+     },
+     "strict_hold": {
+      "k": 5,
+      "rate": 0.10416666666666667,
+      "ci95": [
+       0.045321050901178245,
+       0.2216768812614093
+      ]
+     },
+     "fall": {
+      "k": 0,
+      "rate": 0.0
+     },
+     "protective": {
+      "k": 5,
+      "rate": 0.10416666666666667
+     },
+     "protective_by_reason": {
+      "heading": 1,
+      "tilt": 4
+     },
+     "failed_checks": {
+      "heading_within_tol": 18,
+      "no_fall_or_protective_stop": 1,
+      "turn_completed": 1,
+      "standing_within_limit": 1,
+      "hold_completed": 1,
+      "both_feet_loaded": 1,
+      "drift": 1,
+      "tilt_change": 1
+     },
+     "final_err_deg": {
+      "median": -3.6320863675999173,
+      "p05": -43.48130448133239,
+      "p95": 0.6285110601674655,
+      "mean": -9.318261310041539,
+      "abs_p95": 43.48130448133239,
+      "n": 43
+     },
+     "overshoot_deg": {
+      "median": -2.9780849137235634,
+      "p90": 1.1660634563018997,
+      "p95": 1.3413851078422852
+     },
+     "settle_s": {
+      "median": 13.859999999999705,
+      "p90": 18.007999999999615,
+      "p95": 18.153999999999613
+     },
+     "turn_s": {
+      "median": 12.17999999999974,
+      "p90": 16.47199999999965,
+      "p95": 16.539999999999647
+     },
+     "displacement_m": {
+      "median": 0.9258725831743507,
+      "p90": 1.2867878019103227,
+      "p95": 1.3419816624808822
+     },
+     "slip_turn_mm": {
+      "median": 268.19427865008834,
+      "p90": 419.778381149604,
+      "p95": 438.1713314778651
+     },
+     "max_dev_ref_deg": {
+      "median": 12.228617653486236,
+      "p90": 17.89211241118725,
+      "p95": 19.30891150846428
+     },
+     "hold_slide_mm": {
+      "median": 7.557335521316068,
+      "p90": 11.753530099146753,
+      "p95": 12.68595410932982
+     },
+     "hold_speed_mmps": {
+      "median": 2.776263809705905,
+      "p90": 3.539517600454128,
+      "p95": 3.727586055454653
+     },
+     "extra_steps": {
+      "median": 2.0,
+      "p90": 2.0,
+      "p95": 2.0
+     },
+     "anchored_rule_would_trip": 44,
+     "by_phase": {
+      "left swing": {
+       "n": 16,
+       "success": 0.9375,
+       "protective": 0
+      },
+      "right swing": {
+       "n": 24,
+       "success": 0.4583333333333333,
+       "protective": 1
+      },
+      "double support": {
+       "n": 4,
+       "success": 0.0,
+       "protective": 0
+      }
+     }
+    },
+    "right": {
+     "n": 48,
+     "success": {
+      "k": 29,
+      "rate": 0.6041666666666666,
+      "ci95": [
+       0.4631015459693511,
+       0.7297937350404942
+      ]
+     },
+     "strict_hold": {
+      "k": 9,
+      "rate": 0.1875,
+      "ci95": [
+       0.10191276348200173,
+       0.31940139348846214
+      ]
+     },
+     "fall": {
+      "k": 0,
+      "rate": 0.0
+     },
+     "protective": {
+      "k": 6,
+      "rate": 0.125
+     },
+     "protective_by_reason": {
+      "gyro": 2,
+      "tilt": 4
+     },
+     "failed_checks": {
+      "no_fall_or_protective_stop": 2,
+      "turn_completed": 2,
+      "standing_within_limit": 2,
+      "hold_completed": 2,
+      "both_feet_loaded": 2,
+      "drift": 2,
+      "tilt_change": 2,
+      "heading_within_tol": 15
+     },
+     "final_err_deg": {
+      "median": -3.692741562098778,
+      "p05": -8.850990228603527,
+      "p95": -0.3982566923129044,
+      "mean": -3.7282411089384766,
+      "abs_p95": 8.87937409821814,
+      "n": 42
+     },
+     "overshoot_deg": {
+      "median": -2.629578438329645,
+      "p90": 0.40746588371551395,
+      "p95": 1.056381019529075
+     },
+     "settle_s": {
+      "median": 13.44999999999972,
+      "p90": 17.699999999999623,
+      "p95": 17.81799999999962
+     },
+     "turn_s": {
+      "median": 12.009999999999751,
+      "p90": 16.257999999999655,
+      "p95": 16.27899999999965
+     },
+     "displacement_m": {
+      "median": 0.7415017612696655,
+      "p90": 1.144071010233185,
+      "p95": 1.2043472590062927
+     },
+     "slip_turn_mm": {
+      "median": 218.87853605627566,
+      "p90": 470.29558498443845,
+      "p95": 499.71200089373116
+     },
+     "max_dev_ref_deg": {
+      "median": 11.830427388229978,
+      "p90": 15.403606179894137,
+      "p95": 17.46624407541099
+     },
+     "hold_slide_mm": {
+      "median": 5.915341763229702,
+      "p90": 10.999226487773893,
+      "p95": 14.163233843472796
+     },
+     "hold_speed_mmps": {
+      "median": 2.658706130239996,
+      "p90": 3.5851226002938064,
+      "p95": 3.6936897751650535
+     },
+     "extra_steps": {
+      "median": 2.0,
+      "p90": 2.0,
+      "p95": 2.0
+     },
+     "anchored_rule_would_trip": 44,
+     "by_phase": {
+      "left swing": {
+       "n": 16,
+       "success": 0.5625,
+       "protective": 0
+      },
+      "right swing": {
+       "n": 24,
+       "success": 0.75,
+       "protective": 0
+      },
+      "double support": {
+       "n": 4,
+       "success": 0.5,
+       "protective": 2
+      }
+     }
+    },
+    "both": {
+     "n": 96,
+     "success": {
+      "k": 55,
+      "rate": 0.5729166666666666,
+      "ci95": [
+       0.47304132562163337,
+       0.6671807862034976
+      ]
+     },
+     "strict_hold": {
+      "k": 14,
+      "rate": 0.14583333333333334,
+      "ci95": [
+       0.0889012461783118,
+       0.2300199249567662
+      ]
+     },
+     "fall": {
+      "k": 0,
+      "rate": 0.0
+     },
+     "protective": {
+      "k": 11,
+      "rate": 0.11458333333333333
+     },
+     "protective_by_reason": {
+      "gyro": 2,
+      "heading": 1,
+      "tilt": 8
+     },
+     "failed_checks": {
+      "heading_within_tol": 33,
+      "no_fall_or_protective_stop": 3,
+      "turn_completed": 3,
+      "standing_within_limit": 3,
+      "hold_completed": 3,
+      "both_feet_loaded": 3,
+      "drift": 3,
+      "tilt_change": 3
+     },
+     "final_err_deg": {
+      "median": -3.6320863675999173,
+      "p05": -34.48366099318463,
+      "p95": 0.3831133616441139,
+      "mean": -6.556133681261202,
+      "abs_p95": 34.48366099318462,
+      "n": 85
+     },
+     "overshoot_deg": {
+      "median": -2.7120802334111005,
+      "p90": 0.9088492678321806,
+      "p95": 1.3395454275370184
+     },
+     "settle_s": {
+      "median": 13.719999999999722,
+      "p90": 17.89599999999962,
+      "p95": 18.015999999999615
+     },
+     "turn_s": {
+      "median": 12.17999999999974,
+      "p90": 16.33999999999965,
+      "p95": 16.47199999999965
+     },
+     "displacement_m": {
+      "median": 0.8171068236147413,
+      "p90": 1.202471642732822,
+      "p95": 1.2867878019103227
+     },
+     "slip_turn_mm": {
+      "median": 242.2771220511242,
+      "p90": 450.5893772467874,
+      "p95": 495.58506493427745
+     },
+     "max_dev_ref_deg": {
+      "median": 11.937727301622193,
+      "p90": 17.033379643115822,
+      "p95": 19.064517728348918
+     },
+     "hold_slide_mm": {
+      "median": 7.358562982358486,
+      "p90": 11.577421257104369,
+      "p95": 12.966414317947415
+     },
+     "hold_speed_mmps": {
+      "median": 2.7149799689016514,
+      "p90": 3.5527918420249214,
+      "p95": 3.736821450499973
+     },
+     "extra_steps": {
+      "median": 2.0,
+      "p90": 2.0,
+      "p95": 2.0
+     },
+     "anchored_rule_would_trip": 88,
+     "by_phase": {
+      "left swing": {
+       "n": 32,
+       "success": 0.75,
+       "protective": 0
+      },
+      "right swing": {
+       "n": 48,
+       "success": 0.6041666666666666,
+       "protective": 1
+      },
+      "double support": {
+       "n": 8,
+       "success": 0.25,
+       "protective": 2
+      }
+     }
+    },
+    "walk": {
+     "n": 12,
+     "completed": 1.0,
+     "moving_completion": 1.0,
+     "travel_m": 1.0706758659007274,
+     "abs_xt_mean_m": 0.13294393379286631,
+     "head_absmean_deg": 7.016757618987852
+    }
+   },
+   "T_BEST": {
+    "left": {
+     "n": 48,
+     "success": {
+      "k": 28,
+      "rate": 0.5833333333333334,
+      "ci95": [
+       0.44281082215364653,
+       0.7115054026542299
+      ]
+     },
+     "strict_hold": {
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0741026511527422
+      ]
+     },
+     "fall": {
+      "k": 0,
+      "rate": 0.0
+     },
+     "protective": {
+      "k": 4,
+      "rate": 0.08333333333333333
+     },
+     "protective_by_reason": {
+      "tilt": 4
+     },
+     "failed_checks": {
+      "heading_within_tol": 14,
+      "both_feet_loaded": 1,
+      "no_liftoffs": 1,
+      "tilt_change": 1
+     },
+     "final_err_deg": {
+      "median": -2.2806359870258115,
+      "p05": -9.59750870746482,
+      "p95": 6.022233972868676,
+      "mean": -2.049304258383719,
+      "abs_p95": 9.597508707464822,
+      "n": 44
+     },
+     "overshoot_deg": {
+      "median": -0.29407720355356304,
+      "p90": 5.858231394377977,
+      "p95": 7.9114395178029255
+     },
+     "settle_s": {
+      "median": 9.189999999999808,
+      "p90": 11.431999999999757,
+      "p95": 12.030999999999745
+     },
+     "turn_s": {
+      "median": 7.059999999999857,
+      "p90": 9.797999999999792,
+      "p95": 10.36199999999978
+     },
+     "displacement_m": {
+      "median": 0.3984821933584565,
+      "p90": 0.5676028875968266,
+      "p95": 0.6941754719437446
+     },
+     "slip_turn_mm": {
+      "median": 180.94323033097817,
+      "p90": 269.14841827196614,
+      "p95": 290.7570305428908
+     },
+     "max_dev_ref_deg": {
+      "median": 11.286374196864958,
+      "p90": 13.57364560581394,
+      "p95": 15.869189079871635
+     },
+     "hold_slide_mm": {
+      "median": 3.6207330010753895,
+      "p90": 10.695675503799926,
+      "p95": 11.408142884022109
+     },
+     "hold_speed_mmps": {
+      "median": 20.70539007151143,
+      "p90": 41.08114873775674,
+      "p95": 42.50240153650365
+     },
+     "extra_steps": {
+      "median": 2.0,
+      "p90": 3.0,
+      "p95": 3.0
+     },
+     "anchored_rule_would_trip": 44,
+     "by_phase": {
+      "left swing": {
+       "n": 17,
+       "success": 0.8823529411764706,
+       "protective": 0
+      },
+      "right swing": {
+       "n": 24,
+       "success": 0.5,
+       "protective": 0
+      },
+      "double support": {
+       "n": 3,
+       "success": 0.3333333333333333,
+       "protective": 0
+      }
+     }
+    },
+    "right": {
+     "n": 48,
+     "success": {
+      "k": 30,
+      "rate": 0.625,
+      "ci95": [
+       0.48362506125249566,
+       0.7478492759593187
+      ]
+     },
+     "strict_hold": {
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0741026511527422
+      ]
+     },
+     "fall": {
+      "k": 0,
+      "rate": 0.0
+     },
+     "protective": {
+      "k": 13,
+      "rate": 0.2708333333333333
+     },
+     "protective_by_reason": {
+      "gyro": 5,
+      "tilt": 5,
+      "heading": 3
+     },
+     "failed_checks": {
+      "no_fall_or_protective_stop": 9,
+      "turn_completed": 8,
+      "standing_within_limit": 9,
+      "hold_completed": 9,
+      "both_feet_loaded": 9,
+      "drift": 9,
+      "tilt_change": 9,
+      "heading_within_tol": 14
+     },
+     "final_err_deg": {
+      "median": -0.9759359553915264,
+      "p05": -4.536998047515904,
+      "p95": 9.135888731287096,
+      "mean": -0.24631171500308544,
+      "abs_p95": 10.849490983445936,
+      "n": 35
+     },
+     "overshoot_deg": {
+      "median": 1.1128842176512137,
+      "p90": 6.8839359476377435,
+      "p95": 9.346473705691055
+     },
+     "settle_s": {
+      "median": 8.239999999999839,
+      "p90": 10.075999999999786,
+      "p95": 10.145999999999784
+     },
+     "turn_s": {
+      "median": 6.319999999999866,
+      "p90": 8.119999999999827,
+      "p95": 8.34599999999982
+     },
+     "displacement_m": {
+      "median": 0.35261360292154514,
+      "p90": 0.50157586899804,
+      "p95": 0.5532929751044284
+     },
+     "slip_turn_mm": {
+      "median": 163.85347466067643,
+      "p90": 285.43101799312626,
+      "p95": 307.1555247847555
+     },
+     "max_dev_ref_deg": {
+      "median": 11.485344327843698,
+      "p90": 13.947723255097358,
+      "p95": 15.106270277286113
+     },
+     "hold_slide_mm": {
+      "median": 4.331215637801726,
+      "p90": 7.724633499326414,
+      "p95": 8.547940829779622
+     },
+     "hold_speed_mmps": {
+      "median": 27.538573511376505,
+      "p90": 37.49287535461874,
+      "p95": 39.61054764005613
+     },
+     "extra_steps": {
+      "median": 2.0,
+      "p90": 3.0,
+      "p95": 3.0
+     },
+     "anchored_rule_would_trip": 43,
+     "by_phase": {
+      "left swing": {
+       "n": 17,
+       "success": 0.9411764705882353,
+       "protective": 0
+      },
+      "right swing": {
+       "n": 24,
+       "success": 0.4583333333333333,
+       "protective": 9
+      },
+      "double support": {
+       "n": 3,
+       "success": 1.0,
+       "protective": 0
+      }
+     }
+    },
+    "both": {
+     "n": 96,
+     "success": {
+      "k": 58,
+      "rate": 0.6041666666666666,
+      "ci95": [
+       0.5041492795838095,
+       0.6961680230235204
+      ]
+     },
+     "strict_hold": {
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.03847694748481595
+      ]
+     },
+     "fall": {
+      "k": 0,
+      "rate": 0.0
+     },
+     "protective": {
+      "k": 17,
+      "rate": 0.17708333333333334
+     },
+     "protective_by_reason": {
+      "gyro": 5,
+      "tilt": 9,
+      "heading": 3
+     },
+     "failed_checks": {
+      "heading_within_tol": 28,
+      "no_fall_or_protective_stop": 9,
+      "turn_completed": 8,
+      "standing_within_limit": 9,
+      "hold_completed": 9,
+      "both_feet_loaded": 10,
+      "drift": 9,
+      "tilt_change": 10,
+      "no_liftoffs": 1
+     },
+     "final_err_deg": {
+      "median": -1.2803361636329758,
+      "p05": -9.158862837342502,
+      "p95": 7.344858746273293,
+      "mean": -1.2505100935948308,
+      "abs_p95": 9.984887054437111,
+      "n": 79
+     },
+     "overshoot_deg": {
+      "median": 0.46841043005841243,
+      "p90": 6.761849939452024,
+      "p95": 8.04614792313414
+     },
+     "settle_s": {
+      "median": 8.699999999999815,
+      "p90": 11.079999999999764,
+      "p95": 11.495999999999754
+     },
+     "turn_s": {
+      "median": 6.719999999999858,
+      "p90": 9.499999999999797,
+      "p95": 9.84799999999979
+     },
+     "displacement_m": {
+      "median": 0.3652980412330495,
+      "p90": 0.5529666017651286,
+      "p95": 0.578893399103623
+     },
+     "slip_turn_mm": {
+      "median": 171.8956880998791,
+      "p90": 271.9296939654268,
+      "p95": 306.0196834731087
+     },
+     "max_dev_ref_deg": {
+      "median": 11.360672191281399,
+      "p90": 13.748027347165383,
+      "p95": 15.837130693817025
+     },
+     "hold_slide_mm": {
+      "median": 4.208570004456671,
+      "p90": 9.380869016035259,
+      "p95": 10.724276363537601
+     },
+     "hold_speed_mmps": {
+      "median": 24.88307777286277,
+      "p90": 38.48150726863945,
+      "p95": 42.53920176115409
+     },
+     "extra_steps": {
+      "median": 2.0,
+      "p90": 3.0,
+      "p95": 3.0
+     },
+     "anchored_rule_would_trip": 87,
+     "by_phase": {
+      "left swing": {
+       "n": 34,
+       "success": 0.9117647058823529,
+       "protective": 0
+      },
+      "right swing": {
+       "n": 48,
+       "success": 0.4791666666666667,
+       "protective": 9
+      },
+      "double support": {
+       "n": 6,
+       "success": 0.6666666666666666,
+       "protective": 0
+      }
+     }
+    },
+    "walk": {
+     "n": 12,
+     "completed": 1.0,
+     "moving_completion": 1.0,
+     "travel_m": 0.8578774445563163,
+     "abs_xt_mean_m": 0.12635603821527075,
+     "head_absmean_deg": 5.49322631690589
+    }
+   },
+   "T_FINAL": {
+    "left": {
+     "n": 48,
+     "success": {
+      "k": 24,
+      "rate": 0.5,
+      "ci95": [
+       0.36389098932037767,
+       0.6361090106796223
+      ]
+     },
+     "strict_hold": {
+      "k": 2,
+      "rate": 0.041666666666666664,
+      "ci95": [
+       0.011501652078965613,
+       0.13975911147771472
+      ]
+     },
+     "fall": {
+      "k": 0,
+      "rate": 0.0
+     },
+     "protective": {
+      "k": 16,
+      "rate": 0.3333333333333333
+     },
+     "protective_by_reason": {
+      "heading": 7,
+      "gyro": 5,
+      "tilt": 4
+     },
+     "failed_checks": {
+      "heading_within_tol": 16,
+      "no_fall_or_protective_stop": 9,
+      "turn_completed": 9,
+      "standing_within_limit": 9,
+      "hold_completed": 9,
+      "both_feet_loaded": 9,
+      "drift": 9,
+      "tilt_change": 9,
+      "no_liftoffs": 1
+     },
+     "final_err_deg": {
+      "median": -1.5608522089457786,
+      "p05": -6.473579488132667,
+      "p95": 10.674235190000811,
+      "mean": 0.04917361476129167,
+      "abs_p95": 11.213774912212662,
+      "n": 32
+     },
+     "overshoot_deg": {
+      "median": 1.120828154300618,
+      "p90": 5.912850036694397,
+      "p95": 10.892657646936492
+     },
+     "settle_s": {
+      "median": 9.329999999999801,
+      "p90": 11.427999999999757,
+      "p95": 12.63799999999973
+     },
+     "turn_s": {
+      "median": 7.469999999999842,
+      "p90": 9.93399999999979,
+      "p95": 10.930999999999766
+     },
+     "displacement_m": {
+      "median": 0.4238421907773504,
+      "p90": 0.740853357665176,
+      "p95": 0.7634736742027379
+     },
+     "slip_turn_mm": {
+      "median": 180.04813740349556,
+      "p90": 273.8784338007807,
+      "p95": 304.5449832305046
+     },
+     "max_dev_ref_deg": {
+      "median": 11.312906611830556,
+      "p90": 16.701662812311067,
+      "p95": 17.056820696254483
+     },
+     "hold_slide_mm": {
+      "median": 2.61557744524367,
+      "p90": 5.7473937652325615,
+      "p95": 6.767612273898531
+     },
+     "hold_speed_mmps": {
+      "median": 16.063470748227083,
+      "p90": 21.428910513121288,
+      "p95": 21.759978968073415
+     },
+     "extra_steps": {
+      "median": 2.0,
+      "p90": 2.0,
+      "p95": 3.0
+     },
+     "anchored_rule_would_trip": 41,
+     "by_phase": {
+      "left swing": {
+       "n": 17,
+       "success": 0.6470588235294118,
+       "protective": 4
+      },
+      "right swing": {
+       "n": 23,
+       "success": 0.5217391304347826,
+       "protective": 5
+      },
+      "double support": {
+       "n": 1,
+       "success": 1.0,
+       "protective": 0
+      }
+     }
+    },
+    "right": {
+     "n": 48,
+     "success": {
+      "k": 23,
+      "rate": 0.4791666666666667,
+      "ci95": [
+       0.34471090015787464,
+       0.6167100436401562
+      ]
+     },
+     "strict_hold": {
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0741026511527422
+      ]
+     },
+     "fall": {
+      "k": 0,
+      "rate": 0.0
+     },
+     "protective": {
+      "k": 16,
+      "rate": 0.3333333333333333
+     },
+     "protective_by_reason": {
+      "gyro": 6,
+      "heading": 4,
+      "tilt": 6
+     },
+     "failed_checks": {
+      "heading_within_tol": 18,
+      "no_fall_or_protective_stop": 9,
+      "turn_completed": 9,
+      "standing_within_limit": 9,
+      "hold_completed": 9,
+      "both_feet_loaded": 9,
+      "drift": 9,
+      "tilt_change": 9
+     },
+     "final_err_deg": {
+      "median": 2.1931900044975934,
+      "p05": -4.710035458038408,
+      "p95": 11.39009386477412,
+      "mean": 2.5202404037916084,
+      "abs_p95": 11.39009386477412,
+      "n": 32
+     },
+     "overshoot_deg": {
+      "median": 3.673284607879168,
+      "p90": 8.77214490625103,
+      "p95": 14.585028669906084
+     },
+     "settle_s": {
+      "median": 7.949999999999834,
+      "p90": 10.259999999999785,
+      "p95": 11.475999999999754
+     },
+     "turn_s": {
+      "median": 6.219999999999868,
+      "p90": 8.723999999999817,
+      "p95": 9.618999999999794
+     },
+     "displacement_m": {
+      "median": 0.4060853005894177,
+      "p90": 0.5551933873095782,
+      "p95": 0.5894502456177031
+     },
+     "slip_turn_mm": {
+      "median": 164.33649553717487,
+      "p90": 252.09726021853012,
+      "p95": 275.7660415127181
+     },
+     "max_dev_ref_deg": {
+      "median": 11.522883105990735,
+      "p90": 15.50458527549992,
+      "p95": 18.630910768957925
+     },
+     "hold_slide_mm": {
+      "median": 2.9303145508108113,
+      "p90": 5.537340134919636,
+      "p95": 6.282833477736253
+     },
+     "hold_speed_mmps": {
+      "median": 18.78626610533795,
+      "p90": 23.495202863986535,
+      "p95": 25.817545186822983
+     },
+     "extra_steps": {
+      "median": 2.0,
+      "p90": 2.900000000000002,
+      "p95": 3.0
+     },
+     "anchored_rule_would_trip": 38,
+     "by_phase": {
+      "left swing": {
+       "n": 17,
+       "success": 0.6470588235294118,
+       "protective": 1
+      },
+      "right swing": {
+       "n": 23,
+       "success": 0.5217391304347826,
+       "protective": 8
+      },
+      "double support": {
+       "n": 1,
+       "success": 0.0,
+       "protective": 0
+      }
+     }
+    },
+    "both": {
+     "n": 96,
+     "success": {
+      "k": 47,
+      "rate": 0.4895833333333333,
+      "ci95": [
+       0.39192689394846364,
+       0.5880413757908035
+      ]
+     },
+     "strict_hold": {
+      "k": 2,
+      "rate": 0.020833333333333332,
+      "ci95": [
+       0.005731849710137293,
+       0.07280855829614466
+      ]
+     },
+     "fall": {
+      "k": 0,
+      "rate": 0.0
+     },
+     "protective": {
+      "k": 32,
+      "rate": 0.3333333333333333
+     },
+     "protective_by_reason": {
+      "heading": 11,
+      "gyro": 11,
+      "tilt": 10
+     },
+     "failed_checks": {
+      "heading_within_tol": 34,
+      "no_fall_or_protective_stop": 18,
+      "turn_completed": 18,
+      "standing_within_limit": 18,
+      "hold_completed": 18,
+      "both_feet_loaded": 18,
+      "drift": 18,
+      "tilt_change": 18,
+      "no_liftoffs": 1
+     },
+     "final_err_deg": {
+      "median": 1.0260949554118715,
+      "p05": -6.484602428742102,
+      "p95": 11.406073006748688,
+      "mean": 1.2847070092764499,
+      "abs_p95": 11.406073006748688,
+      "n": 64
+     },
+     "overshoot_deg": {
+      "median": 2.5821668992442,
+      "p90": 8.197767382968674,
+      "p95": 15.659384552291032
+     },
+     "settle_s": {
+      "median": 8.119999999999827,
+      "p90": 11.313999999999758,
+      "p95": 11.950999999999745
+     },
+     "turn_s": {
+      "median": 6.419999999999864,
+      "p90": 9.699999999999793,
+      "p95": 10.158999999999782
+     },
+     "displacement_m": {
+      "median": 0.4131843479293218,
+      "p90": 0.6334668335275578,
+      "p95": 0.7387412774961196
+     },
+     "slip_turn_mm": {
+      "median": 172.4704791203008,
+      "p90": 262.89972352827516,
+      "p95": 294.2983344783946
+     },
+     "max_dev_ref_deg": {
+      "median": 11.416953654148372,
+      "p90": 16.66910271168394,
+      "p95": 17.51296633574102
+     },
+     "hold_slide_mm": {
+      "median": 2.7852557568744647,
+      "p90": 5.7278589560758775,
+      "p95": 6.657275445316518
+     },
+     "hold_speed_mmps": {
+      "median": 17.573004926025167,
+      "p90": 22.61002976870428,
+      "p95": 23.480565256585447
+     },
+     "extra_steps": {
+      "median": 2.0,
+      "p90": 2.700000000000003,
+      "p95": 3.0
+     },
+     "anchored_rule_would_trip": 79,
+     "by_phase": {
+      "left swing": {
+       "n": 34,
+       "success": 0.6470588235294118,
+       "protective": 5
+      },
+      "right swing": {
+       "n": 46,
+       "success": 0.5217391304347826,
+       "protective": 13
+      },
+      "double support": {
+       "n": 2,
+       "success": 0.5,
+       "protective": 0
+      }
+     }
+    },
+    "walk": {
+     "n": 12,
+     "completed": 0.75,
+     "moving_completion": 0.75,
+     "travel_m": 0.7749968054994517,
+     "abs_xt_mean_m": 0.11859068294147022,
+     "head_absmean_deg": 4.7684718824749295
+    }
+   }
+  },
+  "selected": "T_BEST",
+  "note": "",
+  "n_pairs": 48
+ },
+ "stop": {
+  "cands": {
+   "H_untrained": {
+    "zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/stop_and_stand_v15/runs/s15_20261204/v15_v13_straight/checkpoints/checkpoint_4000k.zip",
+    "arm": null,
+    "label": "hybrid, untrained (V15 final + handoff to the v1 stand controller)"
+   },
+   "S_hybrid_best": {
+    "zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/night_v17/runs/v17_20261205/S_hybrid/checkpoints/checkpoint_1000k.zip",
+    "arm": "S_hybrid",
+    "label": "S_hybrid DEV-best checkpoint_1000k"
+   },
+   "S_hybrid_final": {
+    "zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/night_v17/runs/v17_20261205/S_hybrid/checkpoints/checkpoint_5000k.zip",
+    "arm": "S_hybrid",
+    "label": "S_hybrid final checkpoint_5000k"
+   },
+   "S_hybrid_res_best": {
+    "zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/night_v17/runs/v17_20261205/S_hybrid_res/checkpoints/checkpoint_3500k.zip",
+    "arm": "S_hybrid_res",
+    "label": "S_hybrid_res DEV-best checkpoint_3500k"
+   },
+   "S_hybrid_res_final": {
+    "zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/night_v17/runs/v17_20261205/S_hybrid_res/checkpoints/checkpoint_5000k.zip",
+    "arm": "S_hybrid_res",
+    "label": "S_hybrid_res final checkpoint_5000k"
+   }
+  },
+  "orig": {
+   "v1": {
+    "n_stop": 96,
+    "n_nostop": 40,
+    "success": {
+     "k": 18,
+     "rate": 0.1875,
+     "ci95": [
+      0.12202372252361303,
+      0.2770243696543969
+     ]
+    },
+    "fall": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.03847694748481595
+     ]
+    },
+    "protective": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.03847694748481595
+     ]
+    },
+    "protective_by_reason": {},
+    "failed_checks": {
+     "foot_slide": 78
+    },
+    "stop_dist_m": {
+     "median": 0.07159736976836772,
+     "p90": 0.07890045181459301,
+     "n": 96
+    },
+    "settle_s": {
+     "median": 1.4899999999999687,
+     "p90": 1.7999999999999647,
+     "n": 96
+    },
+    "extra_steps": {
+     "median": 2.0,
+     "p90": 3.0,
+     "n": 96
+    },
+    "peak_pitch_deg": {
+     "median": 6.390149252519279,
+     "p90": 9.335775485152189,
+     "n": 96
+    },
+    "peak_roll_deg": {
+     "median": 5.576470835534449,
+     "p90": 7.717965778805574,
+     "n": 96
+    },
+    "by_swing": {
+     "left swing": {
+      "n": 26,
+      "success": 0.23076923076923078,
+      "ci95": [
+       0.11033699683676687,
+       0.42051925751956787
+      ],
+      "stop_dist_m": 0.07094916095218039,
+      "settle_s": 1.4399999999999693,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "right swing": {
+      "n": 55,
+      "success": 0.18181818181818182,
+      "ci95": [
+       0.10187561448030712,
+       0.3033071133856924
+      ],
+      "stop_dist_m": 0.07113634160445309,
+      "settle_s": 1.5999999999999668,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "double support": {
+      "n": 15,
+      "success": 0.13333333333333333,
+      "ci95": [
+       0.0373604698913593,
+       0.3788249920651624
+      ],
+      "stop_dist_m": 0.07231503522192827,
+      "settle_s": 1.4599999999999689,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     }
+    },
+    "nostop": {
+     "completed": {
+      "k": 40,
+      "rate": 1.0,
+      "ci95": [
+       0.9123754607496077,
+       1.0
+      ]
+     },
+     "moving_completion": {
+      "k": 40,
+      "rate": 1.0
+     },
+     "travel_m": 1.067766103165716,
+     "abs_xt_mean_m": 0.0703400200372036,
+     "head_absmean_deg": 3.7307014993526253,
+     "toe_med_completed_mm_L": 19.668186773296824,
+     "toe_med_completed_mm_R": 18.871537186878548
+    }
+   },
+   "V15": {
+    "n_stop": 96,
+    "n_nostop": 40,
+    "success": {
+     "k": 12,
+     "rate": 0.125,
+     "ci95": [
+      0.07297128992395069,
+      0.2058864206896613
+     ]
+    },
+    "fall": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.03847694748481595
+     ]
+    },
+    "protective": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.03847694748481595
+     ]
+    },
+    "protective_by_reason": {},
+    "failed_checks": {
+     "low_body_speed": 81,
+     "foot_slide": 58
+    },
+    "stop_dist_m": {
+     "median": 0.06490990113062928,
+     "p90": 0.07334162059710225,
+     "n": 96
+    },
+    "settle_s": {
+     "median": 1.6899999999999649,
+     "p90": 2.019999999999957,
+     "n": 96
+    },
+    "extra_steps": {
+     "median": 2.0,
+     "p90": 3.0,
+     "n": 96
+    },
+    "peak_pitch_deg": {
+     "median": 4.558032127841818,
+     "p90": 8.620489400275424,
+     "n": 96
+    },
+    "peak_roll_deg": {
+     "median": 5.320372612749944,
+     "p90": 7.633773713064585,
+     "n": 96
+    },
+    "by_swing": {
+     "left swing": {
+      "n": 26,
+      "success": 0.23076923076923078,
+      "ci95": [
+       0.11033699683676687,
+       0.42051925751956787
+      ],
+      "stop_dist_m": 0.06318963033854764,
+      "settle_s": 1.779999999999962,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "right swing": {
+      "n": 48,
+      "success": 0.10416666666666667,
+      "ci95": [
+       0.045321050901178245,
+       0.2216768812614093
+      ],
+      "stop_dist_m": 0.0647555994034808,
+      "settle_s": 1.619999999999967,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "double support": {
+      "n": 21,
+      "success": 0.047619047619047616,
+      "ci95": [
+       0.008455769471923294,
+       0.22669816586235464
+      ],
+      "stop_dist_m": 0.06677046077108428,
+      "settle_s": 1.6599999999999646,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "both unloaded": {
+      "n": 1,
+      "success": 0.0,
+      "ci95": [
+       0.0,
+       0.7934567085261071
+      ],
+      "stop_dist_m": 0.059188253091009675,
+      "settle_s": 2.119999999999955,
+      "extra_steps": 3.0,
+      "falls_or_protective": 0
+     }
+    },
+    "nostop": {
+     "completed": {
+      "k": 39,
+      "rate": 0.975,
+      "ci95": [
+       0.8711834051199223,
+       0.9955732825922052
+      ]
+     },
+     "moving_completion": {
+      "k": 39,
+      "rate": 0.975
+     },
+     "travel_m": 0.8436879278018855,
+     "abs_xt_mean_m": 0.08454572515574857,
+     "head_absmean_deg": 4.233077065425542,
+     "toe_med_completed_mm_L": 17.116068370957578,
+     "toe_med_completed_mm_R": 16.073865906172994
+    }
+   },
+   "H_untrained": {
+    "n_stop": 96,
+    "n_nostop": 40,
+    "success": {
+     "k": 57,
+     "rate": 0.59375,
+     "ci95": [
+      0.4937370157726515,
+      0.6865485565739455
+     ]
+    },
+    "fall": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.03847694748481595
+     ]
+    },
+    "protective": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.03847694748481595
+     ]
+    },
+    "protective_by_reason": {},
+    "failed_checks": {
+     "foot_slide": 39
+    },
+    "stop_dist_m": {
+     "median": 0.07141130118176381,
+     "p90": 0.07958316886738236,
+     "n": 96
+    },
+    "settle_s": {
+     "median": 2.0999999999999552,
+     "p90": 2.3399999999999506,
+     "n": 96
+    },
+    "extra_steps": {
+     "median": 2.0,
+     "p90": 3.0,
+     "n": 96
+    },
+    "peak_pitch_deg": {
+     "median": 5.416803797126594,
+     "p90": 8.620489400275424,
+     "n": 96
+    },
+    "peak_roll_deg": {
+     "median": 5.320372612749944,
+     "p90": 7.633773713064585,
+     "n": 96
+    },
+    "by_swing": {
+     "left swing": {
+      "n": 26,
+      "success": 0.6538461538461539,
+      "ci95": [
+       0.46220229009632996,
+       0.8058798502714787
+      ],
+      "stop_dist_m": 0.06981915200593589,
+      "settle_s": 2.1299999999999546,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "right swing": {
+      "n": 48,
+      "success": 0.6875,
+      "ci95": [
+       0.5466666274950367,
+       0.800544878322685
+      ],
+      "stop_dist_m": 0.0714740953637081,
+      "settle_s": 2.0799999999999574,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "double support": {
+      "n": 21,
+      "success": 0.2857142857142857,
+      "ci95": [
+       0.13813675745628204,
+       0.49956773822837586
+      ],
+      "stop_dist_m": 0.07426079213955483,
+      "settle_s": 2.119999999999955,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "both unloaded": {
+      "n": 1,
+      "success": 1.0,
+      "ci95": [
+       0.20654329147389294,
+       1.0
+      ],
+      "stop_dist_m": 0.06608774749540473,
+      "settle_s": 2.159999999999954,
+      "extra_steps": 3.0,
+      "falls_or_protective": 0
+     }
+    },
+    "nostop": {
+     "completed": {
+      "k": 39,
+      "rate": 0.975,
+      "ci95": [
+       0.8711834051199223,
+       0.9955732825922052
+      ]
+     },
+     "moving_completion": {
+      "k": 39,
+      "rate": 0.975
+     },
+     "travel_m": 0.8436879278018855,
+     "abs_xt_mean_m": 0.08454572515574857,
+     "head_absmean_deg": 4.233077065425542,
+     "toe_med_completed_mm_L": 17.116068370957578,
+     "toe_med_completed_mm_R": 16.073865906172994
+    }
+   },
+   "S_hybrid_best": {
+    "n_stop": 96,
+    "n_nostop": 40,
+    "success": {
+     "k": 48,
+     "rate": 0.5,
+     "ci95": [
+      0.40192229167030874,
+      0.5980777083296912
+     ]
+    },
+    "fall": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.03847694748481595
+     ]
+    },
+    "protective": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.03847694748481595
+     ]
+    },
+    "protective_by_reason": {},
+    "failed_checks": {
+     "foot_slide": 48
+    },
+    "stop_dist_m": {
+     "median": 0.07167317494641506,
+     "p90": 0.08152348858768649,
+     "n": 96
+    },
+    "settle_s": {
+     "median": 2.0399999999999574,
+     "p90": 2.339999999999952,
+     "n": 96
+    },
+    "extra_steps": {
+     "median": 2.0,
+     "p90": 3.0,
+     "n": 96
+    },
+    "peak_pitch_deg": {
+     "median": 5.583407100117437,
+     "p90": 8.227842267048791,
+     "n": 96
+    },
+    "peak_roll_deg": {
+     "median": 4.965855772878326,
+     "p90": 7.875619747482693,
+     "n": 96
+    },
+    "by_swing": {
+     "left swing": {
+      "n": 30,
+      "success": 0.5666666666666667,
+      "ci95": [
+       0.3919700954540873,
+       0.7262276256938489
+      ],
+      "stop_dist_m": 0.06789235105367564,
+      "settle_s": 2.009999999999957,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "right swing": {
+      "n": 48,
+      "success": 0.5416666666666666,
+      "ci95": [
+       0.4029083309494732,
+       0.6742497814544648
+      ],
+      "stop_dist_m": 0.07173778754028237,
+      "settle_s": 2.049999999999957,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "double support": {
+      "n": 17,
+      "success": 0.23529411764705882,
+      "ci95": [
+       0.0955488907167594,
+       0.47262245889171595
+      ],
+      "stop_dist_m": 0.0798252928397592,
+      "settle_s": 2.119999999999955,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "both unloaded": {
+      "n": 1,
+      "success": 1.0,
+      "ci95": [
+       0.20654329147389294,
+       1.0
+      ],
+      "stop_dist_m": 0.07082012052454624,
+      "settle_s": 2.0399999999999574,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     }
+    },
+    "nostop": {
+     "completed": {
+      "k": 40,
+      "rate": 1.0,
+      "ci95": [
+       0.9123754607496077,
+       1.0
+      ]
+     },
+     "moving_completion": {
+      "k": 40,
+      "rate": 1.0
+     },
+     "travel_m": 0.8760257753449059,
+     "abs_xt_mean_m": 0.09988325074970945,
+     "head_absmean_deg": 4.530183587082085,
+     "toe_med_completed_mm_L": 17.341633032057693,
+     "toe_med_completed_mm_R": 15.888673977255266
+    }
+   },
+   "S_hybrid_final": {
+    "n_stop": 96,
+    "n_nostop": 40,
+    "success": {
+     "k": 36,
+     "rate": 0.375,
+     "ci95": [
+      0.2847245670539583,
+      0.4748946698172457
+     ]
+    },
+    "fall": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.03847694748481595
+     ]
+    },
+    "protective": {
+     "k": 2,
+     "rate": 0.020833333333333332,
+     "ci95": [
+      0.005731849710137293,
+      0.07280855829614466
+     ]
+    },
+    "protective_by_reason": {
+     "gyro": 2
+    },
+    "failed_checks": {
+     "foot_slide": 58
+    },
+    "stop_dist_m": {
+     "median": 0.07010752857419503,
+     "p90": 0.07870174729964674,
+     "n": 94
+    },
+    "settle_s": {
+     "median": 2.059999999999956,
+     "p90": 2.3199999999999505,
+     "n": 94
+    },
+    "extra_steps": {
+     "median": 2.0,
+     "p90": 3.0,
+     "n": 96
+    },
+    "peak_pitch_deg": {
+     "median": 5.692163482774326,
+     "p90": 8.341741000838134,
+     "n": 96
+    },
+    "peak_roll_deg": {
+     "median": 4.711476497975405,
+     "p90": 7.1389750960406175,
+     "n": 96
+    },
+    "by_swing": {
+     "left swing": {
+      "n": 23,
+      "success": 0.6086956521739131,
+      "ci95": [
+       0.4078517960374599,
+       0.7784262201761787
+      ],
+      "stop_dist_m": 0.07096722577830374,
+      "settle_s": 2.059999999999956,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "right swing": {
+      "n": 48,
+      "success": 0.4166666666666667,
+      "ci95": [
+       0.28849459734577015,
+       0.5571891778463536
+      ],
+      "stop_dist_m": 0.0699189282239058,
+      "settle_s": 2.0599999999999565,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "double support": {
+      "n": 23,
+      "success": 0.08695652173913043,
+      "ci95": [
+       0.02417949540723341,
+       0.2679640429809402
+      ],
+      "stop_dist_m": 0.06990873705196207,
+      "settle_s": 1.8399999999999608,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     }
+    },
+    "nostop": {
+     "completed": {
+      "k": 40,
+      "rate": 1.0,
+      "ci95": [
+       0.9123754607496077,
+       1.0
+      ]
+     },
+     "moving_completion": {
+      "k": 40,
+      "rate": 1.0
+     },
+     "travel_m": 0.8378590121000444,
+     "abs_xt_mean_m": 0.08243822935045843,
+     "head_absmean_deg": 4.369269424364876,
+     "toe_med_completed_mm_L": 15.789737888930404,
+     "toe_med_completed_mm_R": 14.830923875816541
+    }
+   },
+   "S_hybrid_res_best": {
+    "n_stop": 96,
+    "n_nostop": 40,
+    "success": {
+     "k": 66,
+     "rate": 0.6875,
+     "ci95": [
+      0.5890793244654506,
+      0.7714918202277434
+     ]
+    },
+    "fall": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.03847694748481595
+     ]
+    },
+    "protective": {
+     "k": 2,
+     "rate": 0.020833333333333332,
+     "ci95": [
+      0.005731849710137293,
+      0.07280855829614466
+     ]
+    },
+    "protective_by_reason": {
+     "gyro": 2
+    },
+    "failed_checks": {
+     "foot_slide": 28
+    },
+    "stop_dist_m": {
+     "median": 0.06898208220573462,
+     "p90": 0.07829430491800214,
+     "n": 94
+    },
+    "settle_s": {
+     "median": 1.9799999999999582,
+     "p90": 2.2939999999999525,
+     "n": 94
+    },
+    "extra_steps": {
+     "median": 2.0,
+     "p90": 3.0,
+     "n": 96
+    },
+    "peak_pitch_deg": {
+     "median": 4.94891288390452,
+     "p90": 8.026870978180808,
+     "n": 96
+    },
+    "peak_roll_deg": {
+     "median": 4.749767975657726,
+     "p90": 7.4719239183597885,
+     "n": 96
+    },
+    "by_swing": {
+     "left swing": {
+      "n": 34,
+      "success": 0.7941176470588235,
+      "ci95": [
+       0.6320128389178601,
+       0.8965060397764868
+      ],
+      "stop_dist_m": 0.06573295964128023,
+      "settle_s": 2.0399999999999565,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "right swing": {
+      "n": 45,
+      "success": 0.6222222222222222,
+      "ci95": [
+       0.4762967000646754,
+       0.7489211470165014
+      ],
+      "stop_dist_m": 0.06938874083893173,
+      "settle_s": 1.9799999999999578,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "double support": {
+      "n": 14,
+      "success": 0.7142857142857143,
+      "ci95": [
+       0.4535045882751561,
+       0.882788120898909
+      ],
+      "stop_dist_m": 0.07116834012503384,
+      "settle_s": 2.1399999999999544,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "both unloaded": {
+      "n": 1,
+      "success": 1.0,
+      "ci95": [
+       0.20654329147389294,
+       1.0
+      ],
+      "stop_dist_m": 0.05704676371501446,
+      "settle_s": 2.299999999999954,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     }
+    },
+    "nostop": {
+     "completed": {
+      "k": 40,
+      "rate": 1.0,
+      "ci95": [
+       0.9123754607496077,
+       1.0
+      ]
+     },
+     "moving_completion": {
+      "k": 40,
+      "rate": 1.0
+     },
+     "travel_m": 0.8888373258271187,
+     "abs_xt_mean_m": 0.09375643951426772,
+     "head_absmean_deg": 5.274003104791497,
+     "toe_med_completed_mm_L": 18.608760379388418,
+     "toe_med_completed_mm_R": 16.550481808302134
+    }
+   },
+   "S_hybrid_res_final": {
+    "n_stop": 96,
+    "n_nostop": 40,
+    "success": {
+     "k": 66,
+     "rate": 0.6875,
+     "ci95": [
+      0.5890793244654506,
+      0.7714918202277434
+     ]
+    },
+    "fall": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.03847694748481595
+     ]
+    },
+    "protective": {
+     "k": 2,
+     "rate": 0.020833333333333332,
+     "ci95": [
+      0.005731849710137293,
+      0.07280855829614466
+     ]
+    },
+    "protective_by_reason": {
+     "gyro": 2
+    },
+    "failed_checks": {
+     "foot_slide": 28
+    },
+    "stop_dist_m": {
+     "median": 0.066008244121737,
+     "p90": 0.0767569795169773,
+     "n": 94
+    },
+    "settle_s": {
+     "median": 2.039999999999957,
+     "p90": 2.307999999999951,
+     "n": 94
+    },
+    "extra_steps": {
+     "median": 2.0,
+     "p90": 3.0,
+     "n": 96
+    },
+    "peak_pitch_deg": {
+     "median": 5.024185609925386,
+     "p90": 8.599859701084831,
+     "n": 96
+    },
+    "peak_roll_deg": {
+     "median": 4.9105953415901205,
+     "p90": 7.624984663167821,
+     "n": 96
+    },
+    "by_swing": {
+     "left swing": {
+      "n": 31,
+      "success": 0.7419354838709677,
+      "ci95": [
+       0.5675352757228489,
+       0.8629845626313024
+      ],
+      "stop_dist_m": 0.06054056371400709,
+      "settle_s": 2.0999999999999552,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "right swing": {
+      "n": 48,
+      "success": 0.6666666666666666,
+      "ci95": [
+       0.5253984633247204,
+       0.783233986291032
+      ],
+      "stop_dist_m": 0.06845667754398925,
+      "settle_s": 2.029999999999957,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "double support": {
+      "n": 15,
+      "success": 0.7333333333333333,
+      "ci95": [
+       0.4804911034231324,
+       0.8910272389681718
+      ],
+      "stop_dist_m": 0.06606411753395193,
+      "settle_s": 1.8999999999999595,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     }
+    },
+    "nostop": {
+     "completed": {
+      "k": 40,
+      "rate": 1.0,
+      "ci95": [
+       0.9123754607496077,
+       1.0
+      ]
+     },
+     "moving_completion": {
+      "k": 40,
+      "rate": 1.0
+     },
+     "travel_m": 0.8855290146658698,
+     "abs_xt_mean_m": 0.08698978813255145,
+     "head_absmean_deg": 4.964861784063329,
+     "toe_med_completed_mm_L": 18.74328958559469,
+     "toe_med_completed_mm_R": 16.69356581964943
+    }
+   }
+  },
+  "orig_hold": {
+   "v1": {
+    "slide_m": 7.927431357199943,
+    "speed_avg_max": 2.9184449354972233,
+    "drift_m": 3.5865344851993326
+   },
+   "V15": {
+    "slide_m": 5.666875727484886,
+    "speed_avg_max": 16.393925941065813,
+    "drift_m": 4.7849801671238605
+   },
+   "H_untrained": {
+    "slide_m": 4.6022205970059815,
+    "speed_avg_max": 2.8352315477925583,
+    "drift_m": 3.1655471596244915
+   },
+   "S_hybrid_best": {
+    "slide_m": 4.998976252687272,
+    "speed_avg_max": 2.830485269166889,
+    "drift_m": 3.1527292041478954
+   },
+   "S_hybrid_final": {
+    "slide_m": 5.228015398530801,
+    "speed_avg_max": 3.025256738375681,
+    "drift_m": 3.4027138237094423
+   },
+   "S_hybrid_res_best": {
+    "slide_m": 3.496803663035754,
+    "speed_avg_max": 3.0347409850170237,
+    "drift_m": 2.853930699838121
+   },
+   "S_hybrid_res_final": {
+    "slide_m": 3.3475364813544077,
+    "speed_avg_max": 3.274908923751337,
+    "drift_m": 2.91280515546042
+   }
+  },
+  "selected": "S_hybrid_res_best",
+  "fresh": {
+   "v1": {
+    "n_stop": 96,
+    "n_nostop": 40,
+    "success": {
+     "k": 13,
+     "rate": 0.13541666666666666,
+     "ci95": [
+      0.08087629796762788,
+      0.21801314290671706
+     ]
+    },
+    "fall": {
+     "k": 2,
+     "rate": 0.020833333333333332,
+     "ci95": [
+      0.005731849710137293,
+      0.07280855829614466
+     ]
+    },
+    "protective": {
+     "k": 3,
+     "rate": 0.03125,
+     "ci95": [
+      0.010683876777878007,
+      0.08788826148913696
+     ]
+    },
+    "protective_by_reason": {
+     "tilt": 1,
+     "broke": 2
+    },
+    "failed_checks": {
+     "foot_slide": 81,
+     "no_fall_or_protective_stop": 1,
+     "standing_within_limit": 1,
+     "hold_completed": 1,
+     "both_feet_loaded": 1,
+     "drift": 1,
+     "low_rotation": 1,
+     "low_body_speed": 1,
+     "tilt_change": 1
+    },
+    "stop_dist_m": {
+     "median": 0.07462938239344769,
+     "p90": 0.08498498212952589,
+     "n": 93
+    },
+    "settle_s": {
+     "median": 1.4799999999999693,
+     "p90": 1.8199999999999619,
+     "n": 93
+    },
+    "extra_steps": {
+     "median": 2.0,
+     "p90": 3.0,
+     "n": 96
+    },
+    "peak_pitch_deg": {
+     "median": 6.762699265016003,
+     "p90": 10.35321388978438,
+     "n": 96
+    },
+    "peak_roll_deg": {
+     "median": 4.982633043015223,
+     "p90": 6.5903262169764325,
+     "n": 96
+    },
+    "by_swing": {
+     "left swing": {
+      "n": 39,
+      "success": 0.0,
+      "ci95": [
+       0.0,
+       0.08966985360023902
+      ],
+      "stop_dist_m": 0.075319284471772,
+      "settle_s": 1.4399999999999693,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "right swing": {
+      "n": 36,
+      "success": 0.16666666666666666,
+      "ci95": [
+       0.07870340628564097,
+       0.3189111473467432
+      ],
+      "stop_dist_m": 0.07462478443701773,
+      "settle_s": 1.4399999999999844,
+      "extra_steps": 2.0,
+      "falls_or_protective": 1
+     },
+     "double support": {
+      "n": 18,
+      "success": 0.3333333333333333,
+      "ci95": [
+       0.1627855436366286,
+       0.5625093065574964
+      ],
+      "stop_dist_m": 0.07344347853456813,
+      "settle_s": 1.5199999999999716,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "both unloaded": {
+      "n": 1,
+      "success": 1.0,
+      "ci95": [
+       0.20654329147389294,
+       1.0
+      ],
+      "stop_dist_m": 0.07002341026276031,
+      "settle_s": 2.159999999999969,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     }
+    },
+    "nostop": {
+     "completed": {
+      "k": 40,
+      "rate": 1.0,
+      "ci95": [
+       0.9123754607496077,
+       1.0
+      ]
+     },
+     "moving_completion": {
+      "k": 40,
+      "rate": 1.0
+     },
+     "travel_m": 1.0842093335704877,
+     "abs_xt_mean_m": 0.05946637278313842,
+     "head_absmean_deg": 2.7416870187069007,
+     "toe_med_completed_mm_L": 19.942829871883948,
+     "toe_med_completed_mm_R": 18.52981614325958
+    }
+   },
+   "V15": {
+    "n_stop": 96,
+    "n_nostop": 40,
+    "success": {
+     "k": 6,
+     "rate": 0.0625,
+     "ci95": [
+      0.028956279687604516,
+      0.12971104936160943
+     ]
+    },
+    "fall": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.03847694748481595
+     ]
+    },
+    "protective": {
+     "k": 3,
+     "rate": 0.03125,
+     "ci95": [
+      0.010683876777878007,
+      0.08788826148913696
+     ]
+    },
+    "protective_by_reason": {
+     "heading": 1,
+     "tilt": 1,
+     "gyro": 1
+    },
+    "failed_checks": {
+     "foot_slide": 73,
+     "low_body_speed": 82
+    },
+    "stop_dist_m": {
+     "median": 0.06749503209104214,
+     "p90": 0.08051792405726442,
+     "n": 93
+    },
+    "settle_s": {
+     "median": 1.6799999999999642,
+     "p90": 1.97599999999997,
+     "n": 93
+    },
+    "extra_steps": {
+     "median": 2.0,
+     "p90": 3.0,
+     "n": 96
+    },
+    "peak_pitch_deg": {
+     "median": 5.145030847224106,
+     "p90": 8.222355040458677,
+     "n": 96
+    },
+    "peak_roll_deg": {
+     "median": 4.727334612072287,
+     "p90": 6.6479563950809615,
+     "n": 96
+    },
+    "by_swing": {
+     "left swing": {
+      "n": 29,
+      "success": 0.0,
+      "ci95": [
+       0.0,
+       0.11697359446555587
+      ],
+      "stop_dist_m": 0.06526369400523521,
+      "settle_s": 1.6199999999999664,
+      "extra_steps": 3.0,
+      "falls_or_protective": 0
+     },
+     "right swing": {
+      "n": 45,
+      "success": 0.044444444444444446,
+      "ci95": [
+       0.012273869040444335,
+       0.14827779183880616
+      ],
+      "stop_dist_m": 0.07035124422911486,
+      "settle_s": 1.7599999999999634,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "double support": {
+      "n": 19,
+      "success": 0.21052631578947367,
+      "ci95": [
+       0.08507538491591576,
+       0.43334714240266087
+      ],
+      "stop_dist_m": 0.06648982332141552,
+      "settle_s": 1.5399999999999712,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     }
+    },
+    "nostop": {
+     "completed": {
+      "k": 40,
+      "rate": 1.0,
+      "ci95": [
+       0.9123754607496077,
+       1.0
+      ]
+     },
+     "moving_completion": {
+      "k": 40,
+      "rate": 1.0
+     },
+     "travel_m": 0.8866280766498141,
+     "abs_xt_mean_m": 0.08455640223575846,
+     "head_absmean_deg": 2.7936875038047697,
+     "toe_med_completed_mm_L": 16.490076639018078,
+     "toe_med_completed_mm_R": 15.31672459053325
+    }
+   },
+   "SELECTED": {
+    "n_stop": 96,
+    "n_nostop": 40,
+    "success": {
+     "k": 41,
+     "rate": 0.4270833333333333,
+     "ci95": [
+      0.33281921379650237,
+      0.5269586743783666
+     ]
+    },
+    "fall": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.03847694748481595
+     ]
+    },
+    "protective": {
+     "k": 1,
+     "rate": 0.010416666666666666,
+     "ci95": [
+      0.001841122818436635,
+      0.056667554927112326
+     ]
+    },
+    "protective_by_reason": {
+     "gyro": 1
+    },
+    "failed_checks": {
+     "foot_slide": 54
+    },
+    "stop_dist_m": {
+     "median": 0.06928431620179223,
+     "p90": 0.08360238748880204,
+     "n": 95
+    },
+    "settle_s": {
+     "median": 1.8199999999999612,
+     "p90": 2.1719999999999544,
+     "n": 95
+    },
+    "extra_steps": {
+     "median": 2.0,
+     "p90": 3.0,
+     "n": 96
+    },
+    "peak_pitch_deg": {
+     "median": 5.017135509832409,
+     "p90": 8.027528103567459,
+     "n": 96
+    },
+    "peak_roll_deg": {
+     "median": 4.611411132223504,
+     "p90": 6.390136519875172,
+     "n": 96
+    },
+    "by_swing": {
+     "left swing": {
+      "n": 27,
+      "success": 0.18518518518518517,
+      "ci95": [
+       0.0818058657428532,
+       0.36699056505191746
+      ],
+      "stop_dist_m": 0.06887855980804115,
+      "settle_s": 1.9799999999999587,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "right swing": {
+      "n": 44,
+      "success": 0.45454545454545453,
+      "ci95": [
+       0.3170500778685361,
+       0.599340678293465
+      ],
+      "stop_dist_m": 0.06809295391103544,
+      "settle_s": 1.739999999999978,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     },
+     "double support": {
+      "n": 24,
+      "success": 0.6666666666666666,
+      "ci95": [
+       0.4670595949408046,
+       0.8202802131162036
+      ],
+      "stop_dist_m": 0.07818914383316278,
+      "settle_s": 1.8399999999999628,
+      "extra_steps": 2.0,
+      "falls_or_protective": 0
+     }
+    },
+    "nostop": {
+     "completed": {
+      "k": 40,
+      "rate": 1.0,
+      "ci95": [
+       0.9123754607496077,
+       1.0
+      ]
+     },
+     "moving_completion": {
+      "k": 40,
+      "rate": 1.0
+     },
+     "travel_m": 0.8934195172098118,
+     "abs_xt_mean_m": 0.08631502031507712,
+     "head_absmean_deg": 3.152580108833707,
+     "toe_med_completed_mm_L": 17.054957297321035,
+     "toe_med_completed_mm_R": 15.935466008533018
+    }
+   }
+  },
+  "fresh_hold": {
+   "v1": {
+    "slide_m": 9.385541038347657,
+    "speed_avg_max": 2.995104544268538,
+    "drift_m": 3.427169014611898
+   },
+   "V15": {
+    "slide_m": 6.423622140680645,
+    "speed_avg_max": 22.77657841979725,
+    "drift_m": 5.596320655170837
+   },
+   "SELECTED": {
+    "slide_m": 5.587513405655708,
+    "speed_avg_max": 3.5036550273820013,
+    "drift_m": 3.277828508083426
+   }
+  },
+  "handoff_fresh": {
+   "after_req_s": 0.8999999999999808,
+   "post_v_max_mmps": 57.33861925847206,
+   "post_acc_max": 1.59859072613866,
+   "post_slide_mm": 2.1831172310124662,
+   "post_steps": 0.0,
+   "episodes_with_extra_step_after_handoff": 0,
+   "n": 95
+  }
+ },
+ "lift": {
+  "pols": {
+   "PARENT": {
+    "arm": "L_orig",
+    "zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v14/runs/v14_20261204/B_clearance/checkpoints/checkpoint_13000k.zip",
+    "label": "V14 Lane B checkpoint_13000k (parent)"
+   },
+   "L_orig_pilot": {
+    "arm": "L_orig",
+    "zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/night_v17/runs/v17_20261205/L_orig/checkpoints/checkpoint_400k.zip",
+    "label": "pilot L_orig checkpoint_400k"
+   },
+   "L_relax_pilot": {
+    "arm": "L_relax",
+    "zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/night_v17/runs/v17_20261205/L_relax/checkpoints/checkpoint_400k.zip",
+    "label": "pilot L_relax checkpoint_400k"
+   },
+   "L_wide_pilot": {
+    "arm": "L_wide",
+    "zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/night_v17/runs/v17_20261205/L_wide/checkpoints/checkpoint_400k.zip",
+    "label": "pilot L_wide checkpoint_400k"
+   },
+   "X_best": {
+    "arm": "L_explore",
+    "zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/night_v17/runs/v17_20261205/L_explore/checkpoints/checkpoint_500k.zip",
+    "label": "exploratory DEV-best checkpoint_500k"
+   },
+   "X_final": {
+    "arm": "L_explore",
+    "zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/night_v17/runs/v17_20261205/L_explore/checkpoints/checkpoint_4000k.zip",
+    "label": "exploratory final checkpoint_4000k"
+   }
+  },
+  "summary": {
+   "PARENT": {
+    "nominal": {
+     "n": 32,
+     "fall": {
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1071827150573635
+      ]
+     },
+     "balance_fail": {
+      "k": 3,
+      "rate": 0.09375,
+      "ci95": [
+       0.032400962626319516,
+       0.24218499335778831
+      ]
+     },
+     "balance_stop": {
+      "k": 3,
+      "rate": 0.09375,
+      "ci95": [
+       0.032400962626319516,
+       0.24218499335778831
+      ]
+     },
+     "heading_stop": {
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1071827150573635
+      ]
+     },
+     "completed15": {
+      "k": 29,
+      "rate": 0.90625,
+      "ci95": [
+       0.7578150066422116,
+       0.9675990373736805
+      ]
+     },
+     "moving_completion": {
+      "k": 29,
+      "rate": 0.90625,
+      "ci95": [
+       0.7578150066422116,
+       0.9675990373736805
+      ]
+     },
+     "stops_by_reason": {
+      "tilt": 1,
+      "gyro": 2
+     },
+     "travel_m": 1.287932177649223,
+     "v_avg": 0.09010680996968959,
+     "pitch_max_deg": 6.570207831826302,
+     "pitch_mean_deg": 2.9607626178769557,
+     "pitch_above_free_s": 0.9512500000000003,
+     "toe_med_completed_mm_L": 32.78155363757125,
+     "toe_med_completed_mm_R": 31.95602387023616,
+     "weak_toe_completed_mm": 29.127860145144663,
+     "toe_med_mm_L": 32.77226292147738,
+     "toe_med_mm_R": 31.97380319324651,
+     "weak_toe40": 0.004629629629629629,
+     "abs_xt_mean_m": 0.07787636928061306,
+     "xt_final_abs_m": 0.1398651142039844,
+     "head_absmean_deg": 4.118771376356596,
+     "slip_rate": 29.717862375797065,
+     "slip_mmps": 29.753676402484828,
+     "drag_share": 0.10133101851851851,
+     "impact_p90_bw": 1.714221878494664,
+     "gap_weak_mm": 19.365529889093217,
+     "v_ss": 0.09730113364527589,
+     "lift": {
+      "n_L": 805,
+      "lift_mean_L": 0.011926360248447204,
+      "lift_peak_L": 0.018093192546583852,
+      "toe_peak_L": 0.03213885714285714,
+      "dur_L": 0.22057142857142858,
+      "meet_L": 0.0,
+      "scrape_L": 9,
+      "meet_at": {
+       "10": {
+        "L": 0.7652173913043478,
+        "R": 0.606318347509113
+       },
+       "15": {
+        "L": 0.168944099378882,
+        "R": 0.1336573511543135
+       },
+       "20": {
+        "L": 0.002484472049689441,
+        "R": 0.010935601458080195
+       },
+       "25": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "30": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "35": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "40": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "45": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "50": {
+        "L": 0.0,
+        "R": 0.0
+       }
+      },
+      "n_R": 823,
+      "lift_mean_R": 0.011128335358444716,
+      "lift_peak_R": 0.016500619684082625,
+      "toe_peak_R": 0.030787424058323208,
+      "dur_R": 0.19465370595382744,
+      "meet_R": 0.0,
+      "scrape_R": 3,
+      "lift_lower": 0.011128335358444716,
+      "meet_lower": 0.0,
+      "n_pairs": 768,
+      "pair_diff_LR": 0.0011484255637897551,
+      "pair_absdiff": 0.003519773780714081,
+      "n_swings": 1715,
+      "completed_share": 0.9492711370262391,
+      "incomplete": 87,
+      "incomplete_no_landing": 1,
+      "scrape_swings": 12,
+      "impact_bw_mean": 1.5273646040237865,
+      "kicks_fwd": 0,
+      "recovered": 0
+     },
+     "protective": {
+      "k": 3,
+      "n": 32
+     },
+     "stop_list": [
+      {
+       "seed": 22600000,
+       "placement": "v7_shell",
+       "grip": "low",
+       "cond": "none",
+       "stop": "tilt",
+       "t": 6.279999999999954
+      },
+      {
+       "seed": 22600001,
+       "placement": "v7_cad",
+       "grip": "low",
+       "cond": "none",
+       "stop": "gyro",
+       "t": 2.1600000000000015
+      },
+      {
+       "seed": 22600001,
+       "placement": "v7_cad",
+       "grip": "normal",
+       "cond": "none",
+       "stop": "gyro",
+       "t": 2.1600000000000015
+      }
+     ]
+    },
+    "robust": {
+     "n": 32,
+     "fall": {
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1071827150573635
+      ]
+     },
+     "balance_fail": {
+      "k": 5,
+      "rate": 0.15625,
+      "ci95": [
+       0.06864319106627216,
+       0.31754492553566527
+      ]
+     },
+     "balance_stop": {
+      "k": 5,
+      "rate": 0.15625,
+      "ci95": [
+       0.06864319106627216,
+       0.31754492553566527
+      ]
+     },
+     "heading_stop": {
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1071827150573635
+      ]
+     },
+     "completed15": {
+      "k": 27,
+      "rate": 0.84375,
+      "ci95": [
+       0.6824550744643347,
+       0.9313568089337279
+      ]
+     },
+     "moving_completion": {
+      "k": 27,
+      "rate": 0.84375,
+      "ci95": [
+       0.6824550744643347,
+       0.9313568089337279
+      ]
+     },
+     "stops_by_reason": {
+      "gyro": 5
+     },
+     "travel_m": 1.3950811480859657,
+     "v_avg": 0.1000751935238298,
+     "pitch_max_deg": 7.048215806175596,
+     "pitch_mean_deg": 2.676771619312923,
+     "pitch_above_free_s": 0.9312500000000006,
+     "toe_med_completed_mm_L": 34.88490120172952,
+     "toe_med_completed_mm_R": 33.92245747585103,
+     "weak_toe_completed_mm": 31.238246889463273,
+     "toe_med_mm_L": 34.88490120172952,
+     "toe_med_mm_R": 33.93078953747794,
+     "weak_toe40": 0.00819088319088319,
+     "abs_xt_mean_m": 0.0663672369605002,
+     "xt_final_abs_m": 0.12577807196281288,
+     "head_absmean_deg": 3.89074664748883,
+     "slip_rate": 22.31182897754341,
+     "slip_mmps": 22.337083800024295,
+     "drag_share": 0.017361111111111112,
+     "impact_p90_bw": 1.6379114158195698,
+     "gap_weak_mm": 22.280873051555584,
+     "v_ss": 0.1102859960485713,
+     "lift": {
+      "n_L": 799,
+      "lift_mean_L": 0.013035769712140176,
+      "lift_peak_L": 0.019661239048811015,
+      "toe_peak_L": 0.03424978723404255,
+      "dur_L": 0.22117647058823528,
+      "meet_L": 0.0,
+      "scrape_L": 3,
+      "meet_at": {
+       "10": {
+        "L": 0.9161451814768461,
+        "R": 0.6608910891089109
+       },
+       "15": {
+        "L": 0.22403003754693368,
+        "R": 0.11386138613861387
+       },
+       "20": {
+        "L": 0.0050062578222778474,
+        "R": 0.0
+       },
+       "25": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "30": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "35": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "40": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "45": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "50": {
+        "L": 0.0,
+        "R": 0.0
+       }
+      },
+      "n_R": 808,
+      "lift_mean_R": 0.011175507425742574,
+      "lift_peak_R": 0.016177153465346535,
+      "toe_peak_R": 0.031543774752475245,
+      "dur_R": 0.18962871287128713,
+      "meet_R": 0.0,
+      "scrape_R": 6,
+      "lift_lower": 0.011175507425742574,
+      "meet_lower": 0.0,
+      "n_pairs": 793,
+      "pair_diff_LR": 0.0018345671527488108,
+      "pair_absdiff": 0.0034258071535445385,
+      "n_swings": 1628,
+      "completed_share": 0.9871007371007371,
+      "incomplete": 21,
+      "incomplete_no_landing": 0,
+      "scrape_swings": 9,
+      "impact_bw_mean": 1.4799274905720994,
+      "kicks_fwd": 28,
+      "recovered": 28
+     },
+     "protective": {
+      "k": 5,
+      "n": 32
+     },
+     "stop_list": [
+      {
+       "seed": 22600001,
+       "placement": "v7_cad",
+       "grip": "normal",
+       "cond": "fwd_M1_ph0.00",
+       "stop": "gyro",
+       "t": 2.1600000000000015
+      },
+      {
+       "seed": 22600006,
+       "placement": "v7_cad",
+       "grip": "normal",
+       "cond": "fwd_M1_ph0.00",
+       "stop": "gyro",
+       "t": 9.77999999999988
+      },
+      {
+       "seed": 22600001,
+       "placement": "v7_cad",
+       "grip": "normal",
+       "cond": "fwd_M1_ph0.25",
+       "stop": "gyro",
+       "t": 2.1600000000000015
+      },
+      {
+       "seed": 22600001,
+       "placement": "v7_cad",
+       "grip": "normal",
+       "cond": "fwd_M1_ph0.50",
+       "stop": "gyro",
+       "t": 2.1600000000000015
+      },
+      {
+       "seed": 22600001,
+       "placement": "v7_cad",
+       "grip": "normal",
+       "cond": "fwd_M1_ph0.75",
+       "stop": "gyro",
+       "t": 2.1600000000000015
+      }
+     ]
+    }
+   },
+   "L_orig_pilot": {
+    "nominal": {
+     "n": 32,
+     "fall": {
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1071827150573635
+      ]
+     },
+     "balance_fail": {
+      "k": 7,
+      "rate": 0.21875,
+      "ci95": [
+       0.11023696931531854,
+       0.3875533079044484
+      ]
+     },
+     "balance_stop": {
+      "k": 7,
+      "rate": 0.21875,
+      "ci95": [
+       0.11023696931531854,
+       0.3875533079044484
+      ]
+     },
+     "heading_stop": {
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1071827150573635
+      ]
+     },
+     "completed15": {
+      "k": 25,
+      "rate": 0.78125,
+      "ci95": [
+       0.6124466920955516,
+       0.8897630306846815
+      ]
+     },
+     "moving_completion": {
+      "k": 25,
+      "rate": 0.78125,
+      "ci95": [
+       0.6124466920955516,
+       0.8897630306846815
+      ]
+     },
+     "stops_by_reason": {
+      "tilt": 2,
+      "gyro": 5
+     },
+     "travel_m": 1.2285217959469668,
+     "v_avg": 0.09075247496104588,
+     "pitch_max_deg": 6.66583044788674,
+     "pitch_mean_deg": 2.882300161110713,
+     "pitch_above_free_s": 0.9100000000000006,
+     "toe_med_completed_mm_L": 33.877834162267156,
+     "toe_med_completed_mm_R": 32.445723226244475,
+     "weak_toe_completed_mm": 29.78833673803505,
+     "toe_med_mm_L": 33.80419127223992,
+     "toe_med_mm_R": 32.445723226244475,
+     "weak_toe40": 0.006944444444444444,
+     "abs_xt_mean_m": 0.06475379562489793,
+     "xt_final_abs_m": 0.11684396151767654,
+     "head_absmean_deg": 4.065916232710363,
+     "slip_rate": 29.325610257577,
+     "slip_mmps": 29.356943387387577,
+     "drag_share": 0.06566061253561253,
+     "impact_p90_bw": 1.726502302305712,
+     "gap_weak_mm": 19.859416323755376,
+     "v_ss": 0.09968095703933698,
+     "lift": {
+      "n_L": 752,
+      "lift_mean_L": 0.012233537234042552,
+      "lift_peak_L": 0.01852876329787234,
+      "toe_peak_L": 0.032438257978723406,
+      "dur_L": 0.2232712765957447,
+      "meet_L": 0.0,
+      "scrape_L": 5,
+      "meet_at": {
+       "10": {
+        "L": 0.7898936170212766,
+        "R": 0.6028460543337646
+       },
+       "15": {
+        "L": 0.1875,
+        "R": 0.11384217335058215
+       },
+       "20": {
+        "L": 0.0,
+        "R": 0.009055627425614488
+       },
+       "25": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "30": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "35": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "40": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "45": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "50": {
+        "L": 0.0,
+        "R": 0.0
+       }
+      },
+      "n_R": 773,
+      "lift_mean_R": 0.010833816300129365,
+      "lift_peak_R": 0.01596745148771022,
+      "toe_peak_R": 0.03041038809831824,
+      "dur_R": 0.19322121604139716,
+      "meet_R": 0.0,
+      "scrape_R": 2,
+      "lift_lower": 0.010833816300129365,
+      "meet_lower": 0.0,
+      "n_pairs": 729,
+      "pair_diff_LR": 0.0016675302571710524,
+      "pair_absdiff": 0.0035219641761844913,
+      "n_swings": 1592,
+      "completed_share": 0.9579145728643216,
+      "incomplete": 67,
+      "incomplete_no_landing": 2,
+      "scrape_swings": 7,
+      "impact_bw_mean": 1.5203915916837523,
+      "kicks_fwd": 0,
+      "recovered": 0
+     },
+     "protective": {
+      "k": 7,
+      "n": 32
+     },
+     "stop_list": [
+      {
+       "seed": 22600000,
+       "placement": "v7_shell",
+       "grip": "low",
+       "cond": "none",
+       "stop": "tilt",
+       "t": 14.47999999999978
+      },
+      {
+       "seed": 22600000,
+       "placement": "v7_cad",
+       "grip": "low",
+       "cond": "none",
+       "stop": "tilt",
+       "t": 14.49999999999978
+      },
+      {
+       "seed": 22600001,
+       "placement": "v7_cad",
+       "grip": "low",
+       "cond": "none",
+       "stop": "gyro",
+       "t": 2.1600000000000015
+      },
+      {
+       "seed": 22600001,
+       "placement": "v7_shell",
+       "grip": "normal",
+       "cond": "none",
+       "stop": "gyro",
+       "t": 2.1800000000000015
+      },
+      {
+       "seed": 22600001,
+       "placement": "v7_cad",
+       "grip": "normal",
+       "cond": "none",
+       "stop": "gyro",
+       "t": 2.1800000000000015
+      },
+      {
+       "seed": 22600006,
+       "placement": "v7_shell",
+       "grip": "normal",
+       "cond": "none",
+       "stop": "gyro",
+       "t": 1.580000000000001
+      },
+      {
+       "seed": 22600006,
+       "placement": "v7_cad",
+       "grip": "normal",
+       "cond": "none",
+       "stop": "gyro",
+       "t": 1.580000000000001
+      }
+     ]
+    },
+    "robust": {
+     "n": 32,
+     "fall": {
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1071827150573635
+      ]
+     },
+     "balance_fail": {
+      "k": 8,
+      "rate": 0.25,
+      "ci95": [
+       0.1325224398262155,
+       0.42106891770246624
+      ]
+     },
+     "balance_stop": {
+      "k": 8,
+      "rate": 0.25,
+      "ci95": [
+       0.1325224398262155,
+       0.42106891770246624
+      ]
+     },
+     "heading_stop": {
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1071827150573635
+      ]
+     },
+     "completed15": {
+      "k": 24,
+      "rate": 0.75,
+      "ci95": [
+       0.5789310822975338,
+       0.8674775601737845
+      ]
+     },
+     "moving_completion": {
+      "k": 24,
+      "rate": 0.75,
+      "ci95": [
+       0.5789310822975338,
+       0.8674775601737845
+      ]
+     },
+     "stops_by_reason": {
+      "gyro": 8
+     },
+     "travel_m": 1.2607935261424932,
+     "v_avg": 0.09876237978927958,
+     "pitch_max_deg": 6.918777587100644,
+     "pitch_mean_deg": 2.6093385649409573,
+     "pitch_above_free_s": 0.8962500000000007,
+     "toe_med_completed_mm_L": 35.93302149472548,
+     "toe_med_completed_mm_R": 34.270611618379085,
+     "weak_toe_completed_mm": 31.66909671387662,
+     "toe_med_mm_L": 35.933635148176585,
+     "toe_med_mm_R": 34.2757956275065,
+     "weak_toe40": 0.010461182336182335,
+     "abs_xt_mean_m": 0.05244359338822023,
+     "xt_final_abs_m": 0.09989820724633489,
+     "head_absmean_deg": 3.9015704676285066,
+     "slip_rate": 22.02975941853722,
+     "slip_mmps": 22.052154908103944,
+     "drag_share": 0.003472222222222222,
+     "impact_p90_bw": 1.6656792486095813,
+     "gap_weak_mm": 22.53329726539655,
+     "v_ss": 0.11319775681006139,
+     "lift": {
+      "n_L": 705,
+      "lift_mean_L": 0.013197120567375886,
+      "lift_peak_L": 0.019945801418439716,
+      "toe_peak_L": 0.033911375886524826,
+      "dur_L": 0.22090780141843974,
+      "meet_L": 0.0,
+      "scrape_L": 7,
+      "meet_at": {
+       "10": {
+        "L": 0.900709219858156,
+        "R": 0.6901408450704225
+       },
+       "15": {
+        "L": 0.25673758865248225,
+        "R": 0.1
+       },
+       "20": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "25": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "30": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "35": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "40": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "45": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "50": {
+        "L": 0.0,
+        "R": 0.0
+       }
+      },
+      "n_R": 710,
+      "lift_mean_R": 0.01107874647887324,
+      "lift_peak_R": 0.015965985915492958,
+      "toe_peak_R": 0.03140304225352113,
+      "dur_R": 0.1883661971830986,
+      "meet_R": 0.0,
+      "scrape_R": 3,
+      "lift_lower": 0.01107874647887324,
+      "meet_lower": 0.0,
+      "n_pairs": 695,
+      "pair_diff_LR": 0.0020901721970265786,
+      "pair_absdiff": 0.003454438487936259,
+      "n_swings": 1440,
+      "completed_share": 0.9826388888888888,
+      "incomplete": 25,
+      "incomplete_no_landing": 0,
+      "scrape_swings": 10,
+      "impact_bw_mean": 1.4711459151459172,
+      "kicks_fwd": 24,
+      "recovered": 24
+     },
+     "protective": {
+      "k": 8,
+      "n": 32
+     },
+     "stop_list": [
+      {
+       "seed": 22600001,
+       "placement": "v7_cad",
+       "grip": "normal",
+       "cond": "fwd_M1_ph0.00",
+       "stop": "gyro",
+       "t": 2.1800000000000015
+      },
+      {
+       "seed": 22600006,
+       "placement": "v7_cad",
+       "grip": "normal",
+       "cond": "fwd_M1_ph0.00",
+       "stop": "gyro",
+       "t": 1.580000000000001
+      },
+      {
+       "seed": 22600001,
+       "placement": "v7_cad",
+       "grip": "normal",
+       "cond": "fwd_M1_ph0.25",
+       "stop": "gyro",
+       "t": 2.1800000000000015
+      },
+      {
+       "seed": 22600006,
+       "placement": "v7_cad",
+       "grip": "normal",
+       "cond": "fwd_M1_ph0.25",
+       "stop": "gyro",
+       "t": 1.580000000000001
+      },
+      {
+       "seed": 22600001,
+       "placement": "v7_cad",
+       "grip": "normal",
+       "cond": "fwd_M1_ph0.50",
+       "stop": "gyro",
+       "t": 2.1800000000000015
+      },
+      {
+       "seed": 22600006,
+       "placement": "v7_cad",
+       "grip": "normal",
+       "cond": "fwd_M1_ph0.50",
+       "stop": "gyro",
+       "t": 1.580000000000001
+      },
+      {
+       "seed": 22600001,
+       "placement": "v7_cad",
+       "grip": "normal",
+       "cond": "fwd_M1_ph0.75",
+       "stop": "gyro",
+       "t": 2.1800000000000015
+      },
+      {
+       "seed": 22600006,
+       "placement": "v7_cad",
+       "grip": "normal",
+       "cond": "fwd_M1_ph0.75",
+       "stop": "gyro",
+       "t": 1.580000000000001
+      }
+     ]
+    }
+   },
+   "L_relax_pilot": {
+    "nominal": {
+     "n": 32,
+     "fall": {
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1071827150573635
+      ]
+     },
+     "balance_fail": {
+      "k": 2,
+      "rate": 0.0625,
+      "ci95": [
+       0.017310203195157234,
+       0.2014746724800358
+      ]
+     },
+     "balance_stop": {
+      "k": 2,
+      "rate": 0.0625,
+      "ci95": [
+       0.017310203195157234,
+       0.2014746724800358
+      ]
+     },
+     "heading_stop": {
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1071827150573635
+      ]
+     },
+     "completed15": {
+      "k": 30,
+      "rate": 0.9375,
+      "ci95": [
+       0.7985253275199642,
+       0.9826897968048427
+      ]
+     },
+     "moving_completion": {
+      "k": 30,
+      "rate": 0.9375,
+      "ci95": [
+       0.7985253275199642,
+       0.9826897968048427
+      ]
+     },
+     "stops_by_reason": {
+      "gyro": 2
+     },
+     "travel_m": 1.2641209904098378,
+     "v_avg": 0.08773378301178017,
+     "pitch_max_deg": 6.751983219162835,
+     "pitch_mean_deg": 3.122845181198737,
+     "pitch_above_free_s": 1.2637499999999993,
+     "toe_med_completed_mm_L": 32.8180951270315,
+     "toe_med_completed_mm_R": 31.815747391862406,
+     "weak_toe_completed_mm": 29.142355750294605,
+     "toe_med_mm_L": 32.710964061740306,
+     "toe_med_mm_R": 31.788253904875365,
+     "weak_toe40": 0.0023148148148148147,
+     "abs_xt_mean_m": 0.0718644385240864,
+     "xt_final_abs_m": 0.12646674247496492,
+     "head_absmean_deg": 3.99174922358182,
+     "slip_rate": 28.115334665250508,
+     "slip_mmps": 28.15129598463284,
+     "drag_share": 0.1412037037037037,
+     "impact_p90_bw": 1.7422991980778568,
+     "gap_weak_mm": 18.63942258332864,
+     "v_ss": 0.09345353619300939,
+     "lift": {
+      "n_L": 810,
+      "lift_mean_L": 0.011370864197530865,
+      "lift_peak_L": 0.01722674074074074,
+      "toe_peak_L": 0.0318310987654321,
+      "dur_L": 0.22140740740740741,
+      "meet_L": 0.0,
+      "scrape_L": 11,
+      "meet_at": {
+       "10": {
+        "L": 0.7185185185185186,
+        "R": 0.5838359469240049
+       },
+       "15": {
+        "L": 0.12469135802469136,
+        "R": 0.11218335343787696
+       },
+       "20": {
+        "L": 0.0,
+        "R": 0.0036188178528347406
+       },
+       "25": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "30": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "35": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "40": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "45": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "50": {
+        "L": 0.0,
+        "R": 0.0
+       }
+      },
+      "n_R": 829,
+      "lift_mean_R": 0.010773848009650182,
+      "lift_peak_R": 0.015869179734620025,
+      "toe_peak_R": 0.030451351025331724,
+      "dur_R": 0.19348612786489747,
+      "meet_R": 0.0,
+      "scrape_R": 9,
+      "lift_lower": 0.010773848009650182,
+      "meet_lower": 0.0,
+      "n_pairs": 761,
+      "pair_diff_LR": 0.0009861389339080977,
+      "pair_absdiff": 0.003394931914778638,
+      "n_swings": 1746,
+      "completed_share": 0.938717067583047,
+      "incomplete": 107,
+      "incomplete_no_landing": 0,
+      "scrape_swings": 20,
+      "impact_bw_mean": 1.5462755768432408,
+      "kicks_fwd": 0,
+      "recovered": 0
+     },
+     "protective": {
+      "k": 2,
+      "n": 32
+     },
+     "stop_list": [
+      {
+       "seed": 22600001,
+       "placement": "v7_shell",
+       "grip": "normal",
+       "cond": "none",
+       "stop": "gyro",
+       "t": 2.1400000000000015
+      },
+      {
+       "seed": 22600001,
+       "placement": "v7_cad",
+       "grip": "normal",
+       "cond": "none",
+       "stop": "gyro",
+       "t": 2.1400000000000015
+      }
+     ]
+    },
+    "robust": {
+     "n": 32,
+     "fall": {
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1071827150573635
+      ]
+     },
+     "balance_fail": {
+      "k": 4,
+      "rate": 0.125,
+      "ci95": [
+       0.04970053844474301,
+       0.2806864978482796
+      ]
+     },
+     "balance_stop": {
+      "k": 4,
+      "rate": 0.125,
+      "ci95": [
+       0.04970053844474301,
+       0.2806864978482796
+      ]
+     },
+     "heading_stop": {
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1071827150573635
+      ]
+     },
+     "completed15": {
+      "k": 28,
+      "rate": 0.875,
+      "ci95": [
+       0.7193135021517204,
+       0.950299461555257
+      ]
+     },
+     "moving_completion": {
+      "k": 28,
+      "rate": 0.875,
+      "ci95": [
+       0.7193135021517204,
+       0.950299461555257
+      ]
+     },
+     "stops_by_reason": {
+      "gyro": 4
+     },
+     "travel_m": 1.3653484295434886,
+     "v_avg": 0.09778712940034882,
+     "pitch_max_deg": 7.30210631665479,
+     "pitch_mean_deg": 2.871202049892066,
+     "pitch_above_free_s": 1.1950000000000003,
+     "toe_med_completed_mm_L": 34.54859861059897,
+     "toe_med_completed_mm_R": 33.6258667980399,
+     "weak_toe_completed_mm": 30.753501551338687,
+     "toe_med_mm_L": 34.54859861059897,
+     "toe_med_mm_R": 33.6258667980399,
+     "weak_toe40": 0.005787037037037037,
+     "abs_xt_mean_m": 0.06140914384567275,
+     "xt_final_abs_m": 0.1128512481612509,
+     "head_absmean_deg": 3.5529563664638992,
+     "slip_rate": 21.053528810267146,
+     "slip_mmps": 21.078502547326327,
+     "drag_share": 0.059606481481481476,
+     "impact_p90_bw": 1.690619816531607,
+     "gap_weak_mm": 20.916797605833356,
+     "v_ss": 0.10716057454571844,
+     "lift": {
+      "n_L": 812,
+      "lift_mean_L": 0.012391219211822659,
+      "lift_peak_L": 0.01850105911330049,
+      "toe_peak_L": 0.03396685960591133,
+      "dur_L": 0.22172413793103446,
+      "meet_L": 0.0,
+      "scrape_L": 9,
+      "meet_at": {
+       "10": {
+        "L": 0.8460591133004927,
+        "R": 0.6245443499392467
+       },
+       "15": {
+        "L": 0.15886699507389163,
+        "R": 0.061968408262454436
+       },
+       "20": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "25": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "30": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "35": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "40": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "45": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "50": {
+        "L": 0.0,
+        "R": 0.0
+       }
+      },
+      "n_R": 823,
+      "lift_mean_R": 0.0107328432563791,
+      "lift_peak_R": 0.015465164034021872,
+      "toe_peak_R": 0.0312159659781288,
+      "dur_R": 0.18801944106925883,
+      "meet_R": 0.0,
+      "scrape_R": 12,
+      "lift_lower": 0.0107328432563791,
+      "meet_lower": 0.0,
+      "n_pairs": 811,
+      "pair_diff_LR": 0.0015811117992228251,
+      "pair_absdiff": 0.0031820388199312777,
+      "n_swings": 1644,
+      "completed_share": 0.9945255474452555,
+      "incomplete": 9,
+      "incomplete_no_landing": 0,
+      "scrape_swings": 21,
+      "impact_bw_mean": 1.5137118608144824,
+      "kicks_fwd": 28,
+      "recovered": 28
+     },
+     "protective": {
+      "k": 4,
+      "n": 32
+     },
+     "stop_list": [
+      {
+       "seed": 22600001,
+       "placement": "v7_cad",
+       "grip": "normal",
+       "cond": "fwd_M1_ph0.00",
+       "stop": "gyro",
+       "t": 2.1400000000000015
+      },
+      {
+       "seed": 22600001,
+       "placement": "v7_cad",
+       "grip": "normal",
+       "cond": "fwd_M1_ph0.25",
+       "stop": "gyro",
+       "t": 2.1400000000000015
+      },
+      {
+       "seed": 22600001,
+       "placement": "v7_cad",
+       "grip": "normal",
+       "cond": "fwd_M1_ph0.50",
+       "stop": "gyro",
+       "t": 2.1400000000000015
+      },
+      {
+       "seed": 22600001,
+       "placement": "v7_cad",
+       "grip": "normal",
+       "cond": "fwd_M1_ph0.75",
+       "stop": "gyro",
+       "t": 2.1400000000000015
+      }
+     ]
+    }
+   },
+   "L_wide_pilot": {
+    "nominal": {
+     "n": 32,
+     "fall": {
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1071827150573635
+      ]
+     },
+     "balance_fail": {
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1071827150573635
+      ]
+     },
+     "balance_stop": {
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1071827150573635
+      ]
+     },
+     "heading_stop": {
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1071827150573635
+      ]
+     },
+     "completed15": {
+      "k": 32,
+      "rate": 1.0,
+      "ci95": [
+       0.8928172849426366,
+       1.0
+      ]
+     },
+     "moving_completion": {
+      "k": 32,
+      "rate": 1.0,
+      "ci95": [
+       0.8928172849426366,
+       1.0
+      ]
+     },
+     "stops_by_reason": {},
+     "travel_m": 1.2677675957388646,
+     "v_avg": 0.0846306806234235,
+     "pitch_max_deg": 7.3774919585352485,
+     "pitch_mean_deg": 4.26038478985274,
+     "pitch_above_free_s": 3.3887499999999666,
+     "toe_med_completed_mm_L": 27.48383402021937,
+     "toe_med_completed_mm_R": 27.61768647550884,
+     "weak_toe_completed_mm": 24.878478735533314,
+     "toe_med_mm_L": 27.38852362265817,
+     "toe_med_mm_R": 27.620831998841155,
+     "weak_toe40": 0.0,
+     "abs_xt_mean_m": 0.07156400957386751,
+     "xt_final_abs_m": 0.13415512636923133,
+     "head_absmean_deg": 3.7812613441934326,
+     "slip_rate": 26.642538627613767,
+     "slip_mmps": 26.678109440201112,
+     "drag_share": 0.22916666666666666,
+     "impact_p90_bw": 1.6090044244492772,
+     "gap_weak_mm": 16.569994699740104,
+     "v_ss": 0.08807170387026175,
+     "lift": {
+      "n_L": 822,
+      "lift_mean_L": 0.008355194647201946,
+      "lift_peak_L": 0.013225,
+      "toe_peak_L": 0.026910742092457418,
+      "dur_L": 0.20771289537712898,
+      "meet_L": 0.0,
+      "scrape_L": 12,
+      "meet_at": {
+       "10": {
+        "L": 0.2871046228710462,
+        "R": 0.3500583430571762
+       },
+       "15": {
+        "L": 0.015815085158150853,
+        "R": 0.06534422403733955
+       },
+       "20": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "25": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "30": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "35": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "40": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "45": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "50": {
+        "L": 0.0,
+        "R": 0.0
+       }
+      },
+      "n_R": 857,
+      "lift_mean_R": 0.008814154025670946,
+      "lift_peak_R": 0.013716721120186697,
+      "toe_peak_R": 0.026973885647607936,
+      "dur_R": 0.1900583430571762,
+      "meet_R": 0.0,
+      "scrape_R": 8,
+      "lift_lower": 0.008355194647201946,
+      "meet_lower": 0.0,
+      "n_pairs": 748,
+      "pair_diff_LR": -2.4600912748233554e-05,
+      "pair_absdiff": 0.003337838007248618,
+      "n_swings": 1856,
+      "completed_share": 0.9046336206896551,
+      "incomplete": 177,
+      "incomplete_no_landing": 0,
+      "scrape_swings": 20,
+      "impact_bw_mean": 1.417209269100686,
+      "kicks_fwd": 0,
+      "recovered": 0
+     },
+     "protective": {
+      "k": 0,
+      "n": 32
+     },
+     "stop_list": []
+    },
+    "robust": {
+     "n": 32,
+     "fall": {
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1071827150573635
+      ]
+     },
+     "balance_fail": {
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1071827150573635
+      ]
+     },
+     "balance_stop": {
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1071827150573635
+      ]
+     },
+     "heading_stop": {
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1071827150573635
+      ]
+     },
+     "completed15": {
+      "k": 32,
+      "rate": 1.0,
+      "ci95": [
+       0.8928172849426366,
+       1.0
+      ]
+     },
+     "moving_completion": {
+      "k": 32,
+      "rate": 1.0,
+      "ci95": [
+       0.8928172849426366,
+       1.0
+      ]
+     },
+     "stops_by_reason": {},
+     "travel_m": 1.4457237333503539,
+     "v_avg": 0.09651026257345632,
+     "pitch_max_deg": 8.312925330441285,
+     "pitch_mean_deg": 4.0505027095163,
+     "pitch_above_free_s": 2.981874999999973,
+     "toe_med_completed_mm_L": 29.383462280520412,
+     "toe_med_completed_mm_R": 29.529287117459823,
+     "weak_toe_completed_mm": 26.7253736258405,
+     "toe_med_mm_L": 29.336037185907763,
+     "toe_med_mm_R": 29.529287117459823,
+     "weak_toe40": 0.0,
+     "abs_xt_mean_m": 0.07266065266551638,
+     "xt_final_abs_m": 0.13702752719964012,
+     "head_absmean_deg": 2.9674526058371105,
+     "slip_rate": 19.266663278100392,
+     "slip_mmps": 19.292386460047418,
+     "drag_share": 0.1527777777777778,
+     "impact_p90_bw": 1.5533512567706176,
+     "gap_weak_mm": 20.37675681521491,
+     "v_ss": 0.10026833801355953,
+     "lift": {
+      "n_L": 896,
+      "lift_mean_L": 0.008953102678571427,
+      "lift_peak_L": 0.013729654017857142,
+      "toe_peak_L": 0.02822283482142857,
+      "dur_L": 0.20723214285714286,
+      "meet_L": 0.0,
+      "scrape_L": 16,
+      "meet_at": {
+       "10": {
+        "L": 0.34375,
+        "R": 0.3911637931034483
+       },
+       "15": {
+        "L": 0.014508928571428572,
+        "R": 0.08081896551724138
+       },
+       "20": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "25": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "30": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "35": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "40": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "45": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "50": {
+        "L": 0.0,
+        "R": 0.0
+       }
+      },
+      "n_R": 928,
+      "lift_mean_R": 0.009257489224137931,
+      "lift_peak_R": 0.014143469827586207,
+      "toe_peak_R": 0.02835084051724138,
+      "dur_R": 0.18795258620689656,
+      "meet_R": 0.0,
+      "scrape_R": 9,
+      "lift_lower": 0.008953102678571427,
+      "meet_lower": 0.0,
+      "n_pairs": 892,
+      "pair_diff_LR": -0.00014171274164191097,
+      "pair_absdiff": 0.0033936642610118747,
+      "n_swings": 1856,
+      "completed_share": 0.9827586206896551,
+      "incomplete": 32,
+      "incomplete_no_landing": 0,
+      "scrape_swings": 25,
+      "impact_bw_mean": 1.3861366847866268,
+      "kicks_fwd": 32,
+      "recovered": 29
+     },
+     "protective": {
+      "k": 0,
+      "n": 32
+     },
+     "stop_list": []
+    }
+   },
+   "X_best": {
+    "nominal": {
+     "n": 32,
+     "fall": {
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1071827150573635
+      ]
+     },
+     "balance_fail": {
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1071827150573635
+      ]
+     },
+     "balance_stop": {
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1071827150573635
+      ]
+     },
+     "heading_stop": {
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1071827150573635
+      ]
+     },
+     "completed15": {
+      "k": 32,
+      "rate": 1.0,
+      "ci95": [
+       0.8928172849426366,
+       1.0
+      ]
+     },
+     "moving_completion": {
+      "k": 32,
+      "rate": 1.0,
+      "ci95": [
+       0.8928172849426366,
+       1.0
+      ]
+     },
+     "stops_by_reason": {},
+     "travel_m": 1.3323640924413214,
+     "v_avg": 0.08894286331384124,
+     "pitch_max_deg": 6.607275870557199,
+     "pitch_mean_deg": 3.156106419257835,
+     "pitch_above_free_s": 1.228749999999999,
+     "toe_med_completed_mm_L": 32.74046026867296,
+     "toe_med_completed_mm_R": 31.83802436834243,
+     "weak_toe_completed_mm": 29.172835772344058,
+     "toe_med_mm_L": 32.71075838865925,
+     "toe_med_mm_R": 31.83802436834243,
+     "weak_toe40": 0.0023148148148148147,
+     "abs_xt_mean_m": 0.07309900580180179,
+     "xt_final_abs_m": 0.12769952630485468,
+     "head_absmean_deg": 4.026394999897272,
+     "slip_rate": 27.873971719112745,
+     "slip_mmps": 27.911186634626013,
+     "drag_share": 0.14872685185185186,
+     "impact_p90_bw": 1.7422125985532326,
+     "gap_weak_mm": 18.58724633070357,
+     "v_ss": 0.09298826283931483,
+     "lift": {
+      "n_L": 839,
+      "lift_mean_L": 0.011275721096543505,
+      "lift_peak_L": 0.017042526817640048,
+      "toe_peak_L": 0.0315211084624553,
+      "dur_L": 0.2194755661501788,
+      "meet_L": 0.0,
+      "scrape_L": 14,
+      "meet_at": {
+       "10": {
+        "L": 0.698450536352801,
+        "R": 0.5933333333333334
+       },
+       "15": {
+        "L": 0.11323003575685339,
+        "R": 0.15666666666666668
+       },
+       "20": {
+        "L": 0.0,
+        "R": 0.014444444444444444
+       },
+       "25": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "30": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "35": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "40": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "45": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "50": {
+        "L": 0.0,
+        "R": 0.0
+       }
+      },
+      "n_R": 900,
+      "lift_mean_R": 0.011123933333333334,
+      "lift_peak_R": 0.0165495,
+      "toe_peak_R": 0.030976077777777777,
+      "dur_R": 0.19691111111111112,
+      "meet_R": 0.0,
+      "scrape_R": 2,
+      "lift_lower": 0.011123933333333334,
+      "meet_lower": 0.0,
+      "n_pairs": 808,
+      "pair_diff_LR": 0.0004545714796680174,
+      "pair_absdiff": 0.0036294774953416166,
+      "n_swings": 1849,
+      "completed_share": 0.9405083829096809,
+      "incomplete": 110,
+      "incomplete_no_landing": 0,
+      "scrape_swings": 16,
+      "impact_bw_mean": 1.5476612003080283,
+      "kicks_fwd": 0,
+      "recovered": 0
+     },
+     "protective": {
+      "k": 0,
+      "n": 32
+     },
+     "stop_list": []
+    },
+    "robust": {
+     "n": 32,
+     "fall": {
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1071827150573635
+      ]
+     },
+     "balance_fail": {
+      "k": 2,
+      "rate": 0.0625,
+      "ci95": [
+       0.017310203195157234,
+       0.2014746724800358
+      ]
+     },
+     "balance_stop": {
+      "k": 2,
+      "rate": 0.0625,
+      "ci95": [
+       0.017310203195157234,
+       0.2014746724800358
+      ]
+     },
+     "heading_stop": {
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1071827150573635
+      ]
+     },
+     "completed15": {
+      "k": 30,
+      "rate": 0.9375,
+      "ci95": [
+       0.7985253275199642,
+       0.9826897968048427
+      ]
+     },
+     "moving_completion": {
+      "k": 30,
+      "rate": 0.9375,
+      "ci95": [
+       0.7985253275199642,
+       0.9826897968048427
+      ]
+     },
+     "stops_by_reason": {
+      "gyro": 1,
+      "tilt": 1
+     },
+     "travel_m": 1.4623094381500066,
+     "v_avg": 0.09999916806868084,
+     "pitch_max_deg": 7.5213756340646025,
+     "pitch_mean_deg": 2.8948327001801317,
+     "pitch_above_free_s": 1.2150000000000003,
+     "toe_med_completed_mm_L": 34.52230088325241,
+     "toe_med_completed_mm_R": 33.74078322630764,
+     "weak_toe_completed_mm": 30.96327985794906,
+     "toe_med_mm_L": 34.45050326276194,
+     "toe_med_mm_R": 33.75235116825931,
+     "weak_toe40": 0.008101851851851851,
+     "abs_xt_mean_m": 0.06683274647809896,
+     "xt_final_abs_m": 0.1234158752950526,
+     "head_absmean_deg": 3.657560643391566,
+     "slip_rate": 21.147523464223045,
+     "slip_mmps": 21.17383273216437,
+     "drag_share": 0.06655092592592592,
+     "impact_p90_bw": 1.6899301021053117,
+     "gap_weak_mm": 21.223433855709125,
+     "v_ss": 0.10468059707892854,
+     "lift": {
+      "n_L": 857,
+      "lift_mean_L": 0.012206511085180862,
+      "lift_peak_L": 0.018128494749124854,
+      "toe_peak_L": 0.033306826137689614,
+      "dur_L": 0.2190198366394399,
+      "meet_L": 0.0,
+      "scrape_L": 10,
+      "meet_at": {
+       "10": {
+        "L": 0.8168028004667445,
+        "R": 0.6510067114093959
+       },
+       "15": {
+        "L": 0.15752625437572929,
+        "R": 0.12080536912751678
+       },
+       "20": {
+        "L": 0.0,
+        "R": 0.012304250559284116
+       },
+       "25": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "30": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "35": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "40": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "45": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "50": {
+        "L": 0.0,
+        "R": 0.0
+       }
+      },
+      "n_R": 894,
+      "lift_mean_R": 0.011305178970917226,
+      "lift_peak_R": 0.016475816554809845,
+      "toe_peak_R": 0.0320820581655481,
+      "dur_R": 0.19255033557046983,
+      "meet_R": 0.0,
+      "scrape_R": 1,
+      "lift_lower": 0.011305178970917226,
+      "meet_lower": 0.0,
+      "n_pairs": 856,
+      "pair_diff_LR": 0.0010312406612638524,
+      "pair_absdiff": 0.0035475989961206203,
+      "n_swings": 1790,
+      "completed_share": 0.9782122905027933,
+      "incomplete": 39,
+      "incomplete_no_landing": 1,
+      "scrape_swings": 11,
+      "impact_bw_mean": 1.507404315583242,
+      "kicks_fwd": 32,
+      "recovered": 29
+     },
+     "protective": {
+      "k": 2,
+      "n": 32
+     },
+     "stop_list": [
+      {
+       "seed": 22600001,
+       "placement": "v7_cad",
+       "grip": "normal",
+       "cond": "fwd_M1_ph0.50",
+       "stop": "gyro",
+       "t": 7.799999999999922
+      },
+      {
+       "seed": 22600001,
+       "placement": "v7_cad",
+       "grip": "normal",
+       "cond": "fwd_M1_ph0.75",
+       "stop": "tilt",
+       "t": 7.219999999999934
+      }
+     ]
+    }
+   },
+   "X_final": {
+    "nominal": {
+     "n": 32,
+     "fall": {
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1071827150573635
+      ]
+     },
+     "balance_fail": {
+      "k": 3,
+      "rate": 0.09375,
+      "ci95": [
+       0.032400962626319516,
+       0.24218499335778831
+      ]
+     },
+     "balance_stop": {
+      "k": 3,
+      "rate": 0.09375,
+      "ci95": [
+       0.032400962626319516,
+       0.24218499335778831
+      ]
+     },
+     "heading_stop": {
+      "k": 1,
+      "rate": 0.03125,
+      "ci95": [
+       0.005537717362550945,
+       0.15744607800372734
+      ]
+     },
+     "completed15": {
+      "k": 28,
+      "rate": 0.875,
+      "ci95": [
+       0.7193135021517204,
+       0.950299461555257
+      ]
+     },
+     "moving_completion": {
+      "k": 28,
+      "rate": 0.875,
+      "ci95": [
+       0.7193135021517204,
+       0.950299461555257
+      ]
+     },
+     "stops_by_reason": {
+      "gyro": 3,
+      "heading": 1
+     },
+     "travel_m": 1.2205786665328378,
+     "v_avg": 0.08469674449264952,
+     "pitch_max_deg": 6.913259018847118,
+     "pitch_mean_deg": 3.087108940784406,
+     "pitch_above_free_s": 1.1049999999999995,
+     "toe_med_completed_mm_L": 33.59460020073619,
+     "toe_med_completed_mm_R": 34.092784655141394,
+     "weak_toe_completed_mm": 31.069781862277594,
+     "toe_med_mm_L": 33.35853578625528,
+     "toe_med_mm_R": 34.148935324767606,
+     "weak_toe40": 0.020833333333333336,
+     "abs_xt_mean_m": 0.07739683512236832,
+     "xt_final_abs_m": 0.1491387292102486,
+     "head_absmean_deg": 4.00067506724287,
+     "slip_rate": 29.806968034765582,
+     "slip_mmps": 29.84207570923496,
+     "drag_share": 0.1726973684210526,
+     "impact_p90_bw": 1.7850839924623068,
+     "gap_weak_mm": 18.610746589654262,
+     "v_ss": 0.09122481729355307,
+     "lift": {
+      "n_L": 781,
+      "lift_mean_L": 0.010676542893725993,
+      "lift_peak_L": 0.01620626120358515,
+      "toe_peak_L": 0.032815902688860435,
+      "dur_L": 0.21539052496798974,
+      "meet_L": 0.0,
+      "scrape_L": 9,
+      "meet_at": {
+       "10": {
+        "L": 0.647887323943662,
+        "R": 0.5189718482252142
+       },
+       "15": {
+        "L": 0.08066581306017925,
+        "R": 0.08445532435740515
+       },
+       "20": {
+        "L": 0.0,
+        "R": 0.0024479804161566705
+       },
+       "25": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "30": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "35": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "40": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "45": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "50": {
+        "L": 0.0,
+        "R": 0.0
+       }
+      },
+      "n_R": 817,
+      "lift_mean_R": 0.010395556915544677,
+      "lift_peak_R": 0.015184981640146878,
+      "toe_peak_R": 0.03240026927784578,
+      "dur_R": 0.19598531211750306,
+      "meet_R": 0.0,
+      "scrape_R": 2,
+      "lift_lower": 0.010395556915544677,
+      "meet_lower": 0.0,
+      "n_pairs": 740,
+      "pair_diff_LR": 0.0004733951124746303,
+      "pair_absdiff": 0.002983328115901782,
+      "n_swings": 1727,
+      "completed_share": 0.9253039953676896,
+      "incomplete": 129,
+      "incomplete_no_landing": 4,
+      "scrape_swings": 11,
+      "impact_bw_mean": 1.5250812990647968,
+      "kicks_fwd": 0,
+      "recovered": 0
+     },
+     "protective": {
+      "k": 4,
+      "n": 32
+     },
+     "stop_list": [
+      {
+       "seed": 22600001,
+       "placement": "v7_shell",
+       "grip": "low",
+       "cond": "none",
+       "stop": "gyro",
+       "t": 4.12
+      },
+      {
+       "seed": 22600001,
+       "placement": "v7_cad",
+       "grip": "low",
+       "cond": "none",
+       "stop": "heading",
+       "t": 10.159999999999872
+      },
+      {
+       "seed": 22600001,
+       "placement": "v7_shell",
+       "grip": "normal",
+       "cond": "none",
+       "stop": "gyro",
+       "t": 10.75999999999986
+      },
+      {
+       "seed": 22600001,
+       "placement": "v7_cad",
+       "grip": "normal",
+       "cond": "none",
+       "stop": "gyro",
+       "t": 1.660000000000001
+      }
+     ]
+    },
+    "robust": {
+     "n": 32,
+     "fall": {
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1071827150573635
+      ]
+     },
+     "balance_fail": {
+      "k": 5,
+      "rate": 0.15625,
+      "ci95": [
+       0.06864319106627216,
+       0.31754492553566527
+      ]
+     },
+     "balance_stop": {
+      "k": 5,
+      "rate": 0.15625,
+      "ci95": [
+       0.06864319106627216,
+       0.31754492553566527
+      ]
+     },
+     "heading_stop": {
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1071827150573635
+      ]
+     },
+     "completed15": {
+      "k": 27,
+      "rate": 0.84375,
+      "ci95": [
+       0.6824550744643347,
+       0.9313568089337279
+      ]
+     },
+     "moving_completion": {
+      "k": 27,
+      "rate": 0.84375,
+      "ci95": [
+       0.6824550744643347,
+       0.9313568089337279
+      ]
+     },
+     "stops_by_reason": {
+      "gyro": 5
+     },
+     "travel_m": 1.3322575224584132,
+     "v_avg": 0.09364307075664888,
+     "pitch_max_deg": 7.3940441550707785,
+     "pitch_mean_deg": 2.745013069380298,
+     "pitch_above_free_s": 1.0068750000000006,
+     "toe_med_completed_mm_L": 36.05234486036856,
+     "toe_med_completed_mm_R": 36.676602661723436,
+     "weak_toe_completed_mm": 33.06522355819937,
+     "toe_med_mm_L": 36.05188913106742,
+     "toe_med_mm_R": 36.676602661723436,
+     "weak_toe40": 0.040687321937321934,
+     "abs_xt_mean_m": 0.06764410130613555,
+     "xt_final_abs_m": 0.1269560469361549,
+     "head_absmean_deg": 3.8294205159185157,
+     "slip_rate": 21.910015320909807,
+     "slip_mmps": 21.93476230181263,
+     "drag_share": 0.08181980056980057,
+     "impact_p90_bw": 1.7104862318696923,
+     "gap_weak_mm": 21.479582497421205,
+     "v_ss": 0.10673723700534396,
+     "lift": {
+      "n_L": 781,
+      "lift_mean_L": 0.011772957746478872,
+      "lift_peak_L": 0.017503329065300895,
+      "toe_peak_L": 0.03513199743918054,
+      "dur_L": 0.21528809218950062,
+      "meet_L": 0.0,
+      "scrape_L": 13,
+      "meet_at": {
+       "10": {
+        "L": 0.7708066581306018,
+        "R": 0.5867665418227216
+       },
+       "15": {
+        "L": 0.11523687580025609,
+        "R": 0.07365792759051186
+       },
+       "20": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "25": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "30": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "35": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "40": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "45": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "50": {
+        "L": 0.0,
+        "R": 0.0
+       }
+      },
+      "n_R": 801,
+      "lift_mean_R": 0.010723720349563048,
+      "lift_peak_R": 0.015245605493133581,
+      "toe_peak_R": 0.03379602996254681,
+      "dur_R": 0.1929338327091136,
+      "meet_R": 0.0,
+      "scrape_R": 3,
+      "lift_lower": 0.010723720349563048,
+      "meet_lower": 0.0,
+      "n_pairs": 775,
+      "pair_diff_LR": 0.0011640914627298925,
+      "pair_absdiff": 0.002814142393915225,
+      "n_swings": 1620,
+      "completed_share": 0.9765432098765432,
+      "incomplete": 38,
+      "incomplete_no_landing": 4,
+      "scrape_swings": 16,
+      "impact_bw_mean": 1.468540841925754,
+      "kicks_fwd": 28,
+      "recovered": 27
+     },
+     "protective": {
+      "k": 5,
+      "n": 32
+     },
+     "stop_list": [
+      {
+       "seed": 22600001,
+       "placement": "v7_cad",
+       "grip": "normal",
+       "cond": "fwd_M1_ph0.00",
+       "stop": "gyro",
+       "t": 1.660000000000001
+      },
+      {
+       "seed": 22600006,
+       "placement": "v7_cad",
+       "grip": "normal",
+       "cond": "fwd_M1_ph0.00",
+       "stop": "gyro",
+       "t": 7.739999999999923
+      },
+      {
+       "seed": 22600001,
+       "placement": "v7_cad",
+       "grip": "normal",
+       "cond": "fwd_M1_ph0.25",
+       "stop": "gyro",
+       "t": 1.660000000000001
+      },
+      {
+       "seed": 22600001,
+       "placement": "v7_cad",
+       "grip": "normal",
+       "cond": "fwd_M1_ph0.50",
+       "stop": "gyro",
+       "t": 1.660000000000001
+      },
+      {
+       "seed": 22600001,
+       "placement": "v7_cad",
+       "grip": "normal",
+       "cond": "fwd_M1_ph0.75",
+       "stop": "gyro",
+       "t": 1.660000000000001
+      }
+     ]
+    }
+   },
+   "L_wide_pilot|orig_act": {
+    "nominal": {
+     "n": 32,
+     "fall": {
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1071827150573635
+      ]
+     },
+     "balance_fail": {
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1071827150573635
+      ]
+     },
+     "balance_stop": {
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1071827150573635
+      ]
+     },
+     "heading_stop": {
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1071827150573635
+      ]
+     },
+     "completed15": {
+      "k": 32,
+      "rate": 1.0,
+      "ci95": [
+       0.8928172849426366,
+       1.0
+      ]
+     },
+     "moving_completion": {
+      "k": 32,
+      "rate": 1.0,
+      "ci95": [
+       0.8928172849426366,
+       1.0
+      ]
+     },
+     "stops_by_reason": {},
+     "travel_m": 1.3455983609967772,
+     "v_avg": 0.08982632583423217,
+     "pitch_max_deg": 6.664945256604383,
+     "pitch_mean_deg": 3.207933085955248,
+     "pitch_above_free_s": 1.2143749999999982,
+     "toe_med_completed_mm_L": 31.793333026261116,
+     "toe_med_completed_mm_R": 31.251244344587924,
+     "weak_toe_completed_mm": 28.389667689908933,
+     "toe_med_mm_L": 31.72262174479045,
+     "toe_med_mm_R": 31.244703224106043,
+     "weak_toe40": 0.0,
+     "abs_xt_mean_m": 0.08219087229727648,
+     "xt_final_abs_m": 0.14566376964546446,
+     "head_absmean_deg": 4.177300038796121,
+     "slip_rate": 28.66863434632668,
+     "slip_mmps": 28.706910226629297,
+     "drag_share": 0.1574074074074074,
+     "impact_p90_bw": 1.7026903188413933,
+     "gap_weak_mm": 18.44104297750458,
+     "v_ss": 0.09365285478031124,
+     "lift": {
+      "n_L": 827,
+      "lift_mean_L": 0.010948802902055623,
+      "lift_peak_L": 0.016732103990326482,
+      "toe_peak_L": 0.030853409915356712,
+      "dur_L": 0.21787182587666265,
+      "meet_L": 0.0,
+      "scrape_L": 13,
+      "meet_at": {
+       "10": {
+        "L": 0.6590084643288996,
+        "R": 0.5760992108229989
+       },
+       "15": {
+        "L": 0.08222490931076179,
+        "R": 0.1555806087936866
+       },
+       "20": {
+        "L": 0.0,
+        "R": 0.005636978579481398
+       },
+       "25": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "30": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "35": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "40": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "45": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "50": {
+        "L": 0.0,
+        "R": 0.0
+       }
+      },
+      "n_R": 887,
+      "lift_mean_R": 0.010929064261555805,
+      "lift_peak_R": 0.016366595264937993,
+      "toe_peak_R": 0.030481307779030437,
+      "dur_R": 0.19643742953776777,
+      "meet_R": 0.0,
+      "scrape_R": 4,
+      "lift_lower": 0.010929064261555805,
+      "meet_lower": 0.0,
+      "n_pairs": 787,
+      "pair_diff_LR": 0.00047058434210619224,
+      "pair_absdiff": 0.003706113323290692,
+      "n_swings": 1855,
+      "completed_share": 0.923989218328841,
+      "incomplete": 141,
+      "incomplete_no_landing": 0,
+      "scrape_swings": 17,
+      "impact_bw_mean": 1.5151249400372295,
+      "kicks_fwd": 0,
+      "recovered": 0
+     },
+     "protective": {
+      "k": 0,
+      "n": 32
+     },
+     "stop_list": []
+    },
+    "robust": {
+     "n": 32,
+     "fall": {
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1071827150573635
+      ]
+     },
+     "balance_fail": {
+      "k": 1,
+      "rate": 0.03125,
+      "ci95": [
+       0.005537717362550945,
+       0.15744607800372734
+      ]
+     },
+     "balance_stop": {
+      "k": 1,
+      "rate": 0.03125,
+      "ci95": [
+       0.005537717362550945,
+       0.15744607800372734
+      ]
+     },
+     "heading_stop": {
+      "k": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1071827150573635
+      ]
+     },
+     "completed15": {
+      "k": 31,
+      "rate": 0.96875,
+      "ci95": [
+       0.8425539219962727,
+       0.9944622826374491
+      ]
+     },
+     "moving_completion": {
+      "k": 31,
+      "rate": 0.96875,
+      "ci95": [
+       0.8425539219962727,
+       0.9944622826374491
+      ]
+     },
+     "stops_by_reason": {
+      "tilt": 1
+     },
+     "travel_m": 1.5140625401333483,
+     "v_avg": 0.10232487444477584,
+     "pitch_max_deg": 7.359895878786569,
+     "pitch_mean_deg": 2.9577898855489293,
+     "pitch_above_free_s": 1.0981250000000005,
+     "toe_med_completed_mm_L": 33.742454551603934,
+     "toe_med_completed_mm_R": 33.293666848985914,
+     "weak_toe_completed_mm": 30.24472911331123,
+     "toe_med_mm_L": 33.72886642320029,
+     "toe_med_mm_R": 33.293666848985914,
+     "weak_toe40": 0.0,
+     "abs_xt_mean_m": 0.07609734952422241,
+     "xt_final_abs_m": 0.1437312468173933,
+     "head_absmean_deg": 3.7276017949970597,
+     "slip_rate": 21.420625609063062,
+     "slip_mmps": 21.448336776583023,
+     "drag_share": 0.06597222222222221,
+     "impact_p90_bw": 1.6528015711496198,
+     "gap_weak_mm": 21.564179915502237,
+     "v_ss": 0.10624041377938157,
+     "lift": {
+      "n_L": 883,
+      "lift_mean_L": 0.011780056625141562,
+      "lift_peak_L": 0.01765003397508494,
+      "toe_peak_L": 0.03264115515288788,
+      "dur_L": 0.21685164212910532,
+      "meet_L": 0.0,
+      "scrape_L": 7,
+      "meet_at": {
+       "10": {
+        "L": 0.7655719139297849,
+        "R": 0.643956043956044
+       },
+       "15": {
+        "L": 0.09739524348810873,
+        "R": 0.13296703296703297
+       },
+       "20": {
+        "L": 0.0,
+        "R": 0.006593406593406593
+       },
+       "25": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "30": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "35": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "40": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "45": {
+        "L": 0.0,
+        "R": 0.0
+       },
+       "50": {
+        "L": 0.0,
+        "R": 0.0
+       }
+      },
+      "n_R": 910,
+      "lift_mean_R": 0.011242967032967033,
+      "lift_peak_R": 0.01654131868131868,
+      "toe_peak_R": 0.031868109890109894,
+      "dur_R": 0.19285714285714287,
+      "meet_R": 0.0,
+      "scrape_R": 7,
+      "lift_lower": 0.011242967032967033,
+      "meet_lower": 0.0,
+      "n_pairs": 882,
+      "pair_diff_LR": 0.0006601212216701814,
+      "pair_absdiff": 0.0035730012859105324,
+      "n_swings": 1826,
+      "completed_share": 0.9819277108433735,
+      "incomplete": 33,
+      "incomplete_no_landing": 0,
+      "scrape_swings": 14,
+      "impact_bw_mean": 1.473522796756916,
+      "kicks_fwd": 32,
+      "recovered": 31
+     },
+     "protective": {
+      "k": 1,
+      "n": 32
+     },
+     "stop_list": [
+      {
+       "seed": 22600001,
+       "placement": "v7_cad",
+       "grip": "normal",
+       "cond": "fwd_M1_ph0.75",
+       "stop": "tilt",
+       "t": 7.279999999999933
+      }
+     ]
+    }
+   }
+  },
+  "traj": {
+   "PARENT": {
+    "feet": {
+     "0": {
+      "n": 25,
+      "achieved_mean_m": [
+       0.004692479249481044,
+       0.005984486534333751,
+       0.0072764938191864515,
+       0.008568501104039157,
+       0.009832237666909162,
+       0.011012812605620299,
+       0.012187042188391733,
+       0.013350860975885209,
+       0.014451283672224495,
+       0.015415011708100891,
+       0.016355524575027577,
+       0.017231267230541653,
+       0.018025630162199126,
+       0.01868015057092179,
+       0.019269768668220662,
+       0.01980127893211128,
+       0.020302001182766278,
+       0.020665712815149596,
+       0.021002923241768206,
+       0.02129263728657582,
+       0.021575879321901716,
+       0.021703223337070532,
+       0.02181623282761345,
+       0.02183597853439375,
+       0.021798605400020987,
+       0.021556555192740297,
+       0.02125063969173413,
+       0.02084046227889288,
+       0.020328203198590574,
+       0.019565797382093582,
+       0.018679562226136166,
+       0.01769472448016752,
+       0.016654834617452575,
+       0.015305994574515137,
+       0.013821260038262949,
+       0.01231295716476543,
+       0.010779921532259025,
+       0.008933946897656874,
+       0.007020842602539995,
+       0.005107738307423113,
+       0.0031946340123062407
+      ],
+      "requested_mean_m": [
+       0.0029128568631216272,
+       0.003695354997948836,
+       0.004477853132776043,
+       0.005260351267603253,
+       0.0060670283002539896,
+       0.007066787643358644,
+       0.0080866534919189,
+       0.009123804415439325,
+       0.010268612066650947,
+       0.011537761870777994,
+       0.01280950629430714,
+       0.014096695250761465,
+       0.01537899072525583,
+       0.016585764321241522,
+       0.01771476079988947,
+       0.01877653467400352,
+       0.019804307693079545,
+       0.020582580058652534,
+       0.021295825642566203,
+       0.021812067440649383,
+       0.022296307519446196,
+       0.022376439083511876,
+       0.022422826960680736,
+       0.022275019508029487,
+       0.021995994104294272,
+       0.021390844545619313,
+       0.020703719627092297,
+       0.019901118787713848,
+       0.019004191706385964,
+       0.01779219186489329,
+       0.016472267902551473,
+       0.015059408293351522,
+       0.01361916135294747,
+       0.011989255846545302,
+       0.010312364762604824,
+       0.008629475032926971,
+       0.006928205560300894,
+       0.005126542965217129,
+       0.003330488281206305,
+       0.001534433597195482,
+       -0.0002616210868153335
+      ],
+      "achieved_swing_mean_m": 0.015540880434341249,
+      "requested_swing_mean_m": 0.013420798369901352,
+      "dur_s": 0.2087999999999963
+     },
+     "1": {
+      "n": 25,
+      "achieved_mean_m": [
+       0.004574383255389642,
+       0.005360428228844441,
+       0.0061464732022992385,
+       0.0069325181757540376,
+       0.007718563149208835,
+       0.008495851863520207,
+       0.009126773086615034,
+       0.009729786628644415,
+       0.010332800170673794,
+       0.01093421828585613,
+       0.011522872986262122,
+       0.011916174588653884,
+       0.012287292293694258,
+       0.012641772075721092,
+       0.01297045049103491,
+       0.013286228222992217,
+       0.013381326978194653,
+       0.01347642573339708,
+       0.013527770549118584,
+       0.013540304701182804,
+       0.013552838853247023,
+       0.013448969234002761,
+       0.013345099614758502,
+       0.013223277847154666,
+       0.013087795530722009,
+       0.012952313214289352,
+       0.012660276272408162,
+       0.012356003481029004,
+       0.012027258990653893,
+       0.01169403993933398,
+       0.01135485480675432,
+       0.010748390056852766,
+       0.010099003096217828,
+       0.009444250859241214,
+       0.008789498622264602,
+       0.008106141548633544,
+       0.00714273550505583,
+       0.006157799959776802,
+       0.005172864414497771,
+       0.004187928869218741,
+       0.003202993323939715
+      ],
+      "requested_mean_m": [
+       0.003128017153853026,
+       0.003739448588393947,
+       0.004350880022934868,
+       0.0049623114574757895,
+       0.00557374289201671,
+       0.006189809864692386,
+       0.006916261743941225,
+       0.007652040552098306,
+       0.008387819360255386,
+       0.009124971376455265,
+       0.00987310905699753,
+       0.010492272592128767,
+       0.011104067294360176,
+       0.011710335371916715,
+       0.012281678845580435,
+       0.012835560017297748,
+       0.013103280962263916,
+       0.013371001907230092,
+       0.013595385484952045,
+       0.013777524268314603,
+       0.01395966305167716,
+       0.013883074662210924,
+       0.013806486272744696,
+       0.013675014482705118,
+       0.013487043478144934,
+       0.013299072473584745,
+       0.012762713005571398,
+       0.012203523016448108,
+       0.011598671985104926,
+       0.010973969349861756,
+       0.010322797909418605,
+       0.00940587748619231,
+       0.008469985123245264,
+       0.007531721267833125,
+       0.006593457412420984,
+       0.005610442754817348,
+       0.004345769173344198,
+       0.003066906205471798,
+       0.0017880432375993996,
+       0.0005091802697270007,
+       -0.0007696826981453925
+      ],
+      "achieved_swing_mean_m": 0.010259920700173411,
+      "requested_swing_mean_m": 0.008992518261783837,
+      "dur_s": 0.15919999999999712
+     }
+    },
+    "stop": "",
+    "joint_range_deg": [
+     12.2,
+     29.3,
+     24.9,
+     14.3,
+     13.9,
+     30.5,
+     22.8,
+     14.4
+    ],
+    "joint_names": [
+     "L hip roll",
+     "L hip pitch",
+     "L knee",
+     "L ankle",
+     "R hip roll",
+     "R hip pitch",
+     "R knee",
+     "R ankle"
+    ],
+    "task": {
+     "arm": "L_orig",
+     "seed": 22600000,
+     "placement": "v7_cad",
+     "grip": "normal",
+     "zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v14/runs/v14_20261204/B_clearance/checkpoints/checkpoint_13000k.zip"
+    }
+   },
+   "X_best": {
+    "feet": {
+     "0": {
+      "n": 25,
+      "achieved_mean_m": [
+       0.004724487334020481,
+       0.006035891397947889,
+       0.007347295461875297,
+       0.008658699525802706,
+       0.009937629500181929,
+       0.011096141617871787,
+       0.012245204608857994,
+       0.013376738986311077,
+       0.014427124140197842,
+       0.015319905163409173,
+       0.016172267030549147,
+       0.016948339301328098,
+       0.017628902397694778,
+       0.018154113952853095,
+       0.018620072803550058,
+       0.019016856323455796,
+       0.019366181069088908,
+       0.019613904521430758,
+       0.019838203750933977,
+       0.020012923750472575,
+       0.020179524636588078,
+       0.020222829298298862,
+       0.020250755252431682,
+       0.02018669637795648,
+       0.02007331246925931,
+       0.019784139500616128,
+       0.019423937387382562,
+       0.018959353613229913,
+       0.018404388424889718,
+       0.0176385529812796,
+       0.016737381603378468,
+       0.015738429938139908,
+       0.014689631196198738,
+       0.013375144822600327,
+       0.011909951939901148,
+       0.010421136376156232,
+       0.008905764887668713,
+       0.007096448983235233,
+       0.005202394990034118,
+       0.0033083409968330054,
+       0.0014142870036319016
+      ],
+      "requested_mean_m": [
+       0.002812580814909331,
+       0.0036199893681696602,
+       0.004427397921429988,
+       0.005234806474690316,
+       0.006053270986512023,
+       0.007016153549321743,
+       0.007996090656517123,
+       0.008984511463184847,
+       0.010062213998013351,
+       0.011249276560369448,
+       0.012426979357523498,
+       0.013613886439527855,
+       0.014791403082667765,
+       0.015885699999050415,
+       0.016944233572932975,
+       0.017937029234031267,
+       0.018872397405288475,
+       0.019618454516866904,
+       0.02029193778151691,
+       0.020791530863640675,
+       0.021262529303034464,
+       0.021378810142693144,
+       0.02146294786274229,
+       0.021352353007629353,
+       0.021093886716789387,
+       0.02049034804435914,
+       0.01974713198941608,
+       0.018852044686233634,
+       0.017886010524093682,
+       0.016639857113867996,
+       0.015316498224816715,
+       0.013907134395525085,
+       0.012438017517879098,
+       0.010772251257103975,
+       0.009016218783964932,
+       0.007259812822106462,
+       0.005485364469001287,
+       0.003609289343152594,
+       0.0017139723930157224,
+       -0.00018134455712114905,
+       -0.0020766615072580125
+      ],
+      "achieved_swing_mean_m": 0.014450324032135206,
+      "requested_swing_mean_m": 0.012586739428761231,
+      "dur_s": 0.2095999999999963
+     },
+     "1": {
+      "n": 25,
+      "achieved_mean_m": [
+       0.00457115369300794,
+       0.0054248312063354,
+       0.006278508719662862,
+       0.007132186232990324,
+       0.007985863746317785,
+       0.008795107265861146,
+       0.009429279465821484,
+       0.010055134140619143,
+       0.01068098881541681,
+       0.011295630192189921,
+       0.011820565184766667,
+       0.012149797019877506,
+       0.012471835328910464,
+       0.012788478493385007,
+       0.0130397056007905,
+       0.013258224679661463,
+       0.013286569081639278,
+       0.013314913483617092,
+       0.013326138048595514,
+       0.01329243317077545,
+       0.013258728292955381,
+       0.01313728569573725,
+       0.013015843098519114,
+       0.012854661684762425,
+       0.012679232663226438,
+       0.01250380364169045,
+       0.012252659676043571,
+       0.011966965586878531,
+       0.011612171250677168,
+       0.011255715732179327,
+       0.010897045303952862,
+       0.010354245657835194,
+       0.009699772639515153,
+       0.009031340449669818,
+       0.008362908259824487,
+       0.007686338680354146,
+       0.006734524541776199,
+       0.005717986799955971,
+       0.004701449058135743,
+       0.003684911316315513,
+       0.002668373574495289
+      ],
+      "requested_mean_m": [
+       0.002992605170254183,
+       0.003593887027927658,
+       0.004195168885601133,
+       0.004796450743274608,
+       0.005397732600948084,
+       0.006004759179452019,
+       0.006665677710387373,
+       0.007325578722845586,
+       0.007985479735303795,
+       0.008644106226223048,
+       0.009292536544830645,
+       0.009901286526931053,
+       0.010509184564359609,
+       0.011116443643284268,
+       0.011672252056371004,
+       0.012202335136538787,
+       0.012538674530436642,
+       0.012875013924334494,
+       0.013170646368965871,
+       0.013344737794221113,
+       0.01351882921947636,
+       0.013491925768938807,
+       0.013465022318401252,
+       0.01337412177938579,
+       0.01325465445547622,
+       0.013135187131566655,
+       0.012725908031771711,
+       0.01223932117884754,
+       0.011598118819664922,
+       0.010951010178304944,
+       0.010296026494041823,
+       0.009408133868134457,
+       0.00842277711502776,
+       0.007425237346021143,
+       0.006427697577014527,
+       0.005417107073733734,
+       0.004115345553855818,
+       0.002758771567944926,
+       0.0014021975820340342,
+       4.5623596123142236e-05,
+       -0.001310950389787744
+      ],
+      "achieved_swing_mean_m": 0.010109105053042482,
+      "requested_swing_mean_m": 0.008692356667279726,
+      "dur_s": 0.16559999999999703
+     }
+    },
+    "stop": "",
+    "joint_range_deg": [
+     11.5,
+     14.7,
+     18.2,
+     13.5,
+     13.3,
+     15.2,
+     19.1,
+     14.4
+    ],
+    "joint_names": [
+     "L hip roll",
+     "L hip pitch",
+     "L knee",
+     "L ankle",
+     "R hip roll",
+     "R hip pitch",
+     "R knee",
+     "R ankle"
+    ],
+    "task": {
+     "arm": "L_explore",
+     "seed": 22600000,
+     "placement": "v7_cad",
+     "grip": "normal",
+     "zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/night_v17/runs/v17_20261205/L_explore/checkpoints/checkpoint_500k.zip"
+    }
+   },
+   "X_final": {
+    "feet": {
+     "0": {
+      "n": 25,
+      "achieved_mean_m": [
+       0.004949675115332543,
+       0.006134078409433153,
+       0.007318481703533763,
+       0.008502884997634373,
+       0.009681608237333878,
+       0.010658226130504931,
+       0.011596614951435944,
+       0.012535003772366955,
+       0.013428643116585245,
+       0.014108512389135758,
+       0.014717663839317763,
+       0.01531976659156642,
+       0.01585138236448166,
+       0.016297649895802572,
+       0.016732923296671212,
+       0.017142815097883426,
+       0.01752884545777932,
+       0.017882597203437635,
+       0.018231379381238106,
+       0.01854139368219904,
+       0.01884665811886285,
+       0.019027626609512727,
+       0.019197523850698943,
+       0.019250653667902518,
+       0.01928465582756433,
+       0.019091512227822592,
+       0.018844990201098068,
+       0.018511024477536164,
+       0.018091135405270804,
+       0.017389140514077604,
+       0.016589334066981182,
+       0.015779746464294434,
+       0.014842971623534646,
+       0.01360762737952114,
+       0.012298500437292241,
+       0.010989373495063348,
+       0.00962727759487066,
+       0.007976191168956991,
+       0.0062967030410290056,
+       0.004617214913101022,
+       0.0029377267851730406
+      ],
+      "requested_mean_m": [
+       0.0024418986479324755,
+       0.0032802785179604195,
+       0.004118658387988361,
+       0.004957038258016305,
+       0.005819601577094649,
+       0.006936089052397152,
+       0.008084279598961106,
+       0.00923247014552506,
+       0.01043793710492779,
+       0.011693929868535182,
+       0.012947266518635037,
+       0.014198013533920988,
+       0.01542286420106786,
+       0.016517285585282704,
+       0.017562766525637416,
+       0.018545552117773607,
+       0.01948246755836365,
+       0.02017316714029501,
+       0.02083605209011585,
+       0.02131753436459351,
+       0.02178033853619199,
+       0.02190770134965332,
+       0.022009326911271766,
+       0.021856074940939968,
+       0.021663091570991822,
+       0.021102341915899193,
+       0.020445664960257612,
+       0.019646706294304705,
+       0.018723063041977364,
+       0.01749478540624806,
+       0.016208744717840003,
+       0.014916927724164057,
+       0.013516672819969495,
+       0.011977322553610751,
+       0.010372069799065943,
+       0.00876681704452115,
+       0.007134434385696215,
+       0.005430246667165839,
+       0.0037244323996737656,
+       0.002018618132181691,
+       0.0003128038646896253
+      ],
+      "achieved_swing_mean_m": 0.013908725207410684,
+      "requested_swing_mean_m": 0.013293008191008255,
+      "dur_s": 0.19839999999999647
+     },
+     "1": {
+      "n": 26,
+      "achieved_mean_m": [
+       0.003976477355219734,
+       0.004776540463747593,
+       0.005576603572275454,
+       0.006376666680803315,
+       0.007176729789331175,
+       0.007900623477472264,
+       0.008536166462166518,
+       0.009166495082044184,
+       0.009796823701921854,
+       0.010375259626265359,
+       0.010857597445384682,
+       0.011298652269667548,
+       0.011735608854976199,
+       0.012161478923147364,
+       0.012532231584976437,
+       0.012875425543634475,
+       0.013193360097334643,
+       0.013500808078182417,
+       0.013791315333900486,
+       0.014042589493883548,
+       0.014293863653866602,
+       0.01446203194839401,
+       0.014630200242921412,
+       0.014691586071694688,
+       0.014720069503874174,
+       0.014696246932143504,
+       0.01458505275895623,
+       0.014399456709905722,
+       0.014065056909128739,
+       0.013667159231149684,
+       0.013263512519139133,
+       0.012733692121515495,
+       0.011966476977501599,
+       0.011113318632228935,
+       0.010260160286956265,
+       0.009397769461215367,
+       0.008301146563611137,
+       0.007035460249026377,
+       0.005769773934441614,
+       0.004504087619856852,
+       0.003238401305272096
+      ],
+      "requested_mean_m": [
+       0.002296736725830185,
+       0.0029191467317856083,
+       0.0035415567377410314,
+       0.004163966743696455,
+       0.004786376749651876,
+       0.005522003635314061,
+       0.0063770900700953065,
+       0.007239867221468464,
+       0.008102644372841623,
+       0.008968260155051618,
+       0.009860606856159793,
+       0.010743497760391343,
+       0.011623726827408542,
+       0.012463077472112113,
+       0.01323802527192981,
+       0.013980771649304575,
+       0.014624046359772883,
+       0.015210692138275111,
+       0.015731080127659107,
+       0.016043067739934063,
+       0.016355055352209016,
+       0.01649316682231628,
+       0.016631278292423547,
+       0.016516656506803305,
+       0.016319357269227393,
+       0.015986755204192314,
+       0.015489289692904671,
+       0.014912476213253525,
+       0.014176966796875357,
+       0.013423272029384195,
+       0.012658238428160211,
+       0.011747787084850568,
+       0.010548766085215657,
+       0.009268517006684152,
+       0.00798826792815265,
+       0.006692962768521601,
+       0.005241187390506932,
+       0.003699412512479661,
+       0.0021576376344523904,
+       0.0006158627564251204,
+       -0.0009259121216021433
+      ],
+      "achieved_swing_mean_m": 0.010766877499247192,
+      "requested_swing_mean_m": 0.010083737634142926,
+      "dur_s": 0.169999999999997
+     }
+    },
+    "stop": "",
+    "joint_range_deg": [
+     15.0,
+     15.9,
+     16.5,
+     14.1,
+     14.1,
+     17.6,
+     19.2,
+     14.4
+    ],
+    "joint_names": [
+     "L hip roll",
+     "L hip pitch",
+     "L knee",
+     "L ankle",
+     "R hip roll",
+     "R hip pitch",
+     "R knee",
+     "R ankle"
+    ],
+    "task": {
+     "arm": "L_explore",
+     "seed": 22600000,
+     "placement": "v7_cad",
+     "grip": "normal",
+     "zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/night_v17/runs/v17_20261205/L_explore/checkpoints/checkpoint_4000k.zip"
+    }
+   }
+  },
+  "wide": [
+   "L_wide_pilot"
+  ]
+ }
+}

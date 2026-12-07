@@ -1,0 +1,47 @@
+{
+ "name": "stop_and_stand_v1 baseline (scripted braking + fade + stand damping)",
+ "params": {
+  "brake_decel": 0.5,
+  "fade_s": 0.45,
+  "fade_align": false,
+  "stand_kd_pitch": 0.02,
+  "odo_gain": 1.1927,
+  "stop_time_s": 0.593
+ },
+ "tuning": "DEV rounds r1-r3 (results/dev_tuning/*.json): variant L",
+ "calibration_pass1": {
+  "odo_gain": 1.1927482947551038,
+  "stop_time_s": 0.5933061616580072,
+  "goal_err": {
+   "0.25": {
+    "mean": 0.07050372377725067,
+    "p95_abs": 0.12096087550932365,
+    "n": 32
+   },
+   "1.0": {
+    "mean": 0.18914360877534864,
+    "p95_abs": 0.3002830792130947,
+    "n": 32
+   }
+  },
+  "lateral_1m_p95": 0.20677602647753104
+ },
+ "calibration_pass2_check": {
+  "odo_gain": 1.19771125828239,
+  "stop_time_s": 0.5953235956090197,
+  "goal_err": {
+   "0.25": {
+    "mean": 0.024053957182514178,
+    "p95_abs": 0.08825835023447212,
+    "n": 32
+   },
+   "1.0": {
+    "mean": 0.0023029651172672173,
+    "p95_abs": 0.14881146502782397,
+    "n": 32
+   }
+  },
+  "lateral_1m_p95": 0.15994765768594368
+ },
+ "seed_set": "SAS_DEV"
+}

@@ -1,0 +1,38 @@
+{
+ "run": "v15_v13_width",
+ "loaded_from": "experiments/walk_v13/runs/v13_20261203/CL_width/checkpoints/checkpoint_4000k.zip (expanded: 5 stop inputs, zero weights)",
+ "resumed": false,
+ "ppo": {
+  "learning_rate": 3e-05,
+  "clip_range": 0.1,
+  "target_kl": 0.01,
+  "n_epochs": 10,
+  "n_steps": 2048,
+  "batch_size": 512,
+  "gamma": 0.99,
+  "gae_lambda": 0.95,
+  "ent_coef": 0.0,
+  "vf_coef": 0.5,
+  "max_grad_norm": 1.0
+ },
+ "argv": [
+  "experiments/stop_and_stand_v15/s15/train15.py",
+  "--run",
+  "_smoke_045025",
+  "--name",
+  "v15_v13_width",
+  "--monitor-every",
+  "4096",
+  "--monitor-seeds",
+  "1",
+  "--n-envs",
+  "2",
+  "--workers",
+  "2"
+ ],
+ "pid": 20616,
+ "until": 8192,
+ "budget": 8192,
+ "env_seed": 15,
+ "simulation_only": true
+}

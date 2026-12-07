@@ -1,0 +1,56 @@
+{
+ "_doc": "BlueBot Walk V10 - the ONE editable config. Frozen into runs/config_used.json at first launch. Units m, s, deg, BW. Shares sum to 1. The V10 reward = V9-D's reward structure (same shares, startup, hardware factor, terminal) with: (1) stricter straightness on stride-averaged cross-track displacement and lateral velocity (yaw logged separately, kept only as a small heading term), (2) the step credit's placement part = forward GAP at touchdown + reach ahead of the foot's own hip (V9's swing travel still logged), (3) step reward paid on the WEAKER of each alternating left-right pair, (4) V9-C's swing-path factor on.",
+
+ "episode": {"v": 0.025, "accel": 0.010, "walk_ticks": 500, "p_pi": 1.0, "kick_p": 0.5, "settle_s": [0.5, 1.5], "eval_settle_s": 2.0},
+
+ "shares": {"steps": 0.3131578947368421, "progress": 0.26842105263157895, "grip": 0.13421052631578947, "straight": 0.13421052631578947, "startup": 0.15},
+
+ "steps": {
+  "_doc": "credit = place * (w_clear g_clear + w_air g_air + w_load g_load) * g_prog * g_slip * g_path * g_head.  place = w_gap g_gap + w_hip g_hip. g_gap = smooth capped credit 1 - (1 - clip(gap_adj / gap_target, 0, 1))^2 (gap_adj = min(gap - 2 * backward motion of the other foot during the swing, own swing travel): dragging the trailing foot back or a short own swing does not enlarge it). g_hip = same smooth form of (landing sole center ahead of its own hip along the body's forward direction) / hip_target, hip_target = max(hip_min_m, hip_frac * gap_target). g_head = 1 - clip((|heading error| - head_free) / head_span, 0, 1) (no gap credit for rotating sideways). Each touchdown is scored once; the paid step reward for touchdown i = k_step * min(credit_i, credit_{i-1}) when i alternates with i-1 (weaker side of the left-right pair), else 0; summed paid credit capped at N_exp.",
+  "gap_target_m": 0.016, "w_gap": 0.6, "w_hip": 0.4, "hip_frac": 0.5, "hip_min_m": 0.004,
+  "clear_target_m": 0.006, "air_target_s": 0.080, "fwd_target_m": 0.016,
+  "w_clear": 0.4, "w_air": 0.3, "w_load": 0.3,
+  "swing_bw": 0.05, "land_bw": 0.15, "sustain_ticks": 2, "min_air_s": 0.02, "accept_s": 0.20, "accept_bw": 0.5,
+  "ramp_floor": 0.4, "prog_frac": 0.5, "prog_min_m": 0.001, "opp_slip_free_m": 0.002, "opp_slip_span_m": 0.006,
+  "head_free_deg": 10.0, "head_span_deg": 15.0,
+  "path": {"on": true, "lat_allow_m": 0.006, "lat_scale_m": 0.010, "w_lat": 1.0, "rev_hyst_m": 0.002, "w_rev": 0.5, "hip_filter_cycles": 1.0}
+ },
+
+ "progress": {"_doc": "per tick q = clip(torso advance along the commanded line over the last stride / commanded advance over that stride, 0, 1): credit for sustained motion at the requested pace, nothing extra for overspeed. Lunges: startup lunge guard + walking stops.",
+  "window_cycles": 1.0, "min_m": 0.001, "ahead_free_m": null, "ahead_scale_m": 0.030},
+
+ "grip": {"planted_bw": 0.25, "slip_scale_mps": 0.040, "grace_s": 0.04, "scrape_mm": 1.0, "scrape_v_mps": 0.03, "w_scrape": 0.5},
+
+ "straight": {
+  "_doc": "per tick q = 1 - min(1, c(stride-averaged cross-track y; xt_free, xt_scale) + c(stride-averaged lateral velocity; lv_free, lv_scale) + w_head c(heading error; head_free, head_scale)). Stride averaging (window = one gait cycle) removes the natural left-right weight transfer. The line is the commanded starting line (no distance allowance, unlike V9). Yaw rate is logged, not penalized.",
+  "window_cycles": 1.0, "xt_free_m": 0.005, "xt_scale_m": 0.020, "lv_free_mps": 0.002, "lv_scale_mps": 0.006, "w_head": 0.5, "head_free_deg": 3.0, "head_scale_deg": 12.0,
+  "yaw_tau_s": 1.0, "yaw_free_dps": 1.0, "yaw_scale_dps": 4.0, "lat_free_m": 0.010, "lat_per_m": 0.0, "lat_scale_m": 0.030
+ },
+
+ "startup": {"w_transfer": 0.4, "w_second": 0.4, "w_pitch": 0.2, "pitch_free_deg": 3.0, "pitch_span_deg": 5.0, "lunge_m": 0.020, "window_s": 4.0},
+ "terminal": {"stop_penalty": -50.0, "ret_ok": 1.0, "ret_fail": -1.0},
+ "hardware": {"pen_keys": ["impact", "servo_overload", "servo_load", "joint_limits", "leg_collision", "backdrive"], "w_v04": 1.0, "w_e_smooth": 0.02},
+
+ "friction": {
+  "_doc": "effective sole-floor mu (MuJoCo max() combination of equally scaled geoms = the draw). 'original' = V9's mixture: bands low [0.40,0.50], medium [0.50,0.725], normal [0.725,1.20] in strict rotation (width 0.80). 'expanded' (width 1.60, 0.20-1.80): per training episode, a strict 10-slot rotation of components: 6 x original (itself rotating its 3 bands), 3 x U(0.20, 0.40), 1 x U(1.20, 1.80) -> exactly 60 / 30 / 10 %. Draws come from an RNG keyed on (worker seed, episode count, rank) only, so arms B-E see the identical friction sequence.",
+  "original": {"bands": [[0.40, 0.50], [0.50, 0.725], [0.725, 1.20]]},
+  "expanded": {"slots": ["orig", "orig", "vlow", "orig", "orig", "vlow", "orig", "high", "orig", "vlow"], "vlow": [0.20, 0.40], "high": [1.20, 1.80]},
+  "eval_grips": {"vlow": [0.20, 0.40], "low": [0.40, 0.50], "normal": [0.725, 1.20], "high": [1.20, 1.80]},
+  "rank_grips": ["low", "normal"]
+ },
+
+ "arms": {
+  "A": {"label": "V10-A gap 16 mm, original mu", "friction": "original", "set": {"steps.gap_target_m": 0.016}},
+  "B": {"label": "V10-B gap 16 mm, expanded mu", "friction": "expanded", "set": {"steps.gap_target_m": 0.016}},
+  "C": {"label": "V10-C gap 32 mm, expanded mu", "friction": "expanded", "set": {"steps.gap_target_m": 0.032}},
+  "D": {"label": "V10-D gap 64 mm (stretch), expanded mu", "friction": "expanded", "set": {"steps.gap_target_m": 0.064}},
+  "E": {"label": "V10-E gap 128 mm (stretch), expanded mu", "friction": "expanded", "set": {"steps.gap_target_m": 0.128}}
+ },
+
+ "train": {"steps_per_branch": 7000000, "monitor_every": 500000, "monitor_seeds": 10, "n_envs": 8, "workers": 9, "seed": 0,
+           "ppo": {"lr": 3e-5, "clip": 0.1, "kl": 0.01, "epochs": 10, "rollout": 4096, "batch": 512, "gamma": 0.99, "lambda": 0.95, "critic_warmup": 102400, "kl_stop": 0.04}},
+
+ "select": {"_doc": "per arm on DEV seeds (low + normal grips): the monitored checkpoint (0k = V9-D) with the highest mean score10 whose walking-stop rate <= V9-D's + max_stop_increase in each of those grips.", "max_stop_increase": 0.05},
+
+ "final": {"seeds": 40, "parents": ["V9D", "V8C"]}
+}

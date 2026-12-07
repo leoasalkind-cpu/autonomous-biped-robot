@@ -1,0 +1,89 @@
+{
+ "built": "20261201_160402",
+ "simulation_only_tools": true,
+ "layout": "same as BlueBot_V9_Pi_inputs (v10/ package, runs/config_used.json, runs/v10_X/checkpoints/...)",
+ "walkers": {
+  "v10_a_2500k": {
+   "label": "V10-A 2500k",
+   "source_run": "experiments/walk_v10/runs/v10_A/checkpoints/checkpoint_2500k.zip",
+   "model_sha256 (Pi logs this as policy.model_sha256)": "9a988e26d6a9050dcbc1ff3e40ecf307326414cbb250a41ed868b4448e799e7e",
+   "vecnormalize_sha256": "ca49fb0be02c5a7a730594f4e3f9064a169ec744f274adcb8740d35a3a0592ce",
+   "config_sha256": "eb49d0f3c2e450de739a29186d1e2d249fa51f7781281226f8c8de78b84346c1",
+   "steps": 2500000,
+   "state": "complete",
+   "budget_fraction": 1.0,
+   "evaluation": "monitor-evaluated during training",
+   "verdict": "ELIGIBLE"
+  },
+  "v10_b_6000k": {
+   "label": "V10-B 6000k (PARTIAL: 6.5M of 7.5M steps)",
+   "source_run": "experiments/walk_v10/runs/v10_B/checkpoints/checkpoint_6000k.zip",
+   "model_sha256 (Pi logs this as policy.model_sha256)": "9ae2e99916acbc539f3d039eee5402105d090be96332bbe685db2774dfcd11d9",
+   "vecnormalize_sha256": "c55e099381766115b72df21c5feb26caa996590a515a5a03632fd7d863550e29",
+   "config_sha256": "c2e948ae6962e000253c93a508649ef6bccbe8b811356976646929d5246de6af",
+   "steps": 6000000,
+   "state": "PARTIAL",
+   "budget_fraction": 0.867,
+   "evaluation": "monitor-evaluated during training",
+   "verdict": "ELIGIBLE"
+  }
+ },
+ "pi_check_npz_sha256": {
+  "v10_a_2500k": {
+   "base_actor.npz": "7123b8bee54a60c98fb1c1615255fd5b2e54b0d1973334a0da044094a8e52290",
+   "base_norm.npz": "90f18d0aef9bd93859dca2705c275449fc341d996faed6bc9e566a5d50aeb931",
+   "residual_actor.npz": "445853912773ad4a2f9bcdddfb3f7a7b95be112704645baecc2950e2fa1f1c10",
+   "startup_actor.npz": "8e07fb1b670624cd961aa6904477faaf5f30fe61d8dd543ca1881ce87137b9e3"
+  },
+  "v10_b_6000k": {
+   "base_actor.npz": "7123b8bee54a60c98fb1c1615255fd5b2e54b0d1973334a0da044094a8e52290",
+   "base_norm.npz": "90f18d0aef9bd93859dca2705c275449fc341d996faed6bc9e566a5d50aeb931",
+   "residual_actor.npz": "12d2ec30601af22181866194be1f64572424d6225f0bab945b5f283a6c767706",
+   "startup_actor.npz": "8e07fb1b670624cd961aa6904477faaf5f30fe61d8dd543ca1881ce87137b9e3"
+  },
+  "v9_b_6500k": {
+   "base_actor.npz": "7123b8bee54a60c98fb1c1615255fd5b2e54b0d1973334a0da044094a8e52290",
+   "base_norm.npz": "90f18d0aef9bd93859dca2705c275449fc341d996faed6bc9e566a5d50aeb931",
+   "residual_actor.npz": "b44f01fa7c03d69d03b691100fd59fd0e8b12d250354ab4fcc23d6937357ff48",
+   "startup_actor.npz": "8e07fb1b670624cd961aa6904477faaf5f30fe61d8dd543ca1881ce87137b9e3"
+  }
+ },
+ "files_sha256": {
+  "pi_check/v10_a_2500k/base_actor.npz": "7123b8bee54a60c98fb1c1615255fd5b2e54b0d1973334a0da044094a8e52290",
+  "pi_check/v10_a_2500k/base_norm.npz": "90f18d0aef9bd93859dca2705c275449fc341d996faed6bc9e566a5d50aeb931",
+  "pi_check/v10_a_2500k/controller.json": "215a2b20cb9f69265e705e176b0305edfc89b087cc509d67b5c46db08aaaa4a4",
+  "pi_check/v10_a_2500k/residual_actor.npz": "445853912773ad4a2f9bcdddfb3f7a7b95be112704645baecc2950e2fa1f1c10",
+  "pi_check/v10_a_2500k/startup_actor.npz": "8e07fb1b670624cd961aa6904477faaf5f30fe61d8dd543ca1881ce87137b9e3",
+  "pi_check/v10_a_2500k/test_vectors.npz": "055eda092d4fe535e5de649fd06c1a96a428d7e2db4552c7b7665e344d88ba7a",
+  "pi_check/v10_b_6000k/base_actor.npz": "7123b8bee54a60c98fb1c1615255fd5b2e54b0d1973334a0da044094a8e52290",
+  "pi_check/v10_b_6000k/base_norm.npz": "90f18d0aef9bd93859dca2705c275449fc341d996faed6bc9e566a5d50aeb931",
+  "pi_check/v10_b_6000k/controller.json": "82f3c81cf039cee6a242199e335060e2f9efcf18847553711a73437d24ff498b",
+  "pi_check/v10_b_6000k/residual_actor.npz": "12d2ec30601af22181866194be1f64572424d6225f0bab945b5f283a6c767706",
+  "pi_check/v10_b_6000k/startup_actor.npz": "8e07fb1b670624cd961aa6904477faaf5f30fe61d8dd543ca1881ce87137b9e3",
+  "pi_check/v10_b_6000k/test_vectors.npz": "6a9fcfd0e9aa0af2dcb6e96d796ef33d089462ac0395c31cad99a595e1e81357",
+  "pi_check/v9_b_6500k/base_actor.npz": "7123b8bee54a60c98fb1c1615255fd5b2e54b0d1973334a0da044094a8e52290",
+  "pi_check/v9_b_6500k/base_norm.npz": "90f18d0aef9bd93859dca2705c275449fc341d996faed6bc9e566a5d50aeb931",
+  "pi_check/v9_b_6500k/controller.json": "21bdb900f038e6aa5ed176be2b92ac7a0e84ca1bb63a9511ebdc6f781ca7cfc1",
+  "pi_check/v9_b_6500k/residual_actor.npz": "b44f01fa7c03d69d03b691100fd59fd0e8b12d250354ab4fcc23d6937357ff48",
+  "pi_check/v9_b_6500k/startup_actor.npz": "8e07fb1b670624cd961aa6904477faaf5f30fe61d8dd543ca1881ce87137b9e3",
+  "pi_check/v9_b_6500k/test_vectors.npz": "eda22d045b7a4d3c7aef506dccf61164a5c075b79628f318669f9765a210be20",
+  "pi_check/verify_on_pi.py": "ba142d2ea3af9a72b5a6a55d92b11191436eef8f37dc4ae3727e682752be1b67",
+  "runs/config_used.json": "c42bf75e3f846b76c2f3a5b73477bbe994495553ab5bd61c342cac7d0f685fd6",
+  "runs/v10_A/checkpoints/checkpoint_2500k.zip": "9a988e26d6a9050dcbc1ff3e40ecf307326414cbb250a41ed868b4448e799e7e",
+  "runs/v10_A/checkpoints/checkpoint_2500k_config.json": "eb49d0f3c2e450de739a29186d1e2d249fa51f7781281226f8c8de78b84346c1",
+  "runs/v10_A/checkpoints/checkpoint_2500k_vecnormalize.pkl": "ca49fb0be02c5a7a730594f4e3f9064a169ec744f274adcb8740d35a3a0592ce",
+  "runs/v10_B/checkpoints/checkpoint_6000k.zip": "9ae2e99916acbc539f3d039eee5402105d090be96332bbe685db2774dfcd11d9",
+  "runs/v10_B/checkpoints/checkpoint_6000k_config.json": "c2e948ae6962e000253c93a508649ef6bccbe8b811356976646929d5246de6af",
+  "runs/v10_B/checkpoints/checkpoint_6000k_vecnormalize.pkl": "c55e099381766115b72df21c5feb26caa996590a515a5a03632fd7d863550e29",
+  "v10/common10.py": "d7c9f3077959e4f566b596e339a5f04202a981c50f516cb85bb520f3f78240d6",
+  "v10/env_v10.py": "b436d3fcfbf39f2ced53c7c1a2f735e6d1969b9774eca487e3d0eb1dfe940236",
+  "v10/integrity.py": "7daf22c8ab845106866736454b364e09bc2957456f4f73e1573160554340ef8a",
+  "v10/reward10.py": "6afe05e79b8d0041d1552882b9026bb36447d7d08b8009886ad7459fd1c58064",
+  "v10/v10_eval.py": "c336b0f7776e76f094fa0079fe8b6f0b5b6267cd6d02a5758325fe4cec2d0d6c",
+  "v10/v10_final.py": "94a27aee23d87d18f70de55b92c29cedbd872e702608d364eea5cff7ddca014f",
+  "v10/v10_preflight.py": "fd8cf115e32939664c2f75813fba0ee0ce56d88ccec697363f96dfb1dfa81758",
+  "v10/v10_progress.py": "e32c26366fdf5909f915420cfc7e84c9fde591e90852b04707f84d0e1e0596d4",
+  "v10/v10_train.py": "c92fbcd59704156599dff8ac5a1a2749d74b0882965a5e672aea3cd6c3873f52",
+  "v10/v10_video.py": "3efa2e8624d840c6fbd576f0708b03dad45374f6deaed05b5ca4eada56da4124"
+ }
+}

@@ -1,0 +1,92 @@
+[
+ {
+  "test": "U1 turn reference == walking reference without a turn",
+  "pass": true,
+  "detail": "max |diff| 0.0e+00 rad over 3000 samples"
+ },
+ {
+  "test": "U1b pivot offsets act while standing (amplitude 0)",
+  "pass": true,
+  "detail": "[0.0, -3.14, -0.24, 3.38, 0.0, 4.14, -1.58, -2.55] deg"
+ },
+ {
+  "test": "U2 forward walking through turn_in_place_v1 = recorded V06-B3-A actions",
+  "pass": true,
+  "detail": "max |diff| 1.20e-07"
+ },
+ {
+  "test": "U3a turn_left accepted from HOLD_HOME, signed +",
+  "pass": true,
+  "detail": "turn started from HOLD_HOME"
+ },
+ {
+  "test": "U3b second turn while turning rejected",
+  "pass": true,
+  "detail": "turns start only from settled HOLD_HOME (now turning)"
+ },
+ {
+  "test": "U3c duplicate command id rejected",
+  "pass": true,
+  "detail": "duplicate command_id (already received / cancelled / completed)"
+ },
+ {
+  "test": "U3d move_forward while turning rejected (no walking)",
+  "pass": true,
+  "detail": "turning: forward walking starts only from HOLD_HOME"
+ },
+ {
+  "test": "U3e stop_and_stand during a turn: no further pivots, settles to HOLD_HOME",
+  "pass": true,
+  "detail": "turn cancelled: finishing the current step and settling into HOLD_HOME"
+ },
+ {
+  "test": "U3f aborted turn reaches HOLD_HOME on quiet sensors",
+  "pass": true,
+  "detail": "after 0.96 s, status hold_home"
+ },
+ {
+  "test": "U3g turn_right = the same command with a negative signed angle",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "U3h invalid angles rejected (0, 720, nan, inf)",
+  "pass": true,
+  "detail": "[False, False, False, False]"
+ },
+ {
+  "test": "U3i turn while walking rejected (turns start only from settled HOLD_HOME)",
+  "pass": true,
+  "detail": "turns start only from settled HOLD_HOME (now walking)"
+ },
+ {
+  "test": "U3j e-stop latches (turn refused, torque off)",
+  "pass": true,
+  "detail": "emergency stop latched"
+ },
+ {
+  "test": "U3k watchdog: a 0.5 s gap trips the e-stop",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "U4 heading-guard command: monotonic, <= target, <= lead ahead of the measured turn",
+  "pass": true,
+  "detail": "2000 ticks, final 45.0 deg"
+ },
+ {
+  "test": "U5 learned residual is mirror-symmetric: pi(Mx) = M pi(x)",
+  "pass": true,
+  "detail": "max |diff| 0.0e+00"
+ },
+ {
+  "test": "U5b zero output layer -> exactly the scripted baseline",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "U6 left-turn features mirrored == right-turn features",
+  "pass": true,
+  "detail": "[0.167, 0.809, 0.143, 0.545, 0.545, -0.545, 0.0, 1.0, 0.0, 0.0, 0.2, 0.6, 0.2, 0.47]"
+ }
+]

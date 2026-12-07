@@ -1,0 +1,1251 @@
+{
+ "steps": {
+  "preflight_compare": {
+   "compared": 76,
+   "differ_outside_install": [],
+   "missing_deps": [],
+   "install_files_changed": [
+    "ppo_suspended_test.py"
+   ]
+  },
+  "install": {
+   "at": "2026-12-06 17:25:12",
+   "backup": "backup_20261206_172512_pre_v19"
+  },
+  "verify": {
+   "files_checked": 120,
+   "mismatch": [],
+   "walkers_missing_in_help": [],
+   "flags": {
+    "--script": true,
+    "--live-stop": true,
+    "--hold-for-lowering": true,
+    "--floor-seconds": true
+   },
+   "bundle_sha256": {
+    "v19_sess_v3late": "9b2047a83c65db1d81a4aeb9a4680dd035763f34706b148c99a42dbd19825628",
+    "v19_sess_t17p50": "53bdcc331d8ceb9ad23fdd73daf056d0d1c59671f0d27d1a4cad354e9b5b0c81",
+    "v19_sess_v4m1049k": "ad4f550e9fa16433c56023ebfeb8923449b203de5985c90718fe3f08ac9d95b5",
+    "v19_sess_v4m4693k": "4c71f6ae7305aeee6c9b7632a408b31e0208ba350c4b1606c17e0f85a0b605cd",
+    "v19_sess_v4m7341k": "615881bee70d9c15735a153c8f662e9f5ed86ec5ddecc5d494ca01735fe16ce5",
+    "v19_sess_p1508k": "a6a0e32f352ed87e7b4b1431b7c4209a948bd23c447ef8d5348b8a1d02ff9f20",
+    "v19_sess_p6338k": "3e99af0029f671a63944b3e369c9ba9f8acf3f3f43dfa149c4108600e8605ee8",
+    "v19_sess_w4000k": "4c62c3b99021dedcbd4d46d0887a3175338bf4e7c138db11c6daa0623e37a9d7",
+    "v19_sess_w6000k": "5193ad0c79baa6a4566e50bbb3429c0f31cd383424ea0ae7cf835b8a90406614",
+    "v19_sess_wp1000k": "f1541337aa0c08b457024cbc3801acd008bc437cd4321dd141f9cf4639fedb2b"
+   }
+  },
+  "pi_tests": {
+   "test_session": {
+    "pass": true,
+    "last_line": "42/42 passed: ALL SESSION TESTS PASSED",
+    "at": "17:26:16"
+   },
+   "test_live_stop": {
+    "pass": true,
+    "last_line": "18/18 passed: ALL LIVE-STOP TESTS PASSED",
+    "at": "17:28:37"
+   },
+   "test_stop_adapter": {
+    "pass": true,
+    "last_line": "21/21 passed: ALL STOP-ADAPTER TESTS PASSED",
+    "at": "17:30:50"
+   },
+   "test_heading_watchdog": {
+    "pass": true,
+    "last_line": "25/25 passed: ALL HEADING-WATCHDOG TESTS PASSED",
+    "at": "17:32:00"
+   },
+   "test_floor_gate": {
+    "pass": true,
+    "last_line": "ALL FLOOR-GATE TESTS PASSED",
+    "at": "17:32:01"
+   },
+   "test_ref_override": {
+    "pass": true,
+    "last_line": "10/10 passed: ALL REFERENCE-OVERRIDE TESTS PASSED",
+    "at": "17:32:10"
+   },
+   "test_cmdline_auth": {
+    "pass": true,
+    "last_line": "16/16 passed: ALL COMMAND-LINE AUTH TESTS PASSED",
+    "at": "17:32:54"
+   },
+   "test_pickup_flow": {
+    "pass": true,
+    "last_line": "26/26 passed: ALL PICKUP-FLOW TESTS PASSED",
+    "at": "17:33:49"
+   }
+  }
+ },
+ "rehearsals": {
+  "clr_gate": {
+   "walker": "v13_cl_clr_3500k",
+   "kind": "gate",
+   "args": "--seconds 5 --command 0.025",
+   "agent": null,
+   "exit": 0,
+   "gate_line": "POWERED-PPO GATE: PASS {\"reads/tick >= 2.5\": true, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}",
+   "gate_pass": true,
+   "session": "",
+   "commands": "",
+   "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v13_cl_clr_3500k_20261206_173418.json",
+   "at": "2026-12-06 17:34:18",
+   "done": true,
+   "mac_log": "experiments/physical_campaign/v19_rehearsal_logs/ppo_rehearsal_v13_cl_clr_3500k_20261206_173418.json",
+   "actor_sha256": "4cb793c650fd8e5f381aafd233047c94dbcadf878a57390b7a7c37b9bfc62ec9",
+   "stop_reason": "no torque-off event",
+   "attempts": [
+    {
+     "at": "2026-12-06 17:34:18",
+     "gate_pass": true,
+     "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v13_cl_clr_3500k_20261206_173418.json",
+     "gate_line": "POWERED-PPO GATE: PASS {\"reads/tick >= 2.5\": true, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}"
+    }
+   ]
+  },
+  "v19_sess_v3late_restart": {
+   "walker": "v19_sess_v3late",
+   "kind": "transition",
+   "args": "--seconds 20 --command 0.025 --script 4:Stop_and_Stand,8:Walk_Forward,13:Stop_and_Stand",
+   "agent": null,
+   "exit": 0,
+   "gate_line": "POWERED-PPO GATE: PASS {\"reads/tick >= 2.5\": true, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}",
+   "gate_pass": true,
+   "session": "SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 walk (Walk_Forward (timer)): stop by timer at 5.0 s, standing +1.44 s",
+   "commands": "SESSION COMMANDS: Stop_and_Stand (timer) at 4.0 s accepted, acted at 4.02 s; Walk_Forward (timer) at 8.0 s accepted, acted at 8.02 s; Stop_and_Stand (timer) at 13.0 s accepted, acted at 13.02 s",
+   "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v3late_20261206_173442.json",
+   "at": "2026-12-06 17:34:42",
+   "done": true,
+   "mac_log": "experiments/physical_campaign/v19_rehearsal_logs/ppo_rehearsal_v19_sess_v3late_20261206_173442.json",
+   "actor_sha256": "9b2047a83c65db1d81a4aeb9a4680dd035763f34706b148c99a42dbd19825628",
+   "stop_reason": "no torque-off event"
+  },
+  "v19_sess_v3late_left": {
+   "walker": "v19_sess_v3late",
+   "kind": "transition",
+   "args": "--seconds 26 --command 0.025 --script 4:Stop_and_Stand,8:Turn_Left",
+   "agent": null,
+   "exit": 0,
+   "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": true, \"no stale-feedback fault ticks\": true, \"no overruns\": false, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}",
+   "gate_pass": false,
+   "session": "SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 turn_left (Turn_Left (timer)): no stop",
+   "commands": "SESSION COMMANDS: Stop_and_Stand (timer) at 4.0 s accepted, acted at 4.02 s; Turn_Left (timer) at 8.0 s accepted, acted at 8.02 s",
+   "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v3late_20261206_173513.json",
+   "at": "2026-12-06 17:35:13",
+   "done": true,
+   "mac_log": "experiments/physical_campaign/v19_rehearsal_logs/ppo_rehearsal_v19_sess_v3late_20261206_173513.json",
+   "actor_sha256": "9b2047a83c65db1d81a4aeb9a4680dd035763f34706b148c99a42dbd19825628",
+   "stop_reason": "no torque-off event"
+  },
+  "v19_sess_v3late_right": {
+   "walker": "v19_sess_v3late",
+   "kind": "transition",
+   "args": "--seconds 26 --command 0.025 --script 4:Stop_and_Stand,8:Turn_Right",
+   "agent": null,
+   "exit": 0,
+   "gate_line": "POWERED-PPO GATE: PASS {\"reads/tick >= 2.5\": true, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}",
+   "gate_pass": true,
+   "session": "SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 turn_right (Turn_Right (timer)): no stop",
+   "commands": "SESSION COMMANDS: Stop_and_Stand (timer) at 4.0 s accepted, acted at 4.02 s; Turn_Right (timer) at 8.0 s accepted, acted at 8.02 s",
+   "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v3late_20261206_173543.json",
+   "at": "2026-12-06 17:35:43",
+   "done": true,
+   "mac_log": "experiments/physical_campaign/v19_rehearsal_logs/ppo_rehearsal_v19_sess_v3late_20261206_173543.json",
+   "actor_sha256": "9b2047a83c65db1d81a4aeb9a4680dd035763f34706b148c99a42dbd19825628",
+   "stop_reason": "no torque-off event"
+  },
+  "v19_sess_v3late_agent": {
+   "walker": "v19_sess_v3late",
+   "kind": "transition",
+   "args": "--seconds 16 --command 0.025",
+   "agent": [
+    [
+     5.5,
+     "Stop_and_Stand"
+    ],
+    [
+     11.0,
+     "Walk_Forward"
+    ]
+   ],
+   "exit": 0,
+   "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": true, \"no stale-feedback fault ticks\": true, \"no overruns\": false, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}",
+   "gate_pass": false,
+   "session": "SESSION: #0 walk (session start (Enter 2)): stop by agent at 5.72 s, standing +1.44 s; #1 walk (Walk_Forward (agent)): no stop",
+   "commands": "SESSION COMMANDS: Stop_and_Stand (agent) at 5.7 s accepted, acted at 5.72 s; Walk_Forward (agent) at 11.28 s accepted, acted at 11.3 s",
+   "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v3late_20261206_173604.json",
+   "at": "2026-12-06 17:36:04",
+   "done": true,
+   "mac_log": "experiments/physical_campaign/v19_rehearsal_logs/ppo_rehearsal_v19_sess_v3late_20261206_173604.json",
+   "actor_sha256": "9b2047a83c65db1d81a4aeb9a4680dd035763f34706b148c99a42dbd19825628",
+   "stop_reason": "no torque-off event"
+  },
+  "v19_sess_v3late_gate": {
+   "walker": "v19_sess_v3late",
+   "kind": "gate",
+   "args": "--seconds 5 --command 0.025 --script 3:Stop_and_Stand",
+   "agent": null,
+   "exit": 0,
+   "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": true, \"no stale-feedback fault ticks\": true, \"no overruns\": false, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}",
+   "gate_pass": false,
+   "session": "SESSION: #0 walk (session start (Enter 2)): stop by timer at 3.02 s, standing +1.44 s",
+   "commands": "SESSION COMMANDS: Stop_and_Stand (timer) at 3.0 s accepted, acted at 3.02 s",
+   "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v3late_20261206_173939.json",
+   "at": "2026-12-06 17:39:40",
+   "done": false,
+   "mac_log": "experiments/physical_campaign/v19_rehearsal_logs/ppo_rehearsal_v19_sess_v3late_20261206_173939.json",
+   "actor_sha256": "9b2047a83c65db1d81a4aeb9a4680dd035763f34706b148c99a42dbd19825628",
+   "stop_reason": "no torque-off event",
+   "attempts": [
+    {
+     "at": "2026-12-06 17:39:40",
+     "gate_pass": false,
+     "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v3late_20261206_173939.json",
+     "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": true, \"no stale-feedback fault ticks\": true, \"no overruns\": false, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}"
+    }
+   ]
+  },
+  "v19_sess_t17p50_left": {
+   "walker": "v19_sess_t17p50",
+   "kind": "transition",
+   "args": "--seconds 20 --command 0.025 --script 4:Stop_and_Stand,8:Turn_Left",
+   "agent": null,
+   "exit": 0,
+   "gate_line": "POWERED-PPO GATE: PASS {\"reads/tick >= 2.5\": true, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}",
+   "gate_pass": true,
+   "session": "SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 turn_left (Turn_Left (timer)): no stop",
+   "commands": "SESSION COMMANDS: Stop_and_Stand (timer) at 4.0 s accepted, acted at 4.02 s; Turn_Left (timer) at 8.0 s accepted, acted at 8.02 s",
+   "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_t17p50_20261206_174004.json",
+   "at": "2026-12-06 17:40:04",
+   "done": true,
+   "mac_log": "experiments/physical_campaign/v19_rehearsal_logs/ppo_rehearsal_v19_sess_t17p50_20261206_174004.json",
+   "actor_sha256": "53bdcc331d8ceb9ad23fdd73daf056d0d1c59671f0d27d1a4cad354e9b5b0c81",
+   "stop_reason": "no torque-off event"
+  },
+  "v19_sess_t17p50_gate": {
+   "walker": "v19_sess_t17p50",
+   "kind": "gate",
+   "args": "--seconds 5 --command 0.025 --script 3:Stop_and_Stand",
+   "agent": null,
+   "exit": 0,
+   "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": true, \"no stale-feedback fault ticks\": true, \"no overruns\": false, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}",
+   "gate_pass": false,
+   "session": "SESSION: #0 walk (session start (Enter 2)): stop by timer at 3.02 s, standing +1.44 s",
+   "commands": "SESSION COMMANDS: Stop_and_Stand (timer) at 3.0 s accepted, acted at 3.02 s",
+   "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_t17p50_20261206_174037.json",
+   "at": "2026-12-06 17:40:37",
+   "done": false,
+   "mac_log": "experiments/physical_campaign/v19_rehearsal_logs/ppo_rehearsal_v19_sess_t17p50_20261206_174037.json",
+   "actor_sha256": "53bdcc331d8ceb9ad23fdd73daf056d0d1c59671f0d27d1a4cad354e9b5b0c81",
+   "stop_reason": "no torque-off event",
+   "attempts": [
+    {
+     "at": "2026-12-06 17:40:37",
+     "gate_pass": false,
+     "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_t17p50_20261206_174037.json",
+     "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": true, \"no stale-feedback fault ticks\": true, \"no overruns\": false, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}"
+    }
+   ]
+  },
+  "v19_sess_v4m1049k_left": {
+   "walker": "v19_sess_v4m1049k",
+   "kind": "transition",
+   "args": "--seconds 20 --command 0.025 --script 4:Stop_and_Stand,8:Turn_Left",
+   "agent": null,
+   "exit": 0,
+   "gate_line": "POWERED-PPO GATE: PASS {\"reads/tick >= 2.5\": true, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}",
+   "gate_pass": true,
+   "session": "SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 turn_left (Turn_Left (timer)): no stop",
+   "commands": "SESSION COMMANDS: Stop_and_Stand (timer) at 4.0 s accepted, acted at 4.02 s; Turn_Left (timer) at 8.0 s accepted, acted at 8.02 s",
+   "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v4m1049k_20261206_174103.json",
+   "at": "2026-12-06 17:41:03",
+   "done": true,
+   "mac_log": "experiments/physical_campaign/v19_rehearsal_logs/ppo_rehearsal_v19_sess_v4m1049k_20261206_174103.json",
+   "actor_sha256": "ad4f550e9fa16433c56023ebfeb8923449b203de5985c90718fe3f08ac9d95b5",
+   "stop_reason": "no torque-off event"
+  },
+  "v19_sess_v4m1049k_gate": {
+   "walker": "v19_sess_v4m1049k",
+   "kind": "gate",
+   "args": "--seconds 5 --command 0.025 --script 3:Stop_and_Stand",
+   "agent": null,
+   "exit": 0,
+   "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": true, \"no stale-feedback fault ticks\": true, \"no overruns\": false, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}",
+   "gate_pass": false,
+   "session": "SESSION: #0 walk (session start (Enter 2)): stop by timer at 3.02 s, standing +1.44 s",
+   "commands": "SESSION COMMANDS: Stop_and_Stand (timer) at 3.0 s accepted, acted at 3.02 s",
+   "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v4m1049k_20261206_174135.json",
+   "at": "2026-12-06 17:41:35",
+   "done": false,
+   "mac_log": "experiments/physical_campaign/v19_rehearsal_logs/ppo_rehearsal_v19_sess_v4m1049k_20261206_174135.json",
+   "actor_sha256": "ad4f550e9fa16433c56023ebfeb8923449b203de5985c90718fe3f08ac9d95b5",
+   "stop_reason": "no torque-off event",
+   "attempts": [
+    {
+     "at": "2026-12-06 17:41:35",
+     "gate_pass": false,
+     "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v4m1049k_20261206_174135.json",
+     "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": true, \"no stale-feedback fault ticks\": true, \"no overruns\": false, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}"
+    }
+   ]
+  },
+  "v19_sess_v4m4693k_left": {
+   "walker": "v19_sess_v4m4693k",
+   "kind": "transition",
+   "args": "--seconds 20 --command 0.025 --script 4:Stop_and_Stand,8:Turn_Left",
+   "agent": null,
+   "exit": 0,
+   "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": true, \"no stale-feedback fault ticks\": true, \"no overruns\": false, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}",
+   "gate_pass": false,
+   "session": "SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 turn_left (Turn_Left (timer)): no stop",
+   "commands": "SESSION COMMANDS: Stop_and_Stand (timer) at 4.0 s accepted, acted at 4.02 s; Turn_Left (timer) at 8.0 s accepted, acted at 8.02 s",
+   "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v4m4693k_20261206_174159.json",
+   "at": "2026-12-06 17:41:59",
+   "done": true,
+   "mac_log": "experiments/physical_campaign/v19_rehearsal_logs/ppo_rehearsal_v19_sess_v4m4693k_20261206_174159.json",
+   "actor_sha256": "4c71f6ae7305aeee6c9b7632a408b31e0208ba350c4b1606c17e0f85a0b605cd",
+   "stop_reason": "no torque-off event"
+  }
+ },
+ "history": [
+  "2026-12-06 11:21:19 deploy_v19 start (resumable)",
+  "2026-12-06 15:12:58 staged 13 files + 12 walker bundles in ~/stage_v19",
+  "2026-12-06 15:12:59 preflight: 76 mirrored files compared; only the 12 batch files differ",
+  "2026-12-06 15:13:00 installed; backup ~/bluebot_walk_v13_ism330/backup_20261206_151300_pre_v19",
+  "2026-12-06 15:13:02 verified: 119 files byte-identical; 14 walkers and the flags present on the Pi",
+  "2026-12-06 15:14:08 Pi test test_session: PASS - 42/42 passed: ALL SESSION TESTS PASSED",
+  "2026-12-06 15:14:08 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v19_sess_v3late_20261206_151405.json 3s ago - waiting",
+  "2026-12-06 15:14:39 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v19_sess_v3late_20261206_151405.json 34s ago - waiting",
+  "2026-12-06 15:15:10 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v19_sess_v3late_20261206_151405.json 65s ago - waiting",
+  "2026-12-06 15:15:41 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v19_sess_v3late_20261206_151405.json 96s ago - waiting",
+  "2026-12-06 15:16:29 Pi test test_live_stop: PASS - 18/18 passed: ALL LIVE-STOP TESTS PASSED",
+  "2026-12-06 15:16:30 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v17_stop_hres_3500k_20261206_151627.json 3s ago - waiting",
+  "2026-12-06 15:17:01 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v17_stop_hres_3500k_20261206_151627.json 34s ago - waiting",
+  "2026-12-06 15:17:32 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v17_stop_hres_3500k_20261206_151627.json 65s ago - waiting",
+  "2026-12-06 15:18:03 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v17_stop_hres_3500k_20261206_151627.json 96s ago - waiting",
+  "2026-12-06 15:18:40 Pi test test_stop_adapter: PASS - 21/21 passed: ALL STOP-ADAPTER TESTS PASSED",
+  "2026-12-06 15:19:24 Pi test test_heading_watchdog: FAIL - 21/22 passed: FAILURES",
+  "2026-12-06 15:19:26 Pi test test_floor_gate: PASS - ALL FLOOR-GATE TESTS PASSED",
+  "2026-12-06 15:19:34 Pi test test_ref_override: PASS - 10/10 passed: ALL REFERENCE-OVERRIDE TESTS PASSED",
+  "2026-12-06 15:20:19 Pi test test_cmdline_auth: PASS - 16/16 passed: ALL COMMAND-LINE AUTH TESTS PASSED",
+  "2026-12-06 15:21:13 Pi test test_pickup_flow: PASS - 26/26 passed: ALL PICKUP-FLOW TESTS PASSED",
+  "2026-12-06 15:21:13 Pi tests not all passing - rehearsals not started (see v19_deploy_state.json)",
+  "2026-12-06 15:26:45 deploy_v19 start (resumable)",
+  "2026-12-06 15:27:30 Pi test test_heading_watchdog: FAIL - 21/22 passed: FAILURES",
+  "2026-12-06 15:27:30 Pi tests not all passing - rehearsals not started (see v19_deploy_state.json)",
+  "2026-12-06 15:52:55 deploy_v19 start (resumable)",
+  "2026-12-06 15:53:19 staged 14 files + 12 walker bundles in ~/stage_v19",
+  "2026-12-06 15:53:20 preflight: 76 mirrored files compared; only the 3 batch files differ",
+  "2026-12-06 15:53:22 installed; backup ~/bluebot_walk_v13_ism330/backup_20261206_155321_pre_v19",
+  "2026-12-06 15:53:24 verified: 120 files byte-identical; 14 walkers and the flags present on the Pi",
+  "2026-12-06 15:54:25 Pi test test_session: PASS - 42/42 passed: ALL SESSION TESTS PASSED",
+  "2026-12-06 15:54:25 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v19_sess_v3late_20261206_155422.json 3s ago - waiting",
+  "2026-12-06 15:54:56 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v19_sess_v3late_20261206_155422.json 34s ago - waiting",
+  "2026-12-06 15:55:27 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v19_sess_v3late_20261206_155422.json 65s ago - waiting",
+  "2026-12-06 15:55:58 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v19_sess_v3late_20261206_155422.json 96s ago - waiting",
+  "2026-12-06 15:56:46 Pi test test_live_stop: PASS - 18/18 passed: ALL LIVE-STOP TESTS PASSED",
+  "2026-12-06 15:56:46 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v17_stop_hres_3500k_20261206_155644.json 2s ago - waiting",
+  "2026-12-06 15:57:17 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v17_stop_hres_3500k_20261206_155644.json 33s ago - waiting",
+  "2026-12-06 15:57:49 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v17_stop_hres_3500k_20261206_155644.json 65s ago - waiting",
+  "2026-12-06 15:58:19 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v17_stop_hres_3500k_20261206_155644.json 95s ago - waiting",
+  "2026-12-06 15:58:57 Pi test test_stop_adapter: PASS - 21/21 passed: ALL STOP-ADAPTER TESTS PASSED",
+  "2026-12-06 16:00:01 Pi test test_heading_watchdog: FAIL - 24/25 passed: FAILURES",
+  "2026-12-06 16:00:03 Pi test test_floor_gate: PASS - ALL FLOOR-GATE TESTS PASSED",
+  "2026-12-06 16:00:11 Pi test test_ref_override: PASS - 10/10 passed: ALL REFERENCE-OVERRIDE TESTS PASSED",
+  "2026-12-06 16:00:55 Pi test test_cmdline_auth: PASS - 16/16 passed: ALL COMMAND-LINE AUTH TESTS PASSED",
+  "2026-12-06 16:01:50 Pi test test_pickup_flow: PASS - 26/26 passed: ALL PICKUP-FLOW TESTS PASSED",
+  "2026-12-06 16:01:50 Pi tests not all passing - rehearsals not started (see v19_deploy_state.json)",
+  "2026-12-06 16:03:26 deploy_v19 start (resumable)",
+  "2026-12-06 16:03:50 staged 14 files + 12 walker bundles in ~/stage_v19",
+  "2026-12-06 16:03:51 preflight: 76 mirrored files compared; only the 1 batch files differ",
+  "2026-12-06 16:03:52 installed; backup ~/bluebot_walk_v13_ism330/backup_20261206_160352_pre_v19",
+  "2026-12-06 16:03:55 verified: 120 files byte-identical; 14 walkers and the flags present on the Pi",
+  "2026-12-06 16:05:02 Pi test test_heading_watchdog: PASS - 25/25 passed: ALL HEADING-WATCHDOG TESTS PASSED",
+  "2026-12-06 16:05:11 rehearsal clr_gate (v13_cl_clr_3500k, gate): GATE PASS;  | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v13_cl_clr_3500k_20261206_160511.json",
+  "2026-12-06 16:05:36 rehearsal v19_sess_v3late_restart (v19_sess_v3late, transition): gate FAIL; SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 walk (Walk_Forward (timer)): stop by timer at 5.0 s, standing +1.44 s | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v3late_20261206_160535.json",
+  "2026-12-06 16:06:06 rehearsal v19_sess_v3late_left (v19_sess_v3late, transition): gate FAIL; SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 turn_left (Turn_Left (timer)): no stop | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v3late_20261206_160605.json",
+  "2026-12-06 16:06:37 rehearsal v19_sess_v3late_right (v19_sess_v3late, transition): gate FAIL; SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 turn_right (Turn_Right (timer)): no stop | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v3late_20261206_160636.json",
+  "2026-12-06 16:06:57 rehearsal v19_sess_v3late_agent (v19_sess_v3late, transition): GATE PASS; SESSION: #0 walk (session start (Enter 2)): stop by agent at 5.76 s, standing +1.44 s; #1 walk (Walk_Forward (agent)): no stop | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v3late_20261206_160656.json",
+  "2026-12-06 16:07:07 rehearsal v19_sess_v3late_gate (v19_sess_v3late, gate): gate FAIL; SESSION: #0 walk (session start (Enter 2)): stop by timer at 3.02 s, standing +1.44 s | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v3late_20261206_160706.json",
+  "2026-12-06 16:07:31 rehearsal v19_sess_t17p50_left (v19_sess_t17p50, transition): gate FAIL; SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 turn_left (Turn_Left (timer)): no stop | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_t17p50_20261206_160730.json",
+  "2026-12-06 16:07:40 rehearsal v19_sess_t17p50_gate (v19_sess_t17p50, gate): gate FAIL; SESSION: #0 walk (session start (Enter 2)): stop by timer at 3.02 s, standing +1.44 s | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_t17p50_20261206_160739.json",
+  "2026-12-06 16:08:05 rehearsal v19_sess_v4m1049k_left (v19_sess_v4m1049k, transition): gate FAIL; SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 turn_left (Turn_Left (timer)): no stop | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v4m1049k_20261206_160803.json",
+  "2026-12-06 16:08:14 rehearsal v19_sess_v4m1049k_gate (v19_sess_v4m1049k, gate): gate FAIL; SESSION: #0 walk (session start (Enter 2)): stop by timer at 3.02 s, standing +1.44 s | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v4m1049k_20261206_160813.json",
+  "2026-12-06 16:08:38 rehearsal v19_sess_v4m4693k_left (v19_sess_v4m4693k, transition): gate FAIL; SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 turn_left (Turn_Left (timer)): no stop | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v4m4693k_20261206_160837.json",
+  "2026-12-06 16:08:47 rehearsal v19_sess_v4m4693k_gate (v19_sess_v4m4693k, gate): gate FAIL; SESSION: #0 walk (session start (Enter 2)): stop by timer at 3.02 s, standing +1.44 s | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v4m4693k_20261206_160846.json",
+  "2026-12-06 16:09:12 rehearsal v19_sess_v4m7341k_left (v19_sess_v4m7341k, transition): gate FAIL; SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 turn_left (Turn_Left (timer)): no stop | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v4m7341k_20261206_160910.json",
+  "2026-12-06 16:09:21 rehearsal v19_sess_v4m7341k_gate (v19_sess_v4m7341k, gate): gate FAIL; SESSION: #0 walk (session start (Enter 2)): stop by timer at 3.02 s, standing +1.44 s | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v4m7341k_20261206_160920.json",
+  "2026-12-06 16:09:45 rehearsal v19_sess_p1508k_left (v19_sess_p1508k, transition): gate FAIL; SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 turn_left (Turn_Left (timer)): no stop | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_p1508k_20261206_160944.json",
+  "2026-12-06 16:09:54 rehearsal v19_sess_p1508k_gate (v19_sess_p1508k, gate): gate FAIL; SESSION: #0 walk (session start (Enter 2)): stop by timer at 3.02 s, standing +1.44 s | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_p1508k_20261206_160953.json",
+  "2026-12-06 16:10:19 rehearsal v19_sess_p6338k_left (v19_sess_p6338k, transition): gate FAIL; SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 turn_left (Turn_Left (timer)): no stop | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_p6338k_20261206_161018.json",
+  "2026-12-06 16:10:28 rehearsal v19_sess_p6338k_gate (v19_sess_p6338k, gate): gate FAIL; SESSION: #0 walk (session start (Enter 2)): stop by timer at 3.02 s, standing +1.44 s | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_p6338k_20261206_161027.json",
+  "2026-12-06 16:10:53 rehearsal v19_sess_w4000k_left (v19_sess_w4000k, transition): gate FAIL; SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 turn_left (Turn_Left (timer)): no stop | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_w4000k_20261206_161051.json",
+  "2026-12-06 16:11:02 rehearsal v19_sess_w4000k_gate (v19_sess_w4000k, gate): gate FAIL; SESSION: #0 walk (session start (Enter 2)): stop by timer at 3.02 s, standing +1.44 s | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_w4000k_20261206_161101.json",
+  "2026-12-06 16:11:26 rehearsal v19_sess_w6000k_left (v19_sess_w6000k, transition): gate FAIL; SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 turn_left (Turn_Left (timer)): no stop | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_w6000k_20261206_161125.json",
+  "2026-12-06 16:11:35 rehearsal v19_sess_w6000k_gate (v19_sess_w6000k, gate): gate FAIL; SESSION: #0 walk (session start (Enter 2)): stop by timer at 3.02 s, standing +1.44 s | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_w6000k_20261206_161134.json",
+  "2026-12-06 16:12:00 rehearsal v19_sess_wp1000k_left (v19_sess_wp1000k, transition): gate FAIL; SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 turn_left (Turn_Left (timer)): no stop | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_wp1000k_20261206_161158.json",
+  "2026-12-06 16:12:09 rehearsal v19_sess_wp1000k_gate (v19_sess_wp1000k, gate): gate FAIL; SESSION: #0 walk (session start (Enter 2)): stop by timer at 3.02 s, standing +1.44 s | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_wp1000k_20261206_161208.json",
+  "2026-12-06 16:12:10 command sheet copied to the Pi: ~/bluebot_walk_v13_ism330/COMMAND_SHEET_V19.md (hash verified)",
+  "2026-12-06 16:12:10 deploy_v19 DONE",
+  "2026-12-06 16:19:37 deploy_v19 start (resumable)",
+  "2026-12-06 16:19:38 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v19_sess_v3late_20261206_161857.json 41s ago - waiting",
+  "2026-12-06 16:20:09 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v19_sess_v3late_20261206_161857.json 72s ago - waiting",
+  "2026-12-06 16:20:40 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v19_sess_v3late_20261206_161857.json 103s ago - waiting",
+  "2026-12-06 16:22:36 rehearsal v19_sess_v3late_gate (v19_sess_v3late, gate) attempt 2: gate FAIL (POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": false, \"no stale-feedback fault ticks\": true, \"no overruns\": false, \"max feedback age / same-jo) - rest 75 s and retry | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v3late_20261206_162235.json",
+  "2026-12-06 16:24:01 rehearsal v19_sess_t17p50_gate (v19_sess_t17p50, gate) attempt 2: gate FAIL (POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": false, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joi) - rest 75 s and retry | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_t17p50_20261206_162400.json",
+  "2026-12-06 16:25:26 rehearsal v19_sess_v4m1049k_gate (v19_sess_v4m1049k, gate): GATE PASS (attempt 2/3); SESSION: #0 walk (session start (Enter 2)): stop by timer at 3.02 s, standing +1.44 s | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v4m1049k_20261206_162525.json",
+  "2026-12-06 16:26:51 rehearsal v19_sess_v4m4693k_gate (v19_sess_v4m4693k, gate) attempt 2: gate FAIL (POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": false, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joi) - rest 75 s and retry | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v4m4693k_20261206_162651.json",
+  "2026-12-06 16:28:16 rehearsal v19_sess_v4m7341k_gate (v19_sess_v4m7341k, gate) attempt 2: gate FAIL (POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": false, \"no stale-feedback fault ticks\": false, \"no overruns\": true, \"max feedback age / same-jo) - rest 75 s and retry | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v4m7341k_20261206_162816.json",
+  "2026-12-06 16:29:42 rehearsal v19_sess_p1508k_gate (v19_sess_p1508k, gate): GATE PASS (attempt 2/3); SESSION: #0 walk (session start (Enter 2)): stop by timer at 3.02 s, standing +1.44 s | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_p1508k_20261206_162941.json",
+  "2026-12-06 16:31:07 rehearsal v19_sess_p6338k_gate (v19_sess_p6338k, gate) attempt 2: gate FAIL (POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": false, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joi) - rest 75 s and retry | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_p6338k_20261206_163106.json",
+  "2026-12-06 16:32:32 rehearsal v19_sess_w4000k_gate (v19_sess_w4000k, gate): GATE PASS (attempt 2/3); SESSION: #0 walk (session start (Enter 2)): stop by timer at 3.02 s, standing +1.44 s | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_w4000k_20261206_163231.json",
+  "2026-12-06 16:33:57 rehearsal v19_sess_w6000k_gate (v19_sess_w6000k, gate) attempt 2: gate FAIL (POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": false, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joi) - rest 75 s and retry | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_w6000k_20261206_163356.json",
+  "2026-12-06 16:35:22 rehearsal v19_sess_wp1000k_gate (v19_sess_wp1000k, gate): GATE PASS (attempt 2/3); SESSION: #0 walk (session start (Enter 2)): stop by timer at 3.02 s, standing +1.44 s | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_wp1000k_20261206_163521.json",
+  "2026-12-06 16:36:47 rehearsal v19_sess_v3late_gate (v19_sess_v3late, gate): gate FAIL (attempt 3/3); SESSION: #0 walk (session start (Enter 2)): stop by timer at 3.02 s, standing +1.44 s | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v3late_20261206_163646.json",
+  "2026-12-06 16:38:12 rehearsal v19_sess_t17p50_gate (v19_sess_t17p50, gate): GATE PASS (attempt 3/3); SESSION: #0 walk (session start (Enter 2)): stop by timer at 3.02 s, standing +1.44 s | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_t17p50_20261206_163811.json",
+  "2026-12-06 16:39:38 rehearsal v19_sess_v4m4693k_gate (v19_sess_v4m4693k, gate): GATE PASS (attempt 3/3); SESSION: #0 walk (session start (Enter 2)): stop by timer at 3.02 s, standing +1.44 s | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v4m4693k_20261206_163937.json",
+  "2026-12-06 16:41:03 rehearsal v19_sess_v4m7341k_gate (v19_sess_v4m7341k, gate): gate FAIL (attempt 3/3); SESSION: #0 walk (session start (Enter 2)): stop by timer at 3.02 s, standing +1.44 s | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v4m7341k_20261206_164102.json",
+  "2026-12-06 16:42:28 rehearsal v19_sess_p6338k_gate (v19_sess_p6338k, gate): GATE PASS (attempt 3/3); SESSION: #0 walk (session start (Enter 2)): stop by timer at 3.02 s, standing +1.44 s | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_p6338k_20261206_164227.json",
+  "2026-12-06 16:43:53 rehearsal v19_sess_w6000k_gate (v19_sess_w6000k, gate): gate FAIL (attempt 3/3); SESSION: #0 walk (session start (Enter 2)): stop by timer at 3.02 s, standing +1.44 s | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_w6000k_20261206_164352.json",
+  "2026-12-06 16:43:54 command sheet copied to the Pi: ~/bluebot_walk_v13_ism330/COMMAND_SHEET_V19.md (hash verified)",
+  "2026-12-06 16:43:54 deploy_v19 DONE",
+  "2026-12-06 17:24:44 deploy_v19 start (resumable)",
+  "2026-12-06 17:25:10 staged 14 files + 12 walker bundles in ~/stage_v19",
+  "2026-12-06 17:25:11 preflight: 76 mirrored files compared; only the 1 batch files differ",
+  "2026-12-06 17:25:12 installed; backup ~/bluebot_walk_v13_ism330/backup_20261206_172512_pre_v19",
+  "2026-12-06 17:25:14 verified: 120 files byte-identical; 14 walkers and the flags present on the Pi",
+  "2026-12-06 17:26:16 Pi test test_session: PASS - 42/42 passed: ALL SESSION TESTS PASSED",
+  "2026-12-06 17:26:16 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v19_sess_v3late_20261206_172613.json 3s ago - waiting",
+  "2026-12-06 17:26:47 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v19_sess_v3late_20261206_172613.json 34s ago - waiting",
+  "2026-12-06 17:27:19 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v19_sess_v3late_20261206_172613.json 66s ago - waiting",
+  "2026-12-06 17:27:50 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v19_sess_v3late_20261206_172613.json 97s ago - waiting",
+  "2026-12-06 17:28:37 Pi test test_live_stop: PASS - 18/18 passed: ALL LIVE-STOP TESTS PASSED",
+  "2026-12-06 17:28:38 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v17_stop_hres_3500k_20261206_172835.json 3s ago - waiting",
+  "2026-12-06 17:29:09 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v17_stop_hres_3500k_20261206_172835.json 34s ago - waiting",
+  "2026-12-06 17:29:40 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v17_stop_hres_3500k_20261206_172835.json 65s ago - waiting",
+  "2026-12-06 17:30:11 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v17_stop_hres_3500k_20261206_172835.json 96s ago - waiting",
+  "2026-12-06 17:30:50 Pi test test_stop_adapter: PASS - 21/21 passed: ALL STOP-ADAPTER TESTS PASSED",
+  "2026-12-06 17:32:00 Pi test test_heading_watchdog: PASS - 25/25 passed: ALL HEADING-WATCHDOG TESTS PASSED",
+  "2026-12-06 17:32:01 Pi test test_floor_gate: PASS - ALL FLOOR-GATE TESTS PASSED",
+  "2026-12-06 17:32:10 Pi test test_ref_override: PASS - 10/10 passed: ALL REFERENCE-OVERRIDE TESTS PASSED",
+  "2026-12-06 17:32:54 Pi test test_cmdline_auth: PASS - 16/16 passed: ALL COMMAND-LINE AUTH TESTS PASSED",
+  "2026-12-06 17:33:49 Pi test test_pickup_flow: PASS - 26/26 passed: ALL PICKUP-FLOW TESTS PASSED",
+  "2026-12-06 17:34:19 rehearsal clr_gate (v13_cl_clr_3500k, gate): GATE PASS (attempt 1/3);  | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v13_cl_clr_3500k_20261206_173418.json",
+  "2026-12-06 17:34:43 rehearsal v19_sess_v3late_restart (v19_sess_v3late, transition): GATE PASS; SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 walk (Walk_Forward (timer)): stop by timer at 5.0 s, standing +1.44 s | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v3late_20261206_173442.json",
+  "2026-12-06 17:35:14 rehearsal v19_sess_v3late_left (v19_sess_v3late, transition): gate FAIL; SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 turn_left (Turn_Left (timer)): no stop | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v3late_20261206_173513.json",
+  "2026-12-06 17:35:44 rehearsal v19_sess_v3late_right (v19_sess_v3late, transition): GATE PASS; SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 turn_right (Turn_Right (timer)): no stop | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v3late_20261206_173543.json",
+  "2026-12-06 17:36:05 rehearsal v19_sess_v3late_agent (v19_sess_v3late, transition): gate FAIL; SESSION: #0 walk (session start (Enter 2)): stop by agent at 5.72 s, standing +1.44 s; #1 walk (Walk_Forward (agent)): no stop | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v3late_20261206_173604.json",
+  "2026-12-06 17:36:27 Pi busy: BUSY: a launcher or motor test is running - waiting",
+  "2026-12-06 17:36:58 Pi busy: BUSY: a launcher or motor test is running - waiting",
+  "2026-12-06 17:37:28 Pi busy: RECENT ACTIVITY: logs/ppo_floor_v19_sess_t17p50_20261206_173727.json 1s ago - waiting",
+  "2026-12-06 17:37:59 Pi busy: RECENT ACTIVITY: logs/ppo_floor_v19_sess_t17p50_20261206_173727.json 32s ago - waiting",
+  "2026-12-06 17:38:30 Pi busy: RECENT ACTIVITY: logs/ppo_floor_v19_sess_t17p50_20261206_173727.json 63s ago - waiting",
+  "2026-12-06 17:39:01 Pi busy: RECENT ACTIVITY: logs/ppo_floor_v19_sess_t17p50_20261206_173727.json 94s ago - waiting",
+  "2026-12-06 17:39:40 rehearsal v19_sess_v3late_gate (v19_sess_v3late, gate) attempt 1: gate FAIL (POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": true, \"no stale-feedback fault ticks\": true, \"no overruns\": false, \"max feedback age / same-joi) - rest 20 s and retry | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v3late_20261206_173939.json",
+  "2026-12-06 17:40:06 rehearsal v19_sess_t17p50_left (v19_sess_t17p50, transition): GATE PASS; SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 turn_left (Turn_Left (timer)): no stop | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_t17p50_20261206_174004.json",
+  "2026-12-06 17:40:39 rehearsal v19_sess_t17p50_gate (v19_sess_t17p50, gate) attempt 1: gate FAIL (POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": true, \"no stale-feedback fault ticks\": true, \"no overruns\": false, \"max feedback age / same-joi) - rest 20 s and retry | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_t17p50_20261206_174037.json",
+  "2026-12-06 17:41:05 rehearsal v19_sess_v4m1049k_left (v19_sess_v4m1049k, transition): GATE PASS; SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 turn_left (Turn_Left (timer)): no stop | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v4m1049k_20261206_174103.json",
+  "2026-12-06 17:41:35 rehearsal v19_sess_v4m1049k_gate (v19_sess_v4m1049k, gate) attempt 1: gate FAIL (POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": true, \"no stale-feedback fault ticks\": true, \"no overruns\": false, \"max feedback age / same-joi) - rest 20 s and retry | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v4m1049k_20261206_174135.json",
+  "2026-12-06 17:42:00 rehearsal v19_sess_v4m4693k_left (v19_sess_v4m4693k, transition): gate FAIL; SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 turn_left (Turn_Left (timer)): no stop | log /home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v4m4693k_20261206_174159.json",
+  "2026-12-06 17:42:21 Pi busy: BUSY: a launcher or motor test is running - waiting",
+  "2026-12-06 17:42:53 Pi busy: RECENT ACTIVITY: logs/ppo_floor_v19_sess_t17p50_20261206_174223.json 30s ago - waiting",
+  "2026-12-06 17:43:24 Pi busy: RECENT ACTIVITY: logs/ppo_floor_v19_sess_t17p50_20261206_174223.json 61s ago - waiting",
+  "2026-12-06 17:43:55 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v19_sess_t17p50_20261206_174331.json 24s ago - waiting",
+  "2026-12-06 17:44:25 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v19_sess_t17p50_20261206_174331.json 55s ago - waiting",
+  "2026-12-06 17:44:57 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v19_sess_t17p50_20261206_174331.json 86s ago - waiting"
+ ],
+ "superseded": [
+  {
+   "at": "2026-12-06 15:52:46",
+   "why": "test_heading_watchdog fix (fake bus timing pinned), --fake-dead-servo, floor gate skips --fake logs: re-stage, re-install (new backup), re-verify, rerun all Pi tests",
+   "steps": {
+    "preflight_compare": {
+     "compared": 76,
+     "differ_outside_install": [],
+     "missing_deps": [],
+     "install_files_changed": [
+      "ppo_suspended_test.py",
+      "bluebot_command.py",
+      "bluebot_deploy/turn.py",
+      "bluebot_deploy/stop.py",
+      "bluebot_deploy/heading_watchdog.py",
+      "bluebot_deploy/commands.py",
+      "bluebot_deploy/session.py",
+      "tests/test_session.py",
+      "tests/test_live_stop.py",
+      "tests/test_heading_watchdog.py",
+      "tests/turn_vs_sim.py",
+      "tests/session_vs_sim.py"
+     ]
+    },
+    "install": {
+     "at": "2026-12-06 15:13:00",
+     "backup": "backup_20261206_151300_pre_v19"
+    },
+    "verify": {
+     "files_checked": 119,
+     "mismatch": [],
+     "walkers_missing_in_help": [],
+     "flags": {
+      "--script": true,
+      "--live-stop": true,
+      "--hold-for-lowering": true,
+      "--floor-seconds": true
+     },
+     "bundle_sha256": {
+      "v19_sess_v3late": "9b2047a83c65db1d81a4aeb9a4680dd035763f34706b148c99a42dbd19825628",
+      "v19_sess_t17p50": "53bdcc331d8ceb9ad23fdd73daf056d0d1c59671f0d27d1a4cad354e9b5b0c81",
+      "v19_sess_v4m1049k": "ad4f550e9fa16433c56023ebfeb8923449b203de5985c90718fe3f08ac9d95b5",
+      "v19_sess_v4m4693k": "4c71f6ae7305aeee6c9b7632a408b31e0208ba350c4b1606c17e0f85a0b605cd",
+      "v19_sess_v4m7341k": "615881bee70d9c15735a153c8f662e9f5ed86ec5ddecc5d494ca01735fe16ce5",
+      "v19_sess_p1508k": "a6a0e32f352ed87e7b4b1431b7c4209a948bd23c447ef8d5348b8a1d02ff9f20",
+      "v19_sess_p6338k": "3e99af0029f671a63944b3e369c9ba9f8acf3f3f43dfa149c4108600e8605ee8",
+      "v19_sess_w4000k": "4c62c3b99021dedcbd4d46d0887a3175338bf4e7c138db11c6daa0623e37a9d7",
+      "v19_sess_w6000k": "5193ad0c79baa6a4566e50bbb3429c0f31cd383424ea0ae7cf835b8a90406614",
+      "v19_sess_wp1000k": "f1541337aa0c08b457024cbc3801acd008bc437cd4321dd141f9cf4639fedb2b"
+     }
+    },
+    "pi_tests": {
+     "test_session": {
+      "pass": true,
+      "last_line": "42/42 passed: ALL SESSION TESTS PASSED",
+      "at": "15:14:08"
+     },
+     "test_live_stop": {
+      "pass": true,
+      "last_line": "18/18 passed: ALL LIVE-STOP TESTS PASSED",
+      "at": "15:16:29"
+     },
+     "test_stop_adapter": {
+      "pass": true,
+      "last_line": "21/21 passed: ALL STOP-ADAPTER TESTS PASSED",
+      "at": "15:18:40"
+     },
+     "test_heading_watchdog": {
+      "pass": false,
+      "last_line": "21/22 passed: FAILURES",
+      "at": "15:27:30"
+     },
+     "test_floor_gate": {
+      "pass": true,
+      "last_line": "ALL FLOOR-GATE TESTS PASSED",
+      "at": "15:19:26"
+     },
+     "test_ref_override": {
+      "pass": true,
+      "last_line": "10/10 passed: ALL REFERENCE-OVERRIDE TESTS PASSED",
+      "at": "15:19:34"
+     },
+     "test_cmdline_auth": {
+      "pass": true,
+      "last_line": "16/16 passed: ALL COMMAND-LINE AUTH TESTS PASSED",
+      "at": "15:20:19"
+     },
+     "test_pickup_flow": {
+      "pass": true,
+      "last_line": "26/26 passed: ALL PICKUP-FLOW TESTS PASSED",
+      "at": "15:21:13"
+     }
+    }
+   }
+  },
+  {
+   "at": "2026-12-06 17:24:44",
+   "why": "launcher sys.setswitchinterval(0.0005) (bus-thread GIL starvation; gate A/B 3/3 vs 1/3): re-install, rerun all Pi tests and all 24 rehearsals",
+   "steps": {
+    "preflight_compare": {
+     "compared": 76,
+     "differ_outside_install": [],
+     "missing_deps": [],
+     "install_files_changed": [
+      "tests/test_heading_watchdog.py"
+     ]
+    },
+    "install": {
+     "at": "2026-12-06 16:03:52",
+     "backup": "backup_20261206_160352_pre_v19"
+    },
+    "verify": {
+     "files_checked": 120,
+     "mismatch": [],
+     "walkers_missing_in_help": [],
+     "flags": {
+      "--script": true,
+      "--live-stop": true,
+      "--hold-for-lowering": true,
+      "--floor-seconds": true
+     },
+     "bundle_sha256": {
+      "v19_sess_v3late": "9b2047a83c65db1d81a4aeb9a4680dd035763f34706b148c99a42dbd19825628",
+      "v19_sess_t17p50": "53bdcc331d8ceb9ad23fdd73daf056d0d1c59671f0d27d1a4cad354e9b5b0c81",
+      "v19_sess_v4m1049k": "ad4f550e9fa16433c56023ebfeb8923449b203de5985c90718fe3f08ac9d95b5",
+      "v19_sess_v4m4693k": "4c71f6ae7305aeee6c9b7632a408b31e0208ba350c4b1606c17e0f85a0b605cd",
+      "v19_sess_v4m7341k": "615881bee70d9c15735a153c8f662e9f5ed86ec5ddecc5d494ca01735fe16ce5",
+      "v19_sess_p1508k": "a6a0e32f352ed87e7b4b1431b7c4209a948bd23c447ef8d5348b8a1d02ff9f20",
+      "v19_sess_p6338k": "3e99af0029f671a63944b3e369c9ba9f8acf3f3f43dfa149c4108600e8605ee8",
+      "v19_sess_w4000k": "4c62c3b99021dedcbd4d46d0887a3175338bf4e7c138db11c6daa0623e37a9d7",
+      "v19_sess_w6000k": "5193ad0c79baa6a4566e50bbb3429c0f31cd383424ea0ae7cf835b8a90406614",
+      "v19_sess_wp1000k": "f1541337aa0c08b457024cbc3801acd008bc437cd4321dd141f9cf4639fedb2b"
+     }
+    },
+    "pi_tests": {
+     "test_session": {
+      "pass": true,
+      "last_line": "42/42 passed: ALL SESSION TESTS PASSED",
+      "at": "15:54:25"
+     },
+     "test_live_stop": {
+      "pass": true,
+      "last_line": "18/18 passed: ALL LIVE-STOP TESTS PASSED",
+      "at": "15:56:46"
+     },
+     "test_stop_adapter": {
+      "pass": true,
+      "last_line": "21/21 passed: ALL STOP-ADAPTER TESTS PASSED",
+      "at": "15:58:57"
+     },
+     "test_floor_gate": {
+      "pass": true,
+      "last_line": "ALL FLOOR-GATE TESTS PASSED",
+      "at": "16:00:03"
+     },
+     "test_ref_override": {
+      "pass": true,
+      "last_line": "10/10 passed: ALL REFERENCE-OVERRIDE TESTS PASSED",
+      "at": "16:00:11"
+     },
+     "test_cmdline_auth": {
+      "pass": true,
+      "last_line": "16/16 passed: ALL COMMAND-LINE AUTH TESTS PASSED",
+      "at": "16:00:55"
+     },
+     "test_pickup_flow": {
+      "pass": true,
+      "last_line": "26/26 passed: ALL PICKUP-FLOW TESTS PASSED",
+      "at": "16:01:50"
+     },
+     "test_heading_watchdog": {
+      "pass": true,
+      "last_line": "25/25 passed: ALL HEADING-WATCHDOG TESTS PASSED",
+      "at": "16:05:02"
+     }
+    },
+    "rehearsals_done": true,
+    "gates_passed": {
+     "clr_gate": true,
+     "v19_sess_v3late_gate": false,
+     "v19_sess_t17p50_gate": true,
+     "v19_sess_v4m1049k_gate": true,
+     "v19_sess_v4m4693k_gate": true,
+     "v19_sess_v4m7341k_gate": false,
+     "v19_sess_p1508k_gate": true,
+     "v19_sess_p6338k_gate": true,
+     "v19_sess_w4000k_gate": true,
+     "v19_sess_w6000k_gate": false,
+     "v19_sess_wp1000k_gate": true
+    },
+    "sheet_on_pi": {
+     "path": "~/bluebot_walk_v13_ism330/COMMAND_SHEET_V19.md",
+     "verified": true,
+     "at": "16:43:54"
+    }
+   },
+   "rehearsals": {
+    "clr_gate": {
+     "walker": "v13_cl_clr_3500k",
+     "kind": "gate",
+     "args": "--seconds 5 --command 0.025",
+     "agent": null,
+     "exit": 0,
+     "gate_line": "POWERED-PPO GATE: PASS {\"reads/tick >= 2.5\": true, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}",
+     "gate_pass": true,
+     "session": "",
+     "commands": "",
+     "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v13_cl_clr_3500k_20261206_160511.json",
+     "at": "2026-12-06 16:05:11",
+     "done": true,
+     "mac_log": "experiments/physical_campaign/v19_rehearsal_logs/ppo_rehearsal_v13_cl_clr_3500k_20261206_160511.json",
+     "actor_sha256": "4cb793c650fd8e5f381aafd233047c94dbcadf878a57390b7a7c37b9bfc62ec9",
+     "stop_reason": "no torque-off event"
+    },
+    "v19_sess_v3late_restart": {
+     "walker": "v19_sess_v3late",
+     "kind": "transition",
+     "args": "--seconds 20 --command 0.025 --script 4:Stop_and_Stand,8:Walk_Forward,13:Stop_and_Stand",
+     "agent": null,
+     "exit": 0,
+     "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": false, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}",
+     "gate_pass": false,
+     "session": "SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 walk (Walk_Forward (timer)): stop by timer at 5.0 s, standing +1.44 s",
+     "commands": "SESSION COMMANDS: Stop_and_Stand (timer) at 4.0 s accepted, acted at 4.02 s; Walk_Forward (timer) at 8.0 s accepted, acted at 8.02 s; Stop_and_Stand (timer) at 13.0 s accepted, acted at 13.02 s",
+     "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v3late_20261206_160535.json",
+     "at": "2026-12-06 16:05:35",
+     "done": true,
+     "mac_log": "experiments/physical_campaign/v19_rehearsal_logs/ppo_rehearsal_v19_sess_v3late_20261206_160535.json",
+     "actor_sha256": "9b2047a83c65db1d81a4aeb9a4680dd035763f34706b148c99a42dbd19825628",
+     "stop_reason": "no torque-off event"
+    },
+    "v19_sess_v3late_left": {
+     "walker": "v19_sess_v3late",
+     "kind": "transition",
+     "args": "--seconds 26 --command 0.025 --script 4:Stop_and_Stand,8:Turn_Left",
+     "agent": null,
+     "exit": 0,
+     "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": false, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}",
+     "gate_pass": false,
+     "session": "SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 turn_left (Turn_Left (timer)): no stop",
+     "commands": "SESSION COMMANDS: Stop_and_Stand (timer) at 4.0 s accepted, acted at 4.02 s; Turn_Left (timer) at 8.0 s accepted, acted at 8.02 s",
+     "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v3late_20261206_160605.json",
+     "at": "2026-12-06 16:06:05",
+     "done": true,
+     "mac_log": "experiments/physical_campaign/v19_rehearsal_logs/ppo_rehearsal_v19_sess_v3late_20261206_160605.json",
+     "actor_sha256": "9b2047a83c65db1d81a4aeb9a4680dd035763f34706b148c99a42dbd19825628",
+     "stop_reason": "no torque-off event"
+    },
+    "v19_sess_v3late_right": {
+     "walker": "v19_sess_v3late",
+     "kind": "transition",
+     "args": "--seconds 26 --command 0.025 --script 4:Stop_and_Stand,8:Turn_Right",
+     "agent": null,
+     "exit": 0,
+     "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": false, \"no stale-feedback fault ticks\": false, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": false, \"no bus errors\": true}",
+     "gate_pass": false,
+     "session": "SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 turn_right (Turn_Right (timer)): no stop",
+     "commands": "SESSION COMMANDS: Stop_and_Stand (timer) at 4.0 s accepted, acted at 4.02 s; Turn_Right (timer) at 8.0 s accepted, acted at 8.02 s",
+     "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v3late_20261206_160636.json",
+     "at": "2026-12-06 16:06:36",
+     "done": true,
+     "mac_log": "experiments/physical_campaign/v19_rehearsal_logs/ppo_rehearsal_v19_sess_v3late_20261206_160636.json",
+     "actor_sha256": "9b2047a83c65db1d81a4aeb9a4680dd035763f34706b148c99a42dbd19825628",
+     "stop_reason": "no torque-off event"
+    },
+    "v19_sess_v3late_agent": {
+     "walker": "v19_sess_v3late",
+     "kind": "transition",
+     "args": "--seconds 16 --command 0.025",
+     "agent": [
+      [
+       5.5,
+       "Stop_and_Stand"
+      ],
+      [
+       11.0,
+       "Walk_Forward"
+      ]
+     ],
+     "exit": 0,
+     "gate_line": "POWERED-PPO GATE: PASS {\"reads/tick >= 2.5\": true, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}",
+     "gate_pass": true,
+     "session": "SESSION: #0 walk (session start (Enter 2)): stop by agent at 5.76 s, standing +1.44 s; #1 walk (Walk_Forward (agent)): no stop",
+     "commands": "SESSION COMMANDS: Stop_and_Stand (agent) at 5.74 s accepted, acted at 5.76 s; Walk_Forward (agent) at 11.28 s accepted, acted at 11.3 s",
+     "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v3late_20261206_160656.json",
+     "at": "2026-12-06 16:06:56",
+     "done": true,
+     "mac_log": "experiments/physical_campaign/v19_rehearsal_logs/ppo_rehearsal_v19_sess_v3late_20261206_160656.json",
+     "actor_sha256": "9b2047a83c65db1d81a4aeb9a4680dd035763f34706b148c99a42dbd19825628",
+     "stop_reason": "no torque-off event"
+    },
+    "v19_sess_v3late_gate": {
+     "walker": "v19_sess_v3late",
+     "kind": "gate",
+     "args": "--seconds 5 --command 0.025 --script 3:Stop_and_Stand",
+     "agent": null,
+     "exit": 0,
+     "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": false, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}",
+     "gate_pass": false,
+     "session": "SESSION: #0 walk (session start (Enter 2)): stop by timer at 3.02 s, standing +1.44 s",
+     "commands": "SESSION COMMANDS: Stop_and_Stand (timer) at 3.0 s accepted, acted at 3.02 s",
+     "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v3late_20261206_163646.json",
+     "at": "2026-12-06 16:36:47",
+     "done": true,
+     "mac_log": "experiments/physical_campaign/v19_rehearsal_logs/ppo_rehearsal_v19_sess_v3late_20261206_163646.json",
+     "actor_sha256": "9b2047a83c65db1d81a4aeb9a4680dd035763f34706b148c99a42dbd19825628",
+     "stop_reason": "no torque-off event",
+     "attempts": [
+      {
+       "at": "2026-12-06 16:07:06",
+       "gate_pass": false,
+       "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v3late_20261206_160706.json",
+       "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": false, \"no stale-feedback fault ticks\": true, \"no overruns\": false, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}"
+      },
+      {
+       "at": "2026-12-06 16:22:35",
+       "gate_pass": false,
+       "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v3late_20261206_162235.json",
+       "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": false, \"no stale-feedback fault ticks\": true, \"no overruns\": false, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}"
+      },
+      {
+       "at": "2026-12-06 16:36:47",
+       "gate_pass": false,
+       "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v3late_20261206_163646.json",
+       "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": false, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}"
+      }
+     ]
+    },
+    "v19_sess_t17p50_left": {
+     "walker": "v19_sess_t17p50",
+     "kind": "transition",
+     "args": "--seconds 20 --command 0.025 --script 4:Stop_and_Stand,8:Turn_Left",
+     "agent": null,
+     "exit": 0,
+     "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": false, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}",
+     "gate_pass": false,
+     "session": "SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 turn_left (Turn_Left (timer)): no stop",
+     "commands": "SESSION COMMANDS: Stop_and_Stand (timer) at 4.0 s accepted, acted at 4.02 s; Turn_Left (timer) at 8.0 s accepted, acted at 8.02 s",
+     "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_t17p50_20261206_160730.json",
+     "at": "2026-12-06 16:07:30",
+     "done": true,
+     "mac_log": "experiments/physical_campaign/v19_rehearsal_logs/ppo_rehearsal_v19_sess_t17p50_20261206_160730.json",
+     "actor_sha256": "53bdcc331d8ceb9ad23fdd73daf056d0d1c59671f0d27d1a4cad354e9b5b0c81",
+     "stop_reason": "no torque-off event"
+    },
+    "v19_sess_t17p50_gate": {
+     "walker": "v19_sess_t17p50",
+     "kind": "gate",
+     "args": "--seconds 5 --command 0.025 --script 3:Stop_and_Stand",
+     "agent": null,
+     "exit": 0,
+     "gate_line": "POWERED-PPO GATE: PASS {\"reads/tick >= 2.5\": true, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}",
+     "gate_pass": true,
+     "session": "SESSION: #0 walk (session start (Enter 2)): stop by timer at 3.02 s, standing +1.44 s",
+     "commands": "SESSION COMMANDS: Stop_and_Stand (timer) at 3.0 s accepted, acted at 3.02 s",
+     "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_t17p50_20261206_163811.json",
+     "at": "2026-12-06 16:38:12",
+     "done": true,
+     "mac_log": "experiments/physical_campaign/v19_rehearsal_logs/ppo_rehearsal_v19_sess_t17p50_20261206_163811.json",
+     "actor_sha256": "53bdcc331d8ceb9ad23fdd73daf056d0d1c59671f0d27d1a4cad354e9b5b0c81",
+     "stop_reason": "no torque-off event",
+     "attempts": [
+      {
+       "at": "2026-12-06 16:07:39",
+       "gate_pass": false,
+       "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_t17p50_20261206_160739.json",
+       "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": false, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}"
+      },
+      {
+       "at": "2026-12-06 16:24:00",
+       "gate_pass": false,
+       "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_t17p50_20261206_162400.json",
+       "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": false, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}"
+      },
+      {
+       "at": "2026-12-06 16:38:12",
+       "gate_pass": true,
+       "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_t17p50_20261206_163811.json",
+       "gate_line": "POWERED-PPO GATE: PASS {\"reads/tick >= 2.5\": true, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}"
+      }
+     ]
+    },
+    "v19_sess_v4m1049k_left": {
+     "walker": "v19_sess_v4m1049k",
+     "kind": "transition",
+     "args": "--seconds 20 --command 0.025 --script 4:Stop_and_Stand,8:Turn_Left",
+     "agent": null,
+     "exit": 0,
+     "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": false, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}",
+     "gate_pass": false,
+     "session": "SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 turn_left (Turn_Left (timer)): no stop",
+     "commands": "SESSION COMMANDS: Stop_and_Stand (timer) at 4.0 s accepted, acted at 4.02 s; Turn_Left (timer) at 8.0 s accepted, acted at 8.02 s",
+     "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v4m1049k_20261206_160803.json",
+     "at": "2026-12-06 16:08:04",
+     "done": true,
+     "mac_log": "experiments/physical_campaign/v19_rehearsal_logs/ppo_rehearsal_v19_sess_v4m1049k_20261206_160803.json",
+     "actor_sha256": "ad4f550e9fa16433c56023ebfeb8923449b203de5985c90718fe3f08ac9d95b5",
+     "stop_reason": "no torque-off event"
+    },
+    "v19_sess_v4m1049k_gate": {
+     "walker": "v19_sess_v4m1049k",
+     "kind": "gate",
+     "args": "--seconds 5 --command 0.025 --script 3:Stop_and_Stand",
+     "agent": null,
+     "exit": 0,
+     "gate_line": "POWERED-PPO GATE: PASS {\"reads/tick >= 2.5\": true, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}",
+     "gate_pass": true,
+     "session": "SESSION: #0 walk (session start (Enter 2)): stop by timer at 3.02 s, standing +1.44 s",
+     "commands": "SESSION COMMANDS: Stop_and_Stand (timer) at 3.0 s accepted, acted at 3.02 s",
+     "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v4m1049k_20261206_162525.json",
+     "at": "2026-12-06 16:25:25",
+     "done": true,
+     "mac_log": "experiments/physical_campaign/v19_rehearsal_logs/ppo_rehearsal_v19_sess_v4m1049k_20261206_162525.json",
+     "actor_sha256": "ad4f550e9fa16433c56023ebfeb8923449b203de5985c90718fe3f08ac9d95b5",
+     "stop_reason": "no torque-off event",
+     "attempts": [
+      {
+       "at": "2026-12-06 16:08:13",
+       "gate_pass": false,
+       "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v4m1049k_20261206_160813.json",
+       "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": false, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": false, \"no bus errors\": true}"
+      },
+      {
+       "at": "2026-12-06 16:25:25",
+       "gate_pass": true,
+       "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v4m1049k_20261206_162525.json",
+       "gate_line": "POWERED-PPO GATE: PASS {\"reads/tick >= 2.5\": true, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}"
+      }
+     ]
+    },
+    "v19_sess_v4m4693k_left": {
+     "walker": "v19_sess_v4m4693k",
+     "kind": "transition",
+     "args": "--seconds 20 --command 0.025 --script 4:Stop_and_Stand,8:Turn_Left",
+     "agent": null,
+     "exit": 0,
+     "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": false, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}",
+     "gate_pass": false,
+     "session": "SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 turn_left (Turn_Left (timer)): no stop",
+     "commands": "SESSION COMMANDS: Stop_and_Stand (timer) at 4.0 s accepted, acted at 4.02 s; Turn_Left (timer) at 8.0 s accepted, acted at 8.02 s",
+     "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v4m4693k_20261206_160837.json",
+     "at": "2026-12-06 16:08:37",
+     "done": true,
+     "mac_log": "experiments/physical_campaign/v19_rehearsal_logs/ppo_rehearsal_v19_sess_v4m4693k_20261206_160837.json",
+     "actor_sha256": "4c71f6ae7305aeee6c9b7632a408b31e0208ba350c4b1606c17e0f85a0b605cd",
+     "stop_reason": "no torque-off event"
+    },
+    "v19_sess_v4m4693k_gate": {
+     "walker": "v19_sess_v4m4693k",
+     "kind": "gate",
+     "args": "--seconds 5 --command 0.025 --script 3:Stop_and_Stand",
+     "agent": null,
+     "exit": 0,
+     "gate_line": "POWERED-PPO GATE: PASS {\"reads/tick >= 2.5\": true, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}",
+     "gate_pass": true,
+     "session": "SESSION: #0 walk (session start (Enter 2)): stop by timer at 3.02 s, standing +1.44 s",
+     "commands": "SESSION COMMANDS: Stop_and_Stand (timer) at 3.0 s accepted, acted at 3.02 s",
+     "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v4m4693k_20261206_163937.json",
+     "at": "2026-12-06 16:39:37",
+     "done": true,
+     "mac_log": "experiments/physical_campaign/v19_rehearsal_logs/ppo_rehearsal_v19_sess_v4m4693k_20261206_163937.json",
+     "actor_sha256": "4c71f6ae7305aeee6c9b7632a408b31e0208ba350c4b1606c17e0f85a0b605cd",
+     "stop_reason": "no torque-off event",
+     "attempts": [
+      {
+       "at": "2026-12-06 16:08:46",
+       "gate_pass": false,
+       "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v4m4693k_20261206_160846.json",
+       "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": false, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}"
+      },
+      {
+       "at": "2026-12-06 16:26:51",
+       "gate_pass": false,
+       "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v4m4693k_20261206_162651.json",
+       "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": false, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}"
+      },
+      {
+       "at": "2026-12-06 16:39:37",
+       "gate_pass": true,
+       "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v4m4693k_20261206_163937.json",
+       "gate_line": "POWERED-PPO GATE: PASS {\"reads/tick >= 2.5\": true, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}"
+      }
+     ]
+    },
+    "v19_sess_v4m7341k_left": {
+     "walker": "v19_sess_v4m7341k",
+     "kind": "transition",
+     "args": "--seconds 20 --command 0.025 --script 4:Stop_and_Stand,8:Turn_Left",
+     "agent": null,
+     "exit": 0,
+     "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": false, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": false, \"no bus errors\": true}",
+     "gate_pass": false,
+     "session": "SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 turn_left (Turn_Left (timer)): no stop",
+     "commands": "SESSION COMMANDS: Stop_and_Stand (timer) at 4.0 s accepted, acted at 4.02 s; Turn_Left (timer) at 8.0 s accepted, acted at 8.02 s",
+     "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v4m7341k_20261206_160910.json",
+     "at": "2026-12-06 16:09:11",
+     "done": true,
+     "mac_log": "experiments/physical_campaign/v19_rehearsal_logs/ppo_rehearsal_v19_sess_v4m7341k_20261206_160910.json",
+     "actor_sha256": "615881bee70d9c15735a153c8f662e9f5ed86ec5ddecc5d494ca01735fe16ce5",
+     "stop_reason": "no torque-off event"
+    },
+    "v19_sess_v4m7341k_gate": {
+     "walker": "v19_sess_v4m7341k",
+     "kind": "gate",
+     "args": "--seconds 5 --command 0.025 --script 3:Stop_and_Stand",
+     "agent": null,
+     "exit": 0,
+     "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": false, \"no stale-feedback fault ticks\": true, \"no overruns\": false, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}",
+     "gate_pass": false,
+     "session": "SESSION: #0 walk (session start (Enter 2)): stop by timer at 3.02 s, standing +1.44 s",
+     "commands": "SESSION COMMANDS: Stop_and_Stand (timer) at 3.0 s accepted, acted at 3.02 s",
+     "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v4m7341k_20261206_164102.json",
+     "at": "2026-12-06 16:41:02",
+     "done": true,
+     "mac_log": "experiments/physical_campaign/v19_rehearsal_logs/ppo_rehearsal_v19_sess_v4m7341k_20261206_164102.json",
+     "actor_sha256": "615881bee70d9c15735a153c8f662e9f5ed86ec5ddecc5d494ca01735fe16ce5",
+     "stop_reason": "no torque-off event",
+     "attempts": [
+      {
+       "at": "2026-12-06 16:09:20",
+       "gate_pass": false,
+       "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v4m7341k_20261206_160920.json",
+       "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": false, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}"
+      },
+      {
+       "at": "2026-12-06 16:28:16",
+       "gate_pass": false,
+       "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v4m7341k_20261206_162816.json",
+       "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": false, \"no stale-feedback fault ticks\": false, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": false, \"no bus errors\": true}"
+      },
+      {
+       "at": "2026-12-06 16:41:02",
+       "gate_pass": false,
+       "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_v4m7341k_20261206_164102.json",
+       "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": false, \"no stale-feedback fault ticks\": true, \"no overruns\": false, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}"
+      }
+     ]
+    },
+    "v19_sess_p1508k_left": {
+     "walker": "v19_sess_p1508k",
+     "kind": "transition",
+     "args": "--seconds 20 --command 0.025 --script 4:Stop_and_Stand,8:Turn_Left",
+     "agent": null,
+     "exit": 0,
+     "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": false, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}",
+     "gate_pass": false,
+     "session": "SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 turn_left (Turn_Left (timer)): no stop",
+     "commands": "SESSION COMMANDS: Stop_and_Stand (timer) at 4.0 s accepted, acted at 4.02 s; Turn_Left (timer) at 8.0 s accepted, acted at 8.02 s",
+     "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_p1508k_20261206_160944.json",
+     "at": "2026-12-06 16:09:44",
+     "done": true,
+     "mac_log": "experiments/physical_campaign/v19_rehearsal_logs/ppo_rehearsal_v19_sess_p1508k_20261206_160944.json",
+     "actor_sha256": "a6a0e32f352ed87e7b4b1431b7c4209a948bd23c447ef8d5348b8a1d02ff9f20",
+     "stop_reason": "no torque-off event"
+    },
+    "v19_sess_p1508k_gate": {
+     "walker": "v19_sess_p1508k",
+     "kind": "gate",
+     "args": "--seconds 5 --command 0.025 --script 3:Stop_and_Stand",
+     "agent": null,
+     "exit": 0,
+     "gate_line": "POWERED-PPO GATE: PASS {\"reads/tick >= 2.5\": true, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}",
+     "gate_pass": true,
+     "session": "SESSION: #0 walk (session start (Enter 2)): stop by timer at 3.02 s, standing +1.44 s",
+     "commands": "SESSION COMMANDS: Stop_and_Stand (timer) at 3.0 s accepted, acted at 3.02 s",
+     "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_p1508k_20261206_162941.json",
+     "at": "2026-12-06 16:29:41",
+     "done": true,
+     "mac_log": "experiments/physical_campaign/v19_rehearsal_logs/ppo_rehearsal_v19_sess_p1508k_20261206_162941.json",
+     "actor_sha256": "a6a0e32f352ed87e7b4b1431b7c4209a948bd23c447ef8d5348b8a1d02ff9f20",
+     "stop_reason": "no torque-off event",
+     "attempts": [
+      {
+       "at": "2026-12-06 16:09:54",
+       "gate_pass": false,
+       "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_p1508k_20261206_160953.json",
+       "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": false, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": false, \"no bus errors\": true}"
+      },
+      {
+       "at": "2026-12-06 16:29:41",
+       "gate_pass": true,
+       "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_p1508k_20261206_162941.json",
+       "gate_line": "POWERED-PPO GATE: PASS {\"reads/tick >= 2.5\": true, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}"
+      }
+     ]
+    },
+    "v19_sess_p6338k_left": {
+     "walker": "v19_sess_p6338k",
+     "kind": "transition",
+     "args": "--seconds 20 --command 0.025 --script 4:Stop_and_Stand,8:Turn_Left",
+     "agent": null,
+     "exit": 0,
+     "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": false, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}",
+     "gate_pass": false,
+     "session": "SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 turn_left (Turn_Left (timer)): no stop",
+     "commands": "SESSION COMMANDS: Stop_and_Stand (timer) at 4.0 s accepted, acted at 4.02 s; Turn_Left (timer) at 8.0 s accepted, acted at 8.02 s",
+     "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_p6338k_20261206_161018.json",
+     "at": "2026-12-06 16:10:18",
+     "done": true,
+     "mac_log": "experiments/physical_campaign/v19_rehearsal_logs/ppo_rehearsal_v19_sess_p6338k_20261206_161018.json",
+     "actor_sha256": "3e99af0029f671a63944b3e369c9ba9f8acf3f3f43dfa149c4108600e8605ee8",
+     "stop_reason": "no torque-off event"
+    },
+    "v19_sess_p6338k_gate": {
+     "walker": "v19_sess_p6338k",
+     "kind": "gate",
+     "args": "--seconds 5 --command 0.025 --script 3:Stop_and_Stand",
+     "agent": null,
+     "exit": 0,
+     "gate_line": "POWERED-PPO GATE: PASS {\"reads/tick >= 2.5\": true, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}",
+     "gate_pass": true,
+     "session": "SESSION: #0 walk (session start (Enter 2)): stop by timer at 3.02 s, standing +1.44 s",
+     "commands": "SESSION COMMANDS: Stop_and_Stand (timer) at 3.0 s accepted, acted at 3.02 s",
+     "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_p6338k_20261206_164227.json",
+     "at": "2026-12-06 16:42:27",
+     "done": true,
+     "mac_log": "experiments/physical_campaign/v19_rehearsal_logs/ppo_rehearsal_v19_sess_p6338k_20261206_164227.json",
+     "actor_sha256": "3e99af0029f671a63944b3e369c9ba9f8acf3f3f43dfa149c4108600e8605ee8",
+     "stop_reason": "no torque-off event",
+     "attempts": [
+      {
+       "at": "2026-12-06 16:10:27",
+       "gate_pass": false,
+       "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_p6338k_20261206_161027.json",
+       "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": false, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": false, \"no bus errors\": true}"
+      },
+      {
+       "at": "2026-12-06 16:31:06",
+       "gate_pass": false,
+       "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_p6338k_20261206_163106.json",
+       "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": false, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}"
+      },
+      {
+       "at": "2026-12-06 16:42:27",
+       "gate_pass": true,
+       "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_p6338k_20261206_164227.json",
+       "gate_line": "POWERED-PPO GATE: PASS {\"reads/tick >= 2.5\": true, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}"
+      }
+     ]
+    },
+    "v19_sess_w4000k_left": {
+     "walker": "v19_sess_w4000k",
+     "kind": "transition",
+     "args": "--seconds 20 --command 0.025 --script 4:Stop_and_Stand,8:Turn_Left",
+     "agent": null,
+     "exit": 0,
+     "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": false, \"no stale-feedback fault ticks\": true, \"no overruns\": false, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}",
+     "gate_pass": false,
+     "session": "SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 turn_left (Turn_Left (timer)): no stop",
+     "commands": "SESSION COMMANDS: Stop_and_Stand (timer) at 4.0 s accepted, acted at 4.02 s; Turn_Left (timer) at 8.0 s accepted, acted at 8.02 s",
+     "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_w4000k_20261206_161051.json",
+     "at": "2026-12-06 16:10:52",
+     "done": true,
+     "mac_log": "experiments/physical_campaign/v19_rehearsal_logs/ppo_rehearsal_v19_sess_w4000k_20261206_161051.json",
+     "actor_sha256": "4c62c3b99021dedcbd4d46d0887a3175338bf4e7c138db11c6daa0623e37a9d7",
+     "stop_reason": "no torque-off event"
+    },
+    "v19_sess_w4000k_gate": {
+     "walker": "v19_sess_w4000k",
+     "kind": "gate",
+     "args": "--seconds 5 --command 0.025 --script 3:Stop_and_Stand",
+     "agent": null,
+     "exit": 0,
+     "gate_line": "POWERED-PPO GATE: PASS {\"reads/tick >= 2.5\": true, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}",
+     "gate_pass": true,
+     "session": "SESSION: #0 walk (session start (Enter 2)): stop by timer at 3.02 s, standing +1.44 s",
+     "commands": "SESSION COMMANDS: Stop_and_Stand (timer) at 3.0 s accepted, acted at 3.02 s",
+     "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_w4000k_20261206_163231.json",
+     "at": "2026-12-06 16:32:31",
+     "done": true,
+     "mac_log": "experiments/physical_campaign/v19_rehearsal_logs/ppo_rehearsal_v19_sess_w4000k_20261206_163231.json",
+     "actor_sha256": "4c62c3b99021dedcbd4d46d0887a3175338bf4e7c138db11c6daa0623e37a9d7",
+     "stop_reason": "no torque-off event",
+     "attempts": [
+      {
+       "at": "2026-12-06 16:11:01",
+       "gate_pass": false,
+       "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_w4000k_20261206_161101.json",
+       "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": false, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}"
+      },
+      {
+       "at": "2026-12-06 16:32:31",
+       "gate_pass": true,
+       "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_w4000k_20261206_163231.json",
+       "gate_line": "POWERED-PPO GATE: PASS {\"reads/tick >= 2.5\": true, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}"
+      }
+     ]
+    },
+    "v19_sess_w6000k_left": {
+     "walker": "v19_sess_w6000k",
+     "kind": "transition",
+     "args": "--seconds 20 --command 0.025 --script 4:Stop_and_Stand,8:Turn_Left",
+     "agent": null,
+     "exit": 0,
+     "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": false, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}",
+     "gate_pass": false,
+     "session": "SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 turn_left (Turn_Left (timer)): no stop",
+     "commands": "SESSION COMMANDS: Stop_and_Stand (timer) at 4.0 s accepted, acted at 4.02 s; Turn_Left (timer) at 8.0 s accepted, acted at 8.02 s",
+     "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_w6000k_20261206_161125.json",
+     "at": "2026-12-06 16:11:25",
+     "done": true,
+     "mac_log": "experiments/physical_campaign/v19_rehearsal_logs/ppo_rehearsal_v19_sess_w6000k_20261206_161125.json",
+     "actor_sha256": "5193ad0c79baa6a4566e50bbb3429c0f31cd383424ea0ae7cf835b8a90406614",
+     "stop_reason": "no torque-off event"
+    },
+    "v19_sess_w6000k_gate": {
+     "walker": "v19_sess_w6000k",
+     "kind": "gate",
+     "args": "--seconds 5 --command 0.025 --script 3:Stop_and_Stand",
+     "agent": null,
+     "exit": 0,
+     "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": true, \"no stale-feedback fault ticks\": true, \"no overruns\": false, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}",
+     "gate_pass": false,
+     "session": "SESSION: #0 walk (session start (Enter 2)): stop by timer at 3.02 s, standing +1.44 s",
+     "commands": "SESSION COMMANDS: Stop_and_Stand (timer) at 3.0 s accepted, acted at 3.02 s",
+     "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_w6000k_20261206_164352.json",
+     "at": "2026-12-06 16:43:52",
+     "done": true,
+     "mac_log": "experiments/physical_campaign/v19_rehearsal_logs/ppo_rehearsal_v19_sess_w6000k_20261206_164352.json",
+     "actor_sha256": "5193ad0c79baa6a4566e50bbb3429c0f31cd383424ea0ae7cf835b8a90406614",
+     "stop_reason": "no torque-off event",
+     "attempts": [
+      {
+       "at": "2026-12-06 16:11:34",
+       "gate_pass": false,
+       "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_w6000k_20261206_161134.json",
+       "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": false, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}"
+      },
+      {
+       "at": "2026-12-06 16:33:56",
+       "gate_pass": false,
+       "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_w6000k_20261206_163356.json",
+       "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": false, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}"
+      },
+      {
+       "at": "2026-12-06 16:43:52",
+       "gate_pass": false,
+       "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_w6000k_20261206_164352.json",
+       "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": true, \"no stale-feedback fault ticks\": true, \"no overruns\": false, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}"
+      }
+     ]
+    },
+    "v19_sess_wp1000k_left": {
+     "walker": "v19_sess_wp1000k",
+     "kind": "transition",
+     "args": "--seconds 20 --command 0.025 --script 4:Stop_and_Stand,8:Turn_Left",
+     "agent": null,
+     "exit": 0,
+     "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": false, \"no stale-feedback fault ticks\": true, \"no overruns\": false, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}",
+     "gate_pass": false,
+     "session": "SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 turn_left (Turn_Left (timer)): no stop",
+     "commands": "SESSION COMMANDS: Stop_and_Stand (timer) at 4.0 s accepted, acted at 4.02 s; Turn_Left (timer) at 8.0 s accepted, acted at 8.02 s",
+     "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_wp1000k_20261206_161158.json",
+     "at": "2026-12-06 16:11:59",
+     "done": true,
+     "mac_log": "experiments/physical_campaign/v19_rehearsal_logs/ppo_rehearsal_v19_sess_wp1000k_20261206_161158.json",
+     "actor_sha256": "f1541337aa0c08b457024cbc3801acd008bc437cd4321dd141f9cf4639fedb2b",
+     "stop_reason": "no torque-off event"
+    },
+    "v19_sess_wp1000k_gate": {
+     "walker": "v19_sess_wp1000k",
+     "kind": "gate",
+     "args": "--seconds 5 --command 0.025 --script 3:Stop_and_Stand",
+     "agent": null,
+     "exit": 0,
+     "gate_line": "POWERED-PPO GATE: PASS {\"reads/tick >= 2.5\": true, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}",
+     "gate_pass": true,
+     "session": "SESSION: #0 walk (session start (Enter 2)): stop by timer at 3.02 s, standing +1.44 s",
+     "commands": "SESSION COMMANDS: Stop_and_Stand (timer) at 3.0 s accepted, acted at 3.02 s",
+     "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_wp1000k_20261206_163521.json",
+     "at": "2026-12-06 16:35:21",
+     "done": true,
+     "mac_log": "experiments/physical_campaign/v19_rehearsal_logs/ppo_rehearsal_v19_sess_wp1000k_20261206_163521.json",
+     "actor_sha256": "f1541337aa0c08b457024cbc3801acd008bc437cd4321dd141f9cf4639fedb2b",
+     "stop_reason": "no torque-off event",
+     "attempts": [
+      {
+       "at": "2026-12-06 16:12:08",
+       "gate_pass": false,
+       "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_wp1000k_20261206_161208.json",
+       "gate_line": "POWERED-PPO GATE: FAIL {\"reads/tick >= 2.5\": false, \"no stale-feedback fault ticks\": true, \"no overruns\": false, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}"
+      },
+      {
+       "at": "2026-12-06 16:35:21",
+       "gate_pass": true,
+       "pi_log": "/home/leo/bluebot_walk_v13_ism330/logs/ppo_rehearsal_v19_sess_wp1000k_20261206_163521.json",
+       "gate_line": "POWERED-PPO GATE: PASS {\"reads/tick >= 2.5\": true, \"no stale-feedback fault ticks\": true, \"no overruns\": true, \"max feedback age / same-joint gap <= 120 ms\": true, \"no bus errors\": true}"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

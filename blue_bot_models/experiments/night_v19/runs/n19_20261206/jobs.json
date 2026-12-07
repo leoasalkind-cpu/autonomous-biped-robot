@@ -1,0 +1,894 @@
+{
+ "preflight": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "-c",
+   "import sys;sys.path.insert(0,'experiments/turn_models/turn_90_v4/t4');import common4 as C;print(C.verify_parents())"
+  ],
+  "log": "experiments/night_v19/logs/preflight.log",
+  "kind": "eval",
+  "after": []
+ },
+ "turn_train_b3": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/turn_models/turn_90_v4/t4/train4.py",
+   "--run",
+   "v4_20261206",
+   "--hours",
+   "3.0",
+   "--n-envs",
+   "5",
+   "--ckpt-min",
+   "30"
+  ],
+  "log": "experiments/turn_models/turn_90_v4/logs/train_v4_20261206.log",
+  "kind": "train",
+  "after": [
+   "preflight"
+  ],
+  "done_file": "experiments/turn_models/turn_90_v4/runs/v4_20261206/BLOCK_DONE.json"
+ },
+ "walk_base": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/night_v19/n19/walk19.py",
+   "baseline",
+   "--workers",
+   "2",
+   "--seeds",
+   "8"
+  ],
+  "log": "experiments/night_v19/logs/walk_base.log",
+  "kind": "eval",
+  "after": [
+   "preflight"
+  ]
+ },
+ "walk_setup": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/night_v19/n19/walk19.py",
+   "setup",
+   "--run",
+   "w19_20261206",
+   "--n-envs",
+   "3"
+  ],
+  "log": "experiments/night_v19/logs/walk_setup.log",
+  "kind": "eval",
+  "after": [
+   "walk_base"
+  ]
+ },
+ "walk_train_3000k": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/night_v19/n19/walk19.py",
+   "train",
+   "--run",
+   "w19_20261206",
+   "--until",
+   "3000000",
+   "--n-envs",
+   "3",
+   "--workers",
+   "1",
+   "--monitor-seeds",
+   "4"
+  ],
+  "log": "experiments/night_v19/logs/walk_train_w19_20261206.log",
+  "kind": "train",
+  "after": [
+   "walk_setup"
+  ]
+ },
+ "stop_frozen_dev": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/night_v19/n19/stop19.py",
+   "--block",
+   "DEV",
+   "--seeds",
+   "2",
+   "--workers",
+   "1"
+  ],
+  "log": "experiments/night_v19/logs/stop_frozen_dev.log",
+  "kind": "eval",
+  "after": [
+   "walk_base"
+  ],
+  "done_file": "experiments/night_v19/results/stop19_DEV.json"
+ },
+ "pres_frozen_dev": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/night_v19/n19/pres19.py",
+   "--block",
+   "DEV",
+   "--seeds",
+   "6",
+   "--cands",
+   "C0_baseline,C1_turnV3",
+   "--workers",
+   "1",
+   "--tag",
+   "_frozen"
+  ],
+  "log": "experiments/night_v19/logs/pres_frozen_dev.log",
+  "kind": "eval",
+  "after": [
+   "stop_frozen_dev"
+  ],
+  "run_if_deps_fail": true,
+  "done_file": "experiments/night_v19/results/pres19_DEV_frozen.json"
+ },
+ "final_turn": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/night_v19/n19/final19.py",
+   "turn",
+   "--workers",
+   "5",
+   "--seeds",
+   "16"
+  ],
+  "log": "experiments/night_v19/logs/final_turn.log",
+  "kind": "eval",
+  "after": [
+   "cutoff"
+  ],
+  "done_file": "experiments/night_v19/results/final_turn.json"
+ },
+ "final_walk": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/night_v19/n19/final19.py",
+   "walk",
+   "--workers",
+   "2",
+   "--seeds",
+   "16"
+  ],
+  "log": "experiments/night_v19/logs/final_walk.log",
+  "kind": "eval",
+  "after": [
+   "cutoff"
+  ],
+  "done_file": "experiments/night_v19/results/final_walk.json"
+ },
+ "final_stop": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/night_v19/n19/final19.py",
+   "stop",
+   "--workers",
+   "3",
+   "--seeds",
+   "2"
+  ],
+  "log": "experiments/night_v19/logs/final_stop.log",
+  "kind": "eval",
+  "after": [
+   "cutoff"
+  ],
+  "done_file": "experiments/night_v19/results/stop19_FINAL.json"
+ },
+ "final_pres": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/night_v19/n19/final19.py",
+   "pres",
+   "--workers",
+   "9",
+   "--seeds",
+   "16"
+  ],
+  "log": "experiments/night_v19/logs/final_pres.log",
+  "kind": "eval",
+  "after": [
+   "final_turn",
+   "final_walk",
+   "final_stop"
+  ],
+  "run_if_deps_fail": true,
+  "done_file": "experiments/night_v19/results/final_pres.json"
+ },
+ "final_clips": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/night_v19/n19/final19.py",
+   "clips",
+   "--workers",
+   "1"
+  ],
+  "log": "experiments/night_v19/logs/final_clips.log",
+  "kind": "eval",
+  "after": [
+   "final_pres"
+  ],
+  "done_file": "experiments/night_v19/results/final_clips.json"
+ },
+ "final_report": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/night_v19/n19/report19.py"
+  ],
+  "log": "experiments/night_v19/logs/final_report.log",
+  "kind": "eval",
+  "after": [
+   "final_clips"
+  ],
+  "run_if_deps_fail": true
+ },
+ "dev_ckpt_1049k": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/turn_models/turn_90_v4/t4/dev4.py",
+   "--zip",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/runs/v4_20261206/checkpoints/ckpt_1049k.zip",
+   "--name",
+   "ckpt_1049k",
+   "--profile",
+   "LATE",
+   "--v-turn",
+   "0.015",
+   "--workers",
+   "1",
+   "--out",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/results/dev/v4_20261206_ckpt_1049k.json"
+  ],
+  "log": "experiments/turn_models/turn_90_v4/logs/dev_v4_20261206.log",
+  "kind": "eval",
+  "cpu": 1,
+  "after": [],
+  "no_retry": false
+ },
+ "dev_ckpt_2161k": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/turn_models/turn_90_v4/t4/dev4.py",
+   "--zip",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/runs/v4_20261206/checkpoints/ckpt_2161k.zip",
+   "--name",
+   "ckpt_2161k",
+   "--profile",
+   "LATE",
+   "--v-turn",
+   "0.015",
+   "--workers",
+   "1",
+   "--out",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/results/dev/v4_20261206_ckpt_2161k.json"
+  ],
+  "log": "experiments/turn_models/turn_90_v4/logs/dev_v4_20261206.log",
+  "kind": "eval",
+  "cpu": 1,
+  "after": [],
+  "no_retry": false
+ },
+ "walk_train_4500k": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/night_v19/n19/walk19.py",
+   "train",
+   "--run",
+   "w19_20261206",
+   "--until",
+   "4500000",
+   "--n-envs",
+   "3",
+   "--workers",
+   "1",
+   "--monitor-seeds",
+   "4"
+  ],
+  "log": "experiments/night_v19/logs/walk_train_w19_20261206.log",
+  "kind": "train",
+  "after": []
+ },
+ "dev_ckpt_3334k": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/turn_models/turn_90_v4/t4/dev4.py",
+   "--zip",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/runs/v4_20261206/checkpoints/ckpt_3334k.zip",
+   "--name",
+   "ckpt_3334k",
+   "--profile",
+   "LATE",
+   "--v-turn",
+   "0.015",
+   "--workers",
+   "1",
+   "--out",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/results/dev/v4_20261206_ckpt_3334k.json"
+  ],
+  "log": "experiments/turn_models/turn_90_v4/logs/dev_v4_20261206.log",
+  "kind": "eval",
+  "cpu": 1,
+  "after": [],
+  "no_retry": false
+ },
+ "walk_train_6000k": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/night_v19/n19/walk19.py",
+   "train",
+   "--run",
+   "w19_20261206",
+   "--until",
+   "6000000",
+   "--n-envs",
+   "3",
+   "--workers",
+   "1",
+   "--monitor-seeds",
+   "4"
+  ],
+  "log": "experiments/night_v19/logs/walk_train_w19_20261206.log",
+  "kind": "train",
+  "after": []
+ },
+ "dev_ckpt_4491k": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/turn_models/turn_90_v4/t4/dev4.py",
+   "--zip",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/runs/v4_20261206/checkpoints/ckpt_4491k.zip",
+   "--name",
+   "ckpt_4491k",
+   "--profile",
+   "LATE",
+   "--v-turn",
+   "0.015",
+   "--workers",
+   "1",
+   "--out",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/results/dev/v4_20261206_ckpt_4491k.json"
+  ],
+  "log": "experiments/turn_models/turn_90_v4/logs/dev_v4_20261206.log",
+  "kind": "eval",
+  "cpu": 1,
+  "after": [],
+  "no_retry": false
+ },
+ "turn_pilot_slip_b1": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/turn_models/turn_90_v4/t4/train4.py",
+   "--run",
+   "v4p_slip_20261206",
+   "--hours",
+   "1.0",
+   "--n-envs",
+   "5",
+   "--ckpt-min",
+   "15"
+  ],
+  "log": "experiments/turn_models/turn_90_v4/logs/train_v4p_slip_20261206.log",
+  "kind": "train",
+  "after": [
+   "turn_train_b3"
+  ],
+  "run_if_deps_fail": true,
+  "done_file": "experiments/turn_models/turn_90_v4/runs/v4p_slip_20261206/BLOCK_DONE.json"
+ },
+ "dev_ckpt_4693k": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/turn_models/turn_90_v4/t4/dev4.py",
+   "--zip",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/runs/v4_20261206/checkpoints/ckpt_4693k.zip",
+   "--name",
+   "ckpt_4693k",
+   "--profile",
+   "LATE",
+   "--v-turn",
+   "0.015",
+   "--workers",
+   "1",
+   "--out",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/results/dev/v4_20261206_ckpt_4693k.json"
+  ],
+  "log": "experiments/turn_models/turn_90_v4/logs/dev_v4_20261206.log",
+  "kind": "eval",
+  "cpu": 1,
+  "after": [],
+  "no_retry": false
+ },
+ "turn_train_b4": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/turn_models/turn_90_v4/t4/train4.py",
+   "--run",
+   "v4_20261206",
+   "--hours",
+   "4.0",
+   "--n-envs",
+   "5",
+   "--ckpt-min",
+   "30"
+  ],
+  "log": "experiments/turn_models/turn_90_v4/logs/train_v4_20261206.log",
+  "kind": "train",
+  "after": [],
+  "done_file": "experiments/turn_models/turn_90_v4/runs/v4_20261206/BLOCK_DONE.json"
+ },
+ "dev_v4p_slip_20261206_ckpt_528k": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/turn_models/turn_90_v4/t4/dev4.py",
+   "--zip",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/runs/v4p_slip_20261206/checkpoints/ckpt_528k.zip",
+   "--name",
+   "v4p_slip_20261206_ckpt_528k",
+   "--profile",
+   "LATE",
+   "--v-turn",
+   "0.015",
+   "--workers",
+   "2",
+   "--out",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/results/dev/v4p_slip_20261206_ckpt_528k.json"
+  ],
+  "log": "experiments/turn_models/turn_90_v4/logs/dev_v4p_slip_20261206.log",
+  "kind": "eval",
+  "after": []
+ },
+ "walk_train_7500k": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/night_v19/n19/walk19.py",
+   "train",
+   "--run",
+   "w19_20261206",
+   "--until",
+   "7500000",
+   "--n-envs",
+   "3",
+   "--workers",
+   "1",
+   "--monitor-seeds",
+   "4"
+  ],
+  "log": "experiments/night_v19/logs/walk_train_w19_20261206.log",
+  "kind": "train",
+  "after": [],
+  "hold": true
+ },
+ "walk_pilot_lift_1000k": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/night_v19/n19/walk19.py",
+   "train",
+   "--run",
+   "w19p_lift_20261206",
+   "--until",
+   "1000000",
+   "--n-envs",
+   "3",
+   "--workers",
+   "1",
+   "--monitor-seeds",
+   "4"
+  ],
+  "log": "experiments/night_v19/logs/walk_pilot_lift.log",
+  "kind": "train",
+  "after": []
+ },
+ "dev_v4p_slip_20261206_ckpt_1035k": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/turn_models/turn_90_v4/t4/dev4.py",
+   "--zip",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/runs/v4p_slip_20261206/checkpoints/ckpt_1035k.zip",
+   "--name",
+   "v4p_slip_20261206_ckpt_1035k",
+   "--profile",
+   "LATE",
+   "--v-turn",
+   "0.015",
+   "--workers",
+   "2",
+   "--out",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/results/dev/v4p_slip_20261206_ckpt_1035k.json"
+  ],
+  "log": "experiments/turn_models/turn_90_v4/logs/dev_v4p_slip_20261206.log",
+  "kind": "eval",
+  "after": []
+ },
+ "dev_ckpt_5686k": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/turn_models/turn_90_v4/t4/dev4.py",
+   "--zip",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/runs/v4_20261206/checkpoints/ckpt_5686k.zip",
+   "--name",
+   "ckpt_5686k",
+   "--profile",
+   "LATE",
+   "--v-turn",
+   "0.015",
+   "--workers",
+   "1",
+   "--out",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/results/dev/v4_20261206_ckpt_5686k.json"
+  ],
+  "log": "experiments/turn_models/turn_90_v4/logs/dev_v4_20261206.log",
+  "kind": "eval",
+  "cpu": 1,
+  "after": [],
+  "no_retry": false
+ },
+ "dev_v4p_slip_20261206_ckpt_1508k": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/turn_models/turn_90_v4/t4/dev4.py",
+   "--zip",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/runs/v4p_slip_20261206/checkpoints/ckpt_1508k.zip",
+   "--name",
+   "v4p_slip_20261206_ckpt_1508k",
+   "--profile",
+   "LATE",
+   "--v-turn",
+   "0.015",
+   "--workers",
+   "2",
+   "--out",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/results/dev/v4p_slip_20261206_ckpt_1508k.json"
+  ],
+  "log": "experiments/turn_models/turn_90_v4/logs/dev_v4p_slip_20261206.log",
+  "kind": "eval",
+  "after": []
+ },
+ "dev_v4p_slip_20261206_ckpt_2047k": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/turn_models/turn_90_v4/t4/dev4.py",
+   "--zip",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/runs/v4p_slip_20261206/checkpoints/ckpt_2047k.zip",
+   "--name",
+   "v4p_slip_20261206_ckpt_2047k",
+   "--profile",
+   "LATE",
+   "--v-turn",
+   "0.015",
+   "--workers",
+   "2",
+   "--out",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/results/dev/v4p_slip_20261206_ckpt_2047k.json"
+  ],
+  "log": "experiments/turn_models/turn_90_v4/logs/dev_v4p_slip_20261206.log",
+  "kind": "eval",
+  "after": []
+ },
+ "turn_pilot_slip_b2": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/turn_models/turn_90_v4/t4/train4.py",
+   "--run",
+   "v4p_slip_20261206",
+   "--hours",
+   "2.0",
+   "--n-envs",
+   "5",
+   "--ckpt-min",
+   "15"
+  ],
+  "log": "experiments/turn_models/turn_90_v4/logs/train_v4p_slip_20261206.log",
+  "kind": "train",
+  "after": [],
+  "done_file": "experiments/turn_models/turn_90_v4/runs/v4p_slip_20261206/BLOCK_DONE.json"
+ },
+ "dev_ckpt_6727k": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/turn_models/turn_90_v4/t4/dev4.py",
+   "--zip",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/runs/v4_20261206/checkpoints/ckpt_6727k.zip",
+   "--name",
+   "ckpt_6727k",
+   "--profile",
+   "LATE",
+   "--v-turn",
+   "0.015",
+   "--workers",
+   "1",
+   "--out",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/results/dev/v4_20261206_ckpt_6727k.json"
+  ],
+  "log": "experiments/turn_models/turn_90_v4/logs/dev_v4_20261206.log",
+  "kind": "eval",
+  "cpu": 1,
+  "after": [],
+  "no_retry": false
+ },
+ "dev_v4p_slip_20261206_ckpt_2630k": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/turn_models/turn_90_v4/t4/dev4.py",
+   "--zip",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/runs/v4p_slip_20261206/checkpoints/ckpt_2630k.zip",
+   "--name",
+   "v4p_slip_20261206_ckpt_2630k",
+   "--profile",
+   "LATE",
+   "--v-turn",
+   "0.015",
+   "--workers",
+   "2",
+   "--out",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/results/dev/v4p_slip_20261206_ckpt_2630k.json"
+  ],
+  "log": "experiments/turn_models/turn_90_v4/logs/dev_v4p_slip_20261206.log",
+  "kind": "eval",
+  "after": []
+ },
+ "dev_ckpt_7326k": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/turn_models/turn_90_v4/t4/dev4.py",
+   "--zip",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/runs/v4_20261206/checkpoints/ckpt_7326k.zip",
+   "--name",
+   "ckpt_7326k",
+   "--profile",
+   "LATE",
+   "--v-turn",
+   "0.015",
+   "--workers",
+   "1",
+   "--out",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/results/dev/v4_20261206_ckpt_7326k.json"
+  ],
+  "log": "experiments/turn_models/turn_90_v4/logs/dev_v4_20261206.log",
+  "kind": "eval",
+  "cpu": 1,
+  "after": [],
+  "no_retry": false
+ },
+ "pres_dev_v4best": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/night_v19/n19/pres19.py",
+   "--block",
+   "DEV",
+   "--seeds",
+   "6",
+   "--cands",
+   "C2_turnV4_4693k",
+   "--workers",
+   "2",
+   "--tag",
+   "_v4best"
+  ],
+  "log": "experiments/night_v19/logs/pres_dev_v4best.log",
+  "kind": "eval",
+  "after": [],
+  "done_file": "experiments/night_v19/results/pres19_DEV_v4best.json"
+ },
+ "dev_ckpt_7341k": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/turn_models/turn_90_v4/t4/dev4.py",
+   "--zip",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/runs/v4_20261206/checkpoints/ckpt_7341k.zip",
+   "--name",
+   "ckpt_7341k",
+   "--profile",
+   "LATE",
+   "--v-turn",
+   "0.015",
+   "--workers",
+   "1",
+   "--out",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/results/dev/v4_20261206_ckpt_7341k.json"
+  ],
+  "log": "experiments/turn_models/turn_90_v4/logs/dev_v4_20261206.log",
+  "kind": "eval",
+  "cpu": 1,
+  "after": [],
+  "no_retry": false
+ },
+ "turn_selection_dev": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/turn_models/turn_90_v4/t4/sel4.py",
+   "--cands",
+   "V3frozen=V3,main_1049k=/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/runs/v4_20261206/checkpoints/ckpt_1049k.zip,main_2161k=/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/runs/v4_20261206/checkpoints/ckpt_2161k.zip,main_4693k=/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/runs/v4_20261206/checkpoints/ckpt_4693k.zip,main_6727k=/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/runs/v4_20261206/checkpoints/ckpt_6727k.zip,main_7326k=/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/runs/v4_20261206/checkpoints/ckpt_7326k.zip,pilot_1508k=/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/runs/v4p_slip_20261206/checkpoints/ckpt_1508k.zip,pilot_2047k=/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/runs/v4p_slip_20261206/checkpoints/ckpt_2047k.zip",
+   "--workers",
+   "4"
+  ],
+  "log": "experiments/turn_models/turn_90_v4/logs/selection_dev.log",
+  "kind": "eval",
+  "after": [],
+  "done_file": "experiments/turn_models/turn_90_v4/results/selection_dev_pooled.json"
+ },
+ "dev_v4p_slip_20261206_ckpt_3204k": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/turn_models/turn_90_v4/t4/dev4.py",
+   "--zip",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/runs/v4p_slip_20261206/checkpoints/ckpt_3204k.zip",
+   "--name",
+   "v4p_slip_20261206_ckpt_3204k",
+   "--profile",
+   "LATE",
+   "--v-turn",
+   "0.015",
+   "--workers",
+   "2",
+   "--out",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/results/dev/v4p_slip_20261206_ckpt_3204k.json"
+  ],
+  "log": "experiments/turn_models/turn_90_v4/logs/dev_v4p_slip_20261206.log",
+  "kind": "eval",
+  "after": []
+ },
+ "dev_v4p_slip_20261206_ckpt_3284k": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/turn_models/turn_90_v4/t4/dev4.py",
+   "--zip",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/runs/v4p_slip_20261206/checkpoints/ckpt_3284k.zip",
+   "--name",
+   "v4p_slip_20261206_ckpt_3284k",
+   "--profile",
+   "LATE",
+   "--v-turn",
+   "0.015",
+   "--workers",
+   "2",
+   "--out",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/results/dev/v4p_slip_20261206_ckpt_3284k.json"
+  ],
+  "log": "experiments/turn_models/turn_90_v4/logs/dev_v4p_slip_20261206.log",
+  "kind": "eval",
+  "after": []
+ },
+ "turn_pilot_slip_b3": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/turn_models/turn_90_v4/t4/train4.py",
+   "--run",
+   "v4p_slip_20261206",
+   "--hours",
+   "2.6",
+   "--n-envs",
+   "8",
+   "--ckpt-min",
+   "15"
+  ],
+  "log": "experiments/turn_models/turn_90_v4/logs/train_v4p_slip_20261206.log",
+  "kind": "train",
+  "after": [],
+  "done_file": "experiments/turn_models/turn_90_v4/runs/v4p_slip_20261206/BLOCK_DONE.json"
+ },
+ "dev_v4p_slip_20261206_ckpt_4066k": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/turn_models/turn_90_v4/t4/dev4.py",
+   "--zip",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/runs/v4p_slip_20261206/checkpoints/ckpt_4066k.zip",
+   "--name",
+   "v4p_slip_20261206_ckpt_4066k",
+   "--profile",
+   "LATE",
+   "--v-turn",
+   "0.015",
+   "--workers",
+   "4",
+   "--seeds",
+   "16",
+   "--offset",
+   "100",
+   "--out",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/results/dev/v4p_slip_20261206_ckpt_4066k_dev16o100.json"
+  ],
+  "log": "experiments/turn_models/turn_90_v4/logs/dev_v4p_slip_20261206.log",
+  "kind": "eval",
+  "after": []
+ },
+ "dev_v4p_slip_20261206_ckpt_4795k": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/turn_models/turn_90_v4/t4/dev4.py",
+   "--zip",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/runs/v4p_slip_20261206/checkpoints/ckpt_4795k.zip",
+   "--name",
+   "v4p_slip_20261206_ckpt_4795k",
+   "--profile",
+   "LATE",
+   "--v-turn",
+   "0.015",
+   "--workers",
+   "4",
+   "--seeds",
+   "16",
+   "--offset",
+   "100",
+   "--out",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/results/dev/v4p_slip_20261206_ckpt_4795k_dev16o100.json"
+  ],
+  "log": "experiments/turn_models/turn_90_v4/logs/dev_v4p_slip_20261206.log",
+  "kind": "eval",
+  "after": []
+ },
+ "dev_v4p_slip_20261206_ckpt_5524k": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/turn_models/turn_90_v4/t4/dev4.py",
+   "--zip",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/runs/v4p_slip_20261206/checkpoints/ckpt_5524k.zip",
+   "--name",
+   "v4p_slip_20261206_ckpt_5524k",
+   "--profile",
+   "LATE",
+   "--v-turn",
+   "0.015",
+   "--workers",
+   "4",
+   "--seeds",
+   "16",
+   "--offset",
+   "100",
+   "--out",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/results/dev/v4p_slip_20261206_ckpt_5524k_dev16o100.json"
+  ],
+  "log": "experiments/turn_models/turn_90_v4/logs/dev_v4p_slip_20261206.log",
+  "kind": "eval",
+  "after": []
+ },
+ "dev_v4p_slip_20261206_ckpt_6244k": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/turn_models/turn_90_v4/t4/dev4.py",
+   "--zip",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/runs/v4p_slip_20261206/checkpoints/ckpt_6244k.zip",
+   "--name",
+   "v4p_slip_20261206_ckpt_6244k",
+   "--profile",
+   "LATE",
+   "--v-turn",
+   "0.015",
+   "--workers",
+   "4",
+   "--seeds",
+   "16",
+   "--offset",
+   "100",
+   "--out",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/results/dev/v4p_slip_20261206_ckpt_6244k_dev16o100.json"
+  ],
+  "log": "experiments/turn_models/turn_90_v4/logs/dev_v4p_slip_20261206.log",
+  "kind": "eval",
+  "after": []
+ },
+ "dev_v4p_slip_20261206_ckpt_6338k": {
+  "cmd": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/bin/python",
+   "experiments/turn_models/turn_90_v4/t4/dev4.py",
+   "--zip",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/runs/v4p_slip_20261206/checkpoints/ckpt_6338k.zip",
+   "--name",
+   "v4p_slip_20261206_ckpt_6338k",
+   "--profile",
+   "LATE",
+   "--v-turn",
+   "0.015",
+   "--workers",
+   "4",
+   "--seeds",
+   "16",
+   "--offset",
+   "100",
+   "--out",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/results/dev/v4p_slip_20261206_ckpt_6338k_dev16o100.json"
+  ],
+  "log": "experiments/turn_models/turn_90_v4/logs/dev_v4p_slip_20261206.log",
+  "kind": "eval",
+  "after": []
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "summary": {
+  "C2_turnV4_4693k": {
+   "n": 48,
+   "parquet": {
+    "n": 24,
+    "completed": 14,
+    "rate": 0.5833333333333334,
+    "ci95": [
+     0.3883433764938864,
+     0.7553265275346177
+    ],
+    "strict": 7
+   },
+   "mat": {
+    "n": 24,
+    "completed": 16,
+    "rate": 0.6666666666666666,
+    "ci95": [
+     0.4670595949408046,
+     0.8202802131162036
+    ],
+    "strict": 8
+   },
+   "worse_surface_rate": 0.5833333333333334,
+   "completed": 30,
+   "completed_ci95": [
+    0.48362506125249566,
+    0.7478492759593187
+   ],
+   "strict": 15,
+   "first_fail": {
+    "walk+stop: hold": 6,
+    "turn L: tilt": 2,
+    "turn R: tilt": 2,
+    "turn L: heading miss": 2,
+    "turn R: heading": 2,
+    "turn L: gyro": 2,
+    "turn L: heading": 1,
+    "turn R: gyro": 1
+   },
+   "turn_L": {
+    "strict": 20,
+    "reached": 44,
+    "planned": 48,
+    "rate_of_planned": 0.4166666666666667
+   },
+   "turn_R": {
+    "strict": 19,
+    "reached": 44,
+    "planned": 48,
+    "rate_of_planned": 0.3958333333333333
+   },
+   "weaker_turn_rate": 0.3958333333333333,
+   "walk_adv_med_m": 0.43799021870119936,
+   "walk_lat_ratio_med": 0.07815456614660225,
+   "restart_after_hold": {
+    "attempted": 120,
+    "ok": 105
+   },
+   "stops": {
+    "n": 88,
+    "stand_hold_ok": 82,
+    "settle_s_med": 2.0999999999999552
+   }
+  }
+ },
+ "ranking": [
+  "C2_turnV4_4693k"
+ ],
+ "candidates": {
+  "C2_turnV4_4693k": {
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v4/runs/v4_20261206/checkpoints/ckpt_4693k.zip",
+   "profile": "LATE",
+   "v_turn": 0.015,
+   "stop": "S17",
+   "doc": "only the turn changed: V4 main-lane ckpt_4693k (DEV best) at LATE / 0.015 m/s"
+  }
+ },
+ "block": "DEV",
+ "seeds": 6,
+ "wall_s": 130.3,
+ "per_sequence_wall_s": 5.43,
+ "built": "2026-12-06 04:03:01"
+}

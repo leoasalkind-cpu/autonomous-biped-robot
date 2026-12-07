@@ -1,0 +1,167 @@
+[V10 2026-12-01 12:22:19] sequence start (pid 97700), budget 45000 steps per arm x 5 (A B C D E), runs in experiments/walk_v10/results/resume_test/runs
+[V10 12:22:19 pre-integrity] [V10 integrity] 3095 protected files: missing 0, changed 0; BOTH {'present': True, 'n': 10, 'all_match': True, 'mismatch': []} -> ALL MATCH
+[V10 12:22:21 preflight] [PASS] 1 warm start = V9-D 2000k (weights, normaliser, gait, time window, composite actions, episode): {"v9d_sha256_ok": true, "A_params_identical": true, "B_params_identical": true, "C_params_identical": true, "D_params_identical": true, "E_params_identical": true, "ticks_compared": 499, "max_obs_diff": 0.0, "max_composite_action_diff": 0.0, "max_qpos_diff": 0.0, "gait_period_same": true, "v05a_o
+[V10 12:22:21 preflight] [PASS] 2 friction: effective contact mu = draw; original 0.40-1.20; expanded 0.20-1.80 at 60/30/10 %; B-E identical draws: {"A": {"n": 80, "quantiles": {"q0": 0.403, "q5": 0.421, "q25": 0.473, "q50": 0.61, "q75": 0.861, "q95": 1.088, "q100": 1.168}, "components": {"band0": 27, "band1": 27, "band2": 26}, "mu_bins": {"0.20-0.40": 0, "0.40-0.50": 27, "0.50-0.725": 27, "0.725-1.20": 26, "1.20-1.80": 0
+[V10 12:22:21 preflight] [PASS] 5 reward scenarios (clean walking beats every failure mode; sway is not punished; no credit for re-touch, rotation, drag-back): {"why": [], "A": {"clean walk at the commanded pace (gap 6.5 mm)": 462.1, "clean walk with gap = target (16 mm, overspeed)": 489.1, "clean walk at target gap + normal lateral sway 20 mm": 488.6, "diagonal walk 12 deg off the line (target gap)": 311.7, "figure-eight
+[V10 12:22:21 preflight] [PASS] 6 Pi stop limits, joint limits and every other setting = V9-D (only the V10 block added); dry run every arm: {"config_top_keys_changed": [], "robust_keys_changed": ["v10"], "limits": {"stop_tilt_deg": 15.0, "stop_gyro": 3.0, "stop_heading_deg": 20.0, "break_impact_bw": 3.0, "joint_lo_deg": [-66.2, -63.1, 0.0, -19.8, -13.4, -63.1, 0.0, -19.8], "joint_hi_deg": [13.4, 79.0, 67.7, 21.1, 66.2, 7
+[V10 12:22:21 preflight] [PASS] 7 comparison / ranking criteria frozen before training: {"file": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v10/results/selection_rule_frozen.json", "written": "2026-12-01T12:17:33", "matches_code": true}
+[V10 12:22:21 preflight] PREFLIGHT PASSED (0.3 min) -> experiments/walk_v10/results/resume_test/runs/preflight_20261201_122219/preflight.json
+[V10 2026-12-01 12:22:38] arm A: start / resume
+[V10 v10_A] 2026-12-01 12:22:42 arm A (V10-A gap 16 mm, original mu) | fresh from V9-D 2000k | steps 0 -> 45,000 | diff vs A: []
+[critic warm-up] actor frozen until 8,192 steps
+[V10 v10_A checkpoint_0k 12:22:49] ELIGIBLE | score10 0.701 (V9-D 0.701) | low: travel 0.626 (0.626) xt_peak 0.072 (0.072) xt_end 0.056 (0.056) slip 21 (21) gap L/R 25 (25)/9 (9) hip L/R 35 (35)/36 (36) bilateral 0.95 (0.95) first2 0.00 (0.00) stops 0.00 (0.00) ret 1.00 (1.00) | normal: travel 0.641 (0.641) xt_peak 0.076 (0.076) xt_end 0.059 (0.059) slip 17 (17) gap L/R 27 (27)/8 (8) hip L/R 35 (35)/37 (37) bilateral 0.97 (0.97) first2 0.00 (0.00) stops 0.00 (0.00) ret 1.00 (1.00)
+[critic warm-up] done at 8,192 steps
+[V10 v10_A checkpoint_20k 12:23:14] ELIGIBLE | score10 0.697 (V9-D 0.701) | low: travel 0.628 (0.626) xt_peak 0.073 (0.072) xt_end 0.057 (0.056) slip 21 (21) gap L/R 26 (25)/9 (9) hip L/R 36 (35)/36 (36) bilateral 0.95 (0.95) first2 0.00 (0.00) stops 0.00 (0.00) ret 1.00 (1.00) | normal: travel 0.641 (0.641) xt_peak 0.078 (0.076) xt_end 0.060 (0.059) slip 17 (17) gap L/R 27 (27)/8 (8) hip L/R 35 (35)/37 (37) bilateral 0.97 (0.97) first2 0.00 (0.00) stops 0.00 (0.00) ret 1.00 (1.00)
+[V10 v10_A checkpoint_40k 12:23:38] ELIGIBLE | score10 0.697 (V9-D 0.701) | low: travel 0.625 (0.626) xt_peak 0.075 (0.072) xt_end 0.058 (0.056) slip 21 (21) gap L/R 25 (25)/9 (9) hip L/R 35 (35)/36 (36) bilateral 0.95 (0.95) first2 0.00 (0.00) stops 0.00 (0.00) ret 1.00 (1.00) | normal: travel 0.641 (0.641) xt_peak 0.076 (0.076) xt_end 0.058 (0.059) slip 18 (17) gap L/R 27 (27)/8 (8) hip L/R 36 (35)/36 (37) bilateral 0.97 (0.97) first2 0.00 (0.00) stops 0.00 (0.00) ret 1.00 (1.00)
+[V10 v10_A] STOPPING (budget): budget 45k reached
+[V10 v10_A] 45,000 steps, 0.02 h this session, 737 steps/s
+[V10 v10_A] DONE {"branch": "A", "stopped": "budget 45k reached", "stop_kind": "budget", "steps": 45000, "hours_last_session": 0.016971816685464648, "steps_per_s_last_session": 736.5151060462739, "best": {"checkpoint": "checkpoint_0k", "score": 0.701390590652111, "steps": 0}, "finished": "2026-12-01T12:23:43"}
+[V10 2026-12-01 12:23:43] arm A done: { "branch": "A", "stopped": "budget 45k reached", "stop_kind": "budget", "steps": 45000, "hours_last_session": 0.016971816685464648, "steps_per_s_last_session": 736.5151060462739, "best": {  "checkpoint": "checkpoint_0k",  "score": 0.701390590652111,  "steps": 0 }, "finished": "2026-12-01T12:23:43"}
+[V10 2026-12-01 12:23:43] arm B: start / resume
+[V10 v10_B] 2026-12-01 12:23:48 arm B (V10-B gap 16 mm, expanded mu) | fresh from V9-D 2000k | steps 0 -> 45,000 | diff vs A: [('friction_kind', 'original', 'expanded')]
+[critic warm-up] actor frozen until 8,192 steps
+[V10 v10_B checkpoint_0k 12:23:55] ELIGIBLE | score10 0.701 (V9-D 0.701) | low: travel 0.626 (0.626) xt_peak 0.072 (0.072) xt_end 0.056 (0.056) slip 21 (21) gap L/R 25 (25)/9 (9) hip L/R 35 (35)/36 (36) bilateral 0.95 (0.95) first2 0.00 (0.00) stops 0.00 (0.00) ret 1.00 (1.00) | normal: travel 0.641 (0.641) xt_peak 0.076 (0.076) xt_end 0.059 (0.059) slip 17 (17) gap L/R 27 (27)/8 (8) hip L/R 35 (35)/37 (37) bilateral 0.97 (0.97) first2 0.00 (0.00) stops 0.00 (0.00) ret 1.00 (1.00)
+[critic warm-up] done at 8,192 steps
+Process SpawnPoolWorker-14:
+Traceback (most recent call last):
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/queues.py", line 399, in put
+    self._writer.send_bytes(obj)
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/queues.py", line 399, in put
+    self._writer.send_bytes(obj)
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Process SpawnPoolWorker-9:
+Traceback (most recent call last):
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/queues.py", line 399, in put
+    self._writer.send_bytes(obj)
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/queues.py", line 399, in put
+    self._writer.send_bytes(obj)
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+[V10 2026-12-01 12:24:22] sequence start (pid 97929), budget 45000 steps per arm x 5 (A B C D E), runs in experiments/walk_v10/results/resume_test/runs
+[V10 12:24:22 pre-integrity] [V10 integrity] 3095 protected files: missing 0, changed 0; BOTH {'present': True, 'n': 10, 'all_match': True, 'mismatch': []} -> ALL MATCH
+[V10 12:24:24 preflight] [PASS] 1 warm start = V9-D 2000k (weights, normaliser, gait, time window, composite actions, episode): {"v9d_sha256_ok": true, "A_params_identical": true, "B_params_identical": true, "C_params_identical": true, "D_params_identical": true, "E_params_identical": true, "ticks_compared": 499, "max_obs_diff": 0.0, "max_composite_action_diff": 0.0, "max_qpos_diff": 0.0, "gait_period_same": true, "v05a_o
+[V10 12:24:24 preflight] [PASS] 2 friction: effective contact mu = draw; original 0.40-1.20; expanded 0.20-1.80 at 60/30/10 %; B-E identical draws: {"A": {"n": 80, "quantiles": {"q0": 0.403, "q5": 0.421, "q25": 0.473, "q50": 0.61, "q75": 0.861, "q95": 1.088, "q100": 1.168}, "components": {"band0": 27, "band1": 27, "band2": 26}, "mu_bins": {"0.20-0.40": 0, "0.40-0.50": 27, "0.50-0.725": 27, "0.725-1.20": 26, "1.20-1.80": 0
+[V10 12:24:24 preflight] [PASS] 5 reward scenarios (clean walking beats every failure mode; sway is not punished; no credit for re-touch, rotation, drag-back): {"why": [], "A": {"clean walk at the commanded pace (gap 6.5 mm)": 462.1, "clean walk with gap = target (16 mm, overspeed)": 489.1, "clean walk at target gap + normal lateral sway 20 mm": 488.6, "diagonal walk 12 deg off the line (target gap)": 311.7, "figure-eight
+[V10 12:24:24 preflight] [PASS] 6 Pi stop limits, joint limits and every other setting = V9-D (only the V10 block added); dry run every arm: {"config_top_keys_changed": [], "robust_keys_changed": ["v10"], "limits": {"stop_tilt_deg": 15.0, "stop_gyro": 3.0, "stop_heading_deg": 20.0, "break_impact_bw": 3.0, "joint_lo_deg": [-66.2, -63.1, 0.0, -19.8, -13.4, -63.1, 0.0, -19.8], "joint_hi_deg": [13.4, 79.0, 67.7, 21.1, 66.2, 7
+[V10 12:24:24 preflight] [PASS] 7 comparison / ranking criteria frozen before training: {"file": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v10/results/selection_rule_frozen.json", "written": "2026-12-01T12:17:33", "matches_code": true}
+[V10 12:24:24 preflight] PREFLIGHT PASSED (0.3 min) -> experiments/walk_v10/results/resume_test/runs/preflight_20261201_122422/preflight.json
+[V10 2026-12-01 12:24:41] arm A complete (DONE.json) - skipped
+[V10 2026-12-01 12:24:41] arm B: start / resume
+[V10 v10_B] 2026-12-01 12:24:44 arm B (V10-B gap 16 mm, expanded mu) | RESUME from checkpoint_20k | steps 20,480 -> 45,000 | diff vs A: [('friction_kind', 'original', 'expanded')]
+[V10 v10_B] evaluating unevaluated checkpoint checkpoint_20k (interrupted before its monitor run)
+[V10 v10_B checkpoint_20k 12:24:56] ELIGIBLE | score10 0.695 (V9-D 0.701) | low: travel 0.617 (0.626) xt_peak 0.074 (0.072) xt_end 0.057 (0.056) slip 21 (21) gap L/R 25 (25)/9 (9) hip L/R 35 (35)/35 (36) bilateral 0.95 (0.95) first2 0.00 (0.00) stops 0.00 (0.00) ret 1.00 (1.00) | normal: travel 0.629 (0.641) xt_peak 0.078 (0.076) xt_end 0.061 (0.059) slip 17 (17) gap L/R 27 (27)/8 (8) hip L/R 35 (35)/37 (37) bilateral 0.96 (0.97) first2 0.00 (0.00) stops 0.00 (0.00) ret 1.00 (1.00)
+[V10 v10_B checkpoint_40k 12:25:15] ELIGIBLE | score10 0.695 (V9-D 0.701) | low: travel 0.618 (0.626) xt_peak 0.076 (0.072) xt_end 0.058 (0.056) slip 22 (21) gap L/R 25 (25)/9 (9) hip L/R 35 (35)/36 (36) bilateral 0.95 (0.95) first2 0.00 (0.00) stops 0.00 (0.00) ret 1.00 (1.00) | normal: travel 0.630 (0.641) xt_peak 0.075 (0.076) xt_end 0.057 (0.059) slip 17 (17) gap L/R 27 (27)/8 (8) hip L/R 36 (35)/37 (37) bilateral 0.95 (0.97) first2 0.00 (0.00) stops 0.00 (0.00) ret 1.00 (1.00)
+[V10 v10_B] STOPPING (budget): budget 45k reached
+[V10 v10_B] 45,000 steps, 0.01 h this session, 708 steps/s
+[V10 v10_B] DONE {"branch": "B", "stopped": "budget 45k reached", "stop_kind": "budget", "steps": 45000, "hours_last_session": 0.009616136683358086, "steps_per_s_last_session": 708.3000728814468, "best": {"checkpoint": "checkpoint_0k", "score": 0.701390590652111, "steps": 0}, "finished": "2026-12-01T12:25:19"}
+[V10 2026-12-01 12:25:19] arm B done: { "branch": "B", "stopped": "budget 45k reached", "stop_kind": "budget", "steps": 45000, "hours_last_session": 0.009616136683358086, "steps_per_s_last_session": 708.3000728814468, "best": {  "checkpoint": "checkpoint_0k",  "score": 0.701390590652111,  "steps": 0 }, "finished": "2026-12-01T12:25:19"}
+[V10 2026-12-01 12:25:19] arm C: start / resume
+[V10 v10_C] 2026-12-01 12:25:22 arm C (V10-C gap 32 mm, expanded mu) | fresh from V9-D 2000k | steps 0 -> 45,000 | diff vs A: [('friction_kind', 'original', 'expanded'), ('steps.gap_target_m', 0.016, 0.032)]
+[critic warm-up] actor frozen until 8,192 steps
+[V10 v10_C checkpoint_0k 12:25:29] ELIGIBLE | score10 0.701 (V9-D 0.701) | low: travel 0.626 (0.626) xt_peak 0.072 (0.072) xt_end 0.056 (0.056) slip 21 (21) gap L/R 25 (25)/9 (9) hip L/R 35 (35)/36 (36) bilateral 0.95 (0.95) first2 0.00 (0.00) stops 0.00 (0.00) ret 1.00 (1.00) | normal: travel 0.641 (0.641) xt_peak 0.076 (0.076) xt_end 0.059 (0.059) slip 17 (17) gap L/R 27 (27)/8 (8) hip L/R 35 (35)/37 (37) bilateral 0.97 (0.97) first2 0.00 (0.00) stops 0.00 (0.00) ret 1.00 (1.00)
+[critic warm-up] done at 8,192 steps
+[V10 v10_C checkpoint_20k 12:25:47] ELIGIBLE | score10 0.694 (V9-D 0.701) | low: travel 0.623 (0.626) xt_peak 0.077 (0.072) xt_end 0.061 (0.056) slip 21 (21) gap L/R 25 (25)/9 (9) hip L/R 35 (35)/36 (36) bilateral 0.95 (0.95) first2 0.00 (0.00) stops 0.00 (0.00) ret 1.00 (1.00) | normal: travel 0.632 (0.641) xt_peak 0.078 (0.076) xt_end 0.061 (0.059) slip 17 (17) gap L/R 27 (27)/8 (8) hip L/R 35 (35)/37 (37) bilateral 0.96 (0.97) first2 0.00 (0.00) stops 0.00 (0.00) ret 1.00 (1.00)
+[V10 v10_C checkpoint_40k 12:26:06] ELIGIBLE | score10 0.698 (V9-D 0.701) | low: travel 0.621 (0.626) xt_peak 0.075 (0.072) xt_end 0.058 (0.056) slip 22 (21) gap L/R 25 (25)/9 (9) hip L/R 35 (35)/36 (36) bilateral 0.95 (0.95) first2 0.00 (0.00) stops 0.00 (0.00) ret 1.00 (1.00) | normal: travel 0.634 (0.641) xt_peak 0.073 (0.076) xt_end 0.056 (0.059) slip 17 (17) gap L/R 27 (27)/8 (8) hip L/R 36 (35)/37 (37) bilateral 0.96 (0.97) first2 0.00 (0.00) stops 0.00 (0.00) ret 1.00 (1.00)
+[V10 v10_C] STOPPING (budget): budget 45k reached
+[V10 v10_C] 45,000 steps, 0.01 h this session, 949 steps/s
+[V10 v10_C] DONE {"branch": "C", "stopped": "budget 45k reached", "stop_kind": "budget", "steps": 45000, "hours_last_session": 0.01317611727449629, "steps_per_s_last_session": 948.6861141986817, "best": {"checkpoint": "checkpoint_0k", "score": 0.701390590652111, "steps": 0}, "finished": "2026-12-01T12:26:10"}
+[V10 2026-12-01 12:26:10] arm C done: { "branch": "C", "stopped": "budget 45k reached", "stop_kind": "budget", "steps": 45000, "hours_last_session": 0.01317611727449629, "steps_per_s_last_session": 948.6861141986817, "best": {  "checkpoint": "checkpoint_0k",  "score": 0.701390590652111,  "steps": 0 }, "finished": "2026-12-01T12:26:10"}
+[V10 2026-12-01 12:26:10] arm D: start / resume
+[V10 v10_D] 2026-12-01 12:26:14 arm D (V10-D gap 64 mm (stretch), expanded mu) | fresh from V9-D 2000k | steps 0 -> 45,000 | diff vs A: [('friction_kind', 'original', 'expanded'), ('steps.gap_target_m', 0.016, 0.064)]
+[critic warm-up] actor frozen until 8,192 steps
+[V10 v10_D checkpoint_0k 12:26:20] ELIGIBLE | score10 0.701 (V9-D 0.701) | low: travel 0.626 (0.626) xt_peak 0.072 (0.072) xt_end 0.056 (0.056) slip 21 (21) gap L/R 25 (25)/9 (9) hip L/R 35 (35)/36 (36) bilateral 0.95 (0.95) first2 0.00 (0.00) stops 0.00 (0.00) ret 1.00 (1.00) | normal: travel 0.641 (0.641) xt_peak 0.076 (0.076) xt_end 0.059 (0.059) slip 17 (17) gap L/R 27 (27)/8 (8) hip L/R 35 (35)/37 (37) bilateral 0.97 (0.97) first2 0.00 (0.00) stops 0.00 (0.00) ret 1.00 (1.00)
+[critic warm-up] done at 8,192 steps
+[V10 v10_D checkpoint_20k 12:26:40] ELIGIBLE | score10 0.694 (V9-D 0.701) | low: travel 0.624 (0.626) xt_peak 0.077 (0.072) xt_end 0.061 (0.056) slip 21 (21) gap L/R 25 (25)/9 (9) hip L/R 35 (35)/36 (36) bilateral 0.95 (0.95) first2 0.00 (0.00) stops 0.00 (0.00) ret 1.00 (1.00) | normal: travel 0.634 (0.641) xt_peak 0.076 (0.076) xt_end 0.059 (0.059) slip 17 (17) gap L/R 27 (27)/8 (8) hip L/R 36 (35)/37 (37) bilateral 0.96 (0.97) first2 0.00 (0.00) stops 0.00 (0.00) ret 1.00 (1.00)
+[V10 v10_D checkpoint_40k 12:27:01] ELIGIBLE | score10 0.696 (V9-D 0.701) | low: travel 0.624 (0.626) xt_peak 0.076 (0.072) xt_end 0.059 (0.056) slip 21 (21) gap L/R 25 (25)/9 (9) hip L/R 35 (35)/36 (36) bilateral 0.95 (0.95) first2 0.00 (0.00) stops 0.00 (0.00) ret 1.00 (1.00) | normal: travel 0.638 (0.641) xt_peak 0.076 (0.076) xt_end 0.059 (0.059) slip 16 (17) gap L/R 27 (27)/8 (8) hip L/R 36 (35)/37 (37) bilateral 0.96 (0.97) first2 0.00 (0.00) stops 0.00 (0.00) ret 1.00 (1.00)
+[V10 v10_D] STOPPING (budget): budget 45k reached
+[V10 v10_D] 45,000 steps, 0.01 h this session, 873 steps/s
+[V10 v10_D] DONE {"branch": "D", "stopped": "budget 45k reached", "stop_kind": "budget", "steps": 45000, "hours_last_session": 0.014312606188986037, "steps_per_s_last_session": 873.3559495445905, "best": {"checkpoint": "checkpoint_0k", "score": 0.701390590652111, "steps": 0}, "finished": "2026-12-01T12:27:05"}
+[V10 2026-12-01 12:27:05] arm D done: { "branch": "D", "stopped": "budget 45k reached", "stop_kind": "budget", "steps": 45000, "hours_last_session": 0.014312606188986037, "steps_per_s_last_session": 873.3559495445905, "best": {  "checkpoint": "checkpoint_0k",  "score": 0.701390590652111,  "steps": 0 }, "finished": "2026-12-01T12:27:05"}
+[V10 2026-12-01 12:27:05] arm E: start / resume
+[V10 v10_E] 2026-12-01 12:27:09 arm E (V10-E gap 128 mm (stretch), expanded mu) | fresh from V9-D 2000k | steps 0 -> 45,000 | diff vs A: [('friction_kind', 'original', 'expanded'), ('steps.gap_target_m', 0.016, 0.128)]
+[critic warm-up] actor frozen until 8,192 steps
+[V10 v10_E checkpoint_0k 12:27:17] ELIGIBLE | score10 0.701 (V9-D 0.701) | low: travel 0.626 (0.626) xt_peak 0.072 (0.072) xt_end 0.056 (0.056) slip 21 (21) gap L/R 25 (25)/9 (9) hip L/R 35 (35)/36 (36) bilateral 0.95 (0.95) first2 0.00 (0.00) stops 0.00 (0.00) ret 1.00 (1.00) | normal: travel 0.641 (0.641) xt_peak 0.076 (0.076) xt_end 0.059 (0.059) slip 17 (17) gap L/R 27 (27)/8 (8) hip L/R 35 (35)/37 (37) bilateral 0.97 (0.97) first2 0.00 (0.00) stops 0.00 (0.00) ret 1.00 (1.00)
+[critic warm-up] done at 8,192 steps
+[V10 v10_E checkpoint_20k 12:27:38] ELIGIBLE | score10 0.691 (V9-D 0.701) | low: travel 0.621 (0.626) xt_peak 0.077 (0.072) xt_end 0.061 (0.056) slip 21 (21) gap L/R 25 (25)/9 (9) hip L/R 35 (35)/36 (36) bilateral 0.93 (0.95) first2 0.00 (0.00) stops 0.00 (0.00) ret 1.00 (1.00) | normal: travel 0.633 (0.641) xt_peak 0.078 (0.076) xt_end 0.060 (0.059) slip 17 (17) gap L/R 27 (27)/8 (8) hip L/R 35 (35)/37 (37) bilateral 0.96 (0.97) first2 0.00 (0.00) stops 0.00 (0.00) ret 1.00 (1.00)
+[V10 v10_E checkpoint_40k 12:27:59] ELIGIBLE | score10 0.691 (V9-D 0.701) | low: travel 0.624 (0.626) xt_peak 0.079 (0.072) xt_end 0.061 (0.056) slip 21 (21) gap L/R 25 (25)/9 (9) hip L/R 35 (35)/36 (36) bilateral 0.95 (0.95) first2 0.00 (0.00) stops 0.00 (0.00) ret 1.00 (1.00) | normal: travel 0.637 (0.641) xt_peak 0.080 (0.076) xt_end 0.062 (0.059) slip 17 (17) gap L/R 27 (27)/8 (8) hip L/R 36 (35)/37 (37) bilateral 0.96 (0.97) first2 0.00 (0.00) stops 0.00 (0.00) ret 1.00 (1.00)
+[V10 v10_E] STOPPING (budget): budget 45k reached
+[V10 v10_E] 45,000 steps, 0.01 h this session, 838 steps/s
+[V10 v10_E] DONE {"branch": "E", "stopped": "budget 45k reached", "stop_kind": "budget", "steps": 45000, "hours_last_session": 0.014922276933987936, "steps_per_s_last_session": 837.6737418479133, "best": {"checkpoint": "checkpoint_0k", "score": 0.701390590652111, "steps": 0}, "finished": "2026-12-01T12:28:03"}
+[V10 2026-12-01 12:28:03] arm E done: { "branch": "E", "stopped": "budget 45k reached", "stop_kind": "budget", "steps": 45000, "hours_last_session": 0.014922276933987936, "steps_per_s_last_session": 837.6737418479133, "best": {  "checkpoint": "checkpoint_0k",  "score": 0.701390590652111,  "steps": 0 }, "finished": "2026-12-01T12:28:03"}
+[V10 2026-12-01 12:28:03] held-out final (fresh seeds, 4 grips, frozen ranking) + videos
+[V10 final 12:28:04] chosen on dev seeds: {"A": {"policy": "V9D", "checkpoint": "checkpoint_0k (= V9-D)", "dev_score": 0.701390590652111}, "B": {"policy": "V9D", "checkpoint": "checkpoint_0k (= V9-D)", "dev_score": 0.701390590652111}, "C": {"policy": "V9D", "checkpoint": "checkpoint_0k (= V9-D)", "dev_score": 0.701390590652111}, "D": {"policy": "V9D", "checkpoint": "checkpoint_0k (= V9-D)", "dev_score": 0.701390590652111}, "E": {"policy": "V9D", "checkpoint": "checkpoint_0k (= V9-D)", "dev_score": 0.701390590652111}}
+[V10 final 12:28:08] grip vlow done (8 episodes)
+[V10 final 12:28:12] grip low done (16 episodes)
+[V10 final 12:28:15] grip normal done (24 episodes)
+[V10 final 12:28:17] grip high done (32 episodes)
+# BlueBot Walk V10: held-out comparison (SIMULATION ONLY; physical trials are reviewed separately)
+
+Fresh V10_FINAL seeds: 2 x 2 mass placements per grip; 16 episodes per policy; every attempted episode counted. Pi profile: 10 s from rest, 0 -> 0.025 m/s at 0.010 m/s^2 (219 mm commanded), no push. Common scorecard (score10), independent of the training rewards.
+
+## Chosen checkpoints (dev seeds, low + normal grip)
+
+- V10-A: checkpoint_0k (= V9-D) (dev score10 0.701)
+- V10-B: checkpoint_0k (= V9-D) (dev score10 0.701)
+- V10-C: checkpoint_0k (= V9-D) (dev score10 0.701)
+- V10-D: checkpoint_0k (= V9-D) (dev score10 0.701)
+- V10-E: checkpoint_0k (= V9-D) (dev score10 0.701)
+
+[V10 final 12:28:18] ranking first: V9D
+video (representative) -> experiments/walk_v10/results/resume_test/runs/final/video_representative; grip normal mu 0.94 seed 13600000 v7_shell
+video (failure) -> experiments/walk_v10/results/resume_test/runs/final/video_failure; grip low mu 0.44 seed 13600000 v7_cad
+[V10 final 12:28:31] videos done -> experiments/walk_v10/results/resume_test/runs/final/video_representative, experiments/walk_v10/results/resume_test/runs/final/video_failure
+[V10 12:28:31 post-integrity] [V10 integrity] 3095 protected files: missing 0, changed 0; BOTH {'present': True, 'n': 10, 'all_match': True, 'mismatch': []} -> ALL MATCH
+[V10 2026-12-01 12:28:34] sequence done: parquet ranking first -> V9D

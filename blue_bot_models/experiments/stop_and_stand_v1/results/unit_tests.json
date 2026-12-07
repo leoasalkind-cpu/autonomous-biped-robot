@@ -1,0 +1,102 @@
+[
+ {
+  "test": "walker parity: actions == recorded V06-B3-A SB3 actions",
+  "pass": true,
+  "detail": "500 ticks, max |diff| 1.20e-07"
+ },
+ {
+  "test": "walker parity: command ramp == trained 0.014 m/s^2 to 0.070",
+  "pass": true,
+  "detail": "final cmd 0.0700 m/s; t_walk-aligned startup window (w = 1 to 1.5 s)"
+ },
+ {
+  "test": "initial status is standing",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "move_forward accepted from standing",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "stop_and_stand cancels the active goal immediately",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "stopping reported during the transition",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "repeated stop during the transition: no change",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "re-delivered cancelled walk command (same id) ignored",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "standing reported once settled",
+  "pass": true,
+  "detail": "79 ticks after the transition began"
+ },
+ {
+  "test": "silence / timers / repeated + duplicate commands leave it standing (120 s)",
+  "pass": true,
+  "detail": "modes seen ['standing']"
+ },
+ {
+  "test": "fresh move_forward restarts cleanly (clock reset, startup window from t = 0)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "invalid distance 0.0 rejected",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "invalid distance -0.5 rejected",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "invalid distance 7.0 rejected",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "invalid distance nan rejected",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "fresh command during stopping is queued until standing",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "a later stop cancels a queued move",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "emergency stop latches (torque-off request, new commands refused)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "control-loop watchdog (>100 ms between ticks) -> emergency stop",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "move_forward goal brakes on odometry and completes standing",
+  "pass": true,
+  "detail": ""
+ }
+]

@@ -1,0 +1,95 @@
+{
+ "1_parents": {
+  "pass": true,
+  "sha256_prefix": {
+   "b3a_zip": "0943781a29cff7fa",
+   "b3a_vecnormalize": "e15d56c587f3f9b9",
+   "a2_zip": "4c365294eb82e2be",
+   "v05a_zip": "12f817ad29bf7bc3",
+   "v05a_vecnormalize": "d300eb44e62578df"
+  }
+ },
+ "2_integrity": {
+  "pass": true,
+  "out": "protected 1122 files: ALL MATCH; BOTH 10 files: ALL MATCH"
+ },
+ "3_juan_stub_has_no_effect": {
+  "pass": true,
+  "trace_sha256": {
+   "a": "b1b5d112eb1e75f73658285c1e2a6994431815e60e3872dce67f28cc1ca0908f",
+   "b": "b1b5d112eb1e75f73658285c1e2a6994431815e60e3872dce67f28cc1ca0908f"
+  }
+ },
+ "4_v06_parity_identical_inputs": {
+  "pass": true,
+  "ticks": 1010,
+  "max_abs_action_diff": {
+   "vs_v06_code": 2.9802322387695312e-08,
+   "vs_portable": 1.2667836801760757e-07
+  },
+  "note": "float32 network arithmetic: < 1e-6 = rounding only (V7Env uses V06-B3-A training-env arithmetic)"
+ },
+ "5_v7_init_reproduces_v06": {
+  "pass": true,
+  "observations": 2507,
+  "max_abs_e": 0.0,
+  "episode_pairs_bit_identical": 12,
+  "init_zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v7/results/preflight/v7_init.zip"
+ },
+ "6_training_dry_run": {
+  "pass": true,
+  "finite": true,
+  "max_abs_e_first_400_steps_deterministic": 0.0,
+  "speed_share_at_0.070": 0.5875,
+  "speed_min_max": [
+   0.05,
+   0.07
+  ],
+  "mass_kg_min_mean_max": [
+   1.681957779678793,
+   1.8048019579414458,
+   1.9318561892462354
+  ],
+  "placements": {
+   "v7_shell": 72,
+   "v7_cad": 88
+  },
+  "config_robust_keys_changed_vs_v06b3a": [
+   "juan",
+   "v7"
+  ],
+  "config_other_keys_changed": [],
+  "k7": 0.5,
+  "startup_k": 1.0,
+  "cruise_k": 1.0,
+  "learner_std": 0.1599999964237213,
+  "applied_std": 0.07999999821186066,
+  "corner_p": 0.3,
+  "stage_target": 0.07,
+  "speed_cap": 0.07
+ },
+ "7_monitor_on_initial_model": {
+  "pass": true,
+  "verdict": "SAFE",
+  "score": 0.443353096766433,
+  "score_v06": 0.443353096766433,
+  "all_paired_deltas_zero": true,
+  "episodes_per_policy": {
+   "native": 32,
+   "pi": 32
+  }
+ },
+ "8_throughput_ffmpeg": {
+  "pass": true,
+  "env_steps_per_s_8_workers": 2308.1231074858606,
+  "collection_hours_for_default_budget": 0.18052185575167337,
+  "note": "excludes PPO updates and monitor evaluations (V06-B3-A: 500k steps in 0.53 h end to end)",
+  "ffmpeg": "/opt/homebrew/bin/ffmpeg",
+  "cpus": 10
+ },
+ "summary": {
+  "ok": true,
+  "minutes": 0.7526049971580505,
+  "time": "2026-11-29 19:05:09"
+ }
+}

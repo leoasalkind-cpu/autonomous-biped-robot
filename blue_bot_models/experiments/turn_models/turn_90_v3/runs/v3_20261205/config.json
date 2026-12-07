@@ -1,0 +1,87 @@
+{
+ "experiment": "turn_90_v3",
+ "parent": {
+  "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/night_v17/runs/v17_20261205/T_signed/checkpoints/checkpoint_2500k.zip",
+  "turn_sha256": "5c6ffcfe5701d5abeb7bf0dee8a51afa6653766e2ebbc31e8d3c43b7d5b2fdbf",
+  "stop_K3": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/night_v17/runs/v17_20261205/S_hybrid_res/checkpoints/checkpoint_3500k.zip",
+  "stop_sha256": "37310a42d998937dd0459dd57142242e3d2d1ccce16895df0bd6504cfb9dcd80",
+  "finish": {
+   "kind": "closed",
+   "win_s": 0.5,
+   "tol_deg": 2.0,
+   "rate_dps": 5.0,
+   "bias_deg": 0.0,
+   "hold_s": 0.1,
+   "kp": 0.5,
+   "ki": 0.5,
+   "clamp_deg": 8.0
+  },
+  "handoff": {
+   "kind": "delay",
+   "delay_s": 0.8
+  }
+ },
+ "profile": "P50",
+ "profile_scale": 0.5,
+ "selection": {
+  "rule": "highest weaker-direction strict success; ties: fewer protective stops / falls, then the faster profile",
+  "selected": "P50",
+  "scale": 0.5,
+  "ranking": [
+   "P50",
+   "P100",
+   "P75"
+  ],
+  "seconds": 98.42091107368469,
+  "n_per_profile": 96,
+  "block": "DEV",
+  "seeds": 12
+ },
+ "stop_structure": {
+  "kind": "turn_handoff",
+  "k_post": 0.15,
+  "handoff_s": 0.3,
+  "trigger": {
+   "kind": "delay",
+   "delay_s": 0.8
+  }
+ },
+ "train_overrides": {
+  "reward": {
+   "w_head_hold": 0.4,
+   "head_free_deg": 1.0,
+   "head_full_deg": 5.0
+  },
+  "train": {
+   "p_90": 1.0,
+   "p_noturn": 0.1,
+   "angle_deg": [
+    90.0,
+    90.0
+   ]
+  }
+ },
+ "stop_reward": {
+  "w_slip": 0.8,
+  "slip_free_mmps": 1.0,
+  "slip_full_mmps": 15.0,
+  "w_speed": 1.0,
+  "speed_full": 0.015
+ },
+ "ppo": {
+  "lr": 3e-05,
+  "clip": 0.1,
+  "kl": 0.01,
+  "epochs": 10,
+  "rollout": 4096,
+  "batch": 512,
+  "gamma": 0.99,
+  "lambda": 0.95
+ },
+ "critic_warmup": 102400,
+ "hours": 3.0,
+ "n_envs": 8,
+ "dev_block": 24100000,
+ "final_block": 24700000,
+ "created": "2026-12-05 19:50:58"
+}

@@ -1,0 +1,21 @@
+[V10 final 12:28:04] chosen on dev seeds: {"A": {"policy": "V9D", "checkpoint": "checkpoint_0k (= V9-D)", "dev_score": 0.701390590652111}, "B": {"policy": "V9D", "checkpoint": "checkpoint_0k (= V9-D)", "dev_score": 0.701390590652111}, "C": {"policy": "V9D", "checkpoint": "checkpoint_0k (= V9-D)", "dev_score": 0.701390590652111}, "D": {"policy": "V9D", "checkpoint": "checkpoint_0k (= V9-D)", "dev_score": 0.701390590652111}, "E": {"policy": "V9D", "checkpoint": "checkpoint_0k (= V9-D)", "dev_score": 0.701390590652111}}
+[V10 final 12:28:08] grip vlow done (8 episodes)
+[V10 final 12:28:12] grip low done (16 episodes)
+[V10 final 12:28:15] grip normal done (24 episodes)
+[V10 final 12:28:17] grip high done (32 episodes)
+# BlueBot Walk V10: held-out comparison (SIMULATION ONLY; physical trials are reviewed separately)
+
+Fresh V10_FINAL seeds: 2 x 2 mass placements per grip; 16 episodes per policy; every attempted episode counted. Pi profile: 10 s from rest, 0 -> 0.025 m/s at 0.010 m/s^2 (219 mm commanded), no push. Common scorecard (score10), independent of the training rewards.
+
+## Chosen checkpoints (dev seeds, low + normal grip)
+
+- V10-A: checkpoint_0k (= V9-D) (dev score10 0.701)
+- V10-B: checkpoint_0k (= V9-D) (dev score10 0.701)
+- V10-C: checkpoint_0k (= V9-D) (dev score10 0.701)
+- V10-D: checkpoint_0k (= V9-D) (dev score10 0.701)
+- V10-E: checkpoint_0k (= V9-D) (dev score10 0.701)
+
+[V10 final 12:28:18] ranking first: V9D
+video (representative) -> experiments/walk_v10/results/resume_test/runs/final/video_representative; grip normal mu 0.94 seed 13600000 v7_shell
+video (failure) -> experiments/walk_v10/results/resume_test/runs/final/video_failure; grip low mu 0.44 seed 13600000 v7_cad
+[V10 final 12:28:31] videos done -> experiments/walk_v10/results/resume_test/runs/final/video_representative, experiments/walk_v10/results/resume_test/runs/final/video_failure

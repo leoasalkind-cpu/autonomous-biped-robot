@@ -1,0 +1,349 @@
+{
+ "attempts": {
+  "v15_v13_straight@2000000": 1,
+  "v15_v13_width@2000000": 1
+ },
+ "flagged": {},
+ "repairs": [
+  {
+   "n": 1,
+   "run": "v15_v13_straight",
+   "chunk": 2000000,
+   "at": "13:20:05",
+   "reply": "FIXED `env_s15.py:_walk_step` \u2014 when a stop-task episode terminates before the stop request is latched (robot falls during walking, `req_t` stays `None`), `info['v9']['s15']` is now injected from `summary15()` so `eval15.py:109` no longer raises `KeyError: 's15'`.\n",
+   "smoke": {
+    "ok": true,
+    "dir": "_smoke_v15_v13_straight_132005",
+    "tail": "261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: \u001b[33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64\u001b[0m\n  gym.logger.warn(\n/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: \u001b[33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64\u001b[0m\n  gym.logger.warn(\n/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: \u001b[33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64\u001b[0m\n  gym.logger.warn(\n/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: \u001b[33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64\u001b[0m\n  gym.logger.warn(\n/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:297: UserWarning: \u001b[33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64\u001b[0m\n  gym.logger.warn(\n/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/gymnasium/spaces/box.py:364: UserWarning: \u001b[33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64\u001b[0m\n  gym.logger.warn(\n"
+   },
+   "ok": true
+  }
+ ],
+ "events": [
+  {
+   "t": "04:58:22",
+   "msg": "supervisor pid 20990 (caffeinate pid 20994); deadline 2026-12-05 04:58"
+  },
+  {
+   "t": "04:58:22",
+   "stage": "waiting for V14 (both lanes finished + selected checkpoints written and loadable)"
+  },
+  {
+   "t": "04:58:22",
+   "msg": "waiting for V14: stage 'training', 2,000,000 / 60,000,000 steps; V14 supervisor alive"
+  },
+  {
+   "t": "04:59:40",
+   "msg": "supervisor pid 21065 (caffeinate pid 21069); deadline 2026-12-05 04:58"
+  },
+  {
+   "t": "04:59:40",
+   "stage": "waiting for V14 (both lanes finished + selected checkpoints written and loadable)"
+  },
+  {
+   "t": "04:59:40",
+   "msg": "waiting for V14: stage 'training', 2,000,000 / 60,000,000 steps; V14 supervisor alive"
+  },
+  {
+   "t": "05:29:40",
+   "msg": "waiting for V14: stage 'training', 6,000,000 / 60,000,000 steps; V14 supervisor alive"
+  },
+  {
+   "t": "05:59:41",
+   "msg": "waiting for V14: stage 'training', 9,000,000 / 60,000,000 steps; V14 supervisor alive"
+  },
+  {
+   "t": "06:29:41",
+   "msg": "waiting for V14: stage 'training', 13,000,000 / 60,000,000 steps; V14 supervisor alive"
+  },
+  {
+   "t": "06:59:42",
+   "msg": "waiting for V14: stage 'training', 17,000,000 / 60,000,000 steps; V14 supervisor alive"
+  },
+  {
+   "t": "07:29:42",
+   "msg": "waiting for V14: stage 'training', 19,000,000 / 60,000,000 steps; V14 supervisor alive"
+  },
+  {
+   "t": "07:59:42",
+   "msg": "waiting for V14: stage 'training', 22,000,000 / 60,000,000 steps; V14 supervisor alive"
+  },
+  {
+   "t": "08:00:43",
+   "msg": "08:00 status written to experiments/stop_and_stand_v15/runs/s15_20261204/STATUS_0800.md"
+  },
+  {
+   "t": "08:29:43",
+   "msg": "waiting for V14: stage 'training', 26,000,000 / 60,000,000 steps; V14 supervisor alive"
+  },
+  {
+   "t": "08:59:43",
+   "msg": "waiting for V14: stage 'training', 31,000,000 / 60,000,000 steps; V14 supervisor alive"
+  },
+  {
+   "t": "09:29:44",
+   "msg": "waiting for V14: stage 'training', 34,000,000 / 60,000,000 steps; V14 supervisor alive"
+  },
+  {
+   "t": "09:59:44",
+   "msg": "waiting for V14: stage 'training', 37,000,000 / 60,000,000 steps; V14 supervisor alive"
+  },
+  {
+   "t": "10:29:45",
+   "msg": "waiting for V14: stage 'training', 41,000,000 / 60,000,000 steps; V14 supervisor alive"
+  },
+  {
+   "t": "10:59:45",
+   "msg": "waiting for V14: stage 'training', 45,000,000 / 60,000,000 steps; V14 supervisor alive"
+  },
+  {
+   "t": "11:29:45",
+   "msg": "waiting for V14: stage 'training', 47,000,000 / 60,000,000 steps; V14 supervisor alive"
+  },
+  {
+   "t": "11:59:46",
+   "msg": "waiting for V14: stage 'training', 51,000,000 / 60,000,000 steps; V14 supervisor alive"
+  },
+  {
+   "t": "12:29:46",
+   "msg": "waiting for V14: stage 'training', 54,000,000 / 60,000,000 steps; V14 supervisor alive"
+  },
+  {
+   "t": "12:59:47",
+   "msg": "waiting for V14: stage 'training', 58,000,000 / 60,000,000 steps; V14 supervisor alive"
+  },
+  {
+   "t": "13:11:49",
+   "msg": "parents recorded (path + sha256) in parents.json; all five present"
+  },
+  {
+   "t": "13:11:49",
+   "msg": "frozen into the run: config15.json (success rules, reward, command distribution, budget)"
+  },
+  {
+   "t": "13:11:49",
+   "stage": "preflight (parity + one stop episode per parent)"
+  },
+  {
+   "t": "13:11:58",
+   "msg": "preflight v15_v13_width: PASS (parity {'ticks': 400, 'max_action_diff': 0.0, 'ok': True})"
+  },
+  {
+   "t": "13:12:08",
+   "msg": "preflight v15_v13_straight: PASS (parity {'ticks': 400, 'max_action_diff': 0.0, 'ok': True})"
+  },
+  {
+   "t": "13:12:17",
+   "msg": "preflight v15_v13_clearance: PASS (parity {'ticks': 400, 'max_action_diff': 0.0, 'ok': True})"
+  },
+  {
+   "t": "13:12:27",
+   "msg": "preflight v15_v14_straight: PASS (parity {'ticks': 400, 'max_action_diff': 0.0, 'ok': True})"
+  },
+  {
+   "t": "13:12:36",
+   "msg": "preflight v15_v14_clearance: PASS (parity {'ticks': 400, 'max_action_diff': 0.0, 'ok': True})"
+  },
+  {
+   "t": "13:12:36",
+   "stage": "benchmark (3 runs in parallel, no monitor, ~4 min)"
+  },
+  {
+   "t": "13:15:04",
+   "msg": "budget 4,000,000 steps per run (chunks of 2,000,000); benchmark ['492', '489', '491'] steps/s per lane; 3 lanes; training ETA 5.3 h (~2026-12-04 18:35)"
+  },
+  {
+   "t": "13:15:04",
+   "stage": "training"
+  },
+  {
+   "t": "13:15:04",
+   "msg": "launch v15_v13_width -> 2,000,000 steps (pid 31388)"
+  },
+  {
+   "t": "13:15:24",
+   "msg": "launch v15_v13_straight -> 2,000,000 steps (pid 31425)"
+  },
+  {
+   "t": "13:16:54",
+   "msg": "FAILURE v15_v13_straight -> 2,000,000 (exit code 1 before the chunk completed); attempt 1; traceback + log tail -> experiments/stop_and_stand_v15/runs/s15_20261204/failures/v15_v13_straight_2000k_attempt1.txt"
+  },
+  {
+   "t": "13:16:54",
+   "msg": "v15_v13_straight: one local retry from its latest valid checkpoint"
+  },
+  {
+   "t": "13:16:54",
+   "msg": "launch v15_v13_straight -> 2,000,000 steps (pid 31508)"
+  },
+  {
+   "t": "13:18:24",
+   "msg": "FAILURE v15_v13_straight -> 2,000,000 (exit code 1 before the chunk completed); attempt 2; traceback + log tail -> experiments/stop_and_stand_v15/runs/s15_20261204/failures/v15_v13_straight_2000k_attempt2.txt"
+  },
+  {
+   "t": "13:18:24",
+   "stage": "Claude repair session 1/2 for v15_v13_straight"
+  },
+  {
+   "t": "13:21:57",
+   "msg": "repair session 1: fix smoke-tested OK -> requeued"
+  },
+  {
+   "t": "13:21:57",
+   "stage": "training"
+  },
+  {
+   "t": "13:21:57",
+   "msg": "launch v15_v13_straight -> 2,000,000 steps (pid 31700)"
+  },
+  {
+   "t": "13:32:07",
+   "msg": "FAILURE v15_v13_width -> 2,000,000 (exit code 1 before the chunk completed); attempt 1; traceback + log tail -> experiments/stop_and_stand_v15/runs/s15_20261204/failures/v15_v13_width_2000k_attempt1.txt"
+  },
+  {
+   "t": "13:32:07",
+   "msg": "v15_v13_width: one local retry from its latest valid checkpoint"
+  },
+  {
+   "t": "13:32:08",
+   "msg": "launch v15_v13_width -> 2,000,000 steps (pid 31929)"
+  },
+  {
+   "t": "13:32:58",
+   "msg": "launch v15_v13_clearance -> 2,000,000 steps (pid 32028)"
+  },
+  {
+   "t": "14:08:30",
+   "msg": "v15_v13_width -> 2,000,000 complete (exit 0)"
+  },
+  {
+   "t": "14:08:30",
+   "msg": "launch v15_v14_straight -> 2,000,000 steps (pid 33075)"
+  },
+  {
+   "t": "14:15:30",
+   "msg": "v15_v13_straight -> 2,000,000 complete (exit 0)"
+  },
+  {
+   "t": "14:15:30",
+   "msg": "launch v15_v14_clearance -> 2,000,000 steps (pid 33206)"
+  },
+  {
+   "t": "14:18:50",
+   "msg": "v15_v13_clearance -> 2,000,000 complete (exit 0)"
+  },
+  {
+   "t": "14:18:50",
+   "msg": "launch v15_v13_width -> 4,000,000 steps (pid 33271)"
+  },
+  {
+   "t": "15:00:22",
+   "msg": "v15_v14_straight -> 2,000,000 complete (exit 0)"
+  },
+  {
+   "t": "15:00:22",
+   "msg": "launch v15_v13_straight -> 4,000,000 steps (pid 34188)"
+  },
+  {
+   "t": "15:09:13",
+   "msg": "v15_v14_clearance -> 2,000,000 complete (exit 0)"
+  },
+  {
+   "t": "15:09:13",
+   "msg": "launch v15_v13_clearance -> 4,000,000 steps (pid 34383)"
+  },
+  {
+   "t": "15:16:03",
+   "msg": "partial gallery started for ['v15_v13_width'] (pid 34472)"
+  },
+  {
+   "t": "15:16:13",
+   "msg": "v15_v13_width -> 4,000,000 complete (exit 0)"
+  },
+  {
+   "t": "15:16:13",
+   "msg": "launch v15_v14_straight -> 4,000,000 steps (pid 34485)"
+  },
+  {
+   "t": "15:19:44",
+   "msg": "partial gallery built for ['v15_v13_width']"
+  },
+  {
+   "t": "15:57:36",
+   "msg": "v15_v13_straight -> 4,000,000 complete (exit 0)"
+  },
+  {
+   "t": "15:57:36",
+   "msg": "launch v15_v14_clearance -> 4,000,000 steps (pid 63835)"
+  },
+  {
+   "t": "15:57:56",
+   "msg": "partial gallery started for ['v15_v13_straight', 'v15_v13_width'] (pid 63861)"
+  },
+  {
+   "t": "16:02:06",
+   "msg": "partial gallery built for ['v15_v13_straight', 'v15_v13_width']"
+  },
+  {
+   "t": "16:05:06",
+   "msg": "partial gallery started for ['v15_v13_clearance', 'v15_v13_straight', 'v15_v13_width'] (pid 64063)"
+  },
+  {
+   "t": "16:05:16",
+   "msg": "v15_v13_clearance -> 4,000,000 complete (exit 0)"
+  },
+  {
+   "t": "16:11:37",
+   "msg": "partial gallery built for ['v15_v13_clearance', 'v15_v13_straight', 'v15_v13_width']"
+  },
+  {
+   "t": "16:12:27",
+   "msg": "v15_v14_straight -> 4,000,000 complete (exit 0)"
+  },
+  {
+   "t": "16:12:27",
+   "msg": "partial gallery started for ['v15_v13_clearance', 'v15_v13_straight', 'v15_v13_width', 'v15_v14_straight'] (pid 64190)"
+  },
+  {
+   "t": "16:18:37",
+   "msg": "partial gallery built for ['v15_v13_clearance', 'v15_v13_straight', 'v15_v13_width', 'v15_v14_straight']"
+  },
+  {
+   "t": "16:31:48",
+   "msg": "v15_v14_clearance -> 4,000,000 complete (exit 0)"
+  },
+  {
+   "t": "16:31:48",
+   "msg": "training queue finished; flagged: none"
+  },
+  {
+   "t": "16:31:48",
+   "stage": "held-out final + videos + gallery"
+  },
+  {
+   "t": "16:43:11",
+   "stage": "finished"
+  }
+ ],
+ "stage": "finished",
+ "started": "2026-12-04T04:58:22",
+ "status_at": 1796389200.0,
+ "deadline": 1796464702.863213,
+ "status_0800_done": true,
+ "train_t0": 1796408104.188277,
+ "train_steps0": 0,
+ "pids": {
+  "v15_v13_width": 33271,
+  "v15_v13_straight": 34188,
+  "v15_v13_clearance": 34383,
+  "v15_v14_straight": 34485,
+  "v15_v14_clearance": 63835
+ },
+ "gallery_runs": [
+  "v15_v13_clearance",
+  "v15_v13_straight",
+  "v15_v13_width",
+  "v15_v14_straight"
+ ],
+ "integrity_after": "all recorded parent checkpoints unchanged"
+}

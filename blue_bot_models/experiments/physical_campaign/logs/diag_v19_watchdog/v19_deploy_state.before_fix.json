@@ -1,0 +1,120 @@
+{
+ "steps": {
+  "preflight_compare": {
+   "compared": 76,
+   "differ_outside_install": [],
+   "missing_deps": [],
+   "install_files_changed": [
+    "ppo_suspended_test.py",
+    "bluebot_command.py",
+    "bluebot_deploy/turn.py",
+    "bluebot_deploy/stop.py",
+    "bluebot_deploy/heading_watchdog.py",
+    "bluebot_deploy/commands.py",
+    "bluebot_deploy/session.py",
+    "tests/test_session.py",
+    "tests/test_live_stop.py",
+    "tests/test_heading_watchdog.py",
+    "tests/turn_vs_sim.py",
+    "tests/session_vs_sim.py"
+   ]
+  },
+  "install": {
+   "at": "2026-12-06 15:13:00",
+   "backup": "backup_20261206_151300_pre_v19"
+  },
+  "verify": {
+   "files_checked": 119,
+   "mismatch": [],
+   "walkers_missing_in_help": [],
+   "flags": {
+    "--script": true,
+    "--live-stop": true,
+    "--hold-for-lowering": true,
+    "--floor-seconds": true
+   },
+   "bundle_sha256": {
+    "v19_sess_v3late": "9b2047a83c65db1d81a4aeb9a4680dd035763f34706b148c99a42dbd19825628",
+    "v19_sess_t17p50": "53bdcc331d8ceb9ad23fdd73daf056d0d1c59671f0d27d1a4cad354e9b5b0c81",
+    "v19_sess_v4m1049k": "ad4f550e9fa16433c56023ebfeb8923449b203de5985c90718fe3f08ac9d95b5",
+    "v19_sess_v4m4693k": "4c71f6ae7305aeee6c9b7632a408b31e0208ba350c4b1606c17e0f85a0b605cd",
+    "v19_sess_v4m7341k": "615881bee70d9c15735a153c8f662e9f5ed86ec5ddecc5d494ca01735fe16ce5",
+    "v19_sess_p1508k": "a6a0e32f352ed87e7b4b1431b7c4209a948bd23c447ef8d5348b8a1d02ff9f20",
+    "v19_sess_p6338k": "3e99af0029f671a63944b3e369c9ba9f8acf3f3f43dfa149c4108600e8605ee8",
+    "v19_sess_w4000k": "4c62c3b99021dedcbd4d46d0887a3175338bf4e7c138db11c6daa0623e37a9d7",
+    "v19_sess_w6000k": "5193ad0c79baa6a4566e50bbb3429c0f31cd383424ea0ae7cf835b8a90406614",
+    "v19_sess_wp1000k": "f1541337aa0c08b457024cbc3801acd008bc437cd4321dd141f9cf4639fedb2b"
+   }
+  },
+  "pi_tests": {
+   "test_session": {
+    "pass": true,
+    "last_line": "42/42 passed: ALL SESSION TESTS PASSED",
+    "at": "15:14:08"
+   },
+   "test_live_stop": {
+    "pass": true,
+    "last_line": "18/18 passed: ALL LIVE-STOP TESTS PASSED",
+    "at": "15:16:29"
+   },
+   "test_stop_adapter": {
+    "pass": true,
+    "last_line": "21/21 passed: ALL STOP-ADAPTER TESTS PASSED",
+    "at": "15:18:40"
+   },
+   "test_heading_watchdog": {
+    "pass": false,
+    "last_line": "21/22 passed: FAILURES",
+    "at": "15:27:30"
+   },
+   "test_floor_gate": {
+    "pass": true,
+    "last_line": "ALL FLOOR-GATE TESTS PASSED",
+    "at": "15:19:26"
+   },
+   "test_ref_override": {
+    "pass": true,
+    "last_line": "10/10 passed: ALL REFERENCE-OVERRIDE TESTS PASSED",
+    "at": "15:19:34"
+   },
+   "test_cmdline_auth": {
+    "pass": true,
+    "last_line": "16/16 passed: ALL COMMAND-LINE AUTH TESTS PASSED",
+    "at": "15:20:19"
+   },
+   "test_pickup_flow": {
+    "pass": true,
+    "last_line": "26/26 passed: ALL PICKUP-FLOW TESTS PASSED",
+    "at": "15:21:13"
+   }
+  }
+ },
+ "rehearsals": {},
+ "history": [
+  "2026-12-06 11:21:19 deploy_v19 start (resumable)",
+  "2026-12-06 15:12:58 staged 13 files + 12 walker bundles in ~/stage_v19",
+  "2026-12-06 15:12:59 preflight: 76 mirrored files compared; only the 12 batch files differ",
+  "2026-12-06 15:13:00 installed; backup ~/bluebot_walk_v13_ism330/backup_20261206_151300_pre_v19",
+  "2026-12-06 15:13:02 verified: 119 files byte-identical; 14 walkers and the flags present on the Pi",
+  "2026-12-06 15:14:08 Pi test test_session: PASS - 42/42 passed: ALL SESSION TESTS PASSED",
+  "2026-12-06 15:14:08 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v19_sess_v3late_20261206_151405.json 3s ago - waiting",
+  "2026-12-06 15:14:39 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v19_sess_v3late_20261206_151405.json 34s ago - waiting",
+  "2026-12-06 15:15:10 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v19_sess_v3late_20261206_151405.json 65s ago - waiting",
+  "2026-12-06 15:15:41 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v19_sess_v3late_20261206_151405.json 96s ago - waiting",
+  "2026-12-06 15:16:29 Pi test test_live_stop: PASS - 18/18 passed: ALL LIVE-STOP TESTS PASSED",
+  "2026-12-06 15:16:30 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v17_stop_hres_3500k_20261206_151627.json 3s ago - waiting",
+  "2026-12-06 15:17:01 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v17_stop_hres_3500k_20261206_151627.json 34s ago - waiting",
+  "2026-12-06 15:17:32 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v17_stop_hres_3500k_20261206_151627.json 65s ago - waiting",
+  "2026-12-06 15:18:03 Pi busy: RECENT ACTIVITY: logs/ppo_rehearsal_v17_stop_hres_3500k_20261206_151627.json 96s ago - waiting",
+  "2026-12-06 15:18:40 Pi test test_stop_adapter: PASS - 21/21 passed: ALL STOP-ADAPTER TESTS PASSED",
+  "2026-12-06 15:19:24 Pi test test_heading_watchdog: FAIL - 21/22 passed: FAILURES",
+  "2026-12-06 15:19:26 Pi test test_floor_gate: PASS - ALL FLOOR-GATE TESTS PASSED",
+  "2026-12-06 15:19:34 Pi test test_ref_override: PASS - 10/10 passed: ALL REFERENCE-OVERRIDE TESTS PASSED",
+  "2026-12-06 15:20:19 Pi test test_cmdline_auth: PASS - 16/16 passed: ALL COMMAND-LINE AUTH TESTS PASSED",
+  "2026-12-06 15:21:13 Pi test test_pickup_flow: PASS - 26/26 passed: ALL PICKUP-FLOW TESTS PASSED",
+  "2026-12-06 15:21:13 Pi tests not all passing - rehearsals not started (see v19_deploy_state.json)",
+  "2026-12-06 15:26:45 deploy_v19 start (resumable)",
+  "2026-12-06 15:27:30 Pi test test_heading_watchdog: FAIL - 21/22 passed: FAILURES",
+  "2026-12-06 15:27:30 Pi tests not all passing - rehearsals not started (see v19_deploy_state.json)"
+ ]
+}

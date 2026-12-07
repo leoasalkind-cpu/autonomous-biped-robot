@@ -1,0 +1,39 @@
+{
+ "exp": "turn",
+ "arm": "T_signed",
+ "loaded_from": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v13/runs/v13_20261203/CL_straight/checkpoints/checkpoint_4000k.zip (expanded: 9 command inputs at 116..124, zero weights)",
+ "resumed": false,
+ "ppo": {
+  "learning_rate": 3e-05,
+  "clip_range": 0.1,
+  "target_kl": 0.01,
+  "n_epochs": 10,
+  "n_steps": 341,
+  "batch_size": 512,
+  "gamma": 0.99,
+  "gae_lambda": 0.95,
+  "ent_coef": 0.0,
+  "vf_coef": 0.5,
+  "max_grad_norm": 1.0
+ },
+ "argv": [
+  "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/night_v17/n17/train17.py",
+  "--run",
+  "v17_20261205",
+  "--exp",
+  "turn",
+  "--arm",
+  "T_signed",
+  "--bench",
+  "--n-envs",
+  "12",
+  "--until",
+  "100000000"
+ ],
+ "pid": 73954,
+ "until": 12000000,
+ "budget": 12000000,
+ "n_envs": 12,
+ "seed": 17,
+ "simulation_only": true
+}

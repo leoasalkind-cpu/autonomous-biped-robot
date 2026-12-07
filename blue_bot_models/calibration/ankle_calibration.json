@@ -1,0 +1,270 @@
+{
+ "record": "Blue Bot ankle calibration (shared record)",
+ "version": 1,
+ "updated": "2026-12-07",
+ "robot_state": "both covers installed (covers-on), torque off (read back on all 8 servos before, after every recording and at the end), supported, feet unloaded, moved by hand",
+ "tool": {
+  "name": "ankle_clearance_recorder.py (read-only bus guard; four guided recordings)",
+  "sha256": "a1efab791ab2143bc3ff70f7ad0554adc9113481959670907c86e649cd9e8fec",
+  "location_on_pi": "~/bluebot_walk_v13_ism330/ankle_clearance_recorder.py"
+ },
+ "labels": {
+  "forward": "toes toward the front shin cover (dorsiflexion; negative MJCF angle on both ankles)",
+  "back": "toes away from the front shin cover (positive MJCF angle)",
+  "angle_convention": "deployed calibration (MJCF sign), degrees; consistent with the verified export: ankle forward = dorsiflexion, +q = backward"
+ },
+ "authorization": "CALIBRATION EVIDENCE ONLY. The measured endpoints do NOT authorize wider powered motion. Powered motion keeps the existing, tighter limits: controller -19.80 .. +21.12 deg, motion windows (incl. homing) -19.68 .. +18.96 deg, ankle floor -19.8 deg, permitted counts; mode-specific recovery envelopes stay as configured. The deployed Pi configuration is unchanged.",
+ "value_kinds": {
+  "measured_clearance_endpoints": "hand-measured last position with visible clearance (single measurement)",
+  "recorder_inward_margin_deg": "inward margin applied by the recorder (3 deg)",
+  "measured_endpoints_with_margin_deg": "endpoints moved inward by the margin",
+  "resulting_controller_interval_deg": "(endpoints with margin) intersected with the existing controller limits and permitted counts = what V21 simulations apply to the final ankle targets (experiments/walk_v21/v21/ankle21.py)"
+ },
+ "ankles": {
+  "id5": {
+   "servo_id": 5,
+   "side": "left",
+   "physical_joint": "left_ankle",
+   "mjcf_joint": "right_ankle",
+   "physical_index": 3,
+   "measured_clearance_endpoints": {
+    "forward_toes_toward_front_shin_cover": {
+     "deg": -29.28,
+     "counts": 752,
+     "fresh_read_spread_deg": 0.24
+    },
+    "back_toes_away_from_front_shin_cover": {
+     "deg": 31.44,
+     "counts": 499,
+     "fresh_read_spread_deg": 0.0
+    },
+    "measurement": "single manual measurement per direction, both covers installed, torque off (read back), robot supported, feet unloaded",
+    "repeatability": "not measured (one measurement per direction)"
+   },
+   "recorder_inward_margin_deg": 3.0,
+   "measured_endpoints_with_margin_deg": [
+    -26.28,
+    28.44
+   ],
+   "resulting_controller_interval_deg": [
+    -19.8,
+    21.12
+   ],
+   "resulting_controller_interval_rad": [
+    -0.345575,
+    0.368614
+   ],
+   "resulting_interval_binding": {
+    "lower": "controller",
+    "upper": "controller",
+    "meaning": "measured endpoints - margin lie OUTSIDE the existing controller limits, so the existing controller limits bind on both sides"
+   },
+   "existing_limits_unchanged": {
+    "controller_limits_deg": [
+     -19.8,
+     21.12
+    ],
+    "training_limits_deg": [
+     -22.8,
+     21.12
+    ],
+    "motion_window_deg (powered moves incl. homing; training limits - 2 deg, ankle >= -19.8 deg)": [
+     -19.68,
+     18.96
+    ],
+    "motion_window_counts": [
+     551,
+     712
+    ],
+    "permitted_counts": [
+     542,
+     740
+    ],
+    "permitted_deg": [
+     -26.4,
+     21.12
+    ],
+    "raw_limit_counts": [
+     529,
+     753
+    ],
+    "raw_limit_deg": [
+     -29.52,
+     24.24
+    ],
+    "ankle_min_deg_constant": -19.8,
+    "home_deg": -12.0,
+    "recovery_envelope (ppo_suspended_test --home-only --recover only)": {
+     "servo_id": 5,
+     "joint": "left_ankle",
+     "lo_deg": -30.9,
+     "hi_deg": 19.0,
+     "validated": false,
+     "validated_by": "",
+     "validated_on": "",
+     "method": "",
+     "independent_of_other_joints": false,
+     "notes": "Read -30.5 deg after torque was disabled (walking window min -19.68). That is 1.0 deg past the CALIBRATED mechanical end (-29.52) and 0.46 deg inside the hard bound (raw - 6 counts = -30.96): the ankle is most likely resting on its dorsiflexion end stop (see RECOVERY_VALIDATION.md, ID5). Path -30.5 -> -12 not validated yet."
+    }
+   },
+   "observations": [
+    "LEFT FOOT FORWARD began at its endpoint (-29.28 deg; range seen -29.52 .. -29.28): the operator was already holding the foot there when recording began - confirmed intentional by the operator on 2026-12-07.",
+    "LEFT FOOT BACK: the angle passed +53.28 deg during the recording before the operator settled at the +31.44 deg endpoint (Enter = endpoint).",
+    "The +31.44 deg back endpoint is beyond this servo's configured raw limit (+24.24 deg, 529 counts from the 2026-11-19 export); recorded as measured."
+   ],
+   "raw_file": "calibration/ankle_clearance_20261207/ankle_clearance_left_id5_20261207_130901.json",
+   "raw_sha256": "4d703742a61d493744be74fb28f8cf1ecb058a85242c48de04e33916ea778993",
+   "raw_sha256_on_pi": "4d703742a61d493744be74fb28f8cf1ecb058a85242c48de04e33916ea778993",
+   "recordings_summary": {
+    "back": {
+     "start_deg": -6.96,
+     "endpoint_deg": 31.44,
+     "samples": 744,
+     "range_seen_deg": [
+      -6.96,
+      53.28
+     ],
+     "status": "ok"
+    },
+    "forward": {
+     "start_deg": -29.28,
+     "endpoint_deg": -29.28,
+     "samples": 287,
+     "range_seen_deg": [
+      -29.52,
+      -29.28
+     ],
+     "status": "ok"
+    }
+   }
+  },
+  "id1": {
+   "servo_id": 1,
+   "side": "right",
+   "physical_joint": "right_ankle",
+   "mjcf_joint": "left_ankle",
+   "physical_index": 7,
+   "measured_clearance_endpoints": {
+    "forward_toes_toward_front_shin_cover": {
+     "deg": -30.96,
+     "counts": 620,
+     "fresh_read_spread_deg": 0.0
+    },
+    "back_toes_away_from_front_shin_cover": {
+     "deg": 39.12,
+     "counts": 328,
+     "fresh_read_spread_deg": 0.24
+    },
+    "measurement": "single manual measurement per direction, both covers installed, torque off (read back), robot supported, feet unloaded",
+    "repeatability": "not measured (one measurement per direction)"
+   },
+   "recorder_inward_margin_deg": 3.0,
+   "measured_endpoints_with_margin_deg": [
+    -27.96,
+    36.12
+   ],
+   "resulting_controller_interval_deg": [
+    -19.8,
+    21.12
+   ],
+   "resulting_controller_interval_rad": [
+    -0.345575,
+    0.368614
+   ],
+   "resulting_interval_binding": {
+    "lower": "controller",
+    "upper": "controller",
+    "meaning": "measured endpoints - margin lie OUTSIDE the existing controller limits, so the existing controller limits bind on both sides"
+   },
+   "existing_limits_unchanged": {
+    "controller_limits_deg": [
+     -19.8,
+     21.12
+    ],
+    "training_limits_deg": [
+     -22.8,
+     21.12
+    ],
+    "motion_window_deg (powered moves incl. homing; training limits - 2 deg, ankle >= -19.8 deg)": [
+     -19.68,
+     18.96
+    ],
+    "motion_window_counts": [
+     412,
+     573
+    ],
+    "permitted_counts": [
+     387,
+     586
+    ],
+    "permitted_deg": [
+     -22.8,
+     24.96
+    ],
+    "raw_limit_counts": [
+     374,
+     599
+    ],
+    "raw_limit_deg": [
+     -25.92,
+     28.08
+    ],
+    "ankle_min_deg_constant": -19.8,
+    "home_deg": -12.0,
+    "recovery_envelope (ppo_suspended_test --home-only --recover only)": {
+     "servo_id": 1,
+     "joint": "right_ankle",
+     "lo_deg": -27.0,
+     "hi_deg": 19.0,
+     "validated": false,
+     "validated_by": "",
+     "validated_on": "",
+     "method": "",
+     "independent_of_other_joints": false,
+     "notes": "Measured at -26.9 deg after a fall (walking window min -19.7). Calibrated raw limit -25.9 deg; envelope bound allowed down to -27.3 (raw - 6 counts). Owner inspected no shin contact at -26.9; the PATH -26.9 -> -12 is not yet validated."
+    }
+   },
+   "observations": [
+    "RIGHT FOOT FORWARD began at +38.88 deg (the BACK endpoint position) rather than a middle position; the forward endpoint was captured normally.",
+    "The +39.12 deg back endpoint is beyond this servo's configured raw limit (+28.08 deg); recorded as measured."
+   ],
+   "raw_file": "calibration/ankle_clearance_20261207/ankle_clearance_right_id1_20261207_130901.json",
+   "raw_sha256": "e7a81e77bb6cb3092c22d6f490de7d46db28e494d957be2f021f6b4fadf3e7f0",
+   "raw_sha256_on_pi": "e7a81e77bb6cb3092c22d6f490de7d46db28e494d957be2f021f6b4fadf3e7f0",
+   "recordings_summary": {
+    "back": {
+     "start_deg": -3.12,
+     "endpoint_deg": 39.12,
+     "samples": 422,
+     "range_seen_deg": [
+      -3.12,
+      39.36
+     ],
+     "status": "ok"
+    },
+    "forward": {
+     "start_deg": 38.88,
+     "endpoint_deg": -30.96,
+     "samples": 722,
+     "range_seen_deg": [
+      -31.2,
+      39.12
+     ],
+     "status": "ok"
+    }
+   }
+  }
+ },
+ "deployed_config_reference": {
+  "calibration/deploy_config.json sha256": "7ec05f386cd6ebc68d85dcb8e6ad519ae38685f958ebe3201f0b7e4e91295554",
+  "note": "identical to the Pi package artifacts/deploy_config.json; read only, unchanged"
+ },
+ "reuse": {
+  "v21_eval": "cd ~/BlueBot-turning-20261127/BlueBot_models_20261123 && PYTHONDONTWRITEBYTECODE=1 .venv/bin/python experiments/walk_v21/v21/pieval21.py --seeds 40 --workers 9 --ankle-dir calibration/ankle_clearance_20261207",
+  "v21_train": "cd ~/BlueBot-turning-20261127/BlueBot_models_20261123 && PYTHONDONTWRITEBYTECODE=1 nohup caffeinate -i .venv/bin/python experiments/walk_v21/v21/train21.py --run <new_run_name> --hours <h> --ankle-dir calibration/ankle_clearance_20261207",
+  "raw_files_relative": [
+   "calibration/ankle_clearance_20261207/ankle_clearance_left_id5_20261207_130901.json",
+   "calibration/ankle_clearance_20261207/ankle_clearance_right_id1_20261207_130901.json"
+  ]
+ }
+}
