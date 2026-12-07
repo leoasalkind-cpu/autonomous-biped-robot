@@ -1,0 +1,129 @@
+{
+ "cand": "A2",
+ "steps": 14336,
+ "wall_s": 24.15412211418152,
+ "steps_per_s_incl_updates_and_gates": 593.5218813679409,
+ "checkpoints": [
+  "tip_A2_7k.zip",
+  "tip_A2_14k.zip"
+ ],
+ "gates_logged": 3,
+ "start_gate": {
+  "left_pass": false,
+  "right_pass": false,
+  "fails": {
+   "left": [
+    "T1_p95_abs_err",
+    "T3_max_dist_p95_mm",
+    "T4_slip_p95_mm",
+    "T4_footprint_p95_mm",
+    "T6_turn_time_p95_s",
+    "T6_foot_slide_p95_mm"
+   ],
+   "right": [
+    "T2_overshoot_p95",
+    "T3_max_dist_p95_mm",
+    "T4_slip_p95_mm",
+    "T4_footprint_p95_mm",
+    "T6_turn_time_p95_s",
+    "T6_foot_slide_p95_mm"
+   ]
+  },
+  "controller": "turn_compare_v1 phase2"
+ },
+ "init_check": {
+  "init_actor_max_abs_diff": 1.0883378198656146e-07,
+  "log_std": [
+   -2.1554999351501465,
+   -2.154900074005127,
+   -2.1807000637054443,
+   -2.190000057220459,
+   -2.1554999351501465,
+   -2.154900074005127,
+   -2.1807000637054443,
+   -2.190000057220459
+  ]
+ },
+ "phase2_settings": {
+  "arc": {},
+  "sas": {},
+  "pivot": {
+   "fade_s": 0.6,
+   "blend_s": 0.4
+  }
+ },
+ "seed_ranges": {
+  "final": [
+   302000000,
+   302106000
+  ],
+  "select": [
+   301000000,
+   301106000
+  ],
+  "train": [
+   310000000,
+   400000000
+  ],
+  "tip": {
+   "final": [
+    13600000,
+    13900000
+   ],
+   "select": [
+    13300000,
+    13306000
+   ],
+   "train": [
+    13900000,
+    103900000
+   ]
+  },
+  "phase2_train_range": [
+   14900000,
+   16300000
+  ],
+  "gate_block": "CMP_SELECT"
+ },
+ "done": {
+  "steps": 14336,
+  "cand": "A2",
+  "radius_m": null,
+  "init_from": "candidates/A1/tip_pilot_3003k.zip",
+  "protected_match": true,
+  "walker_hash": "26c95a6bddb3d82d4a82fc408de65badcb5a08c0437ae3ea1867e1c735ff0b17",
+  "mastered": {},
+  "final_stage_deg": 15.0,
+  "finished": "2026-11-27 21:23:52"
+ },
+ "files": [
+  "DONE.json",
+  "checkpoints/tip_A2_14k.actor.npz",
+  "checkpoints/tip_A2_14k.json",
+  "checkpoints/tip_A2_14k.zip",
+  "checkpoints/tip_A2_7k.actor.npz",
+  "checkpoints/tip_A2_7k.json",
+  "checkpoints/tip_A2_7k.zip",
+  "config.json",
+  "gates.jsonl",
+  "train_log.csv"
+ ],
+ "torch_vs_numpy_max_abs": 1.6940937680454127e-07,
+ "policy_moved_from_init": 0.018969693132738386,
+ "mastery_path": {
+  "mastered": {
+   "15": "tip_A2_14k"
+  },
+  "stage_after": 45.0,
+  "mastered_files": [
+   "mastered/turn_15deg/tip_A2_14k.actor.npz",
+   "mastered/turn_15deg/tip_A2_14k.json",
+   "mastered/turn_15deg/tip_A2_14k.zip"
+  ]
+ },
+ "protected_and_code_after": {
+  "phase1_modules": 8,
+  "phase2_files": 5,
+  "base_checkpoints_ok": true
+ }
+}

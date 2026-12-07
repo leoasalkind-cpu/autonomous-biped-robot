@@ -1,0 +1,2190 @@
+{
+ "nominal": {
+  "cell": "nominal",
+  "seed": 300000500,
+  "angle_deg": 15.0,
+  "label": "NOMINAL dev case: nominal cell, seed 300000500, turn_left 15 deg"
+ },
+ "difficult": {
+  "cell": "grip_high",
+  "seed": 300003701,
+  "angle_deg": 15.0,
+  "label": "DIFFICULT dev case: grip_high cell, seed 300003701, turn_left 15 deg",
+  "why": {
+   "cell": "grip_high",
+   "seed": 300003701,
+   "angle_deg": 15.0,
+   "score": 53.657841563604265,
+   "per_candidate": [
+    {
+     "cell": "grip_high",
+     "seed": 300003701,
+     "angle_deg": 15.0,
+     "cand": "A1",
+     "unsafe": true,
+     "reason": "tilt",
+     "peak_tilt": 11.003781072552378,
+     "first_trouble": {
+      "t": 1.140000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.652874136938701,
+      "where": "left hip_roll"
+     }
+    },
+    {
+     "cell": "grip_high",
+     "seed": 300003701,
+     "angle_deg": 15.0,
+     "cand": "B-scripted",
+     "unsafe": true,
+     "reason": "gyro",
+     "peak_tilt": 6.327030245525943,
+     "first_trouble": {
+      "t": 0.2200000000000002,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.102345349025011,
+      "where": "right hip_roll"
+     }
+    },
+    {
+     "cell": "grip_high",
+     "seed": 300003701,
+     "angle_deg": 15.0,
+     "cand": "C-scripted",
+     "unsafe": true,
+     "reason": "gyro",
+     "peak_tilt": 6.327030245525943,
+     "first_trouble": {
+      "t": 0.2200000000000002,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.102345349025011,
+      "where": "right hip_roll"
+     }
+    }
+   ]
+  }
+ },
+ "rule": "Fix the two motion-video cases used for EVERY turning candidate (SIMULATION ONLY; CMP_DEV seeds only). -> results/motion_cases.json\n\n    .venv/bin/python experiments/turn_compare_v1/cmp/pick_cases.py\nNOMINAL   nominal cell, the first standable CMP_DEV seed (offset 500, the same seed as the scripted probe videos), turn_left 15 deg,\n          settled HOLD_HOME start (1 s), identical for all candidates.\nDIFFICULT the hardest of a fixed pool: CMP_DEV offset 700, the first 4 standable seeds of each randomised cell (rand, grip_low,\n          grip_high, stiff_slow, soft) x left / right at 15 deg, run with A1 and the scripted B and C baselines. Score per case =\n          10 x (candidates ending in a protective stop) + sum over candidates of the peak body tilt (deg) during the turn;\n          the highest score wins (first in pool order on a tie). Chosen once and reused for B1 / C1 / A2 / B2 / C2.\nNever overwrites an existing results/motion_cases.json (the cases stay fixed across the six candidates).\n",
+ "pool": [
+  {
+   "cell": "rand",
+   "seed": 300001700,
+   "angle_deg": 15.0,
+   "score": 18.315320160728064,
+   "per_candidate": [
+    {
+     "cell": "rand",
+     "seed": 300001700,
+     "angle_deg": 15.0,
+     "cand": "A1",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 4.967774298048107,
+     "first_trouble": {
+      "t": 1.140000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.423055382341886,
+      "where": "left hip_roll"
+     }
+    },
+    {
+     "cell": "rand",
+     "seed": 300001700,
+     "angle_deg": 15.0,
+     "cand": "B-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 6.673772931339979,
+     "first_trouble": {
+      "t": 0.10000000000000009,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.128610701006323,
+      "where": "right hip_roll"
+     }
+    },
+    {
+     "cell": "rand",
+     "seed": 300001700,
+     "angle_deg": 15.0,
+     "cand": "C-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 6.673772931339979,
+     "first_trouble": {
+      "t": 0.10000000000000009,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.128610701006323,
+      "where": "right hip_roll"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "rand",
+   "seed": 300001700,
+   "angle_deg": -15.0,
+   "score": 17.216483733962328,
+   "per_candidate": [
+    {
+     "cell": "rand",
+     "seed": 300001700,
+     "angle_deg": -15.0,
+     "cand": "A1",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 5.465850520922231,
+     "first_trouble": {
+      "t": 1.140000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.993027269573231,
+      "where": "right hip_roll"
+     }
+    },
+    {
+     "cell": "rand",
+     "seed": 300001700,
+     "angle_deg": -15.0,
+     "cand": "B-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 5.875316606520047,
+     "first_trouble": {
+      "t": 0.16000000000000014,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.217976211108686,
+      "where": "left hip_roll"
+     }
+    },
+    {
+     "cell": "rand",
+     "seed": 300001700,
+     "angle_deg": -15.0,
+     "cand": "C-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 5.875316606520047,
+     "first_trouble": {
+      "t": 0.16000000000000014,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.217976211108686,
+      "where": "left hip_roll"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "rand",
+   "seed": 300001701,
+   "angle_deg": 15.0,
+   "score": 16.25083573190168,
+   "per_candidate": [
+    {
+     "cell": "rand",
+     "seed": 300001701,
+     "angle_deg": 15.0,
+     "cand": "A1",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 4.524007895331647,
+     "first_trouble": {
+      "t": 1.140000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 7.04439962403614,
+      "where": "left hip_roll"
+     }
+    },
+    {
+     "cell": "rand",
+     "seed": 300001701,
+     "angle_deg": 15.0,
+     "cand": "B-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 5.8634139182850165,
+     "first_trouble": {
+      "t": 0.1200000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.520391939660101,
+      "where": "right hip_roll"
+     }
+    },
+    {
+     "cell": "rand",
+     "seed": 300001701,
+     "angle_deg": 15.0,
+     "cand": "C-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 5.8634139182850165,
+     "first_trouble": {
+      "t": 0.1200000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.520391939660101,
+      "where": "right hip_roll"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "rand",
+   "seed": 300001701,
+   "angle_deg": -15.0,
+   "score": 14.657677599768865,
+   "per_candidate": [
+    {
+     "cell": "rand",
+     "seed": 300001701,
+     "angle_deg": -15.0,
+     "cand": "A1",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 3.2642758053625776,
+     "first_trouble": {
+      "t": 1.160000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 7.652958679054622,
+      "where": "right hip_roll"
+     }
+    },
+    {
+     "cell": "rand",
+     "seed": 300001701,
+     "angle_deg": -15.0,
+     "cand": "B-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 5.696700897203144,
+     "first_trouble": {
+      "t": 0.1200000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.873274019247154,
+      "where": "left hip_roll"
+     }
+    },
+    {
+     "cell": "rand",
+     "seed": 300001701,
+     "angle_deg": -15.0,
+     "cand": "C-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 5.696700897203144,
+     "first_trouble": {
+      "t": 0.1200000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.873274019247154,
+      "where": "left hip_roll"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "rand",
+   "seed": 300001702,
+   "angle_deg": 15.0,
+   "score": 16.53024175616984,
+   "per_candidate": [
+    {
+     "cell": "rand",
+     "seed": 300001702,
+     "angle_deg": 15.0,
+     "cand": "A1",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 5.542324022211441,
+     "first_trouble": {
+      "t": 1.140000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.796556738257758,
+      "where": "left hip_roll"
+     }
+    },
+    {
+     "cell": "rand",
+     "seed": 300001702,
+     "angle_deg": 15.0,
+     "cand": "B-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 5.493958866979199,
+     "first_trouble": {
+      "t": 0.1200000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.271326206885492,
+      "where": "right hip_roll"
+     }
+    },
+    {
+     "cell": "rand",
+     "seed": 300001702,
+     "angle_deg": 15.0,
+     "cand": "C-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 5.493958866979199,
+     "first_trouble": {
+      "t": 0.1200000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.271326206885492,
+      "where": "right hip_roll"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "rand",
+   "seed": 300001702,
+   "angle_deg": -15.0,
+   "score": 16.913526121631627,
+   "per_candidate": [
+    {
+     "cell": "rand",
+     "seed": 300001702,
+     "angle_deg": -15.0,
+     "cand": "A1",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 4.369550774727021,
+     "first_trouble": {
+      "t": 1.140000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.56800620488615,
+      "where": "right hip_roll"
+     }
+    },
+    {
+     "cell": "rand",
+     "seed": 300001702,
+     "angle_deg": -15.0,
+     "cand": "B-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 6.271987673452303,
+     "first_trouble": {
+      "t": 0.10000000000000009,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.7200908744706656,
+      "where": "left hip_roll"
+     }
+    },
+    {
+     "cell": "rand",
+     "seed": 300001702,
+     "angle_deg": -15.0,
+     "cand": "C-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 6.271987673452303,
+     "first_trouble": {
+      "t": 0.10000000000000009,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.7200908744706656,
+      "where": "left hip_roll"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "rand",
+   "seed": 300001703,
+   "angle_deg": 15.0,
+   "score": 16.44092787835501,
+   "per_candidate": [
+    {
+     "cell": "rand",
+     "seed": 300001703,
+     "angle_deg": 15.0,
+     "cand": "A1",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 4.743251998429937,
+     "first_trouble": {
+      "t": 1.140000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.337125891088534,
+      "where": "left hip_roll"
+     }
+    },
+    {
+     "cell": "rand",
+     "seed": 300001703,
+     "angle_deg": 15.0,
+     "cand": "B-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 5.799697575956426,
+     "first_trouble": {
+      "t": 0.30000000000000027,
+      "signal": "foot slip speed > 50 mm/s",
+      "value": 94.62452428294021,
+      "where": ""
+     }
+    },
+    {
+     "cell": "rand",
+     "seed": 300001703,
+     "angle_deg": 15.0,
+     "cand": "C-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 5.897978303968647,
+     "first_trouble": {
+      "t": 0.30000000000000027,
+      "signal": "foot slip speed > 50 mm/s",
+      "value": 94.62452428294021,
+      "where": ""
+     }
+    }
+   ]
+  },
+  {
+   "cell": "rand",
+   "seed": 300001703,
+   "angle_deg": -15.0,
+   "score": 15.320238981682103,
+   "per_candidate": [
+    {
+     "cell": "rand",
+     "seed": 300001703,
+     "angle_deg": -15.0,
+     "cand": "A1",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 4.757329863076258,
+     "first_trouble": {
+      "t": 1.140000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.983050501805482,
+      "where": "right hip_roll"
+     }
+    },
+    {
+     "cell": "rand",
+     "seed": 300001703,
+     "angle_deg": -15.0,
+     "cand": "B-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 4.893220651642914,
+     "first_trouble": {
+      "t": 0.10000000000000009,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.690957845870802,
+      "where": "left hip_roll"
+     }
+    },
+    {
+     "cell": "rand",
+     "seed": 300001703,
+     "angle_deg": -15.0,
+     "cand": "C-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 5.669688466962931,
+     "first_trouble": {
+      "t": 0.10000000000000009,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.690957845870802,
+      "where": "left hip_roll"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "grip_low",
+   "seed": 300002701,
+   "angle_deg": 15.0,
+   "score": 24.02027299281739,
+   "per_candidate": [
+    {
+     "cell": "grip_low",
+     "seed": 300002701,
+     "angle_deg": 15.0,
+     "cand": "A1",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 5.487560737744273,
+     "first_trouble": {
+      "t": 1.180000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.293213893618867,
+      "where": "left hip_roll"
+     }
+    },
+    {
+     "cell": "grip_low",
+     "seed": 300002701,
+     "angle_deg": 15.0,
+     "cand": "B-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 9.26635612753656,
+     "first_trouble": {
+      "t": 0.16000000000000014,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.037856910209589,
+      "where": "right hip_roll"
+     }
+    },
+    {
+     "cell": "grip_low",
+     "seed": 300002701,
+     "angle_deg": 15.0,
+     "cand": "C-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 9.26635612753656,
+     "first_trouble": {
+      "t": 0.16000000000000014,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.037856910209589,
+      "where": "right hip_roll"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "grip_low",
+   "seed": 300002701,
+   "angle_deg": -15.0,
+   "score": 22.16944112167629,
+   "per_candidate": [
+    {
+     "cell": "grip_low",
+     "seed": 300002701,
+     "angle_deg": -15.0,
+     "cand": "A1",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 6.749319770844315,
+     "first_trouble": {
+      "t": 1.140000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.644087610991501,
+      "where": "right hip_roll"
+     }
+    },
+    {
+     "cell": "grip_low",
+     "seed": 300002701,
+     "angle_deg": -15.0,
+     "cand": "B-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 7.7100606754159875,
+     "first_trouble": {
+      "t": 0.3600000000000003,
+      "signal": "joint tracking error > 6 deg",
+      "value": 8.07826116691135,
+      "where": "right hip_roll"
+     }
+    },
+    {
+     "cell": "grip_low",
+     "seed": 300002701,
+     "angle_deg": -15.0,
+     "cand": "C-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 7.7100606754159875,
+     "first_trouble": {
+      "t": 0.3600000000000003,
+      "signal": "joint tracking error > 6 deg",
+      "value": 8.07826116691135,
+      "where": "right hip_roll"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "grip_low",
+   "seed": 300002702,
+   "angle_deg": 15.0,
+   "score": 35.83146097581424,
+   "per_candidate": [
+    {
+     "cell": "grip_low",
+     "seed": 300002702,
+     "angle_deg": 15.0,
+     "cand": "A1",
+     "unsafe": true,
+     "reason": "tilt",
+     "peak_tilt": 10.208634643532282,
+     "first_trouble": {
+      "t": 1.140000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.034303758167301,
+      "where": "left hip_roll"
+     }
+    },
+    {
+     "cell": "grip_low",
+     "seed": 300002702,
+     "angle_deg": 15.0,
+     "cand": "B-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 7.811413166140978,
+     "first_trouble": {
+      "t": 0.14000000000000012,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.345838063536035,
+      "where": "right hip_roll"
+     }
+    },
+    {
+     "cell": "grip_low",
+     "seed": 300002702,
+     "angle_deg": 15.0,
+     "cand": "C-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 7.811413166140978,
+     "first_trouble": {
+      "t": 0.14000000000000012,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.345838063536035,
+      "where": "right hip_roll"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "grip_low",
+   "seed": 300002702,
+   "angle_deg": -15.0,
+   "score": 27.767925531603687,
+   "per_candidate": [
+    {
+     "cell": "grip_low",
+     "seed": 300002702,
+     "angle_deg": -15.0,
+     "cand": "A1",
+     "unsafe": true,
+     "reason": "heading",
+     "peak_tilt": 3.285985377117526,
+     "first_trouble": {
+      "t": 1.180000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.574364475429552,
+      "where": "right hip_roll"
+     }
+    },
+    {
+     "cell": "grip_low",
+     "seed": 300002702,
+     "angle_deg": -15.0,
+     "cand": "B-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 7.240970077243081,
+     "first_trouble": {
+      "t": 0.3200000000000003,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.304133152830189,
+      "where": "left hip_pitch"
+     }
+    },
+    {
+     "cell": "grip_low",
+     "seed": 300002702,
+     "angle_deg": -15.0,
+     "cand": "C-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 7.240970077243081,
+     "first_trouble": {
+      "t": 0.3200000000000003,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.304133152830189,
+      "where": "left hip_pitch"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "grip_low",
+   "seed": 300002703,
+   "angle_deg": 15.0,
+   "score": 20.29914394734333,
+   "per_candidate": [
+    {
+     "cell": "grip_low",
+     "seed": 300002703,
+     "angle_deg": 15.0,
+     "cand": "A1",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 5.640238291962146,
+     "first_trouble": {
+      "t": 1.4200000000000013,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.017969816152185,
+      "where": "right hip_pitch"
+     }
+    },
+    {
+     "cell": "grip_low",
+     "seed": 300002703,
+     "angle_deg": 15.0,
+     "cand": "B-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 7.329452827690592,
+     "first_trouble": {
+      "t": 0.3400000000000003,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.569153894978838,
+      "where": "right hip_pitch"
+     }
+    },
+    {
+     "cell": "grip_low",
+     "seed": 300002703,
+     "angle_deg": 15.0,
+     "cand": "C-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 7.329452827690592,
+     "first_trouble": {
+      "t": 0.3400000000000003,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.569153894978838,
+      "where": "right hip_pitch"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "grip_low",
+   "seed": 300002703,
+   "angle_deg": -15.0,
+   "score": 34.984268343725915,
+   "per_candidate": [
+    {
+     "cell": "grip_low",
+     "seed": 300002703,
+     "angle_deg": -15.0,
+     "cand": "A1",
+     "unsafe": true,
+     "reason": "tilt",
+     "peak_tilt": 10.51938069818209,
+     "first_trouble": {
+      "t": 1.4200000000000013,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.2180665990635084,
+      "where": "left hip_pitch"
+     }
+    },
+    {
+     "cell": "grip_low",
+     "seed": 300002703,
+     "angle_deg": -15.0,
+     "cand": "B-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 7.003903060956455,
+     "first_trouble": {
+      "t": 0.08000000000000007,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.053540792526601,
+      "where": "left ankle"
+     }
+    },
+    {
+     "cell": "grip_low",
+     "seed": 300002703,
+     "angle_deg": -15.0,
+     "cand": "C-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 7.460984584587369,
+     "first_trouble": {
+      "t": 0.08000000000000007,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.053540792526601,
+      "where": "left ankle"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "grip_low",
+   "seed": 300002705,
+   "angle_deg": 15.0,
+   "score": 23.469275892200592,
+   "per_candidate": [
+    {
+     "cell": "grip_low",
+     "seed": 300002705,
+     "angle_deg": 15.0,
+     "cand": "A1",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 5.616733845946542,
+     "first_trouble": {
+      "t": 1.160000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.137260291699349,
+      "where": "left hip_roll"
+     }
+    },
+    {
+     "cell": "grip_low",
+     "seed": 300002705,
+     "angle_deg": 15.0,
+     "cand": "B-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 8.38879893616382,
+     "first_trouble": {
+      "t": 0.14000000000000012,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.075084609475523,
+      "where": "right hip_roll"
+     }
+    },
+    {
+     "cell": "grip_low",
+     "seed": 300002705,
+     "angle_deg": 15.0,
+     "cand": "C-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 9.46374311009023,
+     "first_trouble": {
+      "t": 0.14000000000000012,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.075084609475523,
+      "where": "right hip_roll"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "grip_low",
+   "seed": 300002705,
+   "angle_deg": -15.0,
+   "score": 24.117881103855755,
+   "per_candidate": [
+    {
+     "cell": "grip_low",
+     "seed": 300002705,
+     "angle_deg": -15.0,
+     "cand": "A1",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 6.3416468946810625,
+     "first_trouble": {
+      "t": 1.4400000000000013,
+      "signal": "joint tracking error > 6 deg",
+      "value": 7.583151363246036,
+      "where": "left hip_pitch"
+     }
+    },
+    {
+     "cell": "grip_low",
+     "seed": 300002705,
+     "angle_deg": -15.0,
+     "cand": "B-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 7.966728231775806,
+     "first_trouble": {
+      "t": 0.18000000000000016,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.0302251440105294,
+      "where": "left hip_roll"
+     }
+    },
+    {
+     "cell": "grip_low",
+     "seed": 300002705,
+     "angle_deg": -15.0,
+     "cand": "C-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 9.809505977398885,
+     "first_trouble": {
+      "t": 0.18000000000000016,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.0302251440105294,
+      "where": "left hip_roll"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "grip_high",
+   "seed": 300003701,
+   "angle_deg": 15.0,
+   "score": 53.657841563604265,
+   "per_candidate": [
+    {
+     "cell": "grip_high",
+     "seed": 300003701,
+     "angle_deg": 15.0,
+     "cand": "A1",
+     "unsafe": true,
+     "reason": "tilt",
+     "peak_tilt": 11.003781072552378,
+     "first_trouble": {
+      "t": 1.140000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.652874136938701,
+      "where": "left hip_roll"
+     }
+    },
+    {
+     "cell": "grip_high",
+     "seed": 300003701,
+     "angle_deg": 15.0,
+     "cand": "B-scripted",
+     "unsafe": true,
+     "reason": "gyro",
+     "peak_tilt": 6.327030245525943,
+     "first_trouble": {
+      "t": 0.2200000000000002,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.102345349025011,
+      "where": "right hip_roll"
+     }
+    },
+    {
+     "cell": "grip_high",
+     "seed": 300003701,
+     "angle_deg": 15.0,
+     "cand": "C-scripted",
+     "unsafe": true,
+     "reason": "gyro",
+     "peak_tilt": 6.327030245525943,
+     "first_trouble": {
+      "t": 0.2200000000000002,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.102345349025011,
+      "where": "right hip_roll"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "grip_high",
+   "seed": 300003701,
+   "angle_deg": -15.0,
+   "score": 35.4314566140511,
+   "per_candidate": [
+    {
+     "cell": "grip_high",
+     "seed": 300003701,
+     "angle_deg": -15.0,
+     "cand": "A1",
+     "unsafe": true,
+     "reason": "tilt",
+     "peak_tilt": 10.607269213436979,
+     "first_trouble": {
+      "t": 1.160000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.347898734915949,
+      "where": "right hip_roll"
+     }
+    },
+    {
+     "cell": "grip_high",
+     "seed": 300003701,
+     "angle_deg": -15.0,
+     "cand": "B-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 7.412093700307063,
+     "first_trouble": {
+      "t": 0.14000000000000012,
+      "signal": "joint tracking error > 6 deg",
+      "value": 7.061305495688492,
+      "where": "left hip_roll"
+     }
+    },
+    {
+     "cell": "grip_high",
+     "seed": 300003701,
+     "angle_deg": -15.0,
+     "cand": "C-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 7.412093700307063,
+     "first_trouble": {
+      "t": 0.14000000000000012,
+      "signal": "joint tracking error > 6 deg",
+      "value": 7.061305495688492,
+      "where": "left hip_roll"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "grip_high",
+   "seed": 300003702,
+   "angle_deg": 15.0,
+   "score": 22.85799467198715,
+   "per_candidate": [
+    {
+     "cell": "grip_high",
+     "seed": 300003702,
+     "angle_deg": 15.0,
+     "cand": "A1",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 6.320250759814971,
+     "first_trouble": {
+      "t": 1.160000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.937559216024883,
+      "where": "left hip_roll"
+     }
+    },
+    {
+     "cell": "grip_high",
+     "seed": 300003702,
+     "angle_deg": 15.0,
+     "cand": "B-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 8.26887195608609,
+     "first_trouble": {
+      "t": 0.1200000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.471374406878998,
+      "where": "right hip_roll"
+     }
+    },
+    {
+     "cell": "grip_high",
+     "seed": 300003702,
+     "angle_deg": 15.0,
+     "cand": "C-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 8.26887195608609,
+     "first_trouble": {
+      "t": 0.1200000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.471374406878998,
+      "where": "right hip_roll"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "grip_high",
+   "seed": 300003702,
+   "angle_deg": -15.0,
+   "score": 24.095235126079544,
+   "per_candidate": [
+    {
+     "cell": "grip_high",
+     "seed": 300003702,
+     "angle_deg": -15.0,
+     "cand": "A1",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 6.717922573092136,
+     "first_trouble": {
+      "t": 1.140000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.576741092417531,
+      "where": "right hip_roll"
+     }
+    },
+    {
+     "cell": "grip_high",
+     "seed": 300003702,
+     "angle_deg": -15.0,
+     "cand": "B-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 8.688656276493704,
+     "first_trouble": {
+      "t": 0.3400000000000003,
+      "signal": "joint tracking error > 6 deg",
+      "value": 7.792983968993571,
+      "where": "left knee"
+     }
+    },
+    {
+     "cell": "grip_high",
+     "seed": 300003702,
+     "angle_deg": -15.0,
+     "cand": "C-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 8.688656276493704,
+     "first_trouble": {
+      "t": 0.3400000000000003,
+      "signal": "joint tracking error > 6 deg",
+      "value": 7.792983968993571,
+      "where": "left knee"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "grip_high",
+   "seed": 300003705,
+   "angle_deg": 15.0,
+   "score": 19.502859656199107,
+   "per_candidate": [
+    {
+     "cell": "grip_high",
+     "seed": 300003705,
+     "angle_deg": 15.0,
+     "cand": "A1",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 6.027688073707868,
+     "first_trouble": {
+      "t": 1.120000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.46863252694315,
+      "where": "left hip_roll"
+     }
+    },
+    {
+     "cell": "grip_high",
+     "seed": 300003705,
+     "angle_deg": 15.0,
+     "cand": "B-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 6.73758579124562,
+     "first_trouble": {
+      "t": 0.14000000000000012,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.039563369484903,
+      "where": "right hip_roll"
+     }
+    },
+    {
+     "cell": "grip_high",
+     "seed": 300003705,
+     "angle_deg": 15.0,
+     "cand": "C-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 6.73758579124562,
+     "first_trouble": {
+      "t": 0.14000000000000012,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.039563369484903,
+      "where": "right hip_roll"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "grip_high",
+   "seed": 300003705,
+   "angle_deg": -15.0,
+   "score": 18.61500916967632,
+   "per_candidate": [
+    {
+     "cell": "grip_high",
+     "seed": 300003705,
+     "angle_deg": -15.0,
+     "cand": "A1",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 7.161443183578953,
+     "first_trouble": {
+      "t": 1.160000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 7.3889969982788495,
+      "where": "right hip_roll"
+     }
+    },
+    {
+     "cell": "grip_high",
+     "seed": 300003705,
+     "angle_deg": -15.0,
+     "cand": "B-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 5.726782993048683,
+     "first_trouble": {
+      "t": 0.1200000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.752000794238425,
+      "where": "left hip_roll"
+     }
+    },
+    {
+     "cell": "grip_high",
+     "seed": 300003705,
+     "angle_deg": -15.0,
+     "cand": "C-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 5.726782993048683,
+     "first_trouble": {
+      "t": 0.1200000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.752000794238425,
+      "where": "left hip_roll"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "grip_high",
+   "seed": 300003706,
+   "angle_deg": 15.0,
+   "score": 18.804134426384095,
+   "per_candidate": [
+    {
+     "cell": "grip_high",
+     "seed": 300003706,
+     "angle_deg": 15.0,
+     "cand": "A1",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 5.207774199308511,
+     "first_trouble": {
+      "t": 1.140000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 7.328382482055486,
+      "where": "left hip_roll"
+     }
+    },
+    {
+     "cell": "grip_high",
+     "seed": 300003706,
+     "angle_deg": 15.0,
+     "cand": "B-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 6.798180113537793,
+     "first_trouble": {
+      "t": 0.3400000000000003,
+      "signal": "joint tracking error > 6 deg",
+      "value": 7.1000402726276715,
+      "where": "left hip_roll"
+     }
+    },
+    {
+     "cell": "grip_high",
+     "seed": 300003706,
+     "angle_deg": 15.0,
+     "cand": "C-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 6.798180113537793,
+     "first_trouble": {
+      "t": 0.3400000000000003,
+      "signal": "joint tracking error > 6 deg",
+      "value": 7.1000402726276715,
+      "where": "left hip_roll"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "grip_high",
+   "seed": 300003706,
+   "angle_deg": -15.0,
+   "score": 15.906466048757041,
+   "per_candidate": [
+    {
+     "cell": "grip_high",
+     "seed": 300003706,
+     "angle_deg": -15.0,
+     "cand": "A1",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 4.260484321641236,
+     "first_trouble": {
+      "t": 1.160000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.85141356468977,
+      "where": "right hip_roll"
+     }
+    },
+    {
+     "cell": "grip_high",
+     "seed": 300003706,
+     "angle_deg": -15.0,
+     "cand": "B-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 5.822990863557902,
+     "first_trouble": {
+      "t": 0.14000000000000012,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.009539594061717,
+      "where": "left hip_roll"
+     }
+    },
+    {
+     "cell": "grip_high",
+     "seed": 300003706,
+     "angle_deg": -15.0,
+     "cand": "C-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 5.822990863557902,
+     "first_trouble": {
+      "t": 0.14000000000000012,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.009539594061717,
+      "where": "left hip_roll"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "stiff_slow",
+   "seed": 300004700,
+   "angle_deg": 15.0,
+   "score": 23.87266685768335,
+   "per_candidate": [
+    {
+     "cell": "stiff_slow",
+     "seed": 300004700,
+     "angle_deg": 15.0,
+     "cand": "A1",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 5.983768114778803,
+     "first_trouble": {
+      "t": 1.140000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.127925250592934,
+      "where": "left hip_roll"
+     }
+    },
+    {
+     "cell": "stiff_slow",
+     "seed": 300004700,
+     "angle_deg": 15.0,
+     "cand": "B-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 8.955021867625687,
+     "first_trouble": {
+      "t": 0.16000000000000014,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.284707978609022,
+      "where": "right hip_roll"
+     }
+    },
+    {
+     "cell": "stiff_slow",
+     "seed": 300004700,
+     "angle_deg": 15.0,
+     "cand": "C-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 8.933876875278859,
+     "first_trouble": {
+      "t": 0.16000000000000014,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.284707978609022,
+      "where": "right hip_roll"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "stiff_slow",
+   "seed": 300004700,
+   "angle_deg": -15.0,
+   "score": 25.30712035102476,
+   "per_candidate": [
+    {
+     "cell": "stiff_slow",
+     "seed": 300004700,
+     "angle_deg": -15.0,
+     "cand": "A1",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 4.814491759956289,
+     "first_trouble": {
+      "t": 1.180000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.0486201273692375,
+      "where": "right hip_roll"
+     }
+    },
+    {
+     "cell": "stiff_slow",
+     "seed": 300004700,
+     "angle_deg": -15.0,
+     "cand": "B-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 10.246314295534235,
+     "first_trouble": {
+      "t": 0.1200000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.160356541490862,
+      "where": "left hip_roll"
+     }
+    },
+    {
+     "cell": "stiff_slow",
+     "seed": 300004700,
+     "angle_deg": -15.0,
+     "cand": "C-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 10.246314295534235,
+     "first_trouble": {
+      "t": 0.1200000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.160356541490862,
+      "where": "left hip_roll"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "stiff_slow",
+   "seed": 300004701,
+   "angle_deg": 15.0,
+   "score": 23.37261189134005,
+   "per_candidate": [
+    {
+     "cell": "stiff_slow",
+     "seed": 300004701,
+     "angle_deg": 15.0,
+     "cand": "A1",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 7.61107384176987,
+     "first_trouble": {
+      "t": 1.160000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.822766931255622,
+      "where": "left hip_roll"
+     }
+    },
+    {
+     "cell": "stiff_slow",
+     "seed": 300004701,
+     "angle_deg": 15.0,
+     "cand": "B-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 7.88076902478509,
+     "first_trouble": {
+      "t": 0.1200000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.187027694501957,
+      "where": "right hip_roll"
+     }
+    },
+    {
+     "cell": "stiff_slow",
+     "seed": 300004701,
+     "angle_deg": 15.0,
+     "cand": "C-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 7.88076902478509,
+     "first_trouble": {
+      "t": 0.1200000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.187027694501957,
+      "where": "right hip_roll"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "stiff_slow",
+   "seed": 300004701,
+   "angle_deg": -15.0,
+   "score": 21.682360939095215,
+   "per_candidate": [
+    {
+     "cell": "stiff_slow",
+     "seed": 300004701,
+     "angle_deg": -15.0,
+     "cand": "A1",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 5.615389732113319,
+     "first_trouble": {
+      "t": 1.160000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.995478659419533,
+      "where": "right hip_roll"
+     }
+    },
+    {
+     "cell": "stiff_slow",
+     "seed": 300004701,
+     "angle_deg": -15.0,
+     "cand": "B-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 8.033485603490949,
+     "first_trouble": {
+      "t": 0.14000000000000012,
+      "signal": "joint tracking error > 6 deg",
+      "value": 7.2544639815049985,
+      "where": "left hip_roll"
+     }
+    },
+    {
+     "cell": "stiff_slow",
+     "seed": 300004701,
+     "angle_deg": -15.0,
+     "cand": "C-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 8.033485603490949,
+     "first_trouble": {
+      "t": 0.14000000000000012,
+      "signal": "joint tracking error > 6 deg",
+      "value": 7.2544639815049985,
+      "where": "left hip_roll"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "stiff_slow",
+   "seed": 300004702,
+   "angle_deg": 15.0,
+   "score": 29.290327363496438,
+   "per_candidate": [
+    {
+     "cell": "stiff_slow",
+     "seed": 300004702,
+     "angle_deg": 15.0,
+     "cand": "A1",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 8.859841286535245,
+     "first_trouble": {
+      "t": 1.160000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.1653863449530775,
+      "where": "left hip_roll"
+     }
+    },
+    {
+     "cell": "stiff_slow",
+     "seed": 300004702,
+     "angle_deg": 15.0,
+     "cand": "B-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 10.215243038480597,
+     "first_trouble": {
+      "t": 0.20000000000000018,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.056792341722842,
+      "where": "right hip_roll"
+     }
+    },
+    {
+     "cell": "stiff_slow",
+     "seed": 300004702,
+     "angle_deg": 15.0,
+     "cand": "C-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 10.215243038480597,
+     "first_trouble": {
+      "t": 0.20000000000000018,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.056792341722842,
+      "where": "right hip_roll"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "stiff_slow",
+   "seed": 300004702,
+   "angle_deg": -15.0,
+   "score": 22.575178974194344,
+   "per_candidate": [
+    {
+     "cell": "stiff_slow",
+     "seed": 300004702,
+     "angle_deg": -15.0,
+     "cand": "A1",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 4.46524282403916,
+     "first_trouble": {
+      "t": 1.180000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.145622378159917,
+      "where": "right hip_roll"
+     }
+    },
+    {
+     "cell": "stiff_slow",
+     "seed": 300004702,
+     "angle_deg": -15.0,
+     "cand": "B-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 9.054968075077591,
+     "first_trouble": {
+      "t": 0.20000000000000018,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.305668098259462,
+      "where": "left hip_roll"
+     }
+    },
+    {
+     "cell": "stiff_slow",
+     "seed": 300004702,
+     "angle_deg": -15.0,
+     "cand": "C-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 9.054968075077591,
+     "first_trouble": {
+      "t": 0.20000000000000018,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.305668098259462,
+      "where": "left hip_roll"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "stiff_slow",
+   "seed": 300004703,
+   "angle_deg": 15.0,
+   "score": 18.849113351438056,
+   "per_candidate": [
+    {
+     "cell": "stiff_slow",
+     "seed": 300004703,
+     "angle_deg": 15.0,
+     "cand": "A1",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 5.761661469583734,
+     "first_trouble": {
+      "t": 1.140000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.3283505660548,
+      "where": "left hip_roll"
+     }
+    },
+    {
+     "cell": "stiff_slow",
+     "seed": 300004703,
+     "angle_deg": 15.0,
+     "cand": "B-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 6.54372594092716,
+     "first_trouble": {
+      "t": 0.16000000000000014,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.465891017862934,
+      "where": "right hip_roll"
+     }
+    },
+    {
+     "cell": "stiff_slow",
+     "seed": 300004703,
+     "angle_deg": 15.0,
+     "cand": "C-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 6.54372594092716,
+     "first_trouble": {
+      "t": 0.16000000000000014,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.465891017862934,
+      "where": "right hip_roll"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "stiff_slow",
+   "seed": 300004703,
+   "angle_deg": -15.0,
+   "score": 18.04009596950616,
+   "per_candidate": [
+    {
+     "cell": "stiff_slow",
+     "seed": 300004703,
+     "angle_deg": -15.0,
+     "cand": "A1",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 5.978574347186671,
+     "first_trouble": {
+      "t": 1.140000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.236129248941986,
+      "where": "right hip_roll"
+     }
+    },
+    {
+     "cell": "stiff_slow",
+     "seed": 300004703,
+     "angle_deg": -15.0,
+     "cand": "B-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 6.0307608111597455,
+     "first_trouble": {
+      "t": 0.14000000000000012,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.375210060521421,
+      "where": "left hip_roll"
+     }
+    },
+    {
+     "cell": "stiff_slow",
+     "seed": 300004703,
+     "angle_deg": -15.0,
+     "cand": "C-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 6.0307608111597455,
+     "first_trouble": {
+      "t": 0.14000000000000012,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.375210060521421,
+      "where": "left hip_roll"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "soft",
+   "seed": 300005700,
+   "angle_deg": 15.0,
+   "score": 13.870041736763055,
+   "per_candidate": [
+    {
+     "cell": "soft",
+     "seed": 300005700,
+     "angle_deg": 15.0,
+     "cand": "A1",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 4.697243137155963,
+     "first_trouble": {
+      "t": 1.160000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.457548376588438,
+      "where": "left hip_roll"
+     }
+    },
+    {
+     "cell": "soft",
+     "seed": 300005700,
+     "angle_deg": 15.0,
+     "cand": "B-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 4.586399299803546,
+     "first_trouble": {
+      "t": 0.1200000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.022792442199192,
+      "where": "right hip_roll"
+     }
+    },
+    {
+     "cell": "soft",
+     "seed": 300005700,
+     "angle_deg": 15.0,
+     "cand": "C-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 4.586399299803546,
+     "first_trouble": {
+      "t": 0.1200000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.022792442199192,
+      "where": "right hip_roll"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "soft",
+   "seed": 300005700,
+   "angle_deg": -15.0,
+   "score": 19.77908257549802,
+   "per_candidate": [
+    {
+     "cell": "soft",
+     "seed": 300005700,
+     "angle_deg": -15.0,
+     "cand": "A1",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 6.914352539826074,
+     "first_trouble": {
+      "t": 1.180000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.4299833553354775,
+      "where": "right hip_roll"
+     }
+    },
+    {
+     "cell": "soft",
+     "seed": 300005700,
+     "angle_deg": -15.0,
+     "cand": "B-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 6.4323650178359735,
+     "first_trouble": {
+      "t": 0.14000000000000012,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.3594830748485665,
+      "where": "left hip_roll"
+     }
+    },
+    {
+     "cell": "soft",
+     "seed": 300005700,
+     "angle_deg": -15.0,
+     "cand": "C-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 6.4323650178359735,
+     "first_trouble": {
+      "t": 0.14000000000000012,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.3594830748485665,
+      "where": "left hip_roll"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "soft",
+   "seed": 300005702,
+   "angle_deg": 15.0,
+   "score": 17.647741349988816,
+   "per_candidate": [
+    {
+     "cell": "soft",
+     "seed": 300005702,
+     "angle_deg": 15.0,
+     "cand": "A1",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 6.908296462572757,
+     "first_trouble": {
+      "t": 0.4600000000000004,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.0165154120503646,
+      "where": "right hip_pitch"
+     }
+    },
+    {
+     "cell": "soft",
+     "seed": 300005702,
+     "angle_deg": 15.0,
+     "cand": "B-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 5.36972244370803,
+     "first_trouble": {
+      "t": 0.14000000000000012,
+      "signal": "joint tracking error > 6 deg",
+      "value": 7.1239659863447065,
+      "where": "right hip_roll"
+     }
+    },
+    {
+     "cell": "soft",
+     "seed": 300005702,
+     "angle_deg": 15.0,
+     "cand": "C-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 5.36972244370803,
+     "first_trouble": {
+      "t": 0.14000000000000012,
+      "signal": "joint tracking error > 6 deg",
+      "value": 7.1239659863447065,
+      "where": "right hip_roll"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "soft",
+   "seed": 300005702,
+   "angle_deg": -15.0,
+   "score": 14.8095055031982,
+   "per_candidate": [
+    {
+     "cell": "soft",
+     "seed": 300005702,
+     "angle_deg": -15.0,
+     "cand": "A1",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 4.4342224178911165,
+     "first_trouble": {
+      "t": 1.140000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.154588603168303,
+      "where": "right hip_roll"
+     }
+    },
+    {
+     "cell": "soft",
+     "seed": 300005702,
+     "angle_deg": -15.0,
+     "cand": "B-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 5.187641542653542,
+     "first_trouble": {
+      "t": 0.10000000000000009,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.178124789059193,
+      "where": "left hip_roll"
+     }
+    },
+    {
+     "cell": "soft",
+     "seed": 300005702,
+     "angle_deg": -15.0,
+     "cand": "C-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 5.187641542653542,
+     "first_trouble": {
+      "t": 0.10000000000000009,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.178124789059193,
+      "where": "left hip_roll"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "soft",
+   "seed": 300005703,
+   "angle_deg": 15.0,
+   "score": 21.77742289090012,
+   "per_candidate": [
+    {
+     "cell": "soft",
+     "seed": 300005703,
+     "angle_deg": 15.0,
+     "cand": "A1",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 5.548337172222082,
+     "first_trouble": {
+      "t": 1.180000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.669493218656136,
+      "where": "left hip_roll"
+     }
+    },
+    {
+     "cell": "soft",
+     "seed": 300005703,
+     "angle_deg": 15.0,
+     "cand": "B-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 8.114542859339018,
+     "first_trouble": {
+      "t": 0.1200000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.091199925273089,
+      "where": "right hip_roll"
+     }
+    },
+    {
+     "cell": "soft",
+     "seed": 300005703,
+     "angle_deg": 15.0,
+     "cand": "C-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 8.114542859339018,
+     "first_trouble": {
+      "t": 0.1200000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.091199925273089,
+      "where": "right hip_roll"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "soft",
+   "seed": 300005703,
+   "angle_deg": -15.0,
+   "score": 16.158766090872916,
+   "per_candidate": [
+    {
+     "cell": "soft",
+     "seed": 300005703,
+     "angle_deg": -15.0,
+     "cand": "A1",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 2.125264043705111,
+     "first_trouble": {
+      "t": 1.160000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.629306308109455,
+      "where": "right hip_roll"
+     }
+    },
+    {
+     "cell": "soft",
+     "seed": 300005703,
+     "angle_deg": -15.0,
+     "cand": "B-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 7.016751023583902,
+     "first_trouble": {
+      "t": 0.20000000000000018,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.189511944688855,
+      "where": "left hip_roll"
+     }
+    },
+    {
+     "cell": "soft",
+     "seed": 300005703,
+     "angle_deg": -15.0,
+     "cand": "C-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 7.016751023583902,
+     "first_trouble": {
+      "t": 0.20000000000000018,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.189511944688855,
+      "where": "left hip_roll"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "soft",
+   "seed": 300005704,
+   "angle_deg": 15.0,
+   "score": 35.94024161746173,
+   "per_candidate": [
+    {
+     "cell": "soft",
+     "seed": 300005704,
+     "angle_deg": 15.0,
+     "cand": "A1",
+     "unsafe": true,
+     "reason": "tilt",
+     "peak_tilt": 9.827365908642205,
+     "first_trouble": {
+      "t": 1.3800000000000012,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.18231697875169,
+      "where": "right hip_pitch"
+     }
+    },
+    {
+     "cell": "soft",
+     "seed": 300005704,
+     "angle_deg": 15.0,
+     "cand": "B-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 8.056437854409761,
+     "first_trouble": {
+      "t": 0.1200000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.055219889673291,
+      "where": "right ankle"
+     }
+    },
+    {
+     "cell": "soft",
+     "seed": 300005704,
+     "angle_deg": 15.0,
+     "cand": "C-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 8.056437854409761,
+     "first_trouble": {
+      "t": 0.1200000000000001,
+      "signal": "joint tracking error > 6 deg",
+      "value": 6.055219889673291,
+      "where": "right ankle"
+     }
+    }
+   ]
+  },
+  {
+   "cell": "soft",
+   "seed": 300005704,
+   "angle_deg": -15.0,
+   "score": 18.154678103069095,
+   "per_candidate": [
+    {
+     "cell": "soft",
+     "seed": 300005704,
+     "angle_deg": -15.0,
+     "cand": "A1",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 3.832847741597465,
+     "first_trouble": {
+      "t": 1.4400000000000013,
+      "signal": "joint tracking error > 6 deg",
+      "value": 7.424703134374103,
+      "where": "left hip_pitch"
+     }
+    },
+    {
+     "cell": "soft",
+     "seed": 300005704,
+     "angle_deg": -15.0,
+     "cand": "B-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 7.001952887431733,
+     "first_trouble": {
+      "t": 0.3600000000000003,
+      "signal": "joint tracking error > 6 deg",
+      "value": 7.014215389652703,
+      "where": "left hip_pitch"
+     }
+    },
+    {
+     "cell": "soft",
+     "seed": 300005704,
+     "angle_deg": -15.0,
+     "cand": "C-scripted",
+     "unsafe": false,
+     "reason": "",
+     "peak_tilt": 7.319877474039899,
+     "first_trouble": {
+      "t": 0.3600000000000003,
+      "signal": "joint tracking error > 6 deg",
+      "value": 7.014215389652703,
+      "where": "left hip_pitch"
+     }
+    }
+   ]
+  }
+ ]
+}

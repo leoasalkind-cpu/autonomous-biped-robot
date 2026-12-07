@@ -1,0 +1,111 @@
+{
+ "candidate": {
+  "name": "C-scripted",
+  "kind": "arc",
+  "radius": 0.3,
+  "policy": null,
+  "label": "C scripted baseline (arc R 30 cm)"
+ },
+ "case": "difficult",
+ "case_def": {
+  "cell": "grip_high",
+  "seed": 300003701,
+  "angle_deg": 15.0,
+  "label": "DIFFICULT dev case: grip_high cell, seed 300003701, turn_left 15 deg"
+ },
+ "outcome": {
+  "cand": "C-scripted",
+  "cell": "grip_high",
+  "seed": 300003701,
+  "angle_deg": 15.0,
+  "unsafe": true,
+  "unsafe_reason": "gyro",
+  "completed": false,
+  "turn_s": NaN,
+  "heading_err_deg": NaN,
+  "overshoot_deg": 3.9996554620716687,
+  "max_dist_mm": 32.07768467068823,
+  "final_disp_mm": NaN,
+  "arc_dev_max_mm": NaN,
+  "end_err_mm": NaN,
+  "hold_drift_mm": NaN,
+  "hold_yaw_drift_deg": NaN,
+  "hold_foot_slide_mm": NaN
+ },
+ "failed": true,
+ "first_trouble": {
+  "t": 0.3600000000000003,
+  "signal": "joint tracking error > 6 deg",
+  "value": 7.27252042310787,
+  "where": "left hip_roll"
+ },
+ "trouble_order": [
+  {
+   "t": 0.3600000000000003,
+   "signal": "joint tracking error > 6 deg",
+   "value": 7.27252042310787,
+   "where": "left hip_roll"
+  },
+  {
+   "t": 0.5600000000000005,
+   "signal": "foot slip speed > 50 mm/s",
+   "value": 87.863729978042,
+   "where": ""
+  },
+  {
+   "t": 0.6000000000000005,
+   "signal": "body rotation rate > 1.5 rad/s",
+   "value": 1.8674842925544397,
+   "where": ""
+  },
+  {
+   "t": 0.6800000000000006,
+   "signal": "body tilt > 5 deg",
+   "value": 5.8294840332503135,
+   "where": ""
+  }
+ ],
+ "cascade_start_t": 0.3600000000000003,
+ "events": [
+  {
+   "t": 0.0,
+   "kind": "turn start",
+   "detail": "C-scripted turn +15 deg"
+  },
+  {
+   "t": 0.20000000000000018,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 0.3200000000000003,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 0.38000000000000034,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 0.5400000000000005,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 0.6000000000000005,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 0.8000000000000007,
+   "kind": "protective stop",
+   "detail": "gyro"
+  }
+ ],
+ "video": "C-scripted_difficult.mp4",
+ "csv": "C-scripted_difficult_trace.csv",
+ "frames": 350,
+ "seconds": 7.0,
+ "conventions": "times in s after the turn command; joints by PHYSICAL side (deploy order; the MJCF chain named left_* is the physical right leg); joint angle in the servo frame = true angle minus the per-servo zero offset; heading = true yaw"
+}

@@ -1,0 +1,87 @@
+{
+ "ok": true,
+ "checks": {
+  "Q1 protected files match; arc criteria frozen": {
+   "pass": true,
+   "detail": "362 files, mismatches none"
+  },
+  "Q2 safety thresholds unchanged": {
+   "pass": true,
+   "detail": "tilt 15.0, gyro 3.0, heading 20.0, break 3.0 BW, ankle floor -19.8 deg, stall 6.0 deg / 0.6 s"
+  },
+  "Q3 heading guard anchored; a 25 deg command error trips it": {
+   "pass": true,
+   "detail": "244 arc ticks, |target - (anchor + rel)| max 0.0e+00 rad; injected fault -> stop \"heading\""
+  },
+  "Q4 B and C differ only in the radius": {
+   "pass": true,
+   "detail": "scripted params identical: True; arc_train reads the radius only from --branch; PPO / reward / gate / features shared; radii {'B': 0.2, 'C': 0.3}"
+  },
+  "Q5 arc policy exactly mirror-symmetric": {
+   "pass": true,
+   "detail": "max |mirror error| 0.0e+00 over 50 random inputs; mirror map involution True"
+  },
+  "Q6 zero-initialised learner == scripted arc": {
+   "pass": true,
+   "detail": "max |difference| 0.0 over B/C x left/right"
+  },
+  "Q7 Pi-only inputs": {
+   "pass": true,
+   "detail": "arc_controller / arc_policy: NumPy + stop_and_stand_v1 controller only; actor inputs 126"
+  },
+  "Q8 command handling": {
+   "pass": true,
+   "detail": [
+    {
+     "cand": "B",
+     "reached_hold": true,
+     "stayed_hold": true,
+     "forward_accepted": true,
+     "forward_ok": true,
+     "walk_starts": 1,
+     "motion_starts": 2
+    },
+    {
+     "cand": "C",
+     "reached_hold": true,
+     "stayed_hold": true,
+     "forward_accepted": true,
+     "forward_ok": true,
+     "walk_starts": 1,
+     "motion_starts": 2
+    }
+   ]
+  },
+  "Q9 seed blocks disjoint": {
+   "pass": true,
+   "detail": "{\"final\": [302000000, 302106000], \"select\": [301000000, 301106000], \"train\": [310000000, 400000000], \"dev\": [300000000, 300106000]}"
+  },
+  "Q10 end-to-end episode with every metric": {
+   "pass": true,
+   "detail": [
+    {
+     "cand": "B",
+     "heading_err_deg": -4.5,
+     "overshoot_deg": 0.0,
+     "arc_dev_max_mm": 26.7,
+     "end_err_mm": 10.0,
+     "swept_area_cm2": 429.6,
+     "clearance_radius_mm": 178.6,
+     "hold_drift_mm": 0.3
+    },
+    {
+     "cand": "C",
+     "heading_err_deg": -2.6,
+     "overshoot_deg": 0.0,
+     "arc_dev_max_mm": 26.7,
+     "end_err_mm": 15.8,
+     "swept_area_cm2": 499.0,
+     "clearance_radius_mm": 200.7,
+     "hold_drift_mm": 0.4
+    },
+    "0.6 s"
+   ]
+  }
+ },
+ "time": "2026-11-27T17:27:21"
+}

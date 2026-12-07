@@ -1,0 +1,70 @@
+{
+ "branch": "C",
+ "radius_m": 0.3,
+ "steps": 14336,
+ "wall_s": 46.140162229537964,
+ "steps_per_s_incl_updates_and_gates": 310.70545284780974,
+ "checkpoints": [
+  "arc_C_14k.zip",
+  "arc_C_7k.zip"
+ ],
+ "gates_logged": 3,
+ "baseline_gate": {
+  "left_pass": false,
+  "right_pass": false,
+  "fails": {
+   "left": [
+    "H1_bias",
+    "H1_p95_abs_err",
+    "P1_arc_dev_p95_mm",
+    "P2_end_err_p95_mm",
+    "T6_foot_slide_p95_mm",
+    "T6_tilt_p95_deg"
+   ],
+   "right": [
+    "H1_bias",
+    "H1_p95_abs_err",
+    "H2_overshoot_p95",
+    "P1_arc_dev_p95_mm",
+    "P2_end_err_p95_mm",
+    "T6_foot_slide_p95_mm"
+   ]
+  }
+ },
+ "done": {
+  "steps": 14336,
+  "branch": "C",
+  "radius_m": 0.3,
+  "protected_match": true,
+  "walker_hash": "26c95a6bddb3d82d4a82fc408de65badcb5a08c0437ae3ea1867e1c735ff0b17",
+  "mastered": {},
+  "final_stage_deg": 15.0,
+  "finished": "2026-11-27 15:04:41"
+ },
+ "output_layer_nonzero_after_training": true,
+ "files": [
+  "DONE.json",
+  "checkpoints/arc_C_14k.actor.npz",
+  "checkpoints/arc_C_14k.json",
+  "checkpoints/arc_C_14k.zip",
+  "checkpoints/arc_C_7k.actor.npz",
+  "checkpoints/arc_C_7k.json",
+  "checkpoints/arc_C_7k.zip",
+  "config.json",
+  "gates.jsonl",
+  "train_log.csv"
+ ],
+ "torch_vs_numpy_max_abs": 0.0,
+ "mastery_path": {
+  "mastered": {
+   "15": "arc_C_14k"
+  },
+  "stage_after": 45.0,
+  "mastered_files": [
+   "mastered/arc_15deg/arc_C_14k.actor.npz",
+   "mastered/arc_15deg/arc_C_14k.json",
+   "mastered/arc_15deg/arc_C_14k.zip"
+  ]
+ },
+ "A3_protected_match_after": true
+}

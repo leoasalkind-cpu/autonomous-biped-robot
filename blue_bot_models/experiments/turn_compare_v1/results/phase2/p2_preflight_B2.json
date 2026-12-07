@@ -1,0 +1,117 @@
+{
+ "cand": "B2",
+ "steps": 14336,
+ "wall_s": 25.881958961486816,
+ "steps_per_s_incl_updates_and_gates": 553.8993405148516,
+ "checkpoints": [
+  "arc_B2_7k.zip",
+  "arc_B2_14k.zip"
+ ],
+ "gates_logged": 3,
+ "start_gate": {
+  "left_pass": false,
+  "right_pass": false,
+  "fails": {
+   "left": [
+    "H1_bias",
+    "H1_p95_abs_err",
+    "H2_overshoot_p95",
+    "P1_arc_dev_p95_mm",
+    "P2_end_err_p95_mm",
+    "T6_foot_slide_p95_mm"
+   ],
+   "right": [
+    "H1_bias",
+    "H1_p95_abs_err",
+    "H2_overshoot_p95",
+    "P1_arc_dev_p95_mm",
+    "P2_end_err_p95_mm",
+    "T6_foot_slide_p95_mm"
+   ]
+  },
+  "controller": "turn_compare_v1 phase2"
+ },
+ "init_check": {
+  "init_actor_max_abs_diff": 4.457164992643925e-08,
+  "log_std": [
+   -1.9115999937057495,
+   -1.9014999866485596,
+   -1.9205000400543213,
+   -1.9127999544143677,
+   -1.9115999937057495,
+   -1.9014999866485596,
+   -1.9205000400543213,
+   -1.9127999544143677,
+   -1.9153000116348267
+  ]
+ },
+ "phase2_settings": {
+  "arc": {},
+  "sas": {
+   "inplace_s": 0.3,
+   "fade_after_brake": true,
+   "settle_hold_s": 1.0
+  },
+  "pivot": {}
+ },
+ "seed_ranges": {
+  "final": [
+   302000000,
+   302106000
+  ],
+  "select": [
+   301000000,
+   301106000
+  ],
+  "train": [
+   310000000,
+   400000000
+  ],
+  "phase2_train_range": [
+   311000000,
+   312400000
+  ],
+  "gate_block": "CMP_SELECT"
+ },
+ "done": {
+  "steps": 14336,
+  "cand": "B2",
+  "radius_m": 0.2,
+  "init_from": "candidates/B1/arc_B_250k.zip",
+  "protected_match": true,
+  "walker_hash": "26c95a6bddb3d82d4a82fc408de65badcb5a08c0437ae3ea1867e1c735ff0b17",
+  "mastered": {},
+  "final_stage_deg": 15.0,
+  "finished": "2026-11-27 21:24:50"
+ },
+ "files": [
+  "DONE.json",
+  "checkpoints/arc_B2_14k.actor.npz",
+  "checkpoints/arc_B2_14k.json",
+  "checkpoints/arc_B2_14k.zip",
+  "checkpoints/arc_B2_7k.actor.npz",
+  "checkpoints/arc_B2_7k.json",
+  "checkpoints/arc_B2_7k.zip",
+  "config.json",
+  "gates.jsonl",
+  "train_log.csv"
+ ],
+ "torch_vs_numpy_max_abs": 4.2525901827739077e-08,
+ "policy_moved_from_init": 0.017185659120082138,
+ "mastery_path": {
+  "mastered": {
+   "15": "arc_B2_14k"
+  },
+  "stage_after": 45.0,
+  "mastered_files": [
+   "mastered/arc_15deg/arc_B2_14k.actor.npz",
+   "mastered/arc_15deg/arc_B2_14k.json",
+   "mastered/arc_15deg/arc_B2_14k.zip"
+  ]
+ },
+ "protected_and_code_after": {
+  "phase1_modules": 8,
+  "phase2_files": 5,
+  "base_checkpoints_ok": true
+ }
+}

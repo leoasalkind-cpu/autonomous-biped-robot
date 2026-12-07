@@ -1,0 +1,94 @@
+{
+ "built": "2026-12-05 18:15:05",
+ "walker": "v17_stop_hres_3500k",
+ "stop_at_s": 6.0,
+ "hold_s": 6.0,
+ "tolerances": {
+  "obs": 1e-05,
+  "feats": 1e-06,
+  "lam": 1e-09,
+  "fade": 1e-09,
+  "beta": 1e-09,
+  "a": 1e-05,
+  "cmd": 1e-09,
+  "q_ref": 1e-05,
+  "target": 1e-05
+ },
+ "episodes": [
+  {
+   "seed": 17600000,
+   "mu": 0.6,
+   "placement": "v7_shell",
+   "ticks": 800,
+   "disabled_sim_effects": {
+    "imu_stale_prob": 0.05,
+    "noise_yaw": 0.03,
+    "obs_delay_drawn": 0
+   },
+   "max_abs": {
+    "obs": 1.1638526031809704e-07,
+    "feats": 2.9404977119895648e-08,
+    "lam": 0.0,
+    "fade": 0.0,
+    "beta": 0.0,
+    "a": 1.1638526031809704e-07,
+    "cmd": 0.0,
+    "q_ref": 0.0,
+    "target": 1.1809684563601763e-08,
+    "obs_blocks": {
+     "history": 1.1638526031809704e-07,
+     "command": 0.0,
+     "clock": 0.0,
+     "heading": 0.0,
+     "reference": 0.0,
+     "ref_amp": 0.0
+    }
+   },
+   "walking_part_max_abs": {
+    "a": 1.1638526031809704e-07,
+    "target": 0.00014831066495493705,
+    "q_ref": 0.00014830744580129895,
+    "target_after_ramp": 1.944984495683144e-08
+   },
+   "first_exceed": {},
+   "times": {
+    "deployed": {
+     "request_t": 6.0,
+     "handoff_t": 6.8,
+     "standing_t": 8.02,
+     "settle_s": 2.02,
+     "fade_done_t": 6.46,
+     "blend_done_t": 6.4
+    },
+    "sim": {
+     "request_t": 5.99999999999996,
+     "handoff_t": 6.799999999999943,
+     "standing_t": 8.019999999999918,
+     "settle_s": 2.019999999999958
+    }
+   },
+   "time_diff_s": {
+    "request_t": 3.9968028886505635e-14,
+    "handoff_t": 5.684341886080802e-14,
+    "standing_t": 8.171241461241152e-14
+   },
+   "sim_success": true,
+   "sim_checks": {
+    "no_fall_or_protective_stop": true,
+    "standing_within_limit": true,
+    "hold_completed": true,
+    "both_feet_loaded": true,
+    "no_liftoffs": true,
+    "drift": true,
+    "foot_slide": true,
+    "low_rotation": true,
+    "low_body_speed": true,
+    "tilt_change": true
+   },
+   "sim_stop": null,
+   "swing_at_req": "right swing",
+   "fails": []
+  }
+ ],
+ "pass": true
+}

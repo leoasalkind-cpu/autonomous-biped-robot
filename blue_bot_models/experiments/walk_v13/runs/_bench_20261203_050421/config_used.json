@@ -1,0 +1,222 @@
+{
+ "_doc": "BlueBot Walk V13 (SIMULATION ONLY). Ten independent runs = 2 parents (V12-AL 14000k, V12-CL 4000k) x 5 objectives (width, straight, speed, clearance, step_length). Every run starts directly from its parent (actor + critic + log-std; observation scaling = the parent's fixed in-env scaling, VecNormalize norm_obs False, as in every parent; fresh reward normaliser; fresh Adam; critic warm-up). SHARED BASE OBJECTIVE for all ten runs = R12 with the V12 alignment bands, whole-foot clearance target 25 mm and the V11 straightness term (the V12-AL training objective); each objective changes ONLY the entries listed under objectives.<name>.changes (logged per run as config_diff.json). Robot geometry, joint / actuator limits, stop conditions, the 15 deg tilt protection, the 0.065 m/s simulated speed cap and the zero sim-only swing lift are unchanged.",
+ "parents": {
+  "AL": {
+   "stem": "experiments/walk_v12/runs/v12_c1_20261202/AL/checkpoints/checkpoint_14000k",
+   "label": "V12-AL 14000k",
+   "zip_sha256": "346152868ba5d23532f04e51aca2eb748a8349c1b93a4749fcc88821bdb5becc",
+   "why": "legs closer to parallel through landing and weight transfer"
+  },
+  "CL": {
+   "stem": "experiments/walk_v12/runs/v12_c1_20261202/CL/checkpoints/checkpoint_4000k",
+   "label": "V12-CL 4000k",
+   "zip_sha256": "2f9ab33888bf63c0e1f2236c84a53ef85597b6f747b82b0b8840db6395fd41f4",
+   "why": "good clearance and speed, 0 stops in the 120-episode shortlist"
+  }
+ },
+ "v12_run": "v12_c1_20261202",
+ "objective_order": [
+  "width",
+  "straight",
+  "speed",
+  "clearance",
+  "step_length"
+ ],
+ "base": {
+  "terms": [
+   "clearance",
+   "straight",
+   "width"
+  ],
+  "align": "v12",
+  "clear_target_m": 0.025,
+  "speed_cmd_mps": 0.025
+ },
+ "objectives": {
+  "width": {
+   "label": "leg alignment from the front (less inward V at touchdown and through double support)",
+   "changes": {
+    "width.w": 0.6,
+    "width.lean.w": 0.5,
+    "width.lean.free_deg": 3.0,
+    "width.lean.full_deg": 10.0,
+    "width.cm.w": 0.8,
+    "width.cm.free_deg": 2.5,
+    "width.cm.full_deg": 9.0,
+    "width.band_from_reference": {
+     "lo_minus": 0.07,
+     "hi_plus": 0.1,
+     "full_extra": 0.25
+    },
+    "width.splay": {
+     "w": 0.3,
+     "_doc": "extra per-touchdown cost when the stance is wider than the band AND the landing leg leans outward beyond lean.free (a wide stance with splayed legs)"
+    },
+    "width.transfer": {
+     "w": 0.05,
+     "min_frac_of_reference": 0.7,
+     "_doc": "end-of-walk cost w x T x shortfall when the mean |differential lean| (side-to-side weight transfer) falls below min_frac x the AL 14000k reference"
+    }
+   },
+   "score_doc": "obj score (monitor / final) = align13 = mean(width_q, lean_q, cm_q) under the width objective's bands (reference band from AL 14000k strides)"
+  },
+  "straight": {
+   "label": "walk along the starting line and heading",
+   "changes": {
+    "straight_b.w_lat": 0.5,
+    "straight_b.w_head": 0.3,
+    "straight_b.xt_free_m": 0.003,
+    "straight_b.head_free_deg": 1.5,
+    "straight13": {
+     "w_abs": 0.2,
+     "abs_free_m": 0.01,
+     "abs_scale_m": 0.04,
+     "w_still": 0.3,
+     "still_frac": 0.5,
+     "_doc": "per tick: w_abs x c(|cross-track from the starting line|) (not stride-averaged) + w_still x (1 - min(1, stride torso progress / (still_frac x the parent's measured stride progress))): drifting sideways or standing still both cost"
+    }
+   },
+   "score_doc": "obj score = 0.4 (1 - min(1, mean |cross-track| / 0.10 m)) + 0.3 (1 - min(1, mean |heading error| / 10 deg)) + 0.3 min(1, travel / parent travel)"
+  },
+  "speed": {
+   "label": "walk faster on command with clean alternating steps",
+   "changes": {
+    "speed13": {
+     "w": 0.5,
+     "ladder_cmd_mps": [
+      0.035,
+      0.045,
+      0.055,
+      0.065
+     ],
+     "ladder_every_steps": 1000000,
+     "include_original_p": 0.25,
+     "gain_at_cap": 0.5,
+     "slip": {
+      "w": 0.1,
+      "free_mmps": 15.0,
+      "full_mmps": 40.0
+     },
+     "_doc": "Each training episode draws its command: with p = include_original_p the original 0.025 m/s, else uniform over the ladder entries unlocked so far (one more per ladder_every_steps). Target ACTUAL speed v*(c) = v0 x (1 + gain_at_cap x (c - 0.025) / (0.065 - 0.025)), v0 = the parent's measured steady speed at 0.025 m/s (preflight trace). Per tick reward w x min(1, stride torso speed / v*(c)) (no credit above the target) plus the stance-foot slip cost. Clean alternation stays charged by the base R10 step credits."
+    }
+   },
+   "score_doc": "obj score = mean over commands {0.025, 0.045, 0.065} of min(1, steady speed / v*(c)) - 0.5 x stops, reported with tracking error |v - v*(c)|, distance and slip"
+  },
+  "clearance": {
+   "label": "fixed 40 mm swing-toe clearance target for both feet",
+   "changes": {
+    "clearance.w": 1.0,
+    "clear13": {
+     "target_m": 0.04,
+     "metric": "toe",
+     "bonus_w": 0.3,
+     "drag_w": 0.1,
+     "marks_mm": [
+      20,
+      25,
+      30,
+      35,
+      40
+     ],
+     "slip": {
+      "w": 0.1,
+      "free_mmps": 15.0,
+      "full_mmps": 40.0
+     },
+     "_doc": "per expected swing: h_toe = peak over the scheduled mid-swing of the LOWEST POINT OF THE TOE GEOMETRY (the front-end corners of the sole and shoe boxes) above the local floor; height credit q = min(1, h_toe / (0.040 x startup ramp)) (strong: clearance.w 1.0 vs base 0.4; saturates at 40 mm); landing gate as R11 (forward, load-bearing, torso progress); BONUS bonus_w x T / N_exp when h_toe >= 40 mm AND the gate is a clean forward step AND the walk continues to the next touchdown; toe drag (contact after the peak) drag_w x T / N_exp per swing; stance-foot slip as speed. Left and right swings are scored separately with equal weight. Target 40 mm from the first training step, never changed."
+    }
+   },
+   "score_doc": "obj score = 0.5 min over feet of (share of completed steps with toe peak >= 40 mm) + 0.5 min over feet of min(1, median toe peak / 40 mm) - 0.5 x stops"
+  },
+  "step_length": {
+   "label": "land each foot farther ahead of the support foot",
+   "changes": {
+    "step13": {
+     "w": 0.4,
+     "target_gain": 1.5,
+     "sym_w": 0.1,
+     "sym_full_frac": 0.25,
+     "drag_w": 0.1,
+     "impact": {
+      "w": 0.1,
+      "free_bw": 1.6,
+      "full_bw": 2.6
+     },
+     "progress_frac": 0.3,
+     "slip": {
+      "w": 0.1,
+      "free_mmps": 15.0,
+      "full_mmps": 40.0
+     },
+     "_doc": "per alternating load-bearing touchdown: signed gap g = (landing sole - support sole) . forward axis; credit = clip((g - g0) / (target_gain x g0 - g0), 0, 1) with g0 = the parent's median clean-step gap (preflight); paid at the NEXT alternating touchdown only if torso progress since this landing >= progress_frac x g (walking continued); symmetry cost sym_w x min(1, |mean gap L - mean gap R| / (sym_full_frac x mean gap)); impact cost on the landing peak load; toe drag after the swing peak; stance-foot slip."
+    }
+   },
+   "score_doc": "obj score = min(1, (median clean-step gap of the weaker side - g0) / (0.5 g0)) clipped at 0, x (1 - asymmetry), - 0.5 x stops"
+  }
+ },
+ "train": {
+  "budget_steps": 4000000,
+  "chunk_steps": 2000000,
+  "lanes": 3,
+  "monitor_every": 500000,
+  "monitor_seeds": 10,
+  "n_envs": 8,
+  "workers": 3,
+  "seed": 0,
+  "ppo": {
+   "lr": 3e-05,
+   "clip": 0.1,
+   "kl": 0.01,
+   "epochs": 10,
+   "rollout": 4096,
+   "batch": 512,
+   "gamma": 0.99,
+   "lambda": 0.95,
+   "kl_stop": 0.04
+  },
+  "_doc": "same PPO settings as V12. Each run is split into chunk_steps chunks queued over the lanes (all first chunks before any second chunk) so every variant gets the same budget; a chunk ends with a resumable checkpoint (weights, Adam state, reward normaliser, step counter)."
+ },
+ "handoff": {
+  "reset_optimizer": true,
+  "fresh_reward_normaliser": true,
+  "critic_warmup": 102400
+ },
+ "select": {
+  "max_stop_increase": 0.05,
+  "min_travel_frac": 0.8,
+  "max_slip_ratio": 1.3,
+  "slip_allow_mmps": 3.0,
+  "_doc": "best intermediate checkpoint per run on DEV monitor seeds: highest objective score among ELIGIBLE checkpoints (per grip: stops <= parent + 0.05, travel >= 0.8 x parent, slip <= 1.3 x parent + 3 mm/s); checkpoint_0k = the unchanged parent."
+ },
+ "eval": {
+  "seeds": {
+   "DEV": 16100000,
+   "FINAL": 16600000,
+   "CHECK": 16050000,
+   "FEAS": 16020000,
+   "REF": 16200000
+  },
+  "grips": {
+   "low": [
+    0.4,
+    0.5
+   ],
+   "normal": [
+    0.725,
+    1.2
+   ]
+  },
+  "rank_grips": [
+   "low",
+   "normal"
+  ],
+  "final_seeds": 30,
+  "final_seconds": 20,
+  "speed_cmds": [
+   0.025,
+   0.045,
+   0.065
+  ],
+  "_doc": "V13 seed blocks are disjoint from every V11 / V12 block and from the V12 gallery SHORTLIST block (15.8M). DEV = monitors and best-checkpoint choice (10 s); FINAL = held-out 20 s comparison, never used for a choice; REF = AL 14000k reference strides + parent calibration; CHECK = parity; FEAS = reachability."
+ }
+}

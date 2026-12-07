@@ -1,0 +1,28 @@
+{
+ "run": "AL_width",
+ "parent": "AL",
+ "objective": "width",
+ "init": "experiments/walk_v12/runs/v12_c1_20261202/AL/checkpoints/checkpoint_14000k.zip",
+ "init_sha256": "346152868ba5d23532f04e51aca2eb748a8349c1b93a4749fcc88821bdb5becc",
+ "budget_steps": 81920,
+ "seed": 0,
+ "config_sha256": "46b5b4471a73b69e87f67c8e7932ebc313c16e94af8d55a58aae66c859b515dc",
+ "calibration_sha256": "e90bda423a2023c9a4bfc6015682caa37e89c3d87afa550f1643ec385cd65a6c",
+ "handoff": {
+  "reset_optimizer": true,
+  "fresh_reward_normaliser": true,
+  "critic_warmup": 102400
+ },
+ "observation_normalisation": "none in VecNormalize (norm_obs False); the parent's fixed in-env observation scaling from its own _config.json",
+ "created": "2026-12-03T05:04:22",
+ "fork_parity": [
+  {
+   "weights_max_abs_diff": 0.0,
+   "same_tensors": true,
+   "ticks": 300,
+   "max_action_diff": 0.0,
+   "ok": true,
+   "at": "20261203_050422"
+  }
+ ]
+}

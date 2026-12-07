@@ -1,0 +1,140 @@
+{
+ "candidate": {
+  "name": "B2",
+  "kind": "arc",
+  "policy": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_compare_v1/candidates/B2/arc_B2_850k.actor.npz",
+  "radius": 0.2,
+  "v2": {
+   "arc": {},
+   "sas": {
+    "inplace_s": 0.3,
+    "fade_after_brake": true,
+    "settle_hold_s": 1.0
+   },
+   "pivot": {}
+  },
+  "label": "B2 arc_B2_850k (arc R 20 cm)"
+ },
+ "case": "nominal",
+ "case_def": {
+  "cell": "nominal",
+  "seed": 300000500,
+  "angle_deg": 15.0,
+  "label": "NOMINAL dev case: nominal cell, seed 300000500, turn_left 15 deg"
+ },
+ "outcome": {
+  "cand": "B2",
+  "cell": "nominal",
+  "seed": 300000500,
+  "angle_deg": 15.0,
+  "unsafe": false,
+  "unsafe_reason": "",
+  "completed": true,
+  "turn_s": 3.479999999999992,
+  "heading_err_deg": -2.3723783375807255,
+  "overshoot_deg": 0.0,
+  "max_dist_mm": 53.50961683767036,
+  "final_disp_mm": 52.71574654142393,
+  "arc_dev_max_mm": 24.93537510128194,
+  "end_err_mm": 14.451477363735403,
+  "hold_drift_mm": 1.1219754977127216,
+  "hold_yaw_drift_deg": -0.07986821319922872,
+  "hold_foot_slide_mm": 0.1539029135691001
+ },
+ "failed": false,
+ "first_trouble": null,
+ "watch_items_sustained_0p2s_no_failure": [],
+ "cascade_start_t": null,
+ "events": [
+  {
+   "t": 0.0,
+   "kind": "turn start",
+   "detail": "B2 turn +15 deg"
+  },
+  {
+   "t": 0.3600000000000003,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 0.4600000000000004,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 0.5000000000000004,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 0.7200000000000006,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 0.7600000000000007,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 1.020000000000001,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 1.060000000000001,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 1.220000000000001,
+   "kind": "braking",
+   "detail": "controlled stop begins (brake, amplitude fade)"
+  },
+  {
+   "t": 1.2800000000000011,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 1.3200000000000012,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 1.5400000000000014,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 1.5800000000000014,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 1.7600000000000016,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 1.8200000000000016,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 1.9000000000000017,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 3.459999999999992,
+   "kind": "HOLD_HOME",
+   "detail": "settled"
+  }
+ ],
+ "video": "B2_nominal.mp4",
+ "csv": "B2_nominal_trace.csv",
+ "frames": 299,
+ "seconds": 5.98,
+ "conventions": "times in s after the turn command; joints by PHYSICAL side (deploy order; the MJCF chain named left_* is the physical right leg); joint angle in the servo frame = true angle minus the per-servo zero offset; heading = true yaw"
+}

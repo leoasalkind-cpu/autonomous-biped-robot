@@ -1,0 +1,153 @@
+{
+ "version": "turn_compare_v1 Phase 1 arc PPO",
+ "branch": "C",
+ "radius_m": 0.3,
+ "ppo": {
+  "lr": 0.0001,
+  "n_steps": 1024,
+  "batch": 1024,
+  "epochs": 10,
+  "clip": 0.2,
+  "target_kl": 0.02,
+  "gamma": 0.99,
+  "gae": 0.95,
+  "log_std": -1.8971199848858813,
+  "pi": [
+   128,
+   128
+  ],
+  "vf": [
+   256,
+   256
+  ],
+  "ent": 0.0
+ },
+ "plan": {
+  "pre_hold_s": 0.5,
+  "angle_jitter": [
+   0.8,
+   1.2
+  ],
+  "p_revisit": 0.3,
+  "post_hold_s": 2.0,
+  "timeout_pad_s": 10.0
+ },
+ "reward": {
+  "progress": 2.0,
+  "progress_scale_deg": 1.0,
+  "path": 0.5,
+  "path_free": 0.01,
+  "path_scale": 0.03,
+  "slip": 0.3,
+  "slip_scale": 0.02,
+  "tilt": 0.3,
+  "tilt_scale": 4.0,
+  "act": 0.05,
+  "time": 0.02,
+  "hold_bonus": 20.0,
+  "hold_err_deg": 2.0,
+  "hold_drift": 10.0,
+  "hold_drift_scale": 0.005,
+  "unsafe": -100.0,
+  "timeout": -20.0
+ },
+ "stages_deg": [
+  15.0,
+  45.0,
+  90.0
+ ],
+ "gate": {
+  "n_per_cell": 4,
+  "consecutive": 2,
+  "workers": 7
+ },
+ "k_learn": 0.3,
+ "k_steer_rad": 0.17453292519943295,
+ "arc_params": {
+  "dist_gain": 1.0,
+  "dist_bias_m": -0.03,
+  "lead_m": 0.08,
+  "plan_rate_dps": 0.0,
+  "lead_max_deg": 8.0,
+  "max_angle_deg": 180.0,
+  "timeout_pad_s": 20.0,
+  "timeout_per_deg_s": 0.6,
+  "watchdog_s": 0.1,
+  "steer_lp": 0.2
+ },
+ "n_actor_inputs": 126,
+ "n_actions": 9,
+ "n_priv": 16,
+ "cells": {
+  "nominal": [
+   "nominal",
+   null
+  ],
+  "rand": [
+   "m_shell",
+   null
+  ],
+  "grip_low": [
+   "fric_low",
+   null
+  ],
+  "grip_high": [
+   "m_shell",
+   {
+    "friction": 1.4
+   }
+  ],
+  "stiff_slow": [
+   "stiff_slow",
+   null
+  ],
+  "soft": [
+   "m_shell",
+   {
+    "kp": 0.75
+   }
+  ]
+ },
+ "steps": 3000000,
+ "workers": 7,
+ "every": 50000,
+ "walker": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/portable/v06b3a_300k",
+ "frozen_check": {
+  "optimizer_tensors": 13,
+  "learner_parameters": 136595,
+  "param_names": [
+   "action_net.bias",
+   "action_net.weight",
+   "log_std",
+   "mlp_extractor.policy_net.0.bias",
+   "mlp_extractor.policy_net.0.weight",
+   "mlp_extractor.policy_net.2.bias",
+   "mlp_extractor.policy_net.2.weight",
+   "mlp_extractor.value_net.0.bias",
+   "mlp_extractor.value_net.0.weight",
+   "mlp_extractor.value_net.2.bias",
+   "mlp_extractor.value_net.2.weight",
+   "value_net.bias",
+   "value_net.weight"
+  ],
+  "walker_hash": "26c95a6bddb3d82d4a82fc408de65badcb5a08c0437ae3ea1867e1c735ff0b17",
+  "workers_checked": 7
+ },
+ "seed_ranges": {
+  "final": [
+   302000000,
+   302106000
+  ],
+  "select": [
+   301000000,
+   301106000
+  ],
+  "train": [
+   310000000,
+   400000000
+  ]
+ },
+ "criteria_sha": "ed82853b06a12a00ac90f53230b083534355815c9baa9c8e3612642473d3da5d",
+ "init_from": null,
+ "started": "2026-11-27 18:47:50"
+}

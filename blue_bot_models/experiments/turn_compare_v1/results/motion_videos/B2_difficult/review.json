@@ -1,0 +1,120 @@
+{
+ "candidate": {
+  "name": "B2",
+  "kind": "arc",
+  "policy": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_compare_v1/candidates/B2/arc_B2_850k.actor.npz",
+  "radius": 0.2,
+  "v2": {
+   "arc": {},
+   "sas": {
+    "inplace_s": 0.3,
+    "fade_after_brake": true,
+    "settle_hold_s": 1.0
+   },
+   "pivot": {}
+  },
+  "label": "B2 arc_B2_850k (arc R 20 cm)"
+ },
+ "case": "difficult",
+ "case_def": {
+  "cell": "grip_high",
+  "seed": 300003701,
+  "angle_deg": 15.0,
+  "label": "DIFFICULT dev case: grip_high cell, seed 300003701, turn_left 15 deg"
+ },
+ "outcome": {
+  "cand": "B2",
+  "cell": "grip_high",
+  "seed": 300003701,
+  "angle_deg": 15.0,
+  "unsafe": true,
+  "unsafe_reason": "gyro",
+  "completed": false,
+  "turn_s": NaN,
+  "heading_err_deg": NaN,
+  "overshoot_deg": 3.5849384735779246,
+  "max_dist_mm": 31.206818347283658,
+  "final_disp_mm": NaN,
+  "arc_dev_max_mm": NaN,
+  "end_err_mm": NaN,
+  "hold_drift_mm": NaN,
+  "hold_yaw_drift_deg": NaN,
+  "hold_foot_slide_mm": NaN
+ },
+ "failed": true,
+ "first_trouble": {
+  "t": 0.3400000000000003,
+  "signal": "joint tracking error > 6 deg",
+  "value": 6.638629876911377,
+  "where": "left hip_roll"
+ },
+ "trouble_order": [
+  {
+   "t": 0.3400000000000003,
+   "signal": "joint tracking error > 6 deg",
+   "value": 6.638629876911377,
+   "where": "left hip_roll"
+  },
+  {
+   "t": 0.5400000000000005,
+   "signal": "body rotation rate > 1.5 rad/s",
+   "value": 1.8477441481155297,
+   "where": ""
+  },
+  {
+   "t": 0.5600000000000005,
+   "signal": "foot slip speed > 50 mm/s",
+   "value": 77.21678498177661,
+   "where": ""
+  },
+  {
+   "t": 0.6800000000000006,
+   "signal": "body tilt > 5 deg",
+   "value": 5.117751188943035,
+   "where": ""
+  }
+ ],
+ "cascade_start_t": 0.3400000000000003,
+ "events": [
+  {
+   "t": 0.0,
+   "kind": "turn start",
+   "detail": "B2 turn +15 deg"
+  },
+  {
+   "t": 0.18000000000000016,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 0.2200000000000002,
+   "kind": "touchdown",
+   "detail": "left"
+  },
+  {
+   "t": 0.38000000000000034,
+   "kind": "foot lift",
+   "detail": "right"
+  },
+  {
+   "t": 0.5400000000000005,
+   "kind": "touchdown",
+   "detail": "right"
+  },
+  {
+   "t": 0.6000000000000005,
+   "kind": "foot lift",
+   "detail": "left"
+  },
+  {
+   "t": 0.7800000000000007,
+   "kind": "protective stop",
+   "detail": "gyro"
+  }
+ ],
+ "video": "B2_difficult.mp4",
+ "csv": "B2_difficult_trace.csv",
+ "frames": 349,
+ "seconds": 6.98,
+ "conventions": "times in s after the turn command; joints by PHYSICAL side (deploy order; the MJCF chain named left_* is the physical right leg); joint angle in the servo frame = true angle minus the per-servo zero offset; heading = true yaw"
+}

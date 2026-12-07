@@ -1,0 +1,139 @@
+{
+ "pass": false,
+ "minutes": 1.8992024183273315,
+ "checks": {
+  "1 parent files": {
+   "pass": true,
+   "detail": {
+    "parent": {
+     "a2_zip": "4c365294eb82e2be",
+     "v05a_zip": "12f817ad29bf7bc3",
+     "v05a_vecnormalize": "d300eb44e62578df"
+    },
+    "portable_equals_pi_logged": true,
+    "bluebot_portable_py": true
+   }
+  },
+  "2 integrity": {
+   "pass": true,
+   "detail": "[V8 integrity] 2237 protected files: missing 0, changed 0; BOTH {'present': True, 'n': 10, 'all_match': True, 'mismatch': []} -> ALL MATCH"
+  },
+  "3 Juan stub independence": {
+   "pass": true,
+   "detail": {
+    "ticks": 250,
+    "max_abs_diff": 0.0
+   }
+  },
+  "4 step-zero parity vs deployed controller": {
+   "pass": false,
+   "detail": {
+    "observations": 750,
+    "max_abs_action_diff": 0.08703753946286374
+   }
+  },
+  "5 V8 at initialisation = parent": {
+   "pass": true,
+   "detail": {
+    "episodes_compared": 24,
+    "init": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v8/results/preflight/v8_init.zip"
+   }
+  },
+  "6 dry runs A / B / C": {
+   "pass": true,
+   "detail": {
+    "A": {
+     "ok": true,
+     "mu_eff_min_mean_max": [
+      0.39999999999999997,
+      0.39999999999999986,
+      0.4000000000000001
+     ],
+     "bands": {
+      "fixed": 60
+     },
+     "applied_std": 0.08999999612569809,
+     "config_robust_keys_changed_vs_v06a2": [
+      "juan",
+      "v8"
+     ],
+     "pi_share": 0.55,
+     "max_abs_e_300_steps": 0.0
+    },
+    "B": {
+     "ok": true,
+     "mu_eff_min_mean_max": [
+      0.6,
+      0.6000000000000001,
+      0.6
+     ],
+     "bands": {
+      "fixed": 60
+     },
+     "applied_std": 0.08999999612569809,
+     "config_robust_keys_changed_vs_v06a2": [
+      "juan",
+      "v8"
+     ],
+     "pi_share": 0.55,
+     "max_abs_e_300_steps": 0.0
+    },
+    "C": {
+     "ok": true,
+     "mu_eff_min_mean_max": [
+      0.4007207671673326,
+      0.6802866549513521,
+      1.16940171224822
+     ],
+     "bands": {
+      "band0": 20,
+      "band1": 20,
+      "band2": 20
+     },
+     "applied_std": 0.08999999612569809,
+     "config_robust_keys_changed_vs_v06a2": [
+      "juan",
+      "v8"
+     ],
+     "pi_share": 0.5666666666666667,
+     "max_abs_e_300_steps": 0.0
+    }
+   }
+  },
+  "7 early stop cannot pay": {
+   "pass": true,
+   "detail": {
+    "min_discounted_continuation": -11.262091277469404,
+    "min_undiscounted_continuation": -11.449953768862136,
+    "stop_pays": -20.0,
+    "completed_mean_return": 1117.4100869779543,
+    "stopped_mean_return": null,
+    "n_completed": 30,
+    "n_stopped": 0
+   }
+  },
+  "8 monitor + throughput + budget": {
+   "pass": true,
+   "detail": {
+    "monitor_verdict": "SAFE",
+    "paired_walk_score_deltas": {
+     "pi_A": 0.0,
+     "pi_B": 0.0,
+     "pi_N": 0.0,
+     "native_N": 0.0
+    },
+    "monitor_seconds_first_incl_parent": 28.913343906402588,
+    "train_steps_per_s": 1434.1757715167519,
+    "budget": {
+     "steps_per_branch": 8750000,
+     "est_hours_total": 6.921750650345012,
+     "assumed_rate": 1219.049405789239,
+     "monitor_s": 20.23934073448181
+    },
+    "ffmpeg": "/opt/homebrew/bin/ffmpeg",
+    "bench_stderr_tail": ""
+   }
+  }
+ },
+ "time": "2026-11-30T00:46:04"
+}

@@ -1,0 +1,505 @@
+{
+ "built": "2026-12-06 11:08:22",
+ "walker": "v19_sess_v4m4693k",
+ "tolerances": {
+  "obs": 1e-05,
+  "feats": 1e-06,
+  "turn_feats": 1e-05,
+  "a": 1e-05,
+  "heading_target": 1e-07
+ },
+ "episodes": [
+  {
+   "max_abs": {
+    "obs": 1.440653079054499e-07,
+    "feats": 2.9404977452962555e-08,
+    "turn_feats": 2.979550361992267e-08,
+    "a": 1.440653079054499e-07,
+    "heading_target": 0.0
+   },
+   "first_exceed": {},
+   "time_diff_s": {
+    "req0": 0.0,
+    "stand0": 0.0,
+    "req1": 0.0,
+    "restart1": 0.0,
+    "stand1": 0.0,
+    "req2": 0.0,
+    "restart2": 0.0,
+    "stand2": 0.0,
+    "req3": 0.0,
+    "restart3": 0.0,
+    "stand3": 0.0
+   },
+   "ticks": 3422,
+   "outcome": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "standing": true,
+     "swing_at_req": "left swing",
+     "turn_strict": null,
+     "final_err_deg": null,
+     "advance_m": 0.30859115129843073
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "standing": true,
+     "swing_at_req": "right swing",
+     "turn_strict": 1.0,
+     "final_err_deg": -0.9146731845956012,
+     "advance_m": 0.3325193001536867
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "standing": true,
+     "swing_at_req": "right swing",
+     "turn_strict": null,
+     "final_err_deg": null,
+     "advance_m": 0.46940865839641666
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "standing": true,
+     "swing_at_req": "left swing",
+     "turn_strict": 1.0,
+     "final_err_deg": 2.514450513482625,
+     "advance_m": 0.3263929585899039
+    }
+   ],
+   "commands": [
+    {
+     "command": "Stop_and_Stand",
+     "source": "keyboard",
+     "session_t": 4.78,
+     "accepted": true,
+     "responded_session_t": 4.8,
+     "why": ""
+    },
+    {
+     "command": "Turn_Left",
+     "source": "agent",
+     "session_t": 11.78,
+     "accepted": true,
+     "responded_session_t": 11.8,
+     "why": ""
+    },
+    {
+     "command": "Walk_Forward",
+     "source": "timer",
+     "session_t": 33.38,
+     "accepted": true,
+     "responded_session_t": 33.4,
+     "why": ""
+    },
+    {
+     "command": "Stop_and_Stand",
+     "source": "keyboard",
+     "session_t": 39.38,
+     "accepted": true,
+     "responded_session_t": 39.4,
+     "why": ""
+    },
+    {
+     "command": "Turn_Right",
+     "source": "agent",
+     "session_t": 46.38,
+     "accepted": true,
+     "responded_session_t": 46.4,
+     "why": ""
+    }
+   ],
+   "refused": [],
+   "disabled_sim_effects": {
+    "imu_stale_prob": 0.05,
+    "noise_yaw": 0.03,
+    "obs_delay_drawn": 0
+   },
+   "session_record_segments": [
+    {
+     "kind": "walk",
+     "start_session_t": 0.0,
+     "end_session_t": 23.58,
+     "why": "session start (Enter 2)",
+     "heading_target_deg": 176.274
+    },
+    {
+     "kind": "turn_left",
+     "start_session_t": 11.8,
+     "end_session_t": 54.98,
+     "why": "Turn_Left (agent)",
+     "heading_target_deg": 165.471
+    },
+    {
+     "kind": "walk",
+     "start_session_t": 33.4,
+     "end_session_t": 59.38,
+     "why": "Walk_Forward (timer)",
+     "heading_target_deg": 255.471
+    },
+    {
+     "kind": "turn_right",
+     "start_session_t": 46.4,
+     "end_session_t": 68.42,
+     "why": "Turn_Right (agent)",
+     "heading_target_deg": -109.177
+    }
+   ],
+   "bundle_sha256": "4c71f6ae7305aeee6c9b7632a408b31e0208ba350c4b1606c17e0f85a0b605cd",
+   "seed": 19200000,
+   "mu": 0.45,
+   "placement": "v7_cad",
+   "order": "LR",
+   "t_stop": 4.8,
+   "completed": true,
+   "fails": []
+  },
+  {
+   "max_abs": {
+    "obs": 1.2265996307547766e-07,
+    "feats": 2.9404977452962555e-08,
+    "turn_feats": 2.9673781321015724e-08,
+    "a": 1.2265996307547766e-07,
+    "heading_target": 0.0
+   },
+   "first_exceed": {},
+   "time_diff_s": {
+    "req0": 0.0,
+    "stand0": 0.0,
+    "restart1": 0.0
+   },
+   "ticks": 844,
+   "outcome": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "standing": true,
+     "swing_at_req": "left swing",
+     "turn_strict": null,
+     "final_err_deg": null,
+     "advance_m": 0.30859115129843073
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "gyro",
+     "standing": false,
+     "swing_at_req": null,
+     "turn_strict": 0.0,
+     "final_err_deg": -34.933306944161814,
+     "advance_m": 0.1510656772776568
+    }
+   ],
+   "commands": [
+    {
+     "command": "Stop_and_Stand",
+     "source": "keyboard",
+     "session_t": 4.78,
+     "accepted": true,
+     "responded_session_t": 4.8,
+     "why": ""
+    },
+    {
+     "command": "Turn_Right",
+     "source": "agent",
+     "session_t": 11.78,
+     "accepted": true,
+     "responded_session_t": 11.8,
+     "why": ""
+    }
+   ],
+   "refused": [],
+   "disabled_sim_effects": {
+    "imu_stale_prob": 0.0,
+    "noise_yaw": 0.0,
+    "obs_delay_drawn": 0
+   },
+   "session_record_segments": [
+    {
+     "kind": "walk",
+     "start_session_t": 0.0,
+     "end_session_t": 23.58,
+     "why": "session start (Enter 2)",
+     "heading_target_deg": 176.274
+    },
+    {
+     "kind": "turn_right",
+     "start_session_t": 11.8,
+     "end_session_t": 16.86,
+     "why": "Turn_Right (agent)",
+     "heading_target_deg": 165.471
+    }
+   ],
+   "bundle_sha256": "4c71f6ae7305aeee6c9b7632a408b31e0208ba350c4b1606c17e0f85a0b605cd",
+   "seed": 19200000,
+   "mu": 0.45,
+   "placement": "v7_cad",
+   "order": "RL",
+   "t_stop": 4.8,
+   "completed": false,
+   "fails": []
+  },
+  {
+   "max_abs": {
+    "obs": 1.196844370277006e-07,
+    "feats": 2.9404977452962555e-08,
+    "turn_feats": 2.979247348822156e-08,
+    "a": 1.196844370277006e-07,
+    "heading_target": 0.0
+   },
+   "first_exceed": {},
+   "time_diff_s": {
+    "req0": 0.0,
+    "stand0": 0.0,
+    "req1": 0.0,
+    "restart1": 0.0,
+    "stand1": 0.0,
+    "req2": 0.0,
+    "restart2": 0.0,
+    "stand2": 0.0,
+    "req3": 0.0,
+    "restart3": 0.0,
+    "stand3": 0.0
+   },
+   "ticks": 3512,
+   "outcome": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "standing": true,
+     "swing_at_req": "right swing",
+     "turn_strict": null,
+     "final_err_deg": null,
+     "advance_m": 0.4219077735766697
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "standing": true,
+     "swing_at_req": "left swing",
+     "turn_strict": 1.0,
+     "final_err_deg": 3.683903679288786,
+     "advance_m": 0.4548681132382268
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "standing": true,
+     "swing_at_req": "right swing",
+     "turn_strict": null,
+     "final_err_deg": null,
+     "advance_m": 0.42391150392005184
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "standing": true,
+     "swing_at_req": "left swing",
+     "turn_strict": 0.0,
+     "final_err_deg": 5.807478927109652,
+     "advance_m": 0.21526323941311803
+    }
+   ],
+   "commands": [
+    {
+     "command": "Stop_and_Stand",
+     "source": "agent",
+     "session_t": 5.38,
+     "accepted": true,
+     "responded_session_t": 5.4,
+     "why": ""
+    },
+    {
+     "command": "Turn_Left",
+     "source": "timer",
+     "session_t": 12.38,
+     "accepted": true,
+     "responded_session_t": 12.4,
+     "why": ""
+    },
+    {
+     "command": "Walk_Forward",
+     "source": "keyboard",
+     "session_t": 34.76,
+     "accepted": true,
+     "responded_session_t": 34.78,
+     "why": ""
+    },
+    {
+     "command": "Stop_and_Stand",
+     "source": "agent",
+     "session_t": 40.76,
+     "accepted": true,
+     "responded_session_t": 40.78,
+     "why": ""
+    },
+    {
+     "command": "Turn_Right",
+     "source": "timer",
+     "session_t": 47.76,
+     "accepted": true,
+     "responded_session_t": 47.78,
+     "why": ""
+    }
+   ],
+   "refused": [],
+   "disabled_sim_effects": {
+    "imu_stale_prob": 0.0,
+    "noise_yaw": 0.0,
+    "obs_delay_drawn": 0
+   },
+   "session_record_segments": [
+    {
+     "kind": "walk",
+     "start_session_t": 0.0,
+     "end_session_t": 24.78,
+     "why": "session start (Enter 2)",
+     "heading_target_deg": 123.121
+    },
+    {
+     "kind": "turn_left",
+     "start_session_t": 12.4,
+     "end_session_t": 57.14,
+     "why": "Turn_Left (timer)",
+     "heading_target_deg": 115.689
+    },
+    {
+     "kind": "walk",
+     "start_session_t": 34.78,
+     "end_session_t": 60.76,
+     "why": "Walk_Forward (keyboard)",
+     "heading_target_deg": 205.688
+    },
+    {
+     "kind": "turn_right",
+     "start_session_t": 47.78,
+     "end_session_t": 70.22,
+     "why": "Turn_Right (timer)",
+     "heading_target_deg": -154.52
+    }
+   ],
+   "bundle_sha256": "4c71f6ae7305aeee6c9b7632a408b31e0208ba350c4b1606c17e0f85a0b605cd",
+   "seed": 19200001,
+   "mu": 0.9,
+   "placement": "v7_shell",
+   "order": "LR",
+   "t_stop": 5.4,
+   "completed": false,
+   "fails": []
+  },
+  {
+   "max_abs": {
+    "obs": 1.2209940492002858e-07,
+    "feats": 2.9404977119895648e-08,
+    "turn_feats": 2.976213808736361e-08,
+    "a": 1.2209940492002858e-07,
+    "heading_target": 0.0
+   },
+   "first_exceed": {},
+   "time_diff_s": {
+    "req0": 0.0,
+    "stand0": 0.0,
+    "req1": 0.0,
+    "restart1": 0.0
+   },
+   "ticks": 1464,
+   "outcome": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "standing": true,
+     "swing_at_req": "right swing",
+     "turn_strict": null,
+     "final_err_deg": null,
+     "advance_m": 0.4219077735766697
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "tilt",
+     "standing": false,
+     "swing_at_req": "right swing",
+     "turn_strict": 0.0,
+     "final_err_deg": -1.5604096978546562,
+     "advance_m": 0.31043425125849633
+    }
+   ],
+   "commands": [
+    {
+     "command": "Stop_and_Stand",
+     "source": "agent",
+     "session_t": 5.38,
+     "accepted": true,
+     "responded_session_t": 5.4,
+     "why": ""
+    },
+    {
+     "command": "Turn_Right",
+     "source": "timer",
+     "session_t": 12.38,
+     "accepted": true,
+     "responded_session_t": 12.4,
+     "why": ""
+    }
+   ],
+   "refused": [],
+   "disabled_sim_effects": {
+    "imu_stale_prob": 0.0,
+    "noise_yaw": 0.0,
+    "obs_delay_drawn": 0
+   },
+   "session_record_segments": [
+    {
+     "kind": "walk",
+     "start_session_t": 0.0,
+     "end_session_t": 24.78,
+     "why": "session start (Enter 2)",
+     "heading_target_deg": 123.121
+    },
+    {
+     "kind": "turn_right",
+     "start_session_t": 12.4,
+     "end_session_t": 29.26,
+     "why": "Turn_Right (timer)",
+     "heading_target_deg": 115.689
+    }
+   ],
+   "bundle_sha256": "4c71f6ae7305aeee6c9b7632a408b31e0208ba350c4b1606c17e0f85a0b605cd",
+   "seed": 19200001,
+   "mu": 0.9,
+   "placement": "v7_shell",
+   "order": "RL",
+   "t_stop": 5.4,
+   "completed": false,
+   "fails": []
+  }
+ ],
+ "closed_loop_summary": {
+  "deployed_completed": 1,
+  "native_completed": 0,
+  "n": 4,
+  "stop_phases": [
+   "left swing",
+   "right swing"
+  ],
+  "command_sources": [
+   "agent",
+   "keyboard",
+   "timer"
+  ]
+ },
+ "pass": true
+}

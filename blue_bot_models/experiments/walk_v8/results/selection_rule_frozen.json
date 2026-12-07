@@ -1,0 +1,37 @@
+{
+ "statement": "Prefer more actual forward travel with less stance-foot slip on low grip, subject to no material regression in normal-grip walking, protective stops or the finish (return to crouch). If no branch passes, retain V06-A2.",
+ "low_conditions": [
+  [
+   "pi",
+   "A"
+  ],
+  [
+   "pi",
+   "B"
+  ]
+ ],
+ "low_gain": "mean paired change in walk_score over the pooled low-grip episodes (pi A + pi B), branch - parent",
+ "eligible_if": {
+  "low_gain_ci_lower_gt": 0.0,
+  "low_travel_change_ge": 0.0,
+  "low_slide_rate_change_le": 0.0,
+  "normal_walk_score_change_ge": -0.03,
+  "normal_walk_ok_change_ge": -0.03,
+  "stops_change_le_every_condition": 0.03,
+  "return_success_change_ge_every_pi_condition": -0.03,
+  "native_walk_score_change_ge": -0.05,
+  "native_stops_change_le": 0.03
+ },
+ "winner": "the eligible branch with the largest low_gain; none eligible -> V06-A2 retained",
+ "checkpoint_per_branch": "best_safe.json of the branch (selected on V8_DEV only); a branch without a SAFE checkpoint is not eligible",
+ "held_out": {
+  "seed_block": "V8_FINAL",
+  "n_seeds": 48,
+  "placements": [
+   "v7_shell",
+   "v7_cad"
+  ]
+ },
+ "frozen_at": "2026-11-30T00:49:23",
+ "friction_frozen_sha256": "ad19155f8686f0c64f285c63df79cbb274ae721b1484801f01166218793dc4a8"
+}

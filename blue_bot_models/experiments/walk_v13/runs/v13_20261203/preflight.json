@@ -1,0 +1,751 @@
+{
+ "built": "2026-12-03T04:58:10",
+ "minutes": 2.3,
+ "checks": [
+  {
+   "check": 1,
+   "name": "parents load; observation normalisation = in-env fixed scaling (no running stats); identical controller config",
+   "ok": true,
+   "detail": {
+    "AL": {
+     "sha256": "346152868ba5d23532f04e51aca2eb748a8349c1b93a4749fcc88821bdb5becc",
+     "obs_shape": [
+      147
+     ],
+     "act_shape": [
+      8
+     ],
+     "norm_obs": false,
+     "obs_rms": false,
+     "config_sha256": "96f38a15103b3ada8a2e1b725acb26668c1d440ab06f88db378bf2309d2b3f05",
+     "optimizer_in_zip": true
+    },
+    "CL": {
+     "sha256": "2f9ab33888bf63c0e1f2236c84a53ef85597b6f747b82b0b8840db6395fd41f4",
+     "obs_shape": [
+      147
+     ],
+     "act_shape": [
+      8
+     ],
+     "norm_obs": false,
+     "obs_rms": false,
+     "config_sha256": "96f38a15103b3ada8a2e1b725acb26668c1d440ab06f88db378bf2309d2b3f05",
+     "optimizer_in_zip": true
+    }
+   }
+  },
+  {
+   "check": 2,
+   "name": "calibration (REF seeds): parent steady speed / clean-step gap; AL 14000k reference strides",
+   "ok": true,
+   "detail": {
+    "built": "2026-12-03T04:52:37",
+    "seed_block": "REF",
+    "n_episodes_per_parent": 40,
+    "parents": {
+     "AL": {
+      "v_ss_0p025": 0.0756285003341743,
+      "v_ss_sd": 0.009055865855390286,
+      "gap_median_m": 0.02002619125622339,
+      "gap_p90_m": 0.029819940592401378,
+      "impact_p90_bw": 1.6879106419898857,
+      "stops": 0.075,
+      "travel_m": 1.3431688077583561
+     },
+     "CL": {
+      "v_ss_0p025": 0.08202174722090569,
+      "v_ss_sd": 0.006713750710327211,
+      "gap_median_m": 0.020412180732682188,
+      "gap_p90_m": 0.028355428713999827,
+      "impact_p90_bw": 1.70135733079194,
+      "stops": 0.0,
+      "travel_m": 1.5762394333521896
+     }
+    },
+    "reference": {
+     "source": "AL 14000k successful strides (alternating, load-bearing, clean forward steps) on REF episodes",
+     "width_ratio_median": 0.8921959596343452,
+     "width_ratio_p10_p90": [
+      0.8320265243095963,
+      0.9538278774515108
+     ],
+     "dm_absmean_deg": 1.631676709801786,
+     "cm_lean_absmean_deg": 1.7147604894883046,
+     "lean_absdev_deg": 3.821884423201549,
+     "n_strides": 2830
+    }
+   }
+  },
+  {
+   "check": 3,
+   "name": "speed trace (one matched episode per parent, commands 0.025-0.065)",
+   "ok": true,
+   "detail": [
+    {
+     "parent": "AL",
+     "cmd_mps": 0.025,
+     "cmd_displacement_m": 0.4688,
+     "actual_displacement_m": 1.4152,
+     "elapsed_s": 20.0,
+     "avg_speed_mps": 0.0708,
+     "steady_speed_mps": 0.0731,
+     "ratio_steady_to_cmd": 2.9221,
+     "v_target_mps": 0.0756,
+     "slip_mmps": 13.5387,
+     "stop": ""
+    },
+    {
+     "parent": "CL",
+     "cmd_mps": 0.025,
+     "cmd_displacement_m": 0.4688,
+     "actual_displacement_m": 1.628,
+     "elapsed_s": 20.0,
+     "avg_speed_mps": 0.0815,
+     "steady_speed_mps": 0.0831,
+     "ratio_steady_to_cmd": 3.3226,
+     "v_target_mps": 0.082,
+     "slip_mmps": 14.8404,
+     "stop": ""
+    },
+    {
+     "parent": "AL",
+     "cmd_mps": 0.035,
+     "cmd_displacement_m": 0.6388,
+     "actual_displacement_m": 1.412,
+     "elapsed_s": 20.0,
+     "avg_speed_mps": 0.0707,
+     "steady_speed_mps": 0.073,
+     "ratio_steady_to_cmd": 2.0856,
+     "v_target_mps": 0.0851,
+     "slip_mmps": 14.1772,
+     "stop": ""
+    },
+    {
+     "parent": "CL",
+     "cmd_mps": 0.035,
+     "cmd_displacement_m": 0.6388,
+     "actual_displacement_m": 1.6609,
+     "elapsed_s": 20.0,
+     "avg_speed_mps": 0.0831,
+     "steady_speed_mps": 0.0851,
+     "ratio_steady_to_cmd": 2.431,
+     "v_target_mps": 0.0923,
+     "slip_mmps": 15.5955,
+     "stop": ""
+    },
+    {
+     "parent": "AL",
+     "cmd_mps": 0.045,
+     "cmd_displacement_m": 0.7988,
+     "actual_displacement_m": 1.3902,
+     "elapsed_s": 20.0,
+     "avg_speed_mps": 0.0696,
+     "steady_speed_mps": 0.0715,
+     "ratio_steady_to_cmd": 1.5891,
+     "v_target_mps": 0.0945,
+     "slip_mmps": 14.7684,
+     "stop": ""
+    },
+    {
+     "parent": "CL",
+     "cmd_mps": 0.045,
+     "cmd_displacement_m": 0.7988,
+     "actual_displacement_m": 1.689,
+     "elapsed_s": 20.0,
+     "avg_speed_mps": 0.0845,
+     "steady_speed_mps": 0.0869,
+     "ratio_steady_to_cmd": 1.9306,
+     "v_target_mps": 0.1025,
+     "slip_mmps": 17.3047,
+     "stop": ""
+    },
+    {
+     "parent": "AL",
+     "cmd_mps": 0.055,
+     "cmd_displacement_m": 0.9487,
+     "actual_displacement_m": 1.3418,
+     "elapsed_s": 20.0,
+     "avg_speed_mps": 0.0672,
+     "steady_speed_mps": 0.0683,
+     "ratio_steady_to_cmd": 1.242,
+     "v_target_mps": 0.104,
+     "slip_mmps": 16.5625,
+     "stop": ""
+    },
+    {
+     "parent": "CL",
+     "cmd_mps": 0.055,
+     "cmd_displacement_m": 0.9487,
+     "actual_displacement_m": 1.7259,
+     "elapsed_s": 20.0,
+     "avg_speed_mps": 0.0864,
+     "steady_speed_mps": 0.0896,
+     "ratio_steady_to_cmd": 1.6285,
+     "v_target_mps": 0.1128,
+     "slip_mmps": 18.5824,
+     "stop": ""
+    },
+    {
+     "parent": "AL",
+     "cmd_mps": 0.065,
+     "cmd_displacement_m": 1.0888,
+     "actual_displacement_m": 1.2841,
+     "elapsed_s": 20.0,
+     "avg_speed_mps": 0.0643,
+     "steady_speed_mps": 0.0641,
+     "ratio_steady_to_cmd": 0.9866,
+     "v_target_mps": 0.1134,
+     "slip_mmps": 17.3702,
+     "stop": ""
+    },
+    {
+     "parent": "CL",
+     "cmd_mps": 0.065,
+     "cmd_displacement_m": 1.0888,
+     "actual_displacement_m": 1.7688,
+     "elapsed_s": 20.0,
+     "avg_speed_mps": 0.0885,
+     "steady_speed_mps": 0.0927,
+     "ratio_steady_to_cmd": 1.4265,
+     "v_target_mps": 0.123,
+     "slip_mmps": 19.4137,
+     "stop": ""
+    }
+   ]
+  },
+  {
+   "check": 4,
+   "name": "all ten objective blocks on a parent episode (own terms active, others silent, toe at rest on the floor) + scorer monotonicity",
+   "ok": true,
+   "detail": {
+    "AL_width": {
+     "return": 197.4,
+     "own_terms": {
+      "r11_pen_width": -0.13
+     },
+     "silent_terms": {
+      "r13_pay_speed": 0.0,
+      "r13_pay_step": 0.0,
+      "r13_pen_abs_xt": 0.0,
+      "r13_pen_still": 0.0
+     },
+     "toe_at_rest_mm": 0.03,
+     "stop": "",
+     "ok": true
+    },
+    "CL_width": {
+     "return": 199.6,
+     "own_terms": {
+      "r11_pen_width": -5.64
+     },
+     "silent_terms": {
+      "r13_pay_speed": 0.0,
+      "r13_pay_step": 0.0,
+      "r13_pen_abs_xt": 0.0,
+      "r13_pen_still": 0.0
+     },
+     "toe_at_rest_mm": 0.03,
+     "stop": "",
+     "ok": true
+    },
+    "AL_straight": {
+     "return": -28.7,
+     "own_terms": {
+      "r13_pen_abs_xt": -80.57
+     },
+     "silent_terms": {
+      "r13_pay_speed": 0.0,
+      "r13_pay_step": 0.0,
+      "r13_pen_splay": 0.0
+     },
+     "toe_at_rest_mm": 0.03,
+     "stop": "",
+     "ok": true
+    },
+    "CL_straight": {
+     "return": -19.4,
+     "own_terms": {
+      "r13_pen_abs_xt": -80.5
+     },
+     "silent_terms": {
+      "r13_pay_speed": 0.0,
+      "r13_pay_step": 0.0,
+      "r13_pen_splay": 0.0
+     },
+     "toe_at_rest_mm": 0.03,
+     "stop": "",
+     "ok": true
+    },
+    "AL_speed": {
+     "return": 415.7,
+     "own_terms": {
+      "r13_pay_speed": 218.99
+     },
+     "silent_terms": {
+      "r13_pay_step": 0.0,
+      "r13_pen_abs_xt": 0.0,
+      "r13_pay_clear_bonus": 0.0
+     },
+     "toe_at_rest_mm": 0.03,
+     "stop": "",
+     "ok": true
+    },
+    "CL_speed": {
+     "return": 431.0,
+     "own_terms": {
+      "r13_pay_speed": 222.33
+     },
+     "silent_terms": {
+      "r13_pay_step": 0.0,
+      "r13_pen_abs_xt": 0.0,
+      "r13_pay_clear_bonus": 0.0
+     },
+     "toe_at_rest_mm": 0.03,
+     "stop": "",
+     "ok": true
+    },
+    "AL_clearance": {
+     "return": -44.4,
+     "own_terms": {
+      "r13_pen_drag": -47.5,
+      "r11_pen_clear": -270.91
+     },
+     "silent_terms": {
+      "r13_pay_speed": 0.0,
+      "r13_pay_step": 0.0,
+      "r13_pen_abs_xt": 0.0
+     },
+     "toe_at_rest_mm": 0.03,
+     "stop": "",
+     "ok": true
+    },
+    "CL_clearance": {
+     "return": -18.1,
+     "own_terms": {
+      "r13_pen_drag": -26.96,
+      "r11_pen_clear": -250.28
+     },
+     "silent_terms": {
+      "r13_pay_speed": 0.0,
+      "r13_pay_step": 0.0,
+      "r13_pen_abs_xt": 0.0
+     },
+     "toe_at_rest_mm": 0.03,
+     "stop": "",
+     "ok": true
+    },
+    "AL_step_length": {
+     "return": 171.4,
+     "own_terms": {
+      "r13_pay_step": 68.13,
+      "r13_pen_sym": -46.22
+     },
+     "silent_terms": {
+      "r13_pay_speed": 0.0,
+      "r13_pen_abs_xt": 0.0,
+      "r13_pay_clear_bonus": 0.0
+     },
+     "toe_at_rest_mm": 0.03,
+     "stop": "",
+     "ok": true
+    },
+    "CL_step_length": {
+     "return": 182.5,
+     "own_terms": {
+      "r13_pay_step": 45.79,
+      "r13_pen_sym": -39.3
+     },
+     "silent_terms": {
+      "r13_pay_speed": 0.0,
+      "r13_pen_abs_xt": 0.0,
+      "r13_pay_clear_bonus": 0.0
+     },
+     "toe_at_rest_mm": 0.03,
+     "stop": "",
+     "ok": true
+    },
+    "monotonic": {
+     "speed_target_0.025": 0.08202174722090569,
+     "speed_target_0.065": 0.12303262083135853,
+     "step_credit_at_1_1.25_1.5_2_g0": [
+      0.0,
+      0.5000000000000002,
+      1.0,
+      1.0
+     ],
+     "toe_credit_at_10_20_40_60mm": [
+      0.25,
+      0.5,
+      1.0,
+      1.0
+     ],
+     "ok": true
+    }
+   }
+  },
+  {
+   "check": 5,
+   "name": "toe-clearance reachability (finding, not a gate)",
+   "ok": true,
+   "detail": {
+    "diagnosis": "TOE-geometry reach (same toe point, floor reference and action limits as the V13 reward). Kinematic (static, swing leg at the reference peak-lift phase, torso level): reference alone 6.3 / 7.4 mm (L / R); with the policy correction authority (+-0.125 rad) 28.5 mm (weaker leg); with the full composite authority (+-0.25 rad) 56.5 mm (joints at a limit at the optimum: [3]); with any target inside the joint range 185.8 mm. Dynamic (parent + scripted lift inside the action limits, 10 s, every protection on): largest toe peak on a COMPLETED step (both feet) 35.6 mm. The kinematic numbers are a static bound for this posture family (torso level, no hip roll / torso pitch), not a proof of the ceiling; the dynamic number is an observed maximum. The earlier ~22 mm estimate was the WHOLE-FOOT lowest point under the composite authority; the toe point is the quantity the V13 reward uses.",
+    "dynamic": {
+     "AL lift 0 mm": {
+      "episodes": 10,
+      "stops": 0.0,
+      "stop_kinds": [],
+      "toe_med_mm_L_R": [
+       17.222557082365014,
+       15.657671836652849
+      ],
+      "toe_max_mm_L_R": [
+       25.303102811408195,
+       20.874499173356572
+      ],
+      "toe_max_completed_mm_L_R": [
+       25.303102811408195,
+       20.874499173356572
+      ],
+      "toe40_completed_L_R": [
+       0.0,
+       0.0
+      ],
+      "action_saturation_share": 0.0
+     },
+     "AL lift 10 mm": {
+      "episodes": 10,
+      "stops": 1.0,
+      "stop_kinds": [
+       "broke",
+       "tilt"
+      ],
+      "toe_med_mm_L_R": [
+       19.234096349411665,
+       20.11468666228223
+      ],
+      "toe_max_mm_L_R": [
+       23.49443772987425,
+       37.25771705399719
+      ],
+      "toe_max_completed_mm_L_R": [
+       23.49443772987425,
+       29.860340336353175
+      ],
+      "toe40_completed_L_R": [
+       0.0,
+       0.0
+      ],
+      "action_saturation_share": 0.015321748303586702
+     },
+     "AL lift 20 mm": {
+      "episodes": 10,
+      "stops": 1.0,
+      "stop_kinds": [
+       "broke",
+       "gyro"
+      ],
+      "toe_med_mm_L_R": [
+       19.3041477761537,
+       23.51961432666226
+      ],
+      "toe_max_mm_L_R": [
+       28.217541231042695,
+       36.64455657763516
+      ],
+      "toe_max_completed_mm_L_R": [
+       21.74879979597221,
+       36.55545298808079
+      ],
+      "toe40_completed_L_R": [
+       0.0,
+       0.0
+      ],
+      "action_saturation_share": 0.008562059261176166
+     },
+     "AL lift 30 mm": {
+      "episodes": 10,
+      "stops": 1.0,
+      "stop_kinds": [
+       "broke",
+       "tilt"
+      ],
+      "toe_med_mm_L_R": [
+       17.910283532478445,
+       23.940577089519824
+      ],
+      "toe_max_mm_L_R": [
+       23.61422719858944,
+       42.79040347562675
+      ],
+      "toe_max_completed_mm_L_R": [
+       23.61422719858944,
+       42.79040347562675
+      ],
+      "toe40_completed_L_R": [
+       0.0,
+       0.2
+      ],
+      "action_saturation_share": 0.008066145198565817
+     },
+     "AL lift 45 mm": {
+      "episodes": 10,
+      "stops": 1.0,
+      "stop_kinds": [
+       "broke",
+       "heading"
+      ],
+      "toe_med_mm_L_R": [
+       22.333403002575825,
+       25.451113569871485
+      ],
+      "toe_max_mm_L_R": [
+       41.218441941014845,
+       38.59676473740591
+      ],
+      "toe_max_completed_mm_L_R": [
+       26.426857118247042,
+       36.571174580813306
+      ],
+      "toe40_completed_L_R": [
+       0.0,
+       0.0
+      ],
+      "action_saturation_share": 0.006445567543894281
+     },
+     "CL lift 0 mm": {
+      "episodes": 10,
+      "stops": 0.0,
+      "stop_kinds": [],
+      "toe_med_mm_L_R": [
+       18.691561418901724,
+       17.33368452662314
+      ],
+      "toe_max_mm_L_R": [
+       28.002561475423324,
+       24.466166292864603
+      ],
+      "toe_max_completed_mm_L_R": [
+       28.002561475423324,
+       24.466166292864603
+      ],
+      "toe40_completed_L_R": [
+       0.0,
+       0.0
+      ],
+      "action_saturation_share": 0.0
+     },
+     "CL lift 10 mm": {
+      "episodes": 10,
+      "stops": 0.4,
+      "stop_kinds": [
+       "broke"
+      ],
+      "toe_med_mm_L_R": [
+       24.711294295461528,
+       20.390073257786582
+      ],
+      "toe_max_mm_L_R": [
+       35.02515462307075,
+       32.20242130764347
+      ],
+      "toe_max_completed_mm_L_R": [
+       35.02515462307075,
+       29.856797304270692
+      ],
+      "toe40_completed_L_R": [
+       0.0,
+       0.0
+      ],
+      "action_saturation_share": 0.02530079185520362
+     },
+     "CL lift 20 mm": {
+      "episodes": 10,
+      "stops": 0.9,
+      "stop_kinds": [
+       "broke",
+       "gyro",
+       "heading",
+       "tilt"
+      ],
+      "toe_med_mm_L_R": [
+       19.74054675377636,
+       19.958005538322475
+      ],
+      "toe_max_mm_L_R": [
+       48.46367970462731,
+       46.34535238012597
+      ],
+      "toe_max_completed_mm_L_R": [
+       35.629345732147925,
+       43.87646099973438
+      ],
+      "toe40_completed_L_R": [
+       0.0,
+       0.02
+      ],
+      "action_saturation_share": 0.021552854159842712
+     },
+     "CL lift 30 mm": {
+      "episodes": 10,
+      "stops": 1.0,
+      "stop_kinds": [
+       "broke",
+       "heading",
+       "tilt"
+      ],
+      "toe_med_mm_L_R": [
+       19.147820686850757,
+       19.803622165003095
+      ],
+      "toe_max_mm_L_R": [
+       43.225891227060565,
+       31.855448511133527
+      ],
+      "toe_max_completed_mm_L_R": [
+       34.06654852741318,
+       31.855448511133527
+      ],
+      "toe40_completed_L_R": [
+       0.0,
+       0.0
+      ],
+      "action_saturation_share": 0.02350897493075991
+     },
+     "CL lift 45 mm": {
+      "episodes": 10,
+      "stops": 1.0,
+      "stop_kinds": [
+       "broke",
+       "gyro",
+       "tilt"
+      ],
+      "toe_med_mm_L_R": [
+       17.306281975888744,
+       24.947660725687463
+      ],
+      "toe_max_mm_L_R": [
+       41.38792878452616,
+       38.4714540666888
+      ],
+      "toe_max_completed_mm_L_R": [
+       33.82530771817954,
+       28.139034784963762
+      ],
+      "toe40_completed_L_R": [
+       0.0,
+       0.0
+      ],
+      "action_saturation_share": 0.0227940036671566
+     }
+    }
+   }
+  },
+  {
+   "check": 6,
+   "name": "checkpoint save + chunk resume + fork parity + monitor (tiny runs in experiments/walk_v13/runs/_preflight_20261203_045549)",
+   "ok": true,
+   "detail": {
+    "AL_width": {
+     "checkpoints": [
+      "checkpoint_16k.zip",
+      "checkpoint_8k.zip"
+     ],
+     "resumes": [
+      {
+       "from": "checkpoint_8k",
+       "steps": 8192,
+       "at": "20261203_045624"
+      }
+     ],
+     "monitors": [
+      "checkpoint_0k",
+      "checkpoint_8k",
+      "checkpoint_16k"
+     ],
+     "optimizer_saved": true,
+     "done": true,
+     "fork_parity": [
+      {
+       "weights_max_abs_diff": 0.0,
+       "same_tensors": true,
+       "ticks": 300,
+       "max_action_diff": 0.0,
+       "ok": true,
+       "at": "20261203_045551"
+      }
+     ],
+     "log_tail": [
+      [
+       "[V13 AL_width] fork parity vs parent: {\"weights_max_abs_diff\": 0.0, \"same_tensors\": true, \"ticks\": 300, \"max_action_diff\": 0.0, \"ok\": true}",
+       "[V13 AL_width] 2026-12-03 04:55:55 parent V12-AL 14000k objective width | HANDOFF from parent | steps 0 -> 8,192 (budget 16,384)",
+       "[V13 AL_width checkpoint_0k 04:55:59] ELIGIBLE | obj 0.991 (parent 0.991) | low: obj 0.988 (par 0.988) travel 0.628 stops 0.00 toe med L/R 19/14 toe40 0.00 gap 16.3 absxt 68mm align13 0.988 slip 23.5 v_ss 0.069 | normal: obj 0.994 (par 0.994) travel 0.675 stops 0.00 toe med L/R 18/15 toe40 0.00 gap 19.3 absxt 45mm align13 0.994 slip 16.6 v_ss 0.074",
+       "[V13 AL_width checkpoint_8k 04:56:21] ELIGIBLE | obj 0.991 (parent 0.991) | low: obj 0.988 (par 0.988) travel 0.628 stops 0.00 toe med L/R 19/14 toe40 0.00 gap 16.3 absxt 68mm align13 0.988 slip 23.5 v_ss 0.069 | normal: obj 0.994 (par 0.994) travel 0.675 stops 0.00 toe med L/R 18/15 toe40 0.00 gap 19.3 absxt 45mm align13 0.994 slip 16.6 v_ss 0.074",
+       "[V13 AL_width] STOPPING (chunk): chunk 8k reached",
+       "[V13 AL_width] 8,192 steps, 0.01 h this session, 305 steps/s"
+      ],
+      [
+       "[V13 AL_width] 2026-12-03 04:56:29 parent V12-AL 14000k objective width | RESUME from checkpoint_8k | steps 8,192 -> 16,384 (budget 16,384)",
+       "[V13 AL_width checkpoint_16k 04:56:52] ELIGIBLE | obj 0.991 (parent 0.991) | low: obj 0.988 (par 0.988) travel 0.628 stops 0.00 toe med L/R 19/14 toe40 0.00 gap 16.3 absxt 68mm align13 0.988 slip 23.5 v_ss 0.069 | normal: obj 0.994 (par 0.994) travel 0.675 stops 0.00 toe med L/R 18/15 toe40 0.00 gap 19.3 absxt 45mm align13 0.994 slip 16.6 v_ss 0.074",
+       "[V13 AL_width] STOPPING (budget): budget 16k reached",
+       "[V13 AL_width] 16,384 steps, 0.01 h this session, 331 steps/s",
+       "[V13 AL_width] DONE {\"run\": \"AL_width\", \"stopped\": \"budget 16k reached\", \"stop_kind\": \"budget\", \"steps\": 16384, \"budget\": 16384, \"best\": {\"checkpoint\": \"checkpoint_0k\", \"score\": 0.990805539162231, \"steps\": 0}, \"finished\": \"2026-12-03T04:56:53\"}"
+      ]
+     ],
+     "ok": true
+    },
+    "CL_speed": {
+     "checkpoints": [
+      "checkpoint_16k.zip",
+      "checkpoint_8k.zip"
+     ],
+     "resumes": [
+      {
+       "from": "checkpoint_8k",
+       "steps": 8192,
+       "at": "20261203_045747"
+      }
+     ],
+     "monitors": [
+      "checkpoint_0k",
+      "checkpoint_8k",
+      "checkpoint_16k"
+     ],
+     "optimizer_saved": true,
+     "done": true,
+     "fork_parity": [
+      {
+       "weights_max_abs_diff": 0.0,
+       "same_tensors": true,
+       "ticks": 300,
+       "max_action_diff": 0.0,
+       "ok": true,
+       "at": "20261203_045655"
+      }
+     ],
+     "log_tail": [
+      [
+       "[V13 CL_speed] fork parity vs parent: {\"weights_max_abs_diff\": 0.0, \"same_tensors\": true, \"ticks\": 300, \"max_action_diff\": 0.0, \"ok\": true}",
+       "[V13 CL_speed] 2026-12-03 04:57:03 parent V12-CL 4000k objective speed | HANDOFF from parent | steps 0 -> 8,192 (budget 16,384)",
+       "[V13 CL_speed] speed ladder now [0.035] (original 0.025 with p 0.25)",
+       "[V13 CL_speed checkpoint_0k 04:57:14] ELIGIBLE | obj 0.809 (parent 0.809) | low: obj 0.794 (par 0.794) travel 0.700 stops 0.00 toe med L/R 21/14 toe40 0.00 gap 17.2 absxt 69mm align13 0.936 slip 20.6 v_ss 0.075 | normal: obj 0.825 (par 0.825) travel 0.730 stops 0.00 toe med L/R 21/15 toe40 0.00 gap 16.3 absxt 71mm align13 0.947 slip 16.1 v_ss 0.077",
+       "[V13 CL_speed checkpoint_8k 04:57:45] ELIGIBLE | obj 0.809 (parent 0.809) | low: obj 0.794 (par 0.794) travel 0.700 stops 0.00 toe med L/R 21/14 toe40 0.00 gap 17.2 absxt 69mm align13 0.936 slip 20.6 v_ss 0.075 | normal: obj 0.825 (par 0.825) travel 0.730 stops 0.00 toe med L/R 21/15 toe40 0.00 gap 16.3 absxt 71mm align13 0.947 slip 16.1 v_ss 0.077",
+       "[V13 CL_speed] STOPPING (chunk): chunk 8k reached",
+       "[V13 CL_speed] 8,192 steps, 0.01 h this session, 193 steps/s"
+      ],
+      [
+       "[V13 CL_speed] 2026-12-03 04:57:50 parent V12-CL 4000k objective speed | RESUME from checkpoint_8k | steps 8,192 -> 16,384 (budget 16,384)",
+       "[V13 CL_speed] speed ladder now [0.035] (original 0.025 with p 0.25)",
+       "[V13 CL_speed checkpoint_16k 04:58:09] ELIGIBLE | obj 0.809 (parent 0.809) | low: obj 0.794 (par 0.794) travel 0.700 stops 0.00 toe med L/R 21/14 toe40 0.00 gap 17.2 absxt 69mm align13 0.936 slip 20.6 v_ss 0.075 | normal: obj 0.825 (par 0.825) travel 0.730 stops 0.00 toe med L/R 21/15 toe40 0.00 gap 16.3 absxt 71mm align13 0.947 slip 16.1 v_ss 0.077",
+       "[V13 CL_speed] STOPPING (budget): budget 16k reached",
+       "[V13 CL_speed] 16,384 steps, 0.01 h this session, 416 steps/s",
+       "[V13 CL_speed] DONE {\"run\": \"CL_speed\", \"stopped\": \"budget 16k reached\", \"stop_kind\": \"budget\", \"steps\": 16384, \"budget\": 16384, \"best\": {\"checkpoint\": \"checkpoint_0k\", \"score\": 0.8093387990786579, \"steps\": 0}, \"finished\": \"2026-12-03T04:58:10\"}"
+      ]
+     ],
+     "ok": true
+    }
+   }
+  }
+ ],
+ "ok": true
+}

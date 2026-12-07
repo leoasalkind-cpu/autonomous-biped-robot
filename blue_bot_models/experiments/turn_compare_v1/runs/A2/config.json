@@ -1,0 +1,157 @@
+{
+ "version": "turn_compare_v1 Phase 2 PPO",
+ "cand": "A2",
+ "kind": "pivot",
+ "radius_m": null,
+ "branch": null,
+ "init_from": "candidates/A1/tip_pilot_3003k.zip",
+ "init_sha256": "ff1fa4ee4db9b854e2b05b9091a6828bce503cf5c80ba9b4c234615e8f1b105e",
+ "init_check": {
+  "init_actor_max_abs_diff": 1.0883378198656146e-07,
+  "log_std": [
+   -2.1554999351501465,
+   -2.154900074005127,
+   -2.1807000637054443,
+   -2.190000057220459,
+   -2.1554999351501465,
+   -2.154900074005127,
+   -2.1807000637054443,
+   -2.190000057220459
+  ]
+ },
+ "controller": "turn_compare_v1 phase2",
+ "phase2_settings": {
+  "arc": {},
+  "sas": {},
+  "pivot": {
+   "fade_s": 0.6,
+   "blend_s": 0.4
+  }
+ },
+ "ppo": {
+  "lr": 0.0001,
+  "n_steps": 1024,
+  "batch": 1024,
+  "epochs": 10,
+  "clip": 0.2,
+  "target_kl": 0.02,
+  "gamma": 0.99,
+  "gae": 0.95,
+  "log_std": -1.8971199848858813,
+  "pi": [
+   128,
+   128
+  ],
+  "vf": [
+   256,
+   256
+  ],
+  "ent": 0.0
+ },
+ "plan": {
+  "pre_hold_s": 0.5,
+  "angle_jitter": [
+   0.8,
+   1.2
+  ],
+  "p_revisit": 0.3,
+  "post_hold_s": 2.0,
+  "timeout_pad_s": 10.0
+ },
+ "reward": {
+  "progress": 2.0,
+  "progress_scale_deg": 1.0,
+  "dist": 0.5,
+  "dist_free": 0.01,
+  "dist_scale": 0.03,
+  "slip": 0.3,
+  "slip_scale": 0.02,
+  "tilt": 0.3,
+  "tilt_scale": 4.0,
+  "act": 0.05,
+  "time": 0.02,
+  "hold_bonus": 20.0,
+  "hold_err_deg": 2.0,
+  "hold_dist_mm": 40.0,
+  "hold_drift": 10.0,
+  "hold_drift_scale": 0.005,
+  "unsafe": -100.0,
+  "timeout": -20.0
+ },
+ "stages_deg": [
+  15.0,
+  45.0,
+  90.0
+ ],
+ "gate": {
+  "n_per_cell": 4,
+  "consecutive": 2,
+  "workers": 7,
+  "block": "CMP_SELECT"
+ },
+ "steps": 3000000,
+ "workers": 7,
+ "every": 50000,
+ "seed_offset": 1,
+ "seed_ranges": {
+  "final": [
+   302000000,
+   302106000
+  ],
+  "select": [
+   301000000,
+   301106000
+  ],
+  "train": [
+   310000000,
+   400000000
+  ],
+  "tip": {
+   "final": [
+    13600000,
+    13900000
+   ],
+   "select": [
+    13300000,
+    13306000
+   ],
+   "train": [
+    13900000,
+    103900000
+   ]
+  },
+  "phase2_train_range": [
+   14900000,
+   16300000
+  ],
+  "gate_block": "CMP_SELECT"
+ },
+ "frozen_check": {
+  "optimizer_tensors": 13,
+  "learner_parameters": 136721,
+  "param_names": [
+   "action_net.bias",
+   "action_net.weight",
+   "log_std",
+   "mlp_extractor.policy_net.0.bias",
+   "mlp_extractor.policy_net.0.weight",
+   "mlp_extractor.policy_net.2.bias",
+   "mlp_extractor.policy_net.2.weight",
+   "mlp_extractor.value_net.0.bias",
+   "mlp_extractor.value_net.0.weight",
+   "mlp_extractor.value_net.2.bias",
+   "mlp_extractor.value_net.2.weight",
+   "value_net.bias",
+   "value_net.weight"
+  ],
+  "walker_hash": "26c95a6bddb3d82d4a82fc408de65badcb5a08c0437ae3ea1867e1c735ff0b17",
+  "workers_checked": 7
+ },
+ "code_check": {
+  "phase1_modules": 8,
+  "phase2_files": 5,
+  "base_checkpoints_ok": true
+ },
+ "criteria_sha": "6a9266eefe46aecb1d04ce93229bb0eaecbd3f2663f0f81bd38d498f237ad3dc",
+ "started": "2026-11-27 23:38:20"
+}

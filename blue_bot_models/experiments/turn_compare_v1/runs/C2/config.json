@@ -1,0 +1,144 @@
+{
+ "version": "turn_compare_v1 Phase 2 PPO",
+ "cand": "C2",
+ "kind": "arc",
+ "radius_m": 0.3,
+ "branch": "C",
+ "init_from": "candidates/C1/arc_C_300k.zip",
+ "init_sha256": "ff3929e21381b746126c37091b3ea8af94bb5f72e037979049929dd370255465",
+ "init_check": {
+  "init_actor_max_abs_diff": 4.570262325531704e-08,
+  "log_std": [
+   -1.905900001525879,
+   -1.894700050354004,
+   -1.9151999950408936,
+   -1.9263999462127686,
+   -1.905900001525879,
+   -1.894700050354004,
+   -1.9151999950408936,
+   -1.9263999462127686,
+   -1.9077999591827393
+  ]
+ },
+ "controller": "turn_compare_v1 phase2",
+ "phase2_settings": {
+  "arc": {},
+  "sas": {
+   "inplace_s": 0.3,
+   "fade_after_brake": true,
+   "settle_hold_s": 1.0
+  },
+  "pivot": {}
+ },
+ "ppo": {
+  "lr": 0.0001,
+  "n_steps": 1024,
+  "batch": 1024,
+  "epochs": 10,
+  "clip": 0.2,
+  "target_kl": 0.02,
+  "gamma": 0.99,
+  "gae": 0.95,
+  "log_std": -1.8971199848858813,
+  "pi": [
+   128,
+   128
+  ],
+  "vf": [
+   256,
+   256
+  ],
+  "ent": 0.0
+ },
+ "plan": {
+  "pre_hold_s": 0.5,
+  "angle_jitter": [
+   0.8,
+   1.2
+  ],
+  "p_revisit": 0.3,
+  "post_hold_s": 2.0,
+  "timeout_pad_s": 10.0
+ },
+ "reward": {
+  "progress": 2.0,
+  "progress_scale_deg": 1.0,
+  "path": 0.5,
+  "path_free": 0.01,
+  "path_scale": 0.03,
+  "slip": 0.3,
+  "slip_scale": 0.02,
+  "tilt": 0.3,
+  "tilt_scale": 4.0,
+  "act": 0.05,
+  "time": 0.02,
+  "hold_bonus": 20.0,
+  "hold_err_deg": 2.0,
+  "hold_drift": 10.0,
+  "hold_drift_scale": 0.005,
+  "unsafe": -100.0,
+  "timeout": -20.0
+ },
+ "stages_deg": [
+  15.0,
+  45.0,
+  90.0
+ ],
+ "gate": {
+  "n_per_cell": 4,
+  "consecutive": 2,
+  "workers": 7,
+  "block": "CMP_SELECT"
+ },
+ "steps": 3000000,
+ "workers": 7,
+ "every": 50000,
+ "seed_offset": 1,
+ "seed_ranges": {
+  "final": [
+   302000000,
+   302106000
+  ],
+  "select": [
+   301000000,
+   301106000
+  ],
+  "train": [
+   310000000,
+   400000000
+  ],
+  "phase2_train_range": [
+   311000000,
+   312400000
+  ],
+  "gate_block": "CMP_SELECT"
+ },
+ "frozen_check": {
+  "optimizer_tensors": 13,
+  "learner_parameters": 136595,
+  "param_names": [
+   "action_net.bias",
+   "action_net.weight",
+   "log_std",
+   "mlp_extractor.policy_net.0.bias",
+   "mlp_extractor.policy_net.0.weight",
+   "mlp_extractor.policy_net.2.bias",
+   "mlp_extractor.policy_net.2.weight",
+   "mlp_extractor.value_net.0.bias",
+   "mlp_extractor.value_net.0.weight",
+   "mlp_extractor.value_net.2.bias",
+   "mlp_extractor.value_net.2.weight",
+   "value_net.bias",
+   "value_net.weight"
+  ],
+  "walker_hash": "26c95a6bddb3d82d4a82fc408de65badcb5a08c0437ae3ea1867e1c735ff0b17",
+  "workers_checked": 7
+ },
+ "code_check": {
+  "phase1_modules": 8,
+  "phase2_files": 5,
+  "base_checkpoints_ok": true
+ },
+ "criteria_sha": "ed82853b06a12a00ac90f53230b083534355815c9baa9c8e3612642473d3da5d",
+ "started": "2026-11-28 01:24:37"
+}

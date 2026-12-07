@@ -1,0 +1,61 @@
+{
+ "why": "Phase 2 code imported by A2/B2/C2 training and by every gate worker (re-imported from disk): frozen before launch",
+ "time": "2026-11-27T21:23:28",
+ "files": {
+  "cmp/phase2/turn_v2.py": "d1f2d2d1ca37aa6677d8d3c5d4a5b244b95ddf1cbbb45b66037ef8ceab5ca552",
+  "cmp/phase2/controllers_v2.py": "86c40fa21b838516c77426bf3428dfc491603f3edccb0b5d813463bb2742a9f5",
+  "cmp/phase2/p2_settings.py": "b3f615b90e5ad1d7bd1c0f09645941f36a157555fcb2302655b2265ff605ad87",
+  "cmp/phase2/p2_train.py": "2d17c2f0df0ca7374ac6f5bfa0d1b47720468285bb8e20c21327b84a78aac8e8",
+  "cmp/cmp_candidates.py": "6c5e3f0c7a27a16639719e6c35a71aeaacfd7cc418f03d59f48d30d83e8bd8e2"
+ },
+ "settings": {
+  "A2": {
+   "kind": "pivot",
+   "base": "A1",
+   "init": "candidates/A1/tip_pilot_3003k.zip",
+   "v2": {
+    "arc": {},
+    "sas": {},
+    "pivot": {
+     "fade_s": 0.6,
+     "blend_s": 0.4
+    }
+   }
+  },
+  "B2": {
+   "kind": "arc",
+   "branch": "B",
+   "base": "B1",
+   "init": "candidates/B1/arc_B_250k.zip",
+   "v2": {
+    "arc": {},
+    "sas": {
+     "inplace_s": 0.3,
+     "fade_after_brake": true,
+     "settle_hold_s": 1.0
+    },
+    "pivot": {}
+   }
+  },
+  "C2": {
+   "kind": "arc",
+   "branch": "C",
+   "base": "C1",
+   "init": "candidates/C1/arc_C_300k.zip",
+   "v2": {
+    "arc": {},
+    "sas": {
+     "inplace_s": 0.3,
+     "fade_after_brake": true,
+     "settle_hold_s": 1.0
+    },
+    "pivot": {}
+   }
+  }
+ },
+ "base_checkpoints": {
+  "A2": "ff1fa4ee4db9b854e2b05b9091a6828bce503cf5c80ba9b4c234615e8f1b105e",
+  "B2": "c08947cc05f881b0fa73472dd493bec78a41eef834e2cc5003e93787374f523e",
+  "C2": "ff3929e21381b746126c37091b3ea8af94bb5f72e037979049929dd370255465"
+ }
+}

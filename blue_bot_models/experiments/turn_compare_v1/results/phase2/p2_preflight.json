@@ -1,0 +1,372 @@
+{
+ "P1": {
+  "phase1_modules": 8,
+  "phase2_files": 5,
+  "base_checkpoints_ok": true
+ },
+ "P2": {
+  "sas_safety": {
+   "tilt_max_deg": 15.0,
+   "gyro_max": 3.0,
+   "heading_max_deg": 20.0
+  },
+  "phase2_keys": [
+   "blend_s",
+   "fade_after_brake",
+   "fade_s",
+   "inplace_s",
+   "settle_hold_s"
+  ],
+  "safety_keys_touched": []
+ },
+ "P3": {
+  "episodes": 20,
+  "identical": 20,
+  "cases": [
+   {
+    "base": "A1",
+    "settings": {
+     "pivot": {}
+    },
+    "case": [
+     "nominal",
+     300000450,
+     15
+    ],
+    "identical": true
+   },
+   {
+    "base": "A1",
+    "settings": {
+     "pivot": {}
+    },
+    "case": [
+     "soft",
+     300005451,
+     -15
+    ],
+    "identical": true
+   },
+   {
+    "base": "A1",
+    "settings": {
+     "pivot": {}
+    },
+    "case": [
+     "grip_high",
+     300003452,
+     45
+    ],
+    "identical": true
+   },
+   {
+    "base": "A1",
+    "settings": {
+     "pivot": {}
+    },
+    "case": [
+     "stiff_slow",
+     300004453,
+     -45
+    ],
+    "identical": true
+   },
+   {
+    "base": "B1",
+    "settings": {
+     "arc": {}
+    },
+    "case": [
+     "nominal",
+     300000450,
+     15
+    ],
+    "identical": true
+   },
+   {
+    "base": "B1",
+    "settings": {
+     "arc": {}
+    },
+    "case": [
+     "soft",
+     300005451,
+     -15
+    ],
+    "identical": true
+   },
+   {
+    "base": "B1",
+    "settings": {
+     "arc": {}
+    },
+    "case": [
+     "grip_high",
+     300003452,
+     45
+    ],
+    "identical": true
+   },
+   {
+    "base": "B1",
+    "settings": {
+     "arc": {}
+    },
+    "case": [
+     "stiff_slow",
+     300004453,
+     -45
+    ],
+    "identical": true
+   },
+   {
+    "base": "C1",
+    "settings": {
+     "arc": {}
+    },
+    "case": [
+     "nominal",
+     300000450,
+     15
+    ],
+    "identical": true
+   },
+   {
+    "base": "C1",
+    "settings": {
+     "arc": {}
+    },
+    "case": [
+     "soft",
+     300005451,
+     -15
+    ],
+    "identical": true
+   },
+   {
+    "base": "C1",
+    "settings": {
+     "arc": {}
+    },
+    "case": [
+     "grip_high",
+     300003452,
+     45
+    ],
+    "identical": true
+   },
+   {
+    "base": "C1",
+    "settings": {
+     "arc": {}
+    },
+    "case": [
+     "stiff_slow",
+     300004453,
+     -45
+    ],
+    "identical": true
+   },
+   {
+    "base": "B1",
+    "settings": {
+     "arc": {
+      "steer_delay_s": 0.0,
+      "steer_ramp_s": 0.0
+     }
+    },
+    "case": [
+     "nominal",
+     300000450,
+     15
+    ],
+    "identical": true
+   },
+   {
+    "base": "B1",
+    "settings": {
+     "arc": {
+      "steer_delay_s": 0.0,
+      "steer_ramp_s": 0.0
+     }
+    },
+    "case": [
+     "soft",
+     300005451,
+     -15
+    ],
+    "identical": true
+   },
+   {
+    "base": "B1",
+    "settings": {
+     "arc": {
+      "steer_delay_s": 0.0,
+      "steer_ramp_s": 0.0
+     }
+    },
+    "case": [
+     "grip_high",
+     300003452,
+     45
+    ],
+    "identical": true
+   },
+   {
+    "base": "B1",
+    "settings": {
+     "arc": {
+      "steer_delay_s": 0.0,
+      "steer_ramp_s": 0.0
+     }
+    },
+    "case": [
+     "stiff_slow",
+     300004453,
+     -45
+    ],
+    "identical": true
+   },
+   {
+    "base": "A1",
+    "settings": {
+     "pivot": {
+      "reset_settle_s": 0.0
+     }
+    },
+    "case": [
+     "nominal",
+     300000450,
+     15
+    ],
+    "identical": true
+   },
+   {
+    "base": "A1",
+    "settings": {
+     "pivot": {
+      "reset_settle_s": 0.0
+     }
+    },
+    "case": [
+     "soft",
+     300005451,
+     -15
+    ],
+    "identical": true
+   },
+   {
+    "base": "A1",
+    "settings": {
+     "pivot": {
+      "reset_settle_s": 0.0
+     }
+    },
+    "case": [
+     "grip_high",
+     300003452,
+     45
+    ],
+    "identical": true
+   },
+   {
+    "base": "A1",
+    "settings": {
+     "pivot": {
+      "reset_settle_s": 0.0
+     }
+    },
+    "case": [
+     "stiff_slow",
+     300004453,
+     -45
+    ],
+    "identical": true
+   }
+  ]
+ },
+ "P4": {
+  "same_settings_object": true,
+  "settings": {
+   "arc": {},
+   "sas": {
+    "inplace_s": 0.3,
+    "fade_after_brake": true,
+    "settle_hold_s": 1.0
+   },
+   "pivot": {}
+  },
+  "radius": {
+   "B2": 0.2,
+   "C2": 0.3
+  },
+  "warm_start": {
+   "B2": "candidates/B1/arc_B_250k.zip",
+   "C2": "candidates/C1/arc_C_300k.zip"
+  },
+  "trainer": "p2_train.py with arc_train.PPO_CFG / PLAN / REWARD / STAGES / GATE for both"
+ },
+ "P5": {
+  "simulator_modules_loaded_by_import": "[]",
+  "stderr": ""
+ },
+ "P6": {
+  "cmp_seed_ledger_blocks": [
+   "CMP_VALID"
+  ],
+  "phase2_dev_uses": 19,
+  "all_inside_phase2_ranges": true,
+  "train_seed_offset": 1,
+  "gate_block": "CMP_SELECT"
+ },
+ "P7": {
+  "run_many_is_phase2": true,
+  "worker_rows_marked": [
+   "turn_compare_v1 phase2",
+   "turn_compare_v1 phase2"
+  ],
+  "registry_passes_v2": true
+ },
+ "P8": {
+  "freeze_time": "2026-11-27T21:23:28",
+  "runs": {
+   "A2": {
+    "exists": true,
+    "newer_than_freeze": true,
+    "init_actor_max_abs_diff": 1.0883378198656146e-07,
+    "torch_vs_numpy_max_abs": 1.6940937680454127e-07,
+    "policy_moved_from_init": 0.018969693132738386,
+    "mastery_stage_after": 45.0,
+    "start_gate_controller": "turn_compare_v1 phase2"
+   },
+   "B2": {
+    "exists": true,
+    "newer_than_freeze": true,
+    "init_actor_max_abs_diff": 4.457164992643925e-08,
+    "torch_vs_numpy_max_abs": 4.2525901827739077e-08,
+    "policy_moved_from_init": 0.017185659120082138,
+    "mastery_stage_after": 45.0,
+    "start_gate_controller": "turn_compare_v1 phase2"
+   },
+   "C2": {
+    "exists": true,
+    "newer_than_freeze": true,
+    "init_actor_max_abs_diff": 4.570262325531704e-08,
+    "torch_vs_numpy_max_abs": 5.871415947183989e-08,
+    "policy_moved_from_init": 0.015819626241593457,
+    "mastery_stage_after": 45.0,
+    "start_gate_controller": "turn_compare_v1 phase2"
+   }
+  }
+ },
+ "pass": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true,
+  "P6": true,
+  "P7": true,
+  "P8": true
+ }
+}

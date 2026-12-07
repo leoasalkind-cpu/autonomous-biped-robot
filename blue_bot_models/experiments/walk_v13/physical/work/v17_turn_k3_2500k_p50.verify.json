@@ -1,0 +1,57 @@
+{
+ "walker": "v17_turn_k3_2500k_p50",
+ "open_loop_max_action_diff": {
+  "turn": 2.689420863233316e-07,
+  "stop": 2.3322548686754985e-07
+ },
+ "sim_episodes": {
+  "90.0": {
+   "final_err_deg": -12.085342232111019,
+   "result": false,
+   "strict": false,
+   "stop_req_t": null,
+   "protective": "heading"
+  },
+  "-90.0": {
+   "final_err_deg": 5.602679600946994,
+   "result": false,
+   "strict": false,
+   "stop_req_t": 19.059999999999683,
+   "protective": ""
+  }
+ },
+ "K3": {
+  "fin": {
+   "kind": "closed",
+   "win_s": 0.5,
+   "tol_deg": 2.0,
+   "rate_dps": 5.0,
+   "bias_deg": 0.0,
+   "hold_s": 0.1,
+   "kp": 0.5,
+   "ki": 0.5,
+   "clamp_deg": 8.0
+  },
+  "stop": {
+   "kind": "hybrid",
+   "k_post": 0.15,
+   "handoff_s": 0.3,
+   "trigger": {
+    "kind": "delay",
+    "delay_s": 0.8
+   }
+  }
+ },
+ "zips": {
+  "turn": "5c6ffcfe5701d5abeb7bf0dee8a51afa6653766e2ebbc31e8d3c43b7d5b2fdbf",
+  "stop": "37310a42d998937dd0459dd57142242e3d2d1ccce16895df0bd6504cfb9dcd80"
+ },
+ "npz": {
+  "base_actor.npz": "7123b8bee54a60c98fb1c1615255fd5b2e54b0d1973334a0da044094a8e52290",
+  "base_norm.npz": "90f18d0aef9bd93859dca2705c275449fc341d996faed6bc9e566a5d50aeb931",
+  "residual_actor.npz": "e984beb0aa84e57f8afebbe2e92386491020a11a7432f86a23cbeb197adfed18",
+  "startup_actor.npz": "8e07fb1b670624cd961aa6904477faaf5f30fe61d8dd543ca1881ce87137b9e3",
+  "stop_residual_actor.npz": "ad532d38b3f2f38d9862e71186b596aa25df6a8740a1f550b4982455eabe8957",
+  "test_vectors.npz": "e1081d149bd2044906b7bbd27a41f340dca322c9452cc696755024e93923e5cf"
+ }
+}

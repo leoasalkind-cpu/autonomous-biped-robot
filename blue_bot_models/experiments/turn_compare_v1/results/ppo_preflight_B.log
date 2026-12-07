@@ -1,0 +1,83 @@
+[arc_B] radius 0.20 m. A1-A5 passed: optimiser holds only the 136595 arc-learner parameters (13 tensors); walker frozen in 7 workers; protected files match; CMP_FINAL seeds untouched
+[arc_B] scripted arc on the 15 deg gate: left fail, right fail; fails {'left': ['H1_bias', 'H1_p95_abs_err', 'P1_arc_dev_p95_mm', 'P2_end_err_p95_mm', 'T6_foot_slide_p95_mm', 'T6_tilt_p95_deg'], 'right': ['H1_bias', 'H1_p95_abs_err', 'H2_overshoot_p95', 'P1_arc_dev_p95_mm', 'T6_foot_slide_p95_mm', 'T6_tilt_p95_deg']}
+[arc_B] arc_B_7k: stage 15 deg, gate L fail / R fail (streak 0/2), heading p95 L/R 11.305/13.794 deg, endpoint p95 50.374/26.653 mm, unsafe 0.0/0.0, 487.7 steps/s
+[arc_B] arc_B_14k: stage 15 deg, gate L fail / R fail (streak 0/2), heading p95 L/R 11.167/13.678 deg, endpoint p95 49.062/25.545 mm, unsafe 0.0/0.0, 468.2 steps/s
+[arc_B] DONE; mastered none; protected files still match; walker unchanged
+[arc_B] radius 0.20 m. A1-A5 passed: optimiser holds only the 136595 arc-learner parameters (13 tensors); walker frozen in 7 workers; protected files match; CMP_FINAL seeds untouched
+[arc_B] scripted arc on the 15 deg gate: left PASS, right PASS; fails {'left': ['H1_bias', 'H1_p95_abs_err', 'P1_arc_dev_p95_mm', 'P2_end_err_p95_mm', 'T6_foot_slide_p95_mm', 'T6_tilt_p95_deg'], 'right': ['H1_bias', 'H1_p95_abs_err', 'H2_overshoot_p95', 'P1_arc_dev_p95_mm', 'T6_foot_slide_p95_mm', 'T6_tilt_p95_deg']}
+[arc_B] arc_B_7k: stage 15 deg, gate L PASS / R PASS (streak 1/2), heading p95 L/R 11.305/13.794 deg, endpoint p95 50.374/26.653 mm, unsafe 0.0/0.0, 489.4 steps/s
+[arc_B] arc_B_14k: stage 15 deg, gate L PASS / R PASS (streak 2/2), heading p95 L/R 11.167/13.678 deg, endpoint p95 49.062/25.545 mm, unsafe 0.0/0.0, 469.6 steps/s
+[arc_B] MASTERED +-15 deg (both directions, 2 consecutive gates) -> /Users/leo/Downloads/BlueBot_models_20261123/experiments/turn_compare_v1/results/tmpvqst8ht4/preflight_mastery/mastered/arc_15deg
+[arc_B] advancing to +-45 deg
+[arc_B] arc_B_21k: stage 45 deg, gate L PASS / R PASS (streak 1/2), heading p95 L/R 17.323/27.371 deg, endpoint p95 102.68/50.43 mm, unsafe 0.0/0.167, 497.5 steps/s
+[arc_B] DONE; mastered {'15': 'arc_B_14k'}; protected files still match; walker unchanged
+{
+ "branch": "B",
+ "radius_m": 0.2,
+ "steps": 14336,
+ "wall_s": 37.4648060798645,
+ "steps_per_s_incl_updates_and_gates": 382.65245439785946,
+ "checkpoints": [
+  "arc_B_14k.zip",
+  "arc_B_7k.zip"
+ ],
+ "gates_logged": 3,
+ "baseline_gate": {
+  "left_pass": false,
+  "right_pass": false,
+  "fails": {
+   "left": [
+    "H1_bias",
+    "H1_p95_abs_err",
+    "P1_arc_dev_p95_mm",
+    "P2_end_err_p95_mm",
+    "T6_foot_slide_p95_mm",
+    "T6_tilt_p95_deg"
+   ],
+   "right": [
+    "H1_bias",
+    "H1_p95_abs_err",
+    "H2_overshoot_p95",
+    "P1_arc_dev_p95_mm",
+    "T6_foot_slide_p95_mm",
+    "T6_tilt_p95_deg"
+   ]
+  }
+ },
+ "done": {
+  "steps": 14336,
+  "branch": "B",
+  "radius_m": 0.2,
+  "protected_match": true,
+  "walker_hash": "26c95a6bddb3d82d4a82fc408de65badcb5a08c0437ae3ea1867e1c735ff0b17",
+  "mastered": {},
+  "final_stage_deg": 15.0,
+  "finished": "2026-11-27 14:52:08"
+ },
+ "output_layer_nonzero_after_training": true,
+ "files": [
+  "DONE.json",
+  "checkpoints/arc_B_14k.actor.npz",
+  "checkpoints/arc_B_14k.json",
+  "checkpoints/arc_B_14k.zip",
+  "checkpoints/arc_B_7k.actor.npz",
+  "checkpoints/arc_B_7k.json",
+  "checkpoints/arc_B_7k.zip",
+  "config.json",
+  "gates.jsonl",
+  "train_log.csv"
+ ],
+ "torch_vs_numpy_max_abs": 0.0,
+ "mastery_path": {
+  "mastered": {
+   "15": "arc_B_14k"
+  },
+  "stage_after": 45.0,
+  "mastered_files": [
+   "mastered/arc_15deg/arc_B_14k.actor.npz",
+   "mastered/arc_15deg/arc_B_14k.json",
+   "mastered/arc_15deg/arc_B_14k.zip"
+  ]
+ },
+ "A3_protected_match_after": true
+}

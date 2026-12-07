@@ -1,0 +1,35 @@
+{
+ "walker": "v17_stop_hres_3500k",
+ "open_loop_max_action_diff": 2.6666746644199435e-07,
+ "open_loop_ticks": 401,
+ "actor_masks": [
+  "features_extractor.mask",
+  "pi_features_extractor.mask"
+ ],
+ "vecnormalize_norm_obs": false,
+ "n_act": null,
+ "episode_result": {
+  "success": true,
+  "checks": {
+   "no_fall_or_protective_stop": true,
+   "standing_within_limit": true,
+   "hold_completed": true,
+   "both_feet_loaded": true,
+   "no_liftoffs": true,
+   "drift": true,
+   "foot_slide": true,
+   "low_rotation": true,
+   "low_body_speed": true,
+   "tilt_change": true
+  },
+  "hold_measured_s": 4.899999999999896,
+  "stop": null
+ },
+ "npz": {
+  "base_actor.npz": "7123b8bee54a60c98fb1c1615255fd5b2e54b0d1973334a0da044094a8e52290",
+  "base_norm.npz": "90f18d0aef9bd93859dca2705c275449fc341d996faed6bc9e566a5d50aeb931",
+  "residual_actor.npz": "ad532d38b3f2f38d9862e71186b596aa25df6a8740a1f550b4982455eabe8957",
+  "startup_actor.npz": "8e07fb1b670624cd961aa6904477faaf5f30fe61d8dd543ca1881ce87137b9e3",
+  "test_vectors.npz": "f259167807d2e1d1ebf76f3eb06aa55791e588b24c1ad8a490962479c2df1b16"
+ }
+}

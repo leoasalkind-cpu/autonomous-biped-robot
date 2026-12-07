@@ -1,0 +1,553 @@
+{
+ "frozen_at": "2026-11-30T00:33:49",
+ "rule": "(fixed in this file before it was run):\n   reference = the parent at its typical effective grip MU_REF = 0.85 (mean of U(0.5, 1.2)).\n   A = the LOWEST grid level at which the parent still takes forward steps (median clean alternating steps >= 4 and >= 50 % of\n       episodes with >= 4 clean steps) AND its planted-foot slide rate is >= 2.0 x the reference's (\"substantially more slip\").\n   B = midway between A and MU_REF, rounded to 0.05.\n   C = per-episode bands spanning A .. 1.2, rotated strictly (equal exposure): low [A, (A+B)/2], medium [(A+B)/2, (B+MU_REF)/2],\n       normal/high [(B+MU_REF)/2, 1.2]; mu uniform inside the band.",
+ "mu_ref": 0.85,
+ "A": {
+  "kind": "fixed",
+  "mu": 0.4,
+  "why": "lowest level with median clean steps >= 4, >= 50 % of episodes with >= 4 steps and slide rate >= 2.0 x the reference"
+ },
+ "B": {
+  "kind": "fixed",
+  "mu": 0.6,
+  "why": "midway between A and MU_REF, rounded to 0.05"
+ },
+ "C": {
+  "kind": "bands",
+  "bands": [
+   [
+    0.4,
+    0.5
+   ],
+   [
+    0.5,
+    0.725
+   ],
+   [
+    0.725,
+    1.2
+   ]
+  ],
+  "band_names": [
+   "low",
+   "medium",
+   "normal/high"
+  ],
+  "why": "one band per episode in strict rotation (offset by worker rank), mu uniform inside the band, own RNG stream"
+ },
+ "common_to_all_branches": "torsional / rolling friction (inactive at condim 3), contact softness, actuators, masses, every other randomization: unchanged V06-A2 settings",
+ "model": {
+  "geoms": {
+   "ground": {
+    "friction": [
+     1.0,
+     0.005,
+     0.0001
+    ],
+    "condim": 3,
+    "priority": 0,
+    "solref": [
+     0.02,
+     1.0
+    ],
+    "solimp": [
+     0.9,
+     0.95,
+     0.001,
+     0.5,
+     2.0
+    ]
+   },
+   "right_foot_sole": {
+    "friction": [
+     1.0,
+     0.005,
+     0.0001
+    ],
+    "condim": 3,
+    "priority": 0,
+    "solref": [
+     0.02,
+     1.0
+    ],
+    "solimp": [
+     0.9,
+     0.95,
+     0.001,
+     0.5,
+     2.0
+    ]
+   },
+   "right_foot_shoe": {
+    "friction": [
+     1.0,
+     0.005,
+     0.0001
+    ],
+    "condim": 3,
+    "priority": 0,
+    "solref": [
+     0.02,
+     1.0
+    ],
+    "solimp": [
+     0.9,
+     0.95,
+     0.001,
+     0.5,
+     2.0
+    ]
+   },
+   "left_foot_sole": {
+    "friction": [
+     1.0,
+     0.005,
+     0.0001
+    ],
+    "condim": 3,
+    "priority": 0,
+    "solref": [
+     0.02,
+     1.0
+    ],
+    "solimp": [
+     0.9,
+     0.95,
+     0.001,
+     0.5,
+     2.0
+    ]
+   },
+   "left_foot_shoe": {
+    "friction": [
+     1.0,
+     0.005,
+     0.0001
+    ],
+    "condim": 3,
+    "priority": 0,
+    "solref": [
+     0.02,
+     1.0
+    ],
+    "solimp": [
+     0.9,
+     0.95,
+     0.001,
+     0.5,
+     2.0
+    ]
+   }
+  },
+  "randomization_friction": [
+   0.5,
+   1.2
+  ],
+  "cone": 0,
+  "n_resets": 200,
+  "drawn_scale_min_mean_max": [
+   0.5004878300823883,
+   0.8478075330865812,
+   1.1996948451834781
+  ],
+  "effective_mu_min_mean_max": [
+   0.5004878300823883,
+   0.8478075330865812,
+   1.1996948451834781
+  ],
+  "effective_equals_drawn_max_abs_diff": 2.220446049250313e-16,
+  "note": "effective = mjContact.friction[0] of the active sole/shoe-floor contacts after the settle; max() combination"
+ },
+ "probe": {
+  "seeds": [
+   11000000,
+   11000011
+  ],
+  "placements": [
+   "v7_shell",
+   "v7_cad"
+  ],
+  "profile": "pi",
+  "table": {
+   "1.2": {
+    "n": 24,
+    "walk_ok": 0.75,
+    "walk_score": 0.9256202905933154,
+    "completed": 1.0,
+    "stopped": 0.0,
+    "ret_success": 0.75,
+    "travel_m": 0.13387098951869372,
+    "travel_ratio": 1.427957221532733,
+    "slide_mm": 83.32276148645344,
+    "slide_rate": 16.664552297290687,
+    "steps": 12.041666666666666,
+    "clear_mm": 6.083155801635907,
+    "shuffle_frac": 0.1914351851851852,
+    "drag_share": 0.04800000000000001,
+    "lat_m_abs": 0.03958382998642591,
+    "lat_max_m": 0.05042746810086506,
+    "head_deg": 1.6705178864065988,
+    "head_max_deg": 3.626632941478888,
+    "pitch_fwd_15": 3.94097207668594,
+    "pitch_back_15": -1.222533290375405,
+    "roll_abs_15": 4.092508040904988,
+    "standable": 1.0,
+    "e_abs_mean": 0.0,
+    "stop_reasons": {},
+    "ret_reasons": {
+     "tilt": 6
+    },
+    "steps_median": 13.0,
+    "share_ge4_steps": 1.0
+   },
+   "1.0": {
+    "n": 24,
+    "walk_ok": 0.9583333333333334,
+    "walk_score": 0.995106657565573,
+    "completed": 1.0,
+    "stopped": 0.0,
+    "ret_success": 0.8333333333333334,
+    "travel_m": 0.1526752552467009,
+    "travel_ratio": 1.6285360559648094,
+    "slide_mm": 79.37027656749868,
+    "slide_rate": 15.874055313499737,
+    "steps": 13.916666666666666,
+    "clear_mm": 6.861084015598583,
+    "shuffle_frac": 0.13207380174291938,
+    "drag_share": 0.050166666666666665,
+    "lat_m_abs": 0.03557630449661,
+    "lat_max_m": 0.04844091872412195,
+    "head_deg": 1.4042189859503893,
+    "head_max_deg": 3.441571203302582,
+    "pitch_fwd_15": 4.3295515827695406,
+    "pitch_back_15": -1.0801821065842405,
+    "roll_abs_15": 4.205797218953928,
+    "standable": 1.0,
+    "e_abs_mean": 0.0,
+    "stop_reasons": {},
+    "ret_reasons": {
+     "tilt": 4
+    },
+    "steps_median": 15.0,
+    "share_ge4_steps": 1.0
+   },
+   "0.85": {
+    "n": 24,
+    "walk_ok": 1.0,
+    "walk_score": 1.0156544472628755,
+    "completed": 1.0,
+    "stopped": 0.0,
+    "ret_success": 0.8333333333333334,
+    "travel_m": 0.16455886257140595,
+    "travel_ratio": 1.755294534094997,
+    "slide_mm": 80.68823996636921,
+    "slide_rate": 16.137647993273845,
+    "steps": 15.0,
+    "clear_mm": 7.312709898456191,
+    "shuffle_frac": 0.11733656547414288,
+    "drag_share": 0.051083333333333335,
+    "lat_m_abs": 0.03337755126618608,
+    "lat_max_m": 0.047449820274874745,
+    "head_deg": 1.2496960640412478,
+    "head_max_deg": 3.0751079738450886,
+    "pitch_fwd_15": 4.113423478315029,
+    "pitch_back_15": -1.1319400692880293,
+    "roll_abs_15": 4.326882331913124,
+    "standable": 1.0,
+    "e_abs_mean": 0.0,
+    "stop_reasons": {},
+    "ret_reasons": {
+     "tilt": 4
+    },
+    "steps_median": 15.5,
+    "share_ge4_steps": 1.0
+   },
+   "0.7": {
+    "n": 24,
+    "walk_ok": 0.875,
+    "walk_score": 1.0244900447633336,
+    "completed": 1.0,
+    "stopped": 0.0,
+    "ret_success": 0.8333333333333334,
+    "travel_m": 0.1731180464912134,
+    "travel_ratio": 1.846592495906276,
+    "slide_mm": 84.42204591153238,
+    "slide_rate": 16.884409182306477,
+    "steps": 15.083333333333334,
+    "clear_mm": 7.597142546109456,
+    "shuffle_frac": 0.13553491572067422,
+    "drag_share": 0.05758333333333333,
+    "lat_m_abs": 0.03528483651468354,
+    "lat_max_m": 0.04935229720334528,
+    "head_deg": 1.3212507653889858,
+    "head_max_deg": 2.9499614208414378,
+    "pitch_fwd_15": 4.233630750553754,
+    "pitch_back_15": -1.2143117983589715,
+    "roll_abs_15": 4.736417727718675,
+    "standable": 1.0,
+    "e_abs_mean": 0.0,
+    "stop_reasons": {},
+    "ret_reasons": {
+     "tilt": 4
+    },
+    "steps_median": 16.0,
+    "share_ge4_steps": 1.0
+   },
+   "0.6": {
+    "n": 24,
+    "walk_ok": 0.875,
+    "walk_score": 1.0451844149322138,
+    "completed": 1.0,
+    "stopped": 0.0,
+    "ret_success": 0.8333333333333334,
+    "travel_m": 0.1776407153429075,
+    "travel_ratio": 1.8948342969910137,
+    "slide_mm": 87.17861005844755,
+    "slide_rate": 17.43572201168951,
+    "steps": 15.25,
+    "clear_mm": 7.482935066066063,
+    "shuffle_frac": 0.15053606237816763,
+    "drag_share": 0.05933333333333333,
+    "lat_m_abs": 0.034565926010155644,
+    "lat_max_m": 0.04859566959571049,
+    "head_deg": 1.3441919328421263,
+    "head_max_deg": 2.7154432362850347,
+    "pitch_fwd_15": 4.4252804764467175,
+    "pitch_back_15": -1.2768038742167092,
+    "roll_abs_15": 4.905370881273654,
+    "standable": 1.0,
+    "e_abs_mean": 0.0,
+    "stop_reasons": {},
+    "ret_reasons": {
+     "tilt": 4
+    },
+    "steps_median": 15.0,
+    "share_ge4_steps": 1.0
+   },
+   "0.5": {
+    "n": 24,
+    "walk_ok": 0.75,
+    "walk_score": 1.0092802414649376,
+    "completed": 1.0,
+    "stopped": 0.0,
+    "ret_success": 0.9166666666666666,
+    "travel_m": 0.17705768312973846,
+    "travel_ratio": 1.8886152867172104,
+    "slide_mm": 98.93886264284458,
+    "slide_rate": 19.787772528568915,
+    "steps": 14.166666666666666,
+    "clear_mm": 6.712509293353018,
+    "shuffle_frac": 0.18291910331384012,
+    "drag_share": 0.06916666666666667,
+    "lat_m_abs": 0.03757322844633793,
+    "lat_max_m": 0.04961517504744026,
+    "head_deg": 2.5357104601183127,
+    "head_max_deg": 4.2104332511688645,
+    "pitch_fwd_15": 4.225550133248464,
+    "pitch_back_15": -1.4331297806034868,
+    "roll_abs_15": 4.548953563161138,
+    "standable": 1.0,
+    "e_abs_mean": 0.0,
+    "stop_reasons": {},
+    "ret_reasons": {
+     "tilt": 2
+    },
+    "steps_median": 14.5,
+    "share_ge4_steps": 1.0
+   },
+   "0.45": {
+    "n": 24,
+    "walk_ok": 0.7083333333333334,
+    "walk_score": 0.9486200544015876,
+    "completed": 1.0,
+    "stopped": 0.0,
+    "ret_success": 0.9166666666666666,
+    "travel_m": 0.17282747268045387,
+    "travel_ratio": 1.843493041924841,
+    "slide_mm": 116.89035901497482,
+    "slide_rate": 23.378071802994967,
+    "steps": 13.583333333333334,
+    "clear_mm": 6.401042151897244,
+    "shuffle_frac": 0.18625157665405342,
+    "drag_share": 0.07716666666666666,
+    "lat_m_abs": 0.03768889088279696,
+    "lat_max_m": 0.05016661505448413,
+    "head_deg": 4.086150448765613,
+    "head_max_deg": 5.790920888065962,
+    "pitch_fwd_15": 4.302161603508966,
+    "pitch_back_15": -1.4598458401613865,
+    "roll_abs_15": 4.48233031663132,
+    "standable": 1.0,
+    "e_abs_mean": 0.0,
+    "stop_reasons": {},
+    "ret_reasons": {
+     "tilt": 2
+    },
+    "steps_median": 14.5,
+    "share_ge4_steps": 1.0
+   },
+   "0.4": {
+    "n": 24,
+    "walk_ok": 0.4166666666666667,
+    "walk_score": 0.7159674021016013,
+    "completed": 1.0,
+    "stopped": 0.0,
+    "ret_success": 0.9166666666666666,
+    "travel_m": 0.16056449021846195,
+    "travel_ratio": 1.712687895663594,
+    "slide_mm": 171.48771900616748,
+    "slide_rate": 34.297543801233495,
+    "steps": 11.208333333333334,
+    "clear_mm": 5.248008564795303,
+    "shuffle_frac": 0.25886007911936704,
+    "drag_share": 0.09791666666666667,
+    "lat_m_abs": 0.034985182213413395,
+    "lat_max_m": 0.04800913294231559,
+    "head_deg": 5.604070934072194,
+    "head_max_deg": 7.223220072432187,
+    "pitch_fwd_15": 4.39276228763324,
+    "pitch_back_15": -1.4753089186786486,
+    "roll_abs_15": 4.254426420302739,
+    "standable": 1.0,
+    "e_abs_mean": 0.0,
+    "stop_reasons": {},
+    "ret_reasons": {
+     "tilt": 2
+    },
+    "steps_median": 10.0,
+    "share_ge4_steps": 1.0
+   },
+   "0.35": {
+    "n": 24,
+    "walk_ok": 0.08333333333333333,
+    "walk_score": -0.0870197891552235,
+    "completed": 1.0,
+    "stopped": 0.0,
+    "ret_success": 0.9166666666666666,
+    "travel_m": 0.13630708574759642,
+    "travel_ratio": 1.4539422479743622,
+    "slide_mm": 276.5520759534872,
+    "slide_rate": 55.31041519069743,
+    "steps": 5.541666666666667,
+    "clear_mm": 3.4295984052101383,
+    "shuffle_frac": 0.4892720829577237,
+    "drag_share": 0.15449999999999997,
+    "lat_m_abs": 0.06445741686672103,
+    "lat_max_m": 0.07287924605655252,
+    "head_deg": 5.766024752694722,
+    "head_max_deg": 7.723940668045093,
+    "pitch_fwd_15": 4.49176594261526,
+    "pitch_back_15": -1.496981518903959,
+    "roll_abs_15": 3.714407339483053,
+    "standable": 1.0,
+    "e_abs_mean": 0.0,
+    "stop_reasons": {},
+    "ret_reasons": {
+     "tilt": 2
+    },
+    "steps_median": 3.5,
+    "share_ge4_steps": 0.5
+   },
+   "0.3": {
+    "n": 24,
+    "walk_ok": 0.0,
+    "walk_score": -1.112152304734047,
+    "completed": 0.8333333333333334,
+    "stopped": 0.16666666666666666,
+    "ret_success": 0.75,
+    "travel_m": 0.10442787374991765,
+    "travel_ratio": 1.1138973199991216,
+    "slide_mm": 373.32838243832356,
+    "slide_rate": 80.06068027844584,
+    "steps": 1.2916666666666667,
+    "clear_mm": 1.2925210562837266,
+    "shuffle_frac": 0.7634524051850434,
+    "drag_share": 0.19691678974917082,
+    "lat_m_abs": 0.09584766334445695,
+    "lat_max_m": 0.10437900050994503,
+    "head_deg": 7.2362115597740795,
+    "head_max_deg": 9.415750776262078,
+    "pitch_fwd_15": 4.285118550753872,
+    "pitch_back_15": -1.5505067726194364,
+    "roll_abs_15": 3.163325827689176,
+    "standable": 1.0,
+    "e_abs_mean": 0.0,
+    "stop_reasons": {
+     "heading": 4
+    },
+    "ret_reasons": {
+     "tilt": 2
+    },
+    "steps_median": 1.0,
+    "share_ge4_steps": 0.08333333333333333
+   },
+   "0.25": {
+    "n": 24,
+    "walk_ok": 0.0,
+    "walk_score": -1.5066993276123861,
+    "completed": 0.8333333333333334,
+    "stopped": 0.16666666666666666,
+    "ret_success": 0.75,
+    "travel_m": 0.08812681714733948,
+    "travel_ratio": 0.9400193829049547,
+    "slide_mm": 451.28924230593435,
+    "slide_rate": 99.50988038323521,
+    "steps": 0.6666666666666666,
+    "clear_mm": 0.4650023199743827,
+    "shuffle_frac": 0.9219813506407709,
+    "drag_share": 0.22693655303030302,
+    "lat_m_abs": 0.14479629421508936,
+    "lat_max_m": 0.15256523437507324,
+    "head_deg": 7.951509773886888,
+    "head_max_deg": 11.801097939075085,
+    "pitch_fwd_15": 4.266618068509286,
+    "pitch_back_15": -1.5708832139191136,
+    "roll_abs_15": 3.174638317714177,
+    "standable": 1.0,
+    "e_abs_mean": 0.0,
+    "stop_reasons": {
+     "heading": 4
+    },
+    "ret_reasons": {
+     "tilt": 2
+    },
+    "steps_median": 0.0,
+    "share_ge4_steps": 0.041666666666666664
+   },
+   "0.2": {
+    "n": 24,
+    "walk_ok": 0.0,
+    "walk_score": -1.5035221575972286,
+    "completed": 0.875,
+    "stopped": 0.125,
+    "ret_success": 0.8333333333333334,
+    "travel_m": 0.0992629472841026,
+    "travel_ratio": 1.058804771030428,
+    "slide_mm": 596.5866554817943,
+    "slide_rate": 128.96416561304628,
+    "steps": 0.2916666666666667,
+    "clear_mm": 0.31591507570159816,
+    "shuffle_frac": 0.952885101010101,
+    "drag_share": 0.234795172863666,
+    "lat_m_abs": 0.18574384622290493,
+    "lat_max_m": 0.1915124220616058,
+    "head_deg": 7.173895093645861,
+    "head_max_deg": 12.852768509151295,
+    "pitch_fwd_15": 3.7989147385242408,
+    "pitch_back_15": -1.567723827613235,
+    "roll_abs_15": 3.1196649931763774,
+    "standable": 1.0,
+    "e_abs_mean": 0.0,
+    "stop_reasons": {
+     "heading": 3
+    },
+    "ret_reasons": {
+     "tilt": 1
+    },
+    "steps_median": 0.0,
+    "share_ge4_steps": 0.0
+   }
+  }
+ },
+ "minutes": 0.679697581132253
+}

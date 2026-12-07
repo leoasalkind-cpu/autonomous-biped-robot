@@ -1,0 +1,775 @@
+#!/usr/bin/env python3
+"""walk_floor_compare_stage: the bus-stage launcher with a REQUIRED --walker (goal_v2 | v05a_450k), per-walker gates and
+per-tick comparison logging. Everything else (homing, hold-for-lowering, static check, floor limits, speed choices, IMU /
+tilt / heading / rotation / servo / stall / temperature / voltage checks, watchdogs, torque off, operator checklist) is the
+bus stage's code unchanged. Walker bundles: artifacts/walkers/<walker>/ (verified on the Mac: tests/mac_walkers.py).
+Additions (logging only): first walking tick (monotonic + wall clock), Enter press time, per tick commanded distance
+(integral of the commanded speed), torso pitch / roll; trial record (--cover, --mass-kg); stop reason; actor sha256.
+
+SUSPENDED PPO MOTOR TEST: walk_v2_speed_control on the real servos, robot HANGING (feet clear), single bus.
+
+50 Hz policy + ONE batched 8-servo write per tick; a dedicated bus thread keeps the single bus busy with round-robin
+position reads between the writes, every sample timestamped (bluebot_deploy/single_bus.py; MuJoCo model:
+tests/sim_single_bus_50hz.py). Never floor walking. Powered mode requires the latest rehearsal to PASS the gate:
+reads/tick >= 2.5, no stale-feedback faults, no overruns, max feedback age <= 120 ms, no bus errors.
+
+    python3 ppo_suspended_test.py                    # REHEARSAL (default, nothing moves): the full 50 Hz loop on the
+                                                     #   real IMU and servos with the writes replaced by an equal wait;
+                                                     #   reports reads/tick, feedback age, faults
+    BLUEBOT_MOTION_ENABLE=I_ACCEPT_THE_RISK python3 ppo_suspended_test.py --enable-motion --seconds 5
+    python3 ppo_suspended_test.py --fake --enable-motion          # simulated bus + IMU, no hardware
+
+Powered floor with --hold-for-lowering (2026-12-05, run_floor_pickup): IMU calibrated at launch while Blue Bot rests still
+("IMU calibrated - you can pick up Blue Bot now."), the same IMU reader keeps sampling; Enter 1 (suspended) -> fresh checks,
+home, hold crouch; Enter 2 (lowered on the start line) -> static check -> walk. IMU loss / restart -> abort, recalibrate.
+Authorization (2026-12-05): --floor and --home-only are authorized by the operator's command line alone (--enable-motion +
+BLUEBOT_MOTION_ENABLE=I_ACCEPT_THE_RISK): the plan is printed and the run proceeds while the automatic checks pass. With
+--hold-for-lowering the one operator action left is Enter after lowering (90 s timeout -> abort, torque off). The suspended
+PPO test below still asks the checklist + typed code.
+Powered suspended sequence (--enable-motion + env var + checklist + typed code):
+  home crouch at <= 15 deg/s -> hold 1 s -> PPO for --seconds (<= 10; the policy's output blended in from home over
+  1 s) -> back to home -> TORQUE OFF on all 8 with read-back. Joint angles between reads: newest read + speed x age
+  (--estimator extrap, capped at 80 ms) or the newest read (hold). Safety stop (torque off) on: stale IMU/servo data,
+  tilt, target jump (deploy_config limits; position staleness 120 ms, see SERVO_MAX_AGE_S), temperature (dashboard limits), a joint > 6 deg behind its command for 0.6 s, watchdog
+  (no tick for 0.3 s), Ctrl+C. Torque off = limp: the robot must hang from its support.
+"""
+import argparse
+import json
+import math
+import sys
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import numpy as np  # noqa: E402
+
+from bluebot_deploy.actor import NumpyActor  # noqa: E402
+from bluebot_deploy.controller import WalkController  # noqa: E402
+from bluebot_deploy.motor import Watchdog, install_stop_handlers  # noqa: E402
+from bluebot_deploy.safety import SafetyMonitor  # noqa: E402
+from bluebot_deploy.single_bus import SingleBusSensors  # noqa: E402
+from motor_test import STALL_LAG_DEG, STALL_TIME_S, Run  # noqa: E402
+from bluebot_deploy.homing import execute_home, hold, hold_until_enter, plan_home  # noqa: E402
+
+MAX_SECONDS, MAX_COMMAND, MOVE_MS, BLEND_S, WATCHDOG_S = 10.0, 0.025, 20, 1.0, 0.3
+FLOOR_SPEEDS = (0.025, 0.05)   # floor trial: only these two, both inside the trained command range [0, 0.05]
+# Position staleness for THIS test only. deploy_config's 60 ms assumes a full 8-servo sweep every tick; on one bus
+# with 50 Hz writes each joint is re-read every 2.7-4 ticks (53-80 ms, sim max 65 ms), so 60 ms would trip by
+# design. 120 ms = two missed round-robin reads of the same joint. deploy_config.json is not changed.
+SERVO_MAX_AGE_S = 0.12
+FLOOR = json.loads((HERE / 'floor_limits.json').read_text())
+# Optional SPLIT IMU freshness (candidate; absent file = the original single 50 ms rule): gyro <= 50 ms, trusted gravity
+# <= 150 ms, <= 20 deg rotated since the trusted gravity; the orientation in between is gyro-propagated.
+_IMU_SPLIT_PATH = HERE / 'imu_freshness.json'
+IMU_SPLIT = json.loads(_IMU_SPLIT_PATH.read_text()) if _IMU_SPLIT_PATH.exists() else None
+if __import__('os').environ.get('BLUEBOT_IMU_SPLIT') == 'off':     # can only select the ORIGINAL (stricter) rule
+    IMU_SPLIT = None
+if IMU_SPLIT is not None and (IMU_SPLIT.get('mode') != 'split' or IMU_SPLIT['gyro_max_age_s'] > 0.05
+                              or IMU_SPLIT['gravity_max_age_s'] > 0.15 or IMU_SPLIT['max_rotation_since_gravity_deg'] > 20):
+    raise SystemExit('imu_freshness.json outside the validated limits (gyro <= 50 ms, gravity <= 150 ms, rotation <= 20 deg)')     # floor-trial limits (also used by tests/sim_floor_trial.py)
+FLOOR_CHECKLIST = [
+    'Blue Bot stands on a FLAT, NON-SLIP floor, feet flat, area clear for 0.5 m ahead',
+    'An OVERHEAD FALL-ARREST support is attached that catches the FULL weight by itself (it cannot let the robot reach '
+    'the floor) - nobody needs to catch it by hand',
+    'While Blue Bot STANDS, the support line is SLACK (visibly loose, carries no weight) and its anchor is directly above '
+    'the robot or can travel forward with it (trolley / long line >= 1 m): it must not pull the robot back',
+    'A tape measure lies on the floor beside the feet and a phone films from the SIDE (distance is measured from video)',
+    'You can reach the PHYSICAL servo-power switch / plug and have tested that it cuts servo power',
+    'People and cables are clear of the legs and of the walking path',
+    'You understand: any fault = TORQUE OFF = the robot goes limp into the support',
+]
+EXTRAP_CAP_S = 0.08
+WALKERS = ('goal_v2', 'v05a_450k')
+# V8-stack composite walkers (V12 parents, V13 / V14+ descendants), one bundle per folder with controller.json
+COMPOSITE_WALKERS = tuple(sorted(p.name for p in (Path(__file__).resolve().parent / 'artifacts' / 'walkers').glob('v1[2-9]_*')
+                                 if (p / 'controller.json').exists()))
+WALKERS = WALKERS + COMPOSITE_WALKERS
+WALKER_DIR = HERE / 'artifacts' / 'walkers'
+
+
+def file_sha256(path):
+    import hashlib
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def pitch_roll_deg(g):
+    """torso pitch (+ = leaning FORWARD / nose down) and roll (+ = right side down) from the unit gravity direction in the
+    robot frame (x forward, y left, z up; upright = [0, 0, -1]); same convention as stop_and_stand_v1 pitch_roll."""
+    g = np.asarray(g, float)
+    return math.degrees(math.atan2(g[0], -g[2])), math.degrees(math.atan2(-g[1], -g[2]))
+
+
+def to_state(smap, servos, prev):
+    """Hold estimator (as in Juan's walker and dry_run.py): newest read per joint; speed from the joint's last two
+    reads at THEIR timestamps; a joint without a new read keeps its value and speed."""
+    q, st = prev['q'].copy(), prev['stamp'].copy()
+    for i, s in enumerate(servos):
+        if s is not None and s.get('counts') is not None:
+            q[i] = smap.counts_to_rad(np.full(8, s['counts']))[i]
+            st[i] = s['stamp']
+    dt = st - prev['stamp']
+    qd = np.where(dt > 1e-4, (q - prev['q']) / np.maximum(dt, 1e-4), prev['qd'])
+    return {'q': q, 'qd': qd, 'stamp': st}
+
+
+class PPORun(Run):
+    def __init__(self, args):
+        super().__init__(args)
+        shared = self.cfg                                   # artifacts/deploy_config.json (servo map, windows, limits)
+        self.walker_dir = WALKER_DIR / args.walker
+        self.cfg = json.loads((self.walker_dir / 'deploy_config.json').read_text())
+        same = [k for k in ('home_rad', 'training_limits_rad', 'controller_limits_rad', 'servos', 'safety', 'reference_params',
+                            'ref_amp', 'residual_scale', 'residual_filter', 'command_range_mps', 'command_accel_mps2', 'dt',
+                            'history', 'actor_obs_dim') if json.dumps(shared.get(k)) != json.dumps(self.cfg.get(k))]
+        if same:
+            raise SystemExit(f'walker {args.walker}: deploy_config differs from the shared one in {same} (refused)')
+        self.composite = (self.walker_dir / 'controller.json').exists()
+        if self.composite:                                   # V13 composite bundle: identity = hash over all its files
+            from bluebot_deploy.composite import CompositeActor
+            self.actor_path = self.walker_dir / 'residual_actor.npz'
+            self.actor_sha256 = CompositeActor(self.walker_dir).bundle_sha256
+        else:
+            self.actor_path = self.walker_dir / 'actor.npz'
+            self.actor_sha256 = file_sha256(self.actor_path)
+        imu = None
+        if args.fake:
+            from bluebot_deploy.fakes import FakeIMUReader
+            imu = FakeIMUReader()
+            self.fake_port.write_s = 0.0003           # a real batched write() returns in ~0.3 ms ...
+            self.fake_port.model_wire = True          # ... and its bytes then occupy the wire
+            self.fake_port.txn = args.fake_txn_ms / 1000
+        self.sensors = SingleBusSensors(self.hw, self.sm, self.bus, imu=imu)
+        self.sensors.yaw_source = self.cfg.get('yaw_source', 'bno055')
+        self.ticks = []
+        self.blend_s = 0.0 if args.floor else BLEND_S   # floor: exactly as trained (the reference ramps in over 1 s)
+
+    def authorize(self):
+        """--floor and --home-only (2026-12-05 operator decision): the operator's own command line (--enable-motion AND
+        BLUEBOT_MOTION_ENABLE=I_ACCEPT_THE_RISK) authorizes the run - no checklist questions, no random code; the plan is
+        printed and the run proceeds while the automatic checks pass. The suspended PPO test keeps the interactive checklist."""
+        if not (self.args.floor or self.args.home_only):
+            return super().authorize()
+        import os
+        from bluebot_deploy.motor import ENV_KEY, command_line_authorized
+        if self.args.fake:
+            os.environ.setdefault(ENV_KEY, 'I_ACCEPT_THE_RISK')
+        self.armed = command_line_authorized(self.args.enable_motion)
+        self.log['authorization'] = {'method': 'command line (--enable-motion + env var), no interactive questions',
+                                     'enable_motion': bool(self.args.enable_motion), 'env_ok': self.armed,
+                                     'mode': 'floor' if self.args.floor else 'home_only',
+                                     'wall_time': time.time(), 'iso': time.strftime('%Y-%m-%dT%H:%M:%S')}
+        return self.armed
+
+    def imu_now(self):
+        imu, _ = self.sensors.read()
+        if imu is None:
+            raise RuntimeError('no valid IMU sample')
+        g = np.asarray(imu['gravity_robot'])
+        tilt = math.degrees(math.acos(float(np.clip(-g[2] / np.linalg.norm(g), -1, 1))))
+        return tilt, float(np.linalg.norm(imu['gyro_robot']))
+
+    def static_check(self):
+        """Feet on the floor, holding the home crouch: weight-bearing and joint tracking."""
+        self.stream(list(range(8)), lambda t: self.home, FLOOR['static_hold_s'])
+        q, _ = self.q_now()
+        err = np.degrees(np.abs(q - self.home))
+        tilt, gyro = self.imu_now()
+        res = {'max_joint_error_deg': float(err.max()), 'worst_joint': self.sm.names[int(err.argmax())], 'tilt_deg': tilt,
+               'gyro_rad_s': gyro}
+        self.log['static_check'] = res
+        print(f"static check: max joint error {res['max_joint_error_deg']:.1f} deg ({res['worst_joint']}), tilt {tilt:.1f} deg, "
+              f"gyro {gyro:.2f} rad/s")
+        bad = []
+        if res['max_joint_error_deg'] > FLOOR['static_max_joint_error_deg']:
+            bad.append(f"{res['worst_joint']} {res['max_joint_error_deg']:.1f} deg from home under load "
+                       f"(> {FLOOR['static_max_joint_error_deg']})")
+        if tilt > FLOOR['static_max_tilt_deg']:
+            bad.append(f'standing tilt {tilt:.1f} deg (> {FLOOR["static_max_tilt_deg"]})')
+        if gyro > FLOOR['static_max_gyro_rad_s']:
+            bad.append(f'not still: gyro {gyro:.2f} rad/s')
+        if bad:
+            raise RuntimeError('STATIC CHECK FAILED: ' + '; '.join(bad))
+
+    def ppo_loop(self, seconds, command, rehearse):
+        cfg, sm, sens = self.cfg, self.sm, self.sensors
+        if self.composite:
+            from bluebot_deploy.composite import CompositeActor
+            ctl = WalkController(cfg, CompositeActor(self.walker_dir))
+        else:
+            ctl = WalkController(cfg, NumpyActor(self.actor_path))
+        scfg = json.loads(json.dumps(cfg))
+        scfg['safety']['servo_max_age_s'] = SERVO_MAX_AGE_S
+        if IMU_SPLIT:                                    # imu_freshness.json: gyro / gravity freshness checked separately
+            scfg['safety']['imu_split'] = IMU_SPLIT
+            sens.imu_split = IMU_SPLIT
+        mode = (f"SPLIT (gyro <= {1000 * IMU_SPLIT['gyro_max_age_s']:.0f} ms, trusted gravity <= "
+                f"{1000 * IMU_SPLIT['gravity_max_age_s']:.0f} ms, rotation <= {IMU_SPLIT['max_rotation_since_gravity_deg']:.0f} deg)"
+                if IMU_SPLIT else f"ORIGINAL single rule ({1000 * cfg['safety']['imu_max_age_s']:.0f} ms)")
+        print(f'IMU freshness: {mode}', flush=True)
+        try:
+            from imu_bus_check import bus_info
+            b = getattr(getattr(sens, 'imu', None), 'bus_info', None)
+            self.log['i2c_bus'] = dict(b) if b else bus_info()
+            print(f"IMU bus {self.log['i2c_bus'].get('dev')}: {self.log['i2c_bus']['kind']} ({self.log['i2c_bus'].get('driver')}; "
+                  f"{self.log['i2c_bus'].get('reason')})", flush=True)
+        except Exception as e:   # noqa: BLE001 - diagnostics only
+            self.log['i2c_bus'] = {'error': str(e)}
+        self.log['imu_freshness'] = {'mode': 'split' if IMU_SPLIT else 'original', 'config': IMU_SPLIT,
+                                     'imu_max_age_s': cfg['safety']['imu_max_age_s']}
+        safety = SafetyMonitor(scfg, sm)
+        extrap = self.args.estimator == 'extrap'
+        obs_q = lambda st, now: st['q'] + (st['qd'] * np.minimum(now - st['stamp'], EXTRAP_CAP_S) if extrap else 0.0)
+        sens.read_all_status()                  # fresh temperature + voltage of every servo (~16 reads)
+        if self.wd is not None:
+            self.wd.feed()
+        for sid in sens.ids:
+            sens.read_position(sid)
+        imu, servos = sens.read()
+        if imu is None:
+            raise RuntimeError('no valid IMU sample')
+        state = to_state(sm, servos, {'q': self.home.copy(), 'qd': np.zeros(8), 'stamp': np.zeros(8)})
+        state['qd'][:] = 0.0
+        # Goal-trained policies saw the speed command ramp at command_accel_mps2 (goal controller), never a step:
+        # start at 0 and ramp to `command` the same way (deploy_config; 0 = step command as before)
+        accel = float(cfg.get('command_accel_mps2', 0.0))
+        v_cmd = 0.0 if accel > 0 else command
+        ctl.start(imu['gravity_robot'], imu['gyro_robot'], state['q'], state['qd'], imu['yaw'], v_cmd)
+        dt, n = float(cfg['dt']), int(round(seconds / cfg['dt']))
+        lag_since, overruns, faults_seen = np.full(8, np.nan), 0, []
+        prev_q_cmd = None
+        cmd_dist = 0.0                           # commanded distance: integral of the commanded speed (m), NOT measured
+        sens.start_bus()                         # from here on only the bus thread touches the serial port
+        self.imu_window = [time.monotonic(), None]   # the IMU attempts of this window are logged AFTER torque off
+        try:
+            t_start = next_t = time.perf_counter()
+            for k in range(n):
+                if self.wd is not None and self.wd.tripped:
+                    raise RuntimeError(self.wd.reason)
+                tick0 = time.perf_counter()
+                next_t += dt
+                if k > 0:                        # newest timestamped samples -> next observation
+                    imu_new, servos = sens.read()
+                    if imu_new is not None:
+                        imu = imu_new
+                    state = to_state(sm, servos, state)
+                    if accel > 0:
+                        v_cmd = min(command, v_cmd + accel * dt)
+                        ctl.set_command(v_cmd)
+                    ctl.advance(imu['gravity_robot'], imu['gyro_robot'], obs_q(state, time.monotonic()), state['qd'], imu['yaw'])
+                t_obs = time.perf_counter()
+                now = time.monotonic()
+                if k == 0:
+                    self.log['first_walking_tick'] = {'k': 0, 'monotonic': round(now, 4), 'wall_time': time.time(),
+                                                      'iso': time.strftime('%Y-%m-%dT%H:%M:%S'),
+                                                      'since_enter_s': (round(now - self.log['enter_pressed']['monotonic'], 4)
+                                                                        if 'enter_pressed' in self.log else None),
+                                                      'note': 'tick t = 0: the first walking targets are computed and sent'}
+                target, info = ctl.act()
+                t_act = time.perf_counter()
+                blend = min(k * dt / self.blend_s, 1.0) if self.blend_s > 0 else 1.0
+                counts, q_safe, events = sm.safe_targets(self.home + (target - self.home) * blend)
+                win = np.array([np.clip(c, *self.win.by_id[int(sid)]) for c, sid in zip(counts, sm.ids)], int)
+                if np.any(win != counts):
+                    events.append('motion_window')
+                q_cmd = sm.counts_to_rad(win)
+                faults, warns = safety.tick(now, imu, servos, info['raw_action'], q_cmd, win, events)
+                for i, sv in enumerate(servos):                     # dashboard temperature limits (stricter)
+                    sid = int(sm.ids[i])
+                    if sv is not None and sv.get('temp_c') is not None and sv['temp_c'] >= self.temp_lim[sid][1]:
+                        faults.append(f'servo {sid} {sv["temp_c"]:.0f} C >= {self.temp_lim[sid][1]:.0f} C')
+                if self.args.floor:                                  # floor stop rules (IMU: tilt, fall/impact, slip/spin)
+                    g = np.asarray(imu['gravity_robot'])
+                    tilt = math.degrees(math.acos(float(np.clip(-g[2] / np.linalg.norm(g), -1, 1))))
+                    gyro = float(np.linalg.norm(imu['gyro_robot']))
+                    yaw_err = abs(math.degrees((ctl.yaw - ctl.heading_target + math.pi) % (2 * math.pi) - math.pi))
+                    if tilt > FLOOR['max_tilt_deg']:
+                        faults.append(f'floor: tilt {tilt:.1f} deg > {FLOOR["max_tilt_deg"]}')
+                    if gyro > FLOOR['max_gyro_rad_s']:
+                        faults.append(f'floor: body rotation {gyro:.2f} rad/s > {FLOOR["max_gyro_rad_s"]} (fall / impact)')
+                    if yaw_err > FLOOR['max_heading_error_deg']:
+                        faults.append(f'floor: heading off by {yaw_err:.0f} deg > {FLOOR["max_heading_error_deg"]} (slip / spin)')
+                if prev_q_cmd is not None and not rehearse:          # dashboard stall rule on the newest reads
+                    err = np.degrees(np.abs(state['q'] - prev_q_cmd))
+                    for i in range(8):
+                        if err[i] > STALL_LAG_DEG:
+                            lag_since[i] = now if np.isnan(lag_since[i]) else lag_since[i]
+                            if now - lag_since[i] >= STALL_TIME_S:
+                                faults.append(f'servo {int(sm.ids[i])} ({sm.names[i]}) {err[i]:.1f} deg behind for {STALL_TIME_S} s')
+                        else:
+                            lag_since[i] = np.nan
+                if faults:
+                    faults_seen.append({'k': k, 'faults': faults})
+                    if 'fault_tick' not in self.log:       # the faulting tick is not in 'ticks' (the stop raises first)
+                        self.log['fault_tick'] = {'k': k, 't': round(tick0 - t_start, 4), 'now': round(now, 4),
+                                                  'imu_stamp': round(imu['stamp'], 4),
+                                                  'imu_age_ms': round(1000 * (now - imu['stamp']), 1), 'faults': faults,
+                                                  'phase': round(float(info['phase']), 4)}
+                    if not rehearse:
+                        raise RuntimeError('SAFETY STOP: ' + '; '.join(faults[:3]))
+                t_safe = time.perf_counter()
+                sens.submit({int(sid): int(c) for sid, c in zip(sm.ids, win)}, MOVE_MS, rehearse=rehearse)
+                if self.wd is not None:
+                    self.wd.feed()
+                ages = [None if sv is None or sv.get('stamp') is None else round(1000 * (now - sv['stamp']), 1) for sv in servos]
+                self.ticks.append({'t': round(tick0 - t_start, 4), 'q_cmd': np.round(q_cmd, 4).tolist(),
+                                   'q_meas': np.round(state['q'], 4).tolist(), 'meas_stamp': np.round(state['stamp'], 4).tolist(),
+                                   'cmd_stamp': round(now, 4), 'age_ms': ages, 'events': events, 'cmd_mps': round(float(ctl.cmd), 5),
+                                   'temp_c': [None if sv is None else sv.get('temp_c') for sv in servos],
+                                   'vin_v': [None if sv is None else sv.get('vin_v') for sv in servos],
+                                   'grav': np.round(imu['gravity_robot'], 4).tolist(), 'gyro': np.round(imu['gyro_robot'], 3).tolist(),
+                                   'imu_stamp': round(imu['stamp'], 4), 'phase': round(float(info['phase']), 4),
+                                   'yaw': round(float(imu['yaw']), 5), 'yaw_mag': round(float(imu.get('yaw_mag', imu['yaw'])), 5),
+                                   'heading_err_deg': round(math.degrees((ctl.yaw - ctl.heading_target + math.pi) % (2 * math.pi) - math.pi), 2),
+                                   'q_ref': np.round(info['q_ref'], 4).tolist(),
+                                   'cpu_ms': {'obs': round(1000 * (t_obs - tick0), 2), 'infer': round(1000 * (t_act - t_obs), 2),
+                                              'safety': round(1000 * (t_safe - t_act), 2),
+                                              'log': round(1000 * (time.perf_counter() - t_safe), 2)},
+                                   'faults': faults, 'warns': warns,
+                                   'cmd_dist_m': round(cmd_dist + float(ctl.cmd) * dt, 6),
+                                   'pitch_deg': round(pitch_roll_deg(imu['gravity_robot'])[0], 3),
+                                   'roll_deg': round(pitch_roll_deg(imu['gravity_robot'])[1], 3)})
+                cmd_dist += float(ctl.cmd) * dt
+                prev_q_cmd = q_cmd
+                spare = next_t - time.perf_counter()
+                if spare > 0:
+                    time.sleep(spare)
+                else:
+                    overruns += 1
+                    if spare < -0.1:
+                        next_t = time.perf_counter()
+        finally:
+            sens.stop_bus()
+            self.imu_window[1] = time.monotonic()
+        stale = sum(any('stale' in f for f in x['faults']) for x in faults_seen)
+        self.log['ppo'] = {'ticks': len(self.ticks), 'overruns': overruns, 'faults': faults_seen[:50],
+                           'fault_ticks': len(faults_seen), 'stale_fault_ticks': stale,
+                           'seconds': time.perf_counter() - t_start}
+        return prev_q_cmd
+
+
+def log_imu_attempts(r):
+    """Every IMU read attempt from 1 s before the PPO loop to its end (t = 0 at PPO start), with its outcome
+    ('ok', 'read_error:<Exception>', or the filter's reject reason) - the 2026-11-21 stale-IMU stop could not be
+    explained because only a session-wide error COUNT was logged. Called after torque off."""
+    w = getattr(r, 'imu_window', None)
+    if w is None or not hasattr(r.sensors, 'imu_attempts'):
+        return
+    w1 = w[1] if w[1] is not None else time.monotonic()
+    att = r.sensors.imu_attempts(w[0] - 1.0, w1, ref=w[0])
+    r.log['imu_attempts'] = att
+    inside = [a for a in att if a['t_start_ms'] >= 0]
+    outc = {}
+    for a in inside:
+        outc[a['outcome']] = outc.get(a['outcome'], 0) + 1
+    r.log['imu_attempt_summary'] = {'ppo_seconds': round(w1 - w[0], 3), 'attempts': len(inside), 'outcomes': outc,
+                                    'read_ms_p50': float(np.median([a['read_ms'] for a in inside])) if inside else None,
+                                    'read_ms_max': max((a['read_ms'] for a in inside), default=None)}
+
+
+def latency_estimate(ticks, sm):
+    """Per joint: the delay (ms) that best aligns the commanded series with the measured one (RMS), 0..200 ms."""
+    if len(ticks) < 50:
+        return None
+    tc = np.array([t['cmd_stamp'] for t in ticks])
+    qc = np.array([t['q_cmd'] for t in ticks])
+    out = {}
+    for i, name in enumerate(sm.names):
+        tm = np.array([t['meas_stamp'][i] for t in ticks])
+        qm = np.array([t['q_meas'][i] for t in ticks])
+        tm, idx = np.unique(tm, return_index=True)
+        qm = qm[idx]
+        if np.ptp(qc[:, i]) < math.radians(2):
+            continue
+        best = min(range(0, 201, 5), key=lambda L: float(np.mean((np.interp(tm - L / 1000, tc, qc[:, i]) - qm) ** 2)))
+        rms = math.degrees(math.sqrt(np.mean((np.interp(tm - best / 1000, tc, qc[:, i]) - qm) ** 2)))
+        out[f'{name}(ID{int(sm.ids[i])})'] = {'delay_ms': best, 'rms_err_deg_at_delay': round(rms, 2)}
+    return out
+
+
+GATE = {'reads_per_tick_min': 2.5, 'stale_fault_ticks': 0, 'overruns': 0, 'max_age_ms': 1000 * SERVO_MAX_AGE_S}
+
+
+def summarize(r, rehearse):
+    T = r.ticks
+    if not T:
+        return {}
+    ages = np.array([a for t in T for a in t['age_ms'] if a is not None])
+    per = np.diff([t['t'] for t in T])
+    p = lambda v, q: float(np.percentile(v, q)) if len(v) else float('nan')
+    cpu = {k: {'p50': p([t['cpu_ms'][k] for t in T], 50), 'p99': p([t['cpu_ms'][k] for t in T], 99)}
+           for k in T[0]['cpu_ms']}
+    bus = r.sensors.stats(ticks=len(T))
+    ppo = r.log.get('ppo', {})
+    max_age = max(float(ages.max()) if len(ages) else float('inf'), bus['same_joint_read_gap_ms']['max'])
+    checks = {f"reads/tick >= {GATE['reads_per_tick_min']}": (bus['reads_per_tick'] or 0) >= GATE['reads_per_tick_min'],
+              'no stale-feedback fault ticks': ppo.get('stale_fault_ticks', 1) == 0,
+              'no overruns': ppo.get('overruns', 1) == 0,
+              f"max feedback age / same-joint gap <= {GATE['max_age_ms']:.0f} ms": max_age <= GATE['max_age_ms'],
+              'no bus errors': bus['bus_error'] is None}
+    out = {'achieved_hz': float(1 / per.mean()) if len(per) else None, 'period_ms_p99': p(per * 1000, 99),
+           'cpu_ms_per_tick': cpu,
+           'feedback_age_at_tick_ms': {'p50': p(ages, 50), 'p95': p(ages, 95), 'max': float(ages.max()) if len(ages) else None},
+           'bus': bus, 'gate': {'checks': checks, 'pass': all(checks.values()), 'max_age_or_gap_ms': max_age}}
+    if rehearse:
+        out['servo_delay_estimate'] = 'not measurable in rehearsal (no motor commands are sent)'
+    else:
+        err = np.degrees(np.abs(np.array([t['q_meas'] for t in T]) - np.array([t['q_cmd'] for t in T])))
+        out['cmd_minus_meas_deg (includes servo delay)'] = {'p50': p(err, 50), 'p95': p(err, 95)}
+        out['servo_delay_estimate'] = latency_estimate(T, r.sm)
+    return out
+
+
+def _walker_logs(mode, walker, sha):
+    """this walker's logs only (file name AND the actor sha256 recorded inside): a gate passed with one walker never
+    opens the floor for another."""
+    out = []
+    for f in sorted((HERE / 'logs').glob(f'{mode}_{walker}_*.json')):
+        try:
+            if json.loads(f.read_text()).get('policy', {}).get('actor_sha256') == sha:
+                out.append(f)
+        except (OSError, ValueError):
+            pass
+    return out
+
+
+def last_suspended_passed(walker, sha):
+    logs = _walker_logs('ppo_suspended', walker, sha)
+    if not logs:
+        return False, f'no suspended PPO test log for {walker} found'
+    d = json.loads(logs[-1].read_text())
+    ok = (bool(d.get('summary', {}).get('gate', {}).get('pass')) and not any(e.get('event') == 'STOPPED' for e in d['events'])
+          and any(e.get('reason') == 'test complete' for e in d['events']))
+    return ok, f'{logs[-1].name}: {"completed, gate PASS" if ok else "did not complete cleanly"}'
+
+
+def last_rehearsal_passed(walker, sha):
+    logs = _walker_logs('ppo_rehearsal', walker, sha)
+    if not logs:
+        return False, f'no rehearsal log for {walker} found'
+    d = json.loads(logs[-1].read_text())
+    ok = bool(d.get('summary', {}).get('gate', {}).get('pass'))
+    return ok, f'{logs[-1].name}: gate {"PASS" if ok else "FAIL"}'
+
+
+# 2026-12-04 (operator decision): a prior POWERED suspended run is no longer required for a floor trial. Required: this
+# walker's latest motion-disabled rehearsal passed its gate (timing, overruns, feedback age, stale feedback, bus errors).
+# The suspended test stays available; its latest result is reported and logged, not required. Logs are only read.
+FLOOR_RULE = 'latest rehearsal of this walker (name + actor sha256) passed its gate; suspended run optional'
+
+
+def floor_prerequisites(walker, sha):
+    """-> (eligible, required [(ok, why)], informational text). Evaluated from the existing logs; nothing is written."""
+    req = [last_rehearsal_passed(walker, sha)]
+    s_ok, s_why = last_suspended_passed(walker, sha)
+    info = f'suspended (optional): {s_why}' if 'no suspended' not in s_why else 'suspended (optional): none run'
+    return all(ok for ok, _ in req), req, info
+
+
+PICKUP_WAIT_S = 300.0      # first pause (pick up + suspend, nothing powered): abort after this
+
+
+def run_floor_pickup(r, args):
+    """Powered --floor --hold-for-lowering (2026-12-05): IMU calibrated at launch while resting, then EXACTLY two Enter pauses.
+      launch : robot resting still, nothing powered: existing IMU start-up calibration (done when the reader was created),
+               IMU thread started and kept sampling until the end -> "IMU calibrated - you can pick up Blue Bot now."
+      Enter 1: (robot suspended, feet clear) fresh joint + IMU readings, existing pre-arm checks (plan_home refusals,
+               rehearsal gate, IMU fresh), command-line authorization -> home (existing homing protections) -> hold crouch
+      Enter 2: (lowered onto the start line; the existing --hold-for-lowering pause) -> 2 s static check -> walk only if it passes.
+    The IMU reader / bias / thread established before pickup are used throughout; any loss or restart aborts with an
+    instruction to set the robot down for a fresh calibration (bluebot_deploy/pickup.py)."""
+    import os
+    from bluebot_deploy.motor import ENV_KEY, ENV_VALUE
+    from bluebot_deploy.pickup import RECAL, ImuContinuity, ImuStreamLost, wait_for_enter
+    kb = not args.fake or args.fake_stdin                    # simulated hardware without --fake-stdin: pauses auto-continue
+    if args.fake:
+        os.environ.setdefault(ENV_KEY, ENV_VALUE)
+    print(f"FLOOR TRIAL PLAN (pick up after IMU calibration): IMU calibration now, resting still, nothing powered -> pick up "
+          f"and suspend, feet clear -> Enter 1: fresh joint + IMU checks, home, hold the crouch -> lower onto the start line -> "
+          f"Enter 2: static check {FLOOR['static_hold_s']:.0f} s (tilt <= {FLOOR['static_max_tilt_deg']:g} deg, joints <= "
+          f"{FLOOR['static_max_joint_error_deg']:g} deg) -> walk: PPO {args.seconds:.1f} s at {args.command} m/s (command ramped "
+          f"at {r.cfg.get('command_accel_mps2', 0)} m/s^2 as in training); immediate TORQUE OFF on tilt > {FLOOR['max_tilt_deg']} deg, "
+          f"body rotation > {FLOOR['max_gyro_rad_s']} rad/s, heading error > {FLOOR['max_heading_error_deg']} deg, joint > "
+          f"{FLOOR['stall_lag_deg']} deg behind for {FLOOR['stall_time_s']} s, stale IMU/servo data, temperature, watchdog; then "
+          f"home, TORQUE OFF.", flush=True)
+    # ---- launch checks that need no pose (fail before the operator picks the robot up) --------------------------------------
+    if os.environ.get(ENV_KEY) != ENV_VALUE:
+        r.log['authorization'] = {'method': 'command line', 'enable_motion': True, 'env_ok': False, 'mode': 'floor'}
+        print(f'Refused: set {ENV_KEY}={ENV_VALUE} in this command to authorize powered motion.')
+        return
+    pre_ok, pre, info = floor_prerequisites(args.walker, r.actor_sha256) if not args.fake else (True, [(True, 'fake')], 'fake')
+    r.log['floor_prerequisites'] = {'rule': FLOOR_RULE, 'required': [w for _, w in pre], 'informational': info, 'eligible': pre_ok}
+    print(f'prerequisites ({FLOOR_RULE}): ' + '; '.join(w for _, w in pre) + f' | informational: {info}')
+    if not pre_ok:
+        raise RuntimeError('floor trial refused: prerequisites not met (' + '; '.join(w for _, w in pre) + ')')
+    # ---- 1. IMU calibration (the reader ran its start-up calibration when it was created at launch) -------------------------
+    ok, fails = r.sensors.warm_up()                           # starts the ONE IMU thread; servo reads only (nothing moves)
+    if not ok:
+        raise RuntimeError(f'no stable IMU stream / servo positions at launch ({fails} failed IMU reads)')
+    cont = r.imu_cont = ImuContinuity(r.sensors)
+    st = dict(getattr(r.sensors.imu, 'startup', None) or {})
+    r.log['imu_calibration'] = {'monotonic': round(cont.t0, 4), 'iso': time.strftime('%Y-%m-%dT%H:%M:%S'), 'startup': st,
+                                'reader': type(r.sensors.imu).__name__}
+    print(f"IMU start-up calibration: {st.get('samples', '?')} samples, gyro bias {st.get('bias_dps', '?')} deg/s, "
+          f"|a| {st.get('accel_norm_g', '?')} g (robot still)")
+    print('IMU calibrated — you can pick up Blue Bot now.', flush=True)
+    try:
+        # ---- 2. first Enter: home ------------------------------------------------------------------------------------------
+        wait_for_enter(f'Suspend Blue Bot with its feet clear, then press Enter to home. (nothing is powered; max '
+                       f'{PICKUP_WAIT_S:.0f} s; Ctrl+C to cancel)', PICKUP_WAIT_S, monitor=lambda: cont.check('waiting to home'),
+                       use_stdin=kb, auto_after_s=1.0)
+        r.log['enter_home'] = {'monotonic': round(time.monotonic(), 4), 'wall_time': time.time()}
+        cont.check('after Enter 1')
+        plan = plan_home(r, args.speed_dps, refuse=True)       # FRESH joint readings + the existing refusals (windows, temps)
+        imu, _ = r.sensors.read()
+        age = time.monotonic() - imu['stamp'] if imu is not None else float('inf')
+        if age > r.cfg['safety']['imu_max_age_s']:
+            raise ImuStreamLost(f'no fresh IMU sample after Enter 1 ({1000 * age:.0f} ms old): {RECAL}')
+        g = np.asarray(imu['gravity_robot'])
+        tilt = math.degrees(math.acos(float(np.clip(-g[2] / np.linalg.norm(g), -1, 1))))
+        print(f"fresh IMU: tilt {tilt:.1f} deg, rotation {float(np.linalg.norm(imu['gyro_robot'])):.2f} rad/s, sample age "
+              f"{1000 * age:.0f} ms (same reader and gyro bias as at calibration)")
+        pre_ok, pre, info = floor_prerequisites(args.walker, r.actor_sha256) if not args.fake else (True, [(True, 'fake')], 'fake')
+        if not pre_ok:
+            raise RuntimeError('floor trial refused: prerequisites not met (' + '; '.join(w for _, w in pre) + ')')
+        if not r.authorize():
+            return
+        r.wd = Watchdog(lambda: r.stop(r.wd.reason or 'watchdog'), timeout_s=0.6)
+        execute_home(r, plan)                                  # existing safe homing + read-back + IMU tilt / rotation checks
+        cont.check('after homing')
+        # ---- 3. second Enter: walk (the existing --hold-for-lowering pause) ------------------------------------------------
+        hold_until_enter(r, fake=args.fake, monitor=lambda: cont.check('holding for lowering'), use_stdin=kb)
+        r.log['enter_pressed'] = {'monotonic': round(time.monotonic(), 4), 'wall_time': time.time()}
+        cont.check('before the static check')
+        r.static_check()
+        print(f"walking: {args.seconds:.1f} s, command ramping to {args.command} m/s")
+        r.wd.timeout = WATCHDOG_S
+        last = r.ppo_loop(args.seconds, args.command, rehearse=False)
+        r.wd.timeout = 0.6
+        r.stream(list(range(8)), lambda t: last + (r.home - last) * min(t / 1.5, 1.0), 2.0)
+        r.stop('test complete')
+        ok, why = cont.status()
+        print(f'FLOOR TRIAL complete ({args.seconds:.1f} s, command up to {args.command} m/s); IMU stream continuous since '
+              f'calibration: {"yes" if ok else "NO - " + why} (longest gap {1000 * cont.max_seen_gap:.0f} ms)')
+    except RuntimeError as e:
+        if isinstance(e, ImuStreamLost):
+            raise
+        ok, why = cont.status()
+        if not ok or 'imu' in str(e).lower():                  # a stale / missing IMU stop is a lost stream too
+            raise ImuStreamLost(f'{e} | IMU stream {"lost: " + why if not ok else "interrupted"} after calibration: '
+                                f'{RECAL}') from e
+        raise
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--walker', required=True, choices=WALKERS, help='policy bundle in artifacts/walkers/ (required)')
+    ap.add_argument('--cover', default=None, help='floor: actual cover configuration this trial, free text (required with --floor)')
+    ap.add_argument('--mass-kg', type=float, default=None, help='floor: measured total mass this trial in kg (required with --floor)')
+    ap.add_argument('--trial-note', default='', help='optional free-text note stored in the log')
+    ap.add_argument('--seconds', type=float, default=2.0, help=f'PPO duration (suspended / rehearsal), max {MAX_SECONDS}')
+    ap.add_argument('--floor-seconds', type=float, default=None, help=f"floor trial duration, default floor_limits.json "
+                    f"default_seconds ({FLOOR['default_seconds']:.0f} s); above max_seconds ({FLOOR['max_seconds']:.0f} s) is refused")
+    ap.add_argument('--command', type=float, default=0.0, help=f'forward speed m/s, 0..{MAX_COMMAND} (0 = step in place)')
+    ap.add_argument('--enable-motion', action='store_true', help='powered test (otherwise rehearsal: nothing moves)')
+    ap.add_argument('--floor', action='store_true', help=f'FLOOR TRIAL: {FLOOR["max_seconds"]:.0f} s max with fall-arrest '
+                    'support (floor_limits.json)')
+    ap.add_argument('--floor-speed', type=float, choices=FLOOR_SPEEDS, default=FLOOR['command_mps'],
+                    help='floor trial command [m/s] (default from floor_limits.json); 0.05 validated in '
+                         'tests/sim_speed_compare.py and tests/sim_floor_trial.py')
+    ap.add_argument('--speed-dps', type=float, default=15.0, help='home transition speed')
+    ap.add_argument('--recover', action='store_true', help='with --home-only: joints OUTSIDE their walking windows are brought '
+                    'home through VALIDATED recovery envelopes (recovery_limits.json), one at a time, then normal homing '
+                    'verifies all 8. Never with walking.')
+    ap.add_argument('--estimator', choices=('extrap', 'hold'), default='extrap',
+                    help='joint angle between reads: newest read + speed x age (default, better in sim) or newest read')
+    ap.add_argument('--home-only', action='store_true', help='powered: safe homing + verification + 2 s hold, then torque '
+                    'off (robot SUSPENDED); no PPO')
+    ap.add_argument('--hold-for-lowering', action='store_true', help='floor: home while SUSPENDED, hold the verified crouch '
+                    'while you lower the robot onto the floor, Enter -> static check -> PPO')
+    ap.add_argument('--fake', action='store_true', help='simulated bus and IMU (no hardware)')
+    ap.add_argument('--fake-blocked', type=int, nargs='*')
+    ap.add_argument('--fake-txn-ms', type=float, default=4.0, help='fake: sleep per read reply (macOS sleep overshoots)')
+    ap.add_argument('--fake-limp', action='store_true')
+    ap.add_argument('--fake-stdin', action='store_true', help='tests only: with --fake, the Enter pauses read stdin instead of '
+                    'continuing automatically')
+    args = ap.parse_args()
+    if args.floor and (not args.cover or args.mass_kg is None):
+        raise SystemExit('--floor needs --cover "<actual cover configuration>" and --mass-kg <measured mass> (trial record)')
+    if args.mass_kg is not None and not 0.5 <= args.mass_kg <= 5.0:
+        raise SystemExit(f'--mass-kg {args.mass_kg}: expected the robot mass in kg (0.5 .. 5)')
+    args.seconds = min(max(args.seconds, 0.5), MAX_SECONDS)
+    args.command = min(max(args.command, 0.0), MAX_COMMAND)
+    if args.floor:                                   # fixed trial: floor_limits.json duration (default and max 15 s) at 0.025 m/s
+        if args.floor_seconds is None:                       # 2026-12-04: default = floor_limits.json default_seconds
+            args.floor_seconds = float(FLOOR['default_seconds'])
+        if args.floor_seconds > FLOOR['max_seconds']:         # refused (no longer silently capped)
+            raise SystemExit(f"--floor-seconds {args.floor_seconds:g} refused: above floor_limits.json max_seconds "
+                             f"{FLOOR['max_seconds']:g} s")
+        args.seconds, args.command = max(args.floor_seconds, 0.5), args.floor_speed
+    args.speed_dps = min(args.speed_dps, 30.0)
+    r = PPORun(args)
+    rehearse = not args.enable_motion
+    r.log['mode'] = ('ppo_rehearsal' if rehearse else 'home_only' if args.home_only else 'ppo_floor' if args.floor
+                     else 'ppo_suspended')
+    r.log['args'] = vars(args)
+    r.log['policy'] = {'walker': args.walker, 'source_run': r.cfg.get('source_run'), 'selection': r.cfg.get('selection'),
+                       'model_sha256': r.cfg.get('model_sha256'), 'actor_sha256': r.actor_sha256,
+                       'operating_mps': r.cfg.get('operating_mps'), 'trained_speeds': r.cfg.get('trained_speeds'),
+                       'command_accel_mps2': r.cfg.get('command_accel_mps2'), 'yaw_source': r.cfg.get('yaw_source')}
+    r.log['trial'] = {'cover': args.cover, 'mass_kg': args.mass_kg, 'note': args.trial_note,
+                      'command_mps': args.command, 'seconds': args.seconds}
+    print(f"WALKER {args.walker}: {r.cfg.get('source_run')} (actor sha256 {r.actor_sha256[:12]}), trained operating "
+          f"{r.cfg.get('operating_mps')} m/s; this run: {args.command} m/s for {args.seconds:.1f} s, ramp "
+          f"{r.cfg.get('command_accel_mps2')} m/s^2" + (f"; cover: {args.cover}; mass {args.mass_kg} kg" if args.floor else ''))
+    exit_code = 0
+    try:
+        install_stop_handlers(lambda why: r.stop(why) if r.armed else None)
+        if not r.hw['imu']['frame_verified'] and not args.fake:
+            raise RuntimeError('IMU frame not verified (hardware_config.json frame_verified=false): the policy needs '
+                               'correct IMU signs')
+        if args.recover and not args.home_only:
+            raise RuntimeError('--recover is only allowed with --home-only (recovery never leads straight into walking)')
+        if args.floor and args.hold_for_lowering and not rehearse:      # 2026-12-05: pick up after IMU calibration
+            run_floor_pickup(r, args)
+            return
+        plan = plan_home(r, args.speed_dps, refuse=not rehearse, recover=args.recover)   # READ-ONLY: readings, corrections, limits, temps
+        q0 = plan['q0']
+        ok, fails = r.sensors.warm_up()
+        if not ok:
+            raise RuntimeError(f'no stable IMU stream / servo positions ({fails} failed IMU reads)')
+        imu, _ = r.sensors.read()
+        g = np.asarray(imu['gravity_robot'])
+        tilt = math.degrees(math.acos(float(np.clip(-g[2] / np.linalg.norm(g), -1, 1))))
+        print(f'IMU ok, tilt {tilt:.1f} deg; policy yaw source: {r.sensors.yaw_source}; policy {r.cfg["source_run"]}')
+        if args.floor:
+            far = [f'{n} {math.degrees(abs(q - h)):.0f} deg' for n, q, h in zip(r.sm.names, q0, r.home)
+                   if math.degrees(abs(q - h)) > FLOOR['start_max_home_error_deg']]
+            pre_ok, pre, info = floor_prerequisites(args.walker, r.actor_sha256) if not args.fake else (True, [(True, 'fake')], 'fake')
+            r.log['floor_prerequisites'] = {'rule': FLOOR_RULE, 'required': [w for _, w in pre], 'informational': info, 'eligible': pre_ok}
+            print(f'prerequisites ({FLOOR_RULE}): ' + '; '.join(w for _, w in pre) + f' | informational: {info}')
+            steps = (f"home SUSPENDED (feet clear, read-back verified) -> lower onto the floor (hold the crouch; press Enter, "
+                     f"max 90 s) -> static check {FLOOR['static_hold_s']:.0f} s (tilt <= {FLOOR['static_max_tilt_deg']:g} deg, "
+                     f"joints <= {FLOOR['static_max_joint_error_deg']:g} deg) -> walk" if args.hold_for_lowering else
+                     f"home crouch (feet on the floor) -> static check {FLOOR['static_hold_s']:.0f} s (tilt <= "
+                     f"{FLOOR['static_max_tilt_deg']:g} deg, joints <= {FLOOR['static_max_joint_error_deg']:g} deg) -> walk")
+            print(f"FLOOR TRIAL PLAN: {steps}: PPO {args.seconds:.1f} s at {args.command} m/s (command ramped at {r.cfg.get('command_accel_mps2', 0)} m/s^2 "
+                  f"as in training); immediate TORQUE OFF on tilt > "
+                  f"{FLOOR['max_tilt_deg']} deg, body rotation > {FLOOR['max_gyro_rad_s']} rad/s, heading error > "
+                  f"{FLOOR['max_heading_error_deg']} deg, joint > {FLOOR['stall_lag_deg']} deg behind for {FLOOR['stall_time_s']} s, "
+                  f"stale IMU/servo data, temperature, watchdog; then home, TORQUE OFF (robot settles into the support).")
+            if far and not args.hold_for_lowering:
+                raise RuntimeError('floor start refused: not near the home crouch (' + ', '.join(far) + f'; limit '
+                                   f'{FLOOR["start_max_home_error_deg"]} deg). Run motor_test.py --home while suspended, '
+                                   'then lower Blue Bot onto the floor')
+            if tilt > FLOOR['start_max_tilt_deg'] and not args.hold_for_lowering:
+                raise RuntimeError(f'floor start refused: tilted {tilt:.1f} deg (limit {FLOOR["start_max_tilt_deg"]})')
+            if not rehearse and not pre_ok:
+                raise RuntimeError('floor trial refused: prerequisites not met (' + '; '.join(w for _, w in pre) + ')')
+        if args.home_only and not rehearse:
+            print('\nPLAN (robot SUSPENDED, feet clear): safe homing to the calibrated crouch, read-back verification, '
+                  '2 s hold, TORQUE OFF. No walking.')
+            if not r.authorize():
+                return
+            r.wd = Watchdog(lambda: r.stop(r.wd.reason or 'watchdog'), timeout_s=0.6)
+            rp = plan.get('recovery')
+            if rp is not None and rp['steps']:
+                from bluebot_deploy.recovery import execute_recovery, plan_after_recovery
+                execute_recovery(r, rp)
+                plan = plan_after_recovery(r, args.speed_dps)     # fresh read: all 8 inside the walking windows
+            execute_home(r, plan)                                  # normal homing + read-back of all 8 joints
+            hold(r, 2.0)
+            r.stop('test complete')
+            print('HOMING TEST complete' + (' (after RECOVERY)' if rp is not None and rp['steps'] else ''))
+            return
+        if rehearse:
+            print(f'\nREHEARSAL: {args.seconds:.0f} s of the 50 Hz PPO loop on live sensors, writes replaced by an equal '
+                  'wait. NOTHING MOVES (the robot is not driven, so policy targets will drift from the measured pose).')
+            r.ppo_loop(args.seconds, args.command, rehearse=True)
+        else:
+            ok, why = last_rehearsal_passed(args.walker, r.actor_sha256)
+            if not ok and not args.fake:
+                raise RuntimeError(f'powered PPO refused: the latest rehearsal did not pass the gate ({why})')
+            T = plan['duration_s']
+            if args.floor:
+                if not r.authorize():
+                    return
+                r.wd = Watchdog(lambda: r.stop(r.wd.reason or 'watchdog'), timeout_s=0.6)
+                allj = list(range(8))
+                execute_home(r, plan)                  # shared safe homing + read-back verification
+                if args.hold_for_lowering:
+                    hold_until_enter(r, fake=args.fake)
+                    r.log['enter_pressed'] = {'monotonic': round(time.monotonic(), 4), 'wall_time': time.time()}
+                r.static_check()
+                print(f"walking: {args.seconds:.1f} s, command ramping to {args.command} m/s")
+                r.wd.timeout = WATCHDOG_S
+                last = r.ppo_loop(args.seconds, args.command, rehearse=False)
+                r.wd.timeout = 0.6
+                r.stream(allj, lambda t: last + (r.home - last) * min(t / 1.5, 1.0), 2.0)
+                r.stop('test complete')
+                print(f'FLOOR TRIAL complete ({args.seconds:.1f} s, command up to {args.command} m/s)')
+                return
+            print(f'\nPLAN (robot SUSPENDED, feet clear): safe homing of all 8 servos ({plan["largest_correction_deg"]:.0f} deg max, {T:.1f} s, verified), '
+                  f'hold 1 s, then the PPO policy for {args.seconds:.0f} s at command {args.command:.3f} m/s (legs step in '
+                  'the air, both legs alike, mirror image), back to home, TORQUE OFF.')
+            if not r.authorize():
+                return
+            r.wd = Watchdog(lambda: r.stop(r.wd.reason or 'watchdog'), timeout_s=0.6)
+            allj = list(range(8))
+            execute_home(r, plan)                      # shared safe homing + read-back verification
+            hold(r, 1.0)
+            r.wd.timeout = WATCHDOG_S
+            last = r.ppo_loop(args.seconds, args.command, rehearse=False)
+            r.wd.timeout = 0.6
+            r.stream(allj, lambda t: last + (r.home - last) * min(t / 1.5, 1.0), 2.0)
+            r.stop('test complete')
+            print('PPO SUSPENDED TEST complete')
+    except (RuntimeError, PermissionError, KeyboardInterrupt) as e:
+        print(f'STOPPED: {e}')
+        r.log['events'].append({'event': 'STOPPED', 'reason': str(e)})
+        exit_code = 1
+    finally:
+        if r.armed:
+            r.stop('end of run')
+        if r.wd:
+            r.wd.close()
+        r.sensors._run = False
+        try:
+            log_imu_attempts(r)
+        except Exception as e:   # noqa: BLE001 - diagnostics must never cost the log itself
+            r.log['imu_attempts_error'] = f'{type(e).__name__}: {e}'
+        r.log['summary'] = summarize(r, rehearse)
+        stops = [e.get('reason') for e in r.log['events'] if e.get('event') == 'STOPPED']
+        r.log['stop_reason'] = stops[0] if stops else next((e.get('reason') for e in r.log['events']
+                                                            if e.get('event') == 'TORQUE OFF'), 'no torque-off event')
+        if getattr(r, 'imu_cont', None) is not None:
+            r.log['imu_continuity'] = r.imu_cont.record()
+        r.log['ticks'] = r.ticks
+        r.log['commands_sent'] = {'writes': len(r.bus.write_s), 'armed': r.armed}
+        if r.fake_port is not None:
+            r.log['fake_frames'] = len(r.fake_port.written)
+        out = HERE / 'logs' / f'{r.log["mode"]}_{args.walker}_{time.strftime("%Y%m%d_%H%M%S")}.json'
+        out.parent.mkdir(exist_ok=True)
+        out.write_text(json.dumps(r.log, indent=1, default=lambda o: o.tolist() if hasattr(o, 'tolist') else str(o)) + '\n')
+        s = r.log['summary']
+        if s and s.get('achieved_hz'):
+            b, g = s['bus'], s['gate']
+            print(f"\n{len(r.ticks)} ticks at {s['achieved_hz']:.1f} Hz, overruns {r.log.get('ppo', {}).get('overruns')}; "
+                  f"position reads/tick {b['reads_per_tick']:.2f}; measured per-joint feedback min "
+                  f"{b['per_joint_feedback_hz_min']:.1f} Hz {b['per_joint_feedback_hz_measured']}; position read p50 "
+                  f"{b['position_read_ms']['p50']:.1f} ms p90 {b['position_read_ms']['p90']:.1f} ms")
+            print(f"bus time %: {b['bus_time_pct']}; write wait p99 {b['write_wait_ms (submit -> on the wire)']['p99']:.1f} ms; "
+                  f"CPU per tick p99 (ms): " + ', '.join(f"{k} {v['p99']:.1f}" for k, v in s['cpu_ms_per_tick'].items()))
+            print(f"feedback age at tick p95 {s['feedback_age_at_tick_ms']['p95']:.0f} ms, max age/gap {g['max_age_or_gap_ms']:.0f} ms; "
+                  f"stale fault ticks {r.log.get('ppo', {}).get('stale_fault_ticks')}")
+            print('servo delay:', s['servo_delay_estimate'] if isinstance(s['servo_delay_estimate'], str)
+                  else json.dumps(s['servo_delay_estimate']))
+            print(f"POWERED-PPO GATE: {'PASS' if g['pass'] else 'FAIL'} " + json.dumps(g['checks']))
+        print(f'log: {out}')
+        r.sensors.close()
+    sys.exit(exit_code)
+
+
+if __name__ == '__main__':
+    main()

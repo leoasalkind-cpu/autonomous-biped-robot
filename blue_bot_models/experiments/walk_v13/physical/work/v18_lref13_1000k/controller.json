@@ -1,0 +1,17 @@
+{
+ "type": "v8_composite",
+ "formula": "a = clip(a_V05A + k_startup * w(t) * d_A2 + k8 * e, -1, 1)",
+ "k_startup": 1.0,
+ "k8": 0.5,
+ "window_s": [
+  1.5,
+  2.5
+ ],
+ "inputs": "116 = V05-A-normalised obs[:106], w(t), min(t, 2.5) / 2.5, a_V05A[8]",
+ "source_zip": "experiments/v18_followups/runs/lift_pilot_20261205/L_ref13/checkpoints/checkpoint_1000k.zip",
+ "source_zip_sha256": "83508dd34d2e8acbf71eeb6383cbd0b9971023c9c9985a0d746e632a3a04b51d",
+ "reference_override": {
+  "lift_m": 0.013
+ },
+ "reference_override_doc": "trained 13 mm swing reference (V18 lift pilot arm L_ref13); approved for hardware 2026-12-05 for this walker only; the launcher applies it only to the approved bundle hash (bluebot_deploy/ref_override.py)"
+}

@@ -1,0 +1,244 @@
+{
+ "archive": "/Users/leosalkind/Desktop/BlueBot_walk_trials_20261129_235239.tar.gz",
+ "index": [
+  {
+   "id": "20261129_233836_15gi1p7g",
+   "start": "2026-11-29T23:38:36",
+   "mode": "ppo_rehearsal",
+   "walker": "v06a2_400k",
+   "walking_ticks": "500",
+   "stop": "no torque-off event"
+  },
+  {
+   "id": "20261129_233910_n3qg09sy",
+   "start": "2026-11-29T23:39:10",
+   "mode": "ppo_suspended",
+   "walker": "v06a2_400k",
+   "walking_ticks": "250",
+   "stop": "test complete"
+  },
+  {
+   "id": "20261129_233948_i7rqiq77",
+   "start": "2026-11-29T23:39:48",
+   "mode": "ppo_floor",
+   "walker": "v06a2_400k",
+   "walking_ticks": "250",
+   "stop": "test complete"
+  },
+  {
+   "id": "20261129_234047_0g842r6a",
+   "start": "2026-11-29T23:40:47",
+   "mode": "ppo_floor",
+   "walker": "v06a2_400k",
+   "walking_ticks": "250",
+   "stop": "test complete"
+  },
+  {
+   "id": "20261129_234619_3ck1kjur",
+   "start": "2026-11-29T23:46:19",
+   "mode": "ppo_floor",
+   "walker": "v06a2_400k",
+   "walking_ticks": "250",
+   "stop": "Floor attitude check failed: tilt 17.1\u00b0 (limit 15.0\u00b0), rotation 1.17 rad/s (limit 3.0)."
+  }
+ ],
+ "floor_runs": [
+  {
+   "id": "20261129_233948_i7rqiq77",
+   "start": "2026-11-29T23:39:48",
+   "walker": "v06a2_400k",
+   "actor_sha256": "72f2c4e5cff351f7ce126672af1bfb9d0895e9a745c47c31dadc68ae26f23333",
+   "surface": "not recorded in the log (no video on this Mac to match)",
+   "mass_kg": 1.806,
+   "cover": "both",
+   "cmd_mps": 0.025,
+   "walking_ticks": 250,
+   "stop": "test complete",
+   "commanded_distance_m": 0.0935,
+   "video_measured_travel_m": null,
+   "start_static_tilt_deg": 2.7369419056367392,
+   "start_pitch_deg": -2.601,
+   "start_roll_deg": -0.854,
+   "walk_pitch_change_range_deg": [
+    -0.9115760000000002,
+    11.724908
+   ],
+   "walk_roll_change_range_deg": [
+    -3.2924569999999997,
+    3.550069
+   ],
+   "peak_tracking_error_walk": {
+    "value": 7.2,
+    "time_s": 0.641,
+    "joint": "left_knee"
+   },
+   "min_servo_v": 11.001,
+   "max_temp_c": 32.0,
+   "return": {
+    "started_s": 5.002029,
+    "ended_s": 7.003904,
+    "duration_s": 2.001875,
+    "completed": true,
+    "torque_off_event": "TORQUE OFF test complete",
+    "pitch_change_range_deg": [
+     -8.317028,
+     12.28836
+    ],
+    "roll_change_range_deg": [
+     1.387874,
+     4.583684
+    ],
+    "last_walking_target_minus_home_deg": {
+     "left_hip_roll": -7.0,
+     "left_hip_pitch": -12.7,
+     "left_knee": 11.8,
+     "left_ankle": 0.2,
+     "right_hip_roll": 2.4,
+     "right_hip_pitch": -20.9,
+     "right_knee": 22.8,
+     "right_ankle": 0.0
+    }
+   },
+   "gate_checks": {
+    "reads/tick >= 2.5": true,
+    "no stale-feedback fault ticks": true,
+    "no overruns": true,
+    "max feedback age / same-joint gap <= 120 ms": true,
+    "no bus errors": true
+   },
+   "policy_hz": 49.998996004096306
+  },
+  {
+   "id": "20261129_234047_0g842r6a",
+   "start": "2026-11-29T23:40:47",
+   "walker": "v06a2_400k",
+   "actor_sha256": "72f2c4e5cff351f7ce126672af1bfb9d0895e9a745c47c31dadc68ae26f23333",
+   "surface": "not recorded in the log (no video on this Mac to match)",
+   "mass_kg": 1.806,
+   "cover": "both",
+   "cmd_mps": 0.025,
+   "walking_ticks": 250,
+   "stop": "test complete",
+   "commanded_distance_m": 0.0935,
+   "video_measured_travel_m": null,
+   "start_static_tilt_deg": 9.425298718269362,
+   "start_pitch_deg": -9.398,
+   "start_roll_deg": -0.723,
+   "walk_pitch_change_range_deg": [
+    -0.8375260000000004,
+    19.007919
+   ],
+   "walk_roll_change_range_deg": [
+    -4.671468,
+    0.389264
+   ],
+   "peak_tracking_error_walk": {
+    "value": 6.96,
+    "time_s": 2.442,
+    "joint": "right_knee"
+   },
+   "min_servo_v": 11.2,
+   "max_temp_c": 34.0,
+   "return": {
+    "started_s": 4.999432,
+    "ended_s": 7.003561,
+    "duration_s": 2.0041290000000007,
+    "completed": true,
+    "torque_off_event": "TORQUE OFF test complete",
+    "pitch_change_range_deg": [
+     -3.0117259999999995,
+     6.0975
+    ],
+    "roll_change_range_deg": [
+     -1.5446090000000003,
+     1.020195
+    ],
+    "last_walking_target_minus_home_deg": {
+     "left_hip_roll": -8.6,
+     "left_hip_pitch": -13.4,
+     "left_knee": 12.0,
+     "left_ankle": -3.6,
+     "right_hip_roll": 3.1,
+     "right_hip_pitch": -23.0,
+     "right_knee": 24.2,
+     "right_ankle": -0.2
+    }
+   },
+   "gate_checks": {
+    "reads/tick >= 2.5": true,
+    "no stale-feedback fault ticks": true,
+    "no overruns": true,
+    "max feedback age / same-joint gap <= 120 ms": true,
+    "no bus errors": true
+   },
+   "policy_hz": 49.998996004096306
+  },
+  {
+   "id": "20261129_234619_3ck1kjur",
+   "start": "2026-11-29T23:46:19",
+   "walker": "v06a2_400k",
+   "actor_sha256": "72f2c4e5cff351f7ce126672af1bfb9d0895e9a745c47c31dadc68ae26f23333",
+   "surface": "sticky mat (IMG_4118): matched by the user's description - all 250 ticks, tilt stop 0.65 s into the return",
+   "mass_kg": 1.806,
+   "cover": "both",
+   "cmd_mps": 0.025,
+   "walking_ticks": 250,
+   "stop": "Floor attitude check failed: tilt 17.1\u00b0 (limit 15.0\u00b0), rotation 1.17 rad/s (limit 3.0).",
+   "commanded_distance_m": 0.0935,
+   "video_measured_travel_m": null,
+   "start_static_tilt_deg": 8.715227214499714,
+   "start_pitch_deg": -8.89,
+   "start_roll_deg": -0.23,
+   "walk_pitch_change_range_deg": [
+    -1.4129930000000002,
+    9.741462
+   ],
+   "walk_roll_change_range_deg": [
+    -4.623278,
+    3.230227
+   ],
+   "peak_tracking_error_walk": {
+    "value": 6.72,
+    "time_s": 0.622,
+    "joint": "right_hip_roll"
+   },
+   "min_servo_v": 10.923,
+   "max_temp_c": 31.0,
+   "return": {
+    "started_s": 5.000662,
+    "ended_s": 5.647128,
+    "duration_s": 0.6464660000000002,
+    "completed": false,
+    "torque_off_event": "TORQUE OFF Floor attitude check failed: tilt 17.1\u00b0 (limit 15.0\u00b0), rotation 1.17 rad/s (limit 3.0).",
+    "pitch_change_range_deg": [
+     -3.3049799999999987,
+     4.3189910000000005
+    ],
+    "roll_change_range_deg": [
+     -1.370763,
+     12.524851
+    ],
+    "last_walking_target_minus_home_deg": {
+     "left_hip_roll": -8.9,
+     "left_hip_pitch": -14.9,
+     "left_knee": 9.8,
+     "left_ankle": -4.8,
+     "right_hip_roll": 2.9,
+     "right_hip_pitch": -22.8,
+     "right_knee": 25.9,
+     "right_ankle": 0.5
+    }
+   },
+   "gate_checks": {
+    "reads/tick >= 2.5": true,
+    "no stale-feedback fault ticks": true,
+    "no overruns": true,
+    "max feedback age / same-joint gap <= 120 ms": true,
+    "no bus errors": true
+   },
+   "policy_hz": 49.998996004096306
+  }
+ ],
+ "parquet": "NOT FOUND: no V06-A2 floor record after 23:46:19 is in this archive (written 23:52) or elsewhere on this Mac; IMG_4120 was recorded after IMG_4118, so its log is presumably on the Pi (bluebot_walk_v06a2_tracked/trial_records, a run started after 23:46). The videos IMG_4118 / IMG_4120 are not on this Mac either.",
+ "return_sequence_reconstructed": "per 0.1 s, every servo: q_k = q_last + (q_home - q_last) min(k, 15) / 15 (linear 1.5 s ramp from the last walking target), home held to 2.0 s, torque release; floor attitude check (tilt 15 deg, rotation 3 rad/s) active"
+}

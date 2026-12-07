@@ -1,0 +1,116 @@
+{
+ "cand": "C2",
+ "steps": 14336,
+ "wall_s": 23.95854902267456,
+ "steps_per_s_incl_updates_and_gates": 598.3667870050184,
+ "checkpoints": [
+  "arc_C2_7k.zip",
+  "arc_C2_14k.zip"
+ ],
+ "gates_logged": 3,
+ "start_gate": {
+  "left_pass": false,
+  "right_pass": false,
+  "fails": {
+   "left": [
+    "H1_bias",
+    "H1_p95_abs_err",
+    "P1_arc_dev_p95_mm",
+    "P2_end_err_p95_mm",
+    "T6_foot_slide_p95_mm"
+   ],
+   "right": [
+    "H1_bias",
+    "H1_p95_abs_err",
+    "H2_overshoot_p95",
+    "P1_arc_dev_p95_mm",
+    "P2_end_err_p95_mm",
+    "T6_foot_slide_p95_mm"
+   ]
+  },
+  "controller": "turn_compare_v1 phase2"
+ },
+ "init_check": {
+  "init_actor_max_abs_diff": 4.570262325531704e-08,
+  "log_std": [
+   -1.905900001525879,
+   -1.894700050354004,
+   -1.9151999950408936,
+   -1.9263999462127686,
+   -1.905900001525879,
+   -1.894700050354004,
+   -1.9151999950408936,
+   -1.9263999462127686,
+   -1.9077999591827393
+  ]
+ },
+ "phase2_settings": {
+  "arc": {},
+  "sas": {
+   "inplace_s": 0.3,
+   "fade_after_brake": true,
+   "settle_hold_s": 1.0
+  },
+  "pivot": {}
+ },
+ "seed_ranges": {
+  "final": [
+   302000000,
+   302106000
+  ],
+  "select": [
+   301000000,
+   301106000
+  ],
+  "train": [
+   310000000,
+   400000000
+  ],
+  "phase2_train_range": [
+   311000000,
+   312400000
+  ],
+  "gate_block": "CMP_SELECT"
+ },
+ "done": {
+  "steps": 14336,
+  "cand": "C2",
+  "radius_m": 0.3,
+  "init_from": "candidates/C1/arc_C_300k.zip",
+  "protected_match": true,
+  "walker_hash": "26c95a6bddb3d82d4a82fc408de65badcb5a08c0437ae3ea1867e1c735ff0b17",
+  "mastered": {},
+  "final_stage_deg": 15.0,
+  "finished": "2026-11-27 21:25:49"
+ },
+ "files": [
+  "DONE.json",
+  "checkpoints/arc_C2_14k.actor.npz",
+  "checkpoints/arc_C2_14k.json",
+  "checkpoints/arc_C2_14k.zip",
+  "checkpoints/arc_C2_7k.actor.npz",
+  "checkpoints/arc_C2_7k.json",
+  "checkpoints/arc_C2_7k.zip",
+  "config.json",
+  "gates.jsonl",
+  "train_log.csv"
+ ],
+ "torch_vs_numpy_max_abs": 5.871415947183989e-08,
+ "policy_moved_from_init": 0.015819626241593457,
+ "mastery_path": {
+  "mastered": {
+   "15": "arc_C2_14k"
+  },
+  "stage_after": 45.0,
+  "mastered_files": [
+   "mastered/arc_15deg/arc_C2_14k.actor.npz",
+   "mastered/arc_15deg/arc_C2_14k.json",
+   "mastered/arc_15deg/arc_C2_14k.zip"
+  ]
+ },
+ "protected_and_code_after": {
+  "phase1_modules": 8,
+  "phase2_files": 5,
+  "base_checkpoints_ok": true
+ }
+}

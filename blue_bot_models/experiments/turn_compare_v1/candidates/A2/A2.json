@@ -1,0 +1,18 @@
+{
+ "candidate": "A2",
+ "kind": "pivot",
+ "source_run": "runs/A2",
+ "checkpoint": "tip_A2_3003k",
+ "policy": "tip_A2_3003k.actor.npz",
+ "v2": {
+  "arc": {},
+  "sas": {},
+  "pivot": {
+   "fade_s": 0.6,
+   "blend_s": 0.4
+  }
+ },
+ "controller": "turn_compare_v1 phase2",
+ "warm_start": "candidates/A1/tip_pilot_3003k.zip",
+ "why": "tip_A2_3003k: lowest protective-stop rate on the CMP_DEV selection pairs (0.0 %, last checkpoint tip_A2_3003k: 0.0 %), 12 failed T1-T6 criteria (left + right), worse-direction heading p95 1.3 deg. Phase 2 controller {\"arc\": {}, \"sas\": {}, \"pivot\": {\"fade_s\": 0.6, \"blend_s\": 0.4}}."
+}

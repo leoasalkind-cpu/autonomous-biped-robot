@@ -1,0 +1,890 @@
+{
+ "v12_al_14000k": {
+  "zip_sha256": "346152868ba5d23532f04e51aca2eb748a8349c1b93a4749fcc88821bdb5becc",
+  "params": 267857,
+  "config_same_as_v9d_outside_reward": [],
+  "stack": {
+   "k8": 0.5,
+   "k_startup": 1.0,
+   "gait_period": 0.5135092091068567,
+   "window_end_s": 2.5,
+   "v05a_vecnormalize_sha256": "d300eb44e62578df"
+  },
+  "replay": {
+   "episodes": 4,
+   "ticks_each_max": 1000,
+   "open_loop_max_action_diff": 2.480809001004225e-07,
+   "open_loop_max_e_diff": 2.919343802254559e-07,
+   "closed_loop_max_action_diff": 0.18675943114013382,
+   "closed_loop_max_joint_target_diff_rad": 0.038120213621793714,
+   "closed_loop_ticks_identical_to_1e-4_rad": [
+    253,
+    212,
+    136,
+    563
+   ],
+   "control_sb3_vs_sb3_plus_1e-7_noise_ticks_identical": [
+    253,
+    212,
+    120,
+    562
+   ],
+   "note": "closed-loop separation after a few hundred ticks is contact chaos: the SB3 controller separates from itself the same way with 1e-7 action noise (control row); the open-loop agreement is the port check"
+  },
+  "tracking_deg": {
+   "joint_order": "physical L hip roll, L hip pitch, L knee, L ankle, R hip roll, R hip pitch, R knee, R ankle (sim order)",
+   "max_abs": [
+    11.01,
+    10.13,
+    13.84,
+    8.44,
+    9.54,
+    10.65,
+    12.54,
+    7.81
+   ],
+   "rms": [
+    3.25,
+    3.59,
+    3.83,
+    2.83,
+    3.5,
+    3.53,
+    3.83,
+    3.01
+   ]
+  },
+  "stops": {
+   "yaw +25 deg at 3 s": {
+    "stop": "heading",
+    "stop_t_s": 3.02,
+    "walking_ticks": 151
+   },
+   "pitch +17 deg at 3 s": {
+    "stop": "broke",
+    "stop_t_s": 3.02,
+    "walking_ticks": 151
+   }
+  },
+  "npz": {
+   "base_actor.npz": "7123b8bee54a60c98fb1c1615255fd5b2e54b0d1973334a0da044094a8e52290",
+   "base_norm.npz": "90f18d0aef9bd93859dca2705c275449fc341d996faed6bc9e566a5d50aeb931",
+   "residual_actor.npz": "9e338b96829931e315085982a3464524a596216cf16b23b336030f33e596f292",
+   "startup_actor.npz": "8e07fb1b670624cd961aa6904477faaf5f30fe61d8dd543ca1881ce87137b9e3"
+  }
+ },
+ "v12_cl_4000k": {
+  "zip_sha256": "2f9ab33888bf63c0e1f2236c84a53ef85597b6f747b82b0b8840db6395fd41f4",
+  "params": 267857,
+  "config_same_as_v9d_outside_reward": [],
+  "stack": {
+   "k8": 0.5,
+   "k_startup": 1.0,
+   "gait_period": 0.5135092091068567,
+   "window_end_s": 2.5,
+   "v05a_vecnormalize_sha256": "d300eb44e62578df"
+  },
+  "replay": {
+   "episodes": 4,
+   "ticks_each_max": 1000,
+   "open_loop_max_action_diff": 2.214948233159042e-07,
+   "open_loop_max_e_diff": 3.611759626931388e-07,
+   "closed_loop_max_action_diff": 0.09206571807525882,
+   "closed_loop_max_joint_target_diff_rad": 0.020391704024583568,
+   "closed_loop_ticks_identical_to_1e-4_rad": [
+    660,
+    383,
+    215,
+    1000
+   ],
+   "control_sb3_vs_sb3_plus_1e-7_noise_ticks_identical": [
+    321,
+    307,
+    209,
+    1000
+   ],
+   "note": "closed-loop separation after a few hundred ticks is contact chaos: the SB3 controller separates from itself the same way with 1e-7 action noise (control row); the open-loop agreement is the port check"
+  },
+  "tracking_deg": {
+   "joint_order": "physical L hip roll, L hip pitch, L knee, L ankle, R hip roll, R hip pitch, R knee, R ankle (sim order)",
+   "max_abs": [
+    8.43,
+    11.1,
+    13.33,
+    8.56,
+    8.84,
+    11.13,
+    13.48,
+    8.94
+   ],
+   "rms": [
+    2.89,
+    4.24,
+    4.77,
+    2.99,
+    3.22,
+    4.28,
+    4.69,
+    3.19
+   ]
+  },
+  "stops": {
+   "yaw +25 deg at 3 s": {
+    "stop": "heading",
+    "stop_t_s": 3.02,
+    "walking_ticks": 151
+   },
+   "pitch +17 deg at 3 s": {
+    "stop": "broke",
+    "stop_t_s": 3.02,
+    "walking_ticks": 151
+   }
+  },
+  "npz": {
+   "base_actor.npz": "7123b8bee54a60c98fb1c1615255fd5b2e54b0d1973334a0da044094a8e52290",
+   "base_norm.npz": "90f18d0aef9bd93859dca2705c275449fc341d996faed6bc9e566a5d50aeb931",
+   "residual_actor.npz": "41939ff3a6dc497947f3cc1d920060fc0a01eec825c8c83038b985f308519d90",
+   "startup_actor.npz": "8e07fb1b670624cd961aa6904477faaf5f30fe61d8dd543ca1881ce87137b9e3"
+  }
+ },
+ "v13_al_wid_4000k": {
+  "zip_sha256": "edeacbdcf764d8a028da6512a6a5c8d2a6bc171935e9f7c9c80737e566760aef",
+  "params": 267857,
+  "config_same_as_v9d_outside_reward": [],
+  "stack": {
+   "k8": 0.5,
+   "k_startup": 1.0,
+   "gait_period": 0.5135092091068567,
+   "window_end_s": 2.5,
+   "v05a_vecnormalize_sha256": "d300eb44e62578df"
+  },
+  "replay": {
+   "episodes": 4,
+   "ticks_each_max": 1000,
+   "open_loop_max_action_diff": 1.8938735196760703e-07,
+   "open_loop_max_e_diff": 3.101957530837751e-07,
+   "closed_loop_max_action_diff": 0.13746700617522678,
+   "closed_loop_max_joint_target_diff_rad": 0.023043749388239165,
+   "closed_loop_ticks_identical_to_1e-4_rad": [
+    192,
+    254,
+    164,
+    472
+   ],
+   "control_sb3_vs_sb3_plus_1e-7_noise_ticks_identical": [
+    214,
+    303,
+    152,
+    413
+   ],
+   "note": "closed-loop separation after a few hundred ticks is contact chaos: the SB3 controller separates from itself the same way with 1e-7 action noise (control row); the open-loop agreement is the port check"
+  },
+  "tracking_deg": {
+   "joint_order": "physical L hip roll, L hip pitch, L knee, L ankle, R hip roll, R hip pitch, R knee, R ankle (sim order)",
+   "max_abs": [
+    9.75,
+    9.95,
+    11.23,
+    7.42,
+    8.51,
+    9.9,
+    11.06,
+    8.8
+   ],
+   "rms": [
+    3.31,
+    3.38,
+    3.48,
+    2.73,
+    3.57,
+    3.33,
+    3.55,
+    2.96
+   ]
+  },
+  "stops": {
+   "yaw +25 deg at 3 s": {
+    "stop": "heading",
+    "stop_t_s": 3.02,
+    "walking_ticks": 151
+   },
+   "pitch +17 deg at 3 s": {
+    "stop": "broke",
+    "stop_t_s": 3.02,
+    "walking_ticks": 151
+   }
+  },
+  "npz": {
+   "base_actor.npz": "7123b8bee54a60c98fb1c1615255fd5b2e54b0d1973334a0da044094a8e52290",
+   "base_norm.npz": "90f18d0aef9bd93859dca2705c275449fc341d996faed6bc9e566a5d50aeb931",
+   "residual_actor.npz": "ac0093db4447aee5a4e96e95ffba0889b6ec6b61844f38659aac0f3a4924b8c8",
+   "startup_actor.npz": "8e07fb1b670624cd961aa6904477faaf5f30fe61d8dd543ca1881ce87137b9e3"
+  }
+ },
+ "v13_cl_wid_4000k": {
+  "zip_sha256": "c19daac833712ee4a2d61a9dce90b2cb5a6fb735061f23de4a3ddb69eb99ca6a",
+  "params": 267857,
+  "config_same_as_v9d_outside_reward": [],
+  "stack": {
+   "k8": 0.5,
+   "k_startup": 1.0,
+   "gait_period": 0.5135092091068567,
+   "window_end_s": 2.5,
+   "v05a_vecnormalize_sha256": "d300eb44e62578df"
+  },
+  "replay": {
+   "episodes": 4,
+   "ticks_each_max": 1000,
+   "open_loop_max_action_diff": 2.3488291112094828e-07,
+   "open_loop_max_e_diff": 2.982462080636239e-07,
+   "closed_loop_max_action_diff": 0.17551488741495158,
+   "closed_loop_max_joint_target_diff_rad": 0.03902819112489342,
+   "closed_loop_ticks_identical_to_1e-4_rad": [
+    240,
+    215,
+    237,
+    649
+   ],
+   "control_sb3_vs_sb3_plus_1e-7_noise_ticks_identical": [
+    234,
+    215,
+    212,
+    575
+   ],
+   "note": "closed-loop separation after a few hundred ticks is contact chaos: the SB3 controller separates from itself the same way with 1e-7 action noise (control row); the open-loop agreement is the port check"
+  },
+  "tracking_deg": {
+   "joint_order": "physical L hip roll, L hip pitch, L knee, L ankle, R hip roll, R hip pitch, R knee, R ankle (sim order)",
+   "max_abs": [
+    8.72,
+    10.62,
+    11.4,
+    8.08,
+    8.63,
+    11.05,
+    12.0,
+    8.5
+   ],
+   "rms": [
+    3.07,
+    4.12,
+    4.59,
+    3.05,
+    3.29,
+    4.16,
+    4.39,
+    3.2
+   ]
+  },
+  "stops": {
+   "yaw +25 deg at 3 s": {
+    "stop": "heading",
+    "stop_t_s": 3.02,
+    "walking_ticks": 151
+   },
+   "pitch +17 deg at 3 s": {
+    "stop": "broke",
+    "stop_t_s": 3.02,
+    "walking_ticks": 151
+   }
+  },
+  "npz": {
+   "base_actor.npz": "7123b8bee54a60c98fb1c1615255fd5b2e54b0d1973334a0da044094a8e52290",
+   "base_norm.npz": "90f18d0aef9bd93859dca2705c275449fc341d996faed6bc9e566a5d50aeb931",
+   "residual_actor.npz": "240f28c5ec7d2cef44959de08ff1f59db8ce134425e29610828bf3a5e6ce75e1",
+   "startup_actor.npz": "8e07fb1b670624cd961aa6904477faaf5f30fe61d8dd543ca1881ce87137b9e3"
+  }
+ },
+ "v13_al_str_1000k": {
+  "zip_sha256": "d48a4071c25bca12471d3ba8cf5f7b74a843aff74170e7e189a07ba25f9f7725",
+  "params": 267857,
+  "config_same_as_v9d_outside_reward": [],
+  "stack": {
+   "k8": 0.5,
+   "k_startup": 1.0,
+   "gait_period": 0.5135092091068567,
+   "window_end_s": 2.5,
+   "v05a_vecnormalize_sha256": "d300eb44e62578df"
+  },
+  "replay": {
+   "episodes": 4,
+   "ticks_each_max": 1000,
+   "open_loop_max_action_diff": 1.817942463233635e-07,
+   "open_loop_max_e_diff": 3.0741163847824993e-07,
+   "closed_loop_max_action_diff": 0.0694159524088186,
+   "closed_loop_max_joint_target_diff_rad": 0.013801653720754703,
+   "closed_loop_ticks_identical_to_1e-4_rad": [
+    61,
+    223,
+    209,
+    473
+   ],
+   "control_sb3_vs_sb3_plus_1e-7_noise_ticks_identical": [
+    256,
+    251,
+    210,
+    536
+   ],
+   "note": "closed-loop separation after a few hundred ticks is contact chaos: the SB3 controller separates from itself the same way with 1e-7 action noise (control row); the open-loop agreement is the port check"
+  },
+  "tracking_deg": {
+   "joint_order": "physical L hip roll, L hip pitch, L knee, L ankle, R hip roll, R hip pitch, R knee, R ankle (sim order)",
+   "max_abs": [
+    10.87,
+    9.8,
+    12.48,
+    8.21,
+    9.87,
+    11.11,
+    11.97,
+    9.76
+   ],
+   "rms": [
+    3.27,
+    3.57,
+    3.52,
+    2.84,
+    3.53,
+    3.51,
+    3.59,
+    3.07
+   ]
+  },
+  "stops": {
+   "yaw +25 deg at 3 s": {
+    "stop": "heading",
+    "stop_t_s": 3.02,
+    "walking_ticks": 151
+   },
+   "pitch +17 deg at 3 s": {
+    "stop": "broke",
+    "stop_t_s": 3.02,
+    "walking_ticks": 151
+   }
+  },
+  "npz": {
+   "base_actor.npz": "7123b8bee54a60c98fb1c1615255fd5b2e54b0d1973334a0da044094a8e52290",
+   "base_norm.npz": "90f18d0aef9bd93859dca2705c275449fc341d996faed6bc9e566a5d50aeb931",
+   "residual_actor.npz": "13effa077475a47c6f0d582162411c4aa78d3704736d42d9f707dda5a1c2e7a2",
+   "startup_actor.npz": "8e07fb1b670624cd961aa6904477faaf5f30fe61d8dd543ca1881ce87137b9e3"
+  }
+ },
+ "v13_cl_str_4000k": {
+  "zip_sha256": "e5bf6d770b7505978b36c56533d5872923efe883871a948ff58bdc1e0406b3ed",
+  "params": 267857,
+  "config_same_as_v9d_outside_reward": [],
+  "stack": {
+   "k8": 0.5,
+   "k_startup": 1.0,
+   "gait_period": 0.5135092091068567,
+   "window_end_s": 2.5,
+   "v05a_vecnormalize_sha256": "d300eb44e62578df"
+  },
+  "replay": {
+   "episodes": 4,
+   "ticks_each_max": 1000,
+   "open_loop_max_action_diff": 1.9944527163140435e-07,
+   "open_loop_max_e_diff": 3.343026283575412e-07,
+   "closed_loop_max_action_diff": 0.22023920371661454,
+   "closed_loop_max_joint_target_diff_rad": 0.04367490398260221,
+   "closed_loop_ticks_identical_to_1e-4_rad": [
+    226,
+    336,
+    215,
+    1000
+   ],
+   "control_sb3_vs_sb3_plus_1e-7_noise_ticks_identical": [
+    196,
+    229,
+    153,
+    1000
+   ],
+   "note": "closed-loop separation after a few hundred ticks is contact chaos: the SB3 controller separates from itself the same way with 1e-7 action noise (control row); the open-loop agreement is the port check"
+  },
+  "tracking_deg": {
+   "joint_order": "physical L hip roll, L hip pitch, L knee, L ankle, R hip roll, R hip pitch, R knee, R ankle (sim order)",
+   "max_abs": [
+    8.91,
+    12.03,
+    13.19,
+    8.39,
+    9.3,
+    12.05,
+    12.17,
+    9.28
+   ],
+   "rms": [
+    3.2,
+    4.01,
+    4.95,
+    2.99,
+    3.39,
+    4.16,
+    4.65,
+    3.11
+   ]
+  },
+  "stops": {
+   "yaw +25 deg at 3 s": {
+    "stop": "heading",
+    "stop_t_s": 3.02,
+    "walking_ticks": 151
+   },
+   "pitch +17 deg at 3 s": {
+    "stop": "broke",
+    "stop_t_s": 3.02,
+    "walking_ticks": 151
+   }
+  },
+  "npz": {
+   "base_actor.npz": "7123b8bee54a60c98fb1c1615255fd5b2e54b0d1973334a0da044094a8e52290",
+   "base_norm.npz": "90f18d0aef9bd93859dca2705c275449fc341d996faed6bc9e566a5d50aeb931",
+   "residual_actor.npz": "eafc7ac7a1cb0c2a24f15988ac04cc2f5885ae8c34a758b8ad03a8cc2d4e45df",
+   "startup_actor.npz": "8e07fb1b670624cd961aa6904477faaf5f30fe61d8dd543ca1881ce87137b9e3"
+  }
+ },
+ "v13_al_spd_2000k": {
+  "zip_sha256": "d0326d1289870b9df0aedb0d0130cafd7900c954bbc551ab895c33480e293f1f",
+  "params": 267857,
+  "config_same_as_v9d_outside_reward": [],
+  "stack": {
+   "k8": 0.5,
+   "k_startup": 1.0,
+   "gait_period": 0.5135092091068567,
+   "window_end_s": 2.5,
+   "v05a_vecnormalize_sha256": "d300eb44e62578df"
+  },
+  "replay": {
+   "episodes": 4,
+   "ticks_each_max": 1000,
+   "open_loop_max_action_diff": 2.1658948723413118e-07,
+   "open_loop_max_e_diff": 3.13753104719261e-07,
+   "closed_loop_max_action_diff": 0.4065505011565239,
+   "closed_loop_max_joint_target_diff_rad": 0.09413432060727189,
+   "closed_loop_ticks_identical_to_1e-4_rad": [
+    324,
+    257,
+    148,
+    601
+   ],
+   "control_sb3_vs_sb3_plus_1e-7_noise_ticks_identical": [
+    278,
+    269,
+    166,
+    585
+   ],
+   "note": "closed-loop separation after a few hundred ticks is contact chaos: the SB3 controller separates from itself the same way with 1e-7 action noise (control row); the open-loop agreement is the port check"
+  },
+  "tracking_deg": {
+   "joint_order": "physical L hip roll, L hip pitch, L knee, L ankle, R hip roll, R hip pitch, R knee, R ankle (sim order)",
+   "max_abs": [
+    9.85,
+    10.77,
+    14.17,
+    7.78,
+    9.32,
+    12.54,
+    12.29,
+    7.86
+   ],
+   "rms": [
+    3.19,
+    3.8,
+    3.66,
+    2.97,
+    3.44,
+    3.7,
+    3.79,
+    3.19
+   ]
+  },
+  "stops": {
+   "yaw +25 deg at 3 s": {
+    "stop": "heading",
+    "stop_t_s": 3.02,
+    "walking_ticks": 151
+   },
+   "pitch +17 deg at 3 s": {
+    "stop": "broke",
+    "stop_t_s": 3.02,
+    "walking_ticks": 151
+   }
+  },
+  "npz": {
+   "base_actor.npz": "7123b8bee54a60c98fb1c1615255fd5b2e54b0d1973334a0da044094a8e52290",
+   "base_norm.npz": "90f18d0aef9bd93859dca2705c275449fc341d996faed6bc9e566a5d50aeb931",
+   "residual_actor.npz": "9f961e661d5ca3e1fe862d32ab93afb2a5b5295adf32e4e2a0154248bed14640",
+   "startup_actor.npz": "8e07fb1b670624cd961aa6904477faaf5f30fe61d8dd543ca1881ce87137b9e3"
+  }
+ },
+ "v13_cl_spd_4000k": {
+  "zip_sha256": "db5eeb68860c269470bf8daef11edd4abbc56638cb418ca1bf1e52f8603cd872",
+  "params": 267857,
+  "config_same_as_v9d_outside_reward": [],
+  "stack": {
+   "k8": 0.5,
+   "k_startup": 1.0,
+   "gait_period": 0.5135092091068567,
+   "window_end_s": 2.5,
+   "v05a_vecnormalize_sha256": "d300eb44e62578df"
+  },
+  "replay": {
+   "episodes": 4,
+   "ticks_each_max": 1000,
+   "open_loop_max_action_diff": 1.8896382086852626e-07,
+   "open_loop_max_e_diff": 2.8911267935249896e-07,
+   "closed_loop_max_action_diff": 0.15657967383598081,
+   "closed_loop_max_joint_target_diff_rad": 0.03299166960130928,
+   "closed_loop_ticks_identical_to_1e-4_rad": [
+    266,
+    173,
+    231,
+    883
+   ],
+   "control_sb3_vs_sb3_plus_1e-7_noise_ticks_identical": [
+    266,
+    173,
+    191,
+    1000
+   ],
+   "note": "closed-loop separation after a few hundred ticks is contact chaos: the SB3 controller separates from itself the same way with 1e-7 action noise (control row); the open-loop agreement is the port check"
+  },
+  "tracking_deg": {
+   "joint_order": "physical L hip roll, L hip pitch, L knee, L ankle, R hip roll, R hip pitch, R knee, R ankle (sim order)",
+   "max_abs": [
+    9.81,
+    11.97,
+    14.18,
+    8.5,
+    8.46,
+    11.66,
+    12.77,
+    9.26
+   ],
+   "rms": [
+    2.89,
+    4.42,
+    4.83,
+    3.19,
+    3.23,
+    4.37,
+    4.89,
+    3.41
+   ]
+  },
+  "stops": {
+   "yaw +25 deg at 3 s": {
+    "stop": "heading",
+    "stop_t_s": 3.02,
+    "walking_ticks": 151
+   },
+   "pitch +17 deg at 3 s": {
+    "stop": "broke",
+    "stop_t_s": 3.02,
+    "walking_ticks": 151
+   }
+  },
+  "npz": {
+   "base_actor.npz": "7123b8bee54a60c98fb1c1615255fd5b2e54b0d1973334a0da044094a8e52290",
+   "base_norm.npz": "90f18d0aef9bd93859dca2705c275449fc341d996faed6bc9e566a5d50aeb931",
+   "residual_actor.npz": "40961429bd3603f0894e727df400f7b405165ad109dbafa3fbe9b19ea42f259e",
+   "startup_actor.npz": "8e07fb1b670624cd961aa6904477faaf5f30fe61d8dd543ca1881ce87137b9e3"
+  }
+ },
+ "v13_al_clr_2500k": {
+  "zip_sha256": "e95d308788ee95348afd34b4cdeb1dfe687b6b306086783130c27c35c816312f",
+  "params": 267857,
+  "config_same_as_v9d_outside_reward": [],
+  "stack": {
+   "k8": 0.5,
+   "k_startup": 1.0,
+   "gait_period": 0.5135092091068567,
+   "window_end_s": 2.5,
+   "v05a_vecnormalize_sha256": "d300eb44e62578df"
+  },
+  "replay": {
+   "episodes": 4,
+   "ticks_each_max": 1000,
+   "open_loop_max_action_diff": 2.0302142966777126e-07,
+   "open_loop_max_e_diff": 2.900753307555348e-07,
+   "closed_loop_max_action_diff": 0.17179315977125037,
+   "closed_loop_max_joint_target_diff_rad": 0.03662009973915678,
+   "closed_loop_ticks_identical_to_1e-4_rad": [
+    180,
+    181,
+    209,
+    453
+   ],
+   "control_sb3_vs_sb3_plus_1e-7_noise_ticks_identical": [
+    180,
+    181,
+    138,
+    453
+   ],
+   "note": "closed-loop separation after a few hundred ticks is contact chaos: the SB3 controller separates from itself the same way with 1e-7 action noise (control row); the open-loop agreement is the port check"
+  },
+  "tracking_deg": {
+   "joint_order": "physical L hip roll, L hip pitch, L knee, L ankle, R hip roll, R hip pitch, R knee, R ankle (sim order)",
+   "max_abs": [
+    10.0,
+    10.28,
+    12.17,
+    7.69,
+    9.12,
+    10.91,
+    11.98,
+    8.43
+   ],
+   "rms": [
+    3.13,
+    3.78,
+    3.53,
+    3.03,
+    3.46,
+    3.64,
+    3.68,
+    3.3
+   ]
+  },
+  "stops": {
+   "yaw +25 deg at 3 s": {
+    "stop": "heading",
+    "stop_t_s": 3.02,
+    "walking_ticks": 151
+   },
+   "pitch +17 deg at 3 s": {
+    "stop": "broke",
+    "stop_t_s": 3.02,
+    "walking_ticks": 151
+   }
+  },
+  "npz": {
+   "base_actor.npz": "7123b8bee54a60c98fb1c1615255fd5b2e54b0d1973334a0da044094a8e52290",
+   "base_norm.npz": "90f18d0aef9bd93859dca2705c275449fc341d996faed6bc9e566a5d50aeb931",
+   "residual_actor.npz": "2bedd6cd98b76638a586468ee899f1cc9974c1573667fc771d7b67da9efea866",
+   "startup_actor.npz": "8e07fb1b670624cd961aa6904477faaf5f30fe61d8dd543ca1881ce87137b9e3"
+  }
+ },
+ "v13_cl_clr_3500k": {
+  "zip_sha256": "c218db63c7f07fe94315362b876dc9f16997e0c9dfa05dfffe54affacbec2644",
+  "params": 267857,
+  "config_same_as_v9d_outside_reward": [],
+  "stack": {
+   "k8": 0.5,
+   "k_startup": 1.0,
+   "gait_period": 0.5135092091068567,
+   "window_end_s": 2.5,
+   "v05a_vecnormalize_sha256": "d300eb44e62578df"
+  },
+  "replay": {
+   "episodes": 4,
+   "ticks_each_max": 1000,
+   "open_loop_max_action_diff": 2.0762789826322958e-07,
+   "open_loop_max_e_diff": 3.913522023113458e-07,
+   "closed_loop_max_action_diff": 0.27281440744042956,
+   "closed_loop_max_joint_target_diff_rad": 0.05913359829264986,
+   "closed_loop_ticks_identical_to_1e-4_rad": [
+    240,
+    241,
+    220,
+    1000
+   ],
+   "control_sb3_vs_sb3_plus_1e-7_noise_ticks_identical": [
+    287,
+    319,
+    152,
+    1000
+   ],
+   "note": "closed-loop separation after a few hundred ticks is contact chaos: the SB3 controller separates from itself the same way with 1e-7 action noise (control row); the open-loop agreement is the port check"
+  },
+  "tracking_deg": {
+   "joint_order": "physical L hip roll, L hip pitch, L knee, L ankle, R hip roll, R hip pitch, R knee, R ankle (sim order)",
+   "max_abs": [
+    11.22,
+    10.83,
+    13.91,
+    9.07,
+    10.34,
+    11.72,
+    11.56,
+    9.53
+   ],
+   "rms": [
+    3.26,
+    4.39,
+    4.49,
+    3.37,
+    3.33,
+    4.49,
+    4.37,
+    3.57
+   ]
+  },
+  "stops": {
+   "yaw +25 deg at 3 s": {
+    "stop": "heading",
+    "stop_t_s": 3.02,
+    "walking_ticks": 151
+   },
+   "pitch +17 deg at 3 s": {
+    "stop": "broke",
+    "stop_t_s": 3.02,
+    "walking_ticks": 151
+   }
+  },
+  "npz": {
+   "base_actor.npz": "7123b8bee54a60c98fb1c1615255fd5b2e54b0d1973334a0da044094a8e52290",
+   "base_norm.npz": "90f18d0aef9bd93859dca2705c275449fc341d996faed6bc9e566a5d50aeb931",
+   "residual_actor.npz": "83d7a918107ca1ac3f4165d4be0f075770bf0c00563f0e2abeac96685274f88f",
+   "startup_actor.npz": "8e07fb1b670624cd961aa6904477faaf5f30fe61d8dd543ca1881ce87137b9e3"
+  }
+ },
+ "v13_al_stp_4000k": {
+  "zip_sha256": "56231a3a19ad8a04f952e7eaf81fc95db4761bea02c72b75e2b49eacb4826633",
+  "params": 267857,
+  "config_same_as_v9d_outside_reward": [],
+  "stack": {
+   "k8": 0.5,
+   "k_startup": 1.0,
+   "gait_period": 0.5135092091068567,
+   "window_end_s": 2.5,
+   "v05a_vecnormalize_sha256": "d300eb44e62578df"
+  },
+  "replay": {
+   "episodes": 4,
+   "ticks_each_max": 1000,
+   "open_loop_max_action_diff": 2.262019385135261e-07,
+   "open_loop_max_e_diff": 3.1355646568087536e-07,
+   "closed_loop_max_action_diff": 0.1421496016448905,
+   "closed_loop_max_joint_target_diff_rad": 0.030681484498737865,
+   "closed_loop_ticks_identical_to_1e-4_rad": [
+    215,
+    227,
+    218,
+    308
+   ],
+   "control_sb3_vs_sb3_plus_1e-7_noise_ticks_identical": [
+    204,
+    239,
+    185,
+    332
+   ],
+   "note": "closed-loop separation after a few hundred ticks is contact chaos: the SB3 controller separates from itself the same way with 1e-7 action noise (control row); the open-loop agreement is the port check"
+  },
+  "tracking_deg": {
+   "joint_order": "physical L hip roll, L hip pitch, L knee, L ankle, R hip roll, R hip pitch, R knee, R ankle (sim order)",
+   "max_abs": [
+    10.73,
+    9.85,
+    11.84,
+    7.58,
+    9.06,
+    9.31,
+    9.42,
+    8.63
+   ],
+   "rms": [
+    3.37,
+    3.58,
+    3.29,
+    3.16,
+    3.63,
+    3.48,
+    3.33,
+    3.39
+   ]
+  },
+  "stops": {
+   "yaw +25 deg at 3 s": {
+    "stop": "heading",
+    "stop_t_s": 3.02,
+    "walking_ticks": 151
+   },
+   "pitch +17 deg at 3 s": {
+    "stop": "broke",
+    "stop_t_s": 3.02,
+    "walking_ticks": 151
+   }
+  },
+  "npz": {
+   "base_actor.npz": "7123b8bee54a60c98fb1c1615255fd5b2e54b0d1973334a0da044094a8e52290",
+   "base_norm.npz": "90f18d0aef9bd93859dca2705c275449fc341d996faed6bc9e566a5d50aeb931",
+   "residual_actor.npz": "1ce09a9da898df6b1214f8a9e050b04e691e2b1604e22ab48a794ae5a07a2877",
+   "startup_actor.npz": "8e07fb1b670624cd961aa6904477faaf5f30fe61d8dd543ca1881ce87137b9e3"
+  }
+ },
+ "v13_cl_stp_4000k": {
+  "zip_sha256": "0915625e40d3d7fb00da66eb2e9c892b5edc71e157b5003c11d2e1d74de27805",
+  "params": 267857,
+  "config_same_as_v9d_outside_reward": [],
+  "stack": {
+   "k8": 0.5,
+   "k_startup": 1.0,
+   "gait_period": 0.5135092091068567,
+   "window_end_s": 2.5,
+   "v05a_vecnormalize_sha256": "d300eb44e62578df"
+  },
+  "replay": {
+   "episodes": 4,
+   "ticks_each_max": 1000,
+   "open_loop_max_action_diff": 1.845935828637124e-07,
+   "open_loop_max_e_diff": 2.9513789445712035e-07,
+   "closed_loop_max_action_diff": 0.12334023029956587,
+   "closed_loop_max_joint_target_diff_rad": 0.02612306470657111,
+   "closed_loop_ticks_identical_to_1e-4_rad": [
+    269,
+    192,
+    149,
+    462
+   ],
+   "control_sb3_vs_sb3_plus_1e-7_noise_ticks_identical": [
+    269,
+    179,
+    149,
+    823
+   ],
+   "note": "closed-loop separation after a few hundred ticks is contact chaos: the SB3 controller separates from itself the same way with 1e-7 action noise (control row); the open-loop agreement is the port check"
+  },
+  "tracking_deg": {
+   "joint_order": "physical L hip roll, L hip pitch, L knee, L ankle, R hip roll, R hip pitch, R knee, R ankle (sim order)",
+   "max_abs": [
+    8.91,
+    11.9,
+    15.07,
+    8.91,
+    9.85,
+    11.8,
+    13.46,
+    11.02
+   ],
+   "rms": [
+    3.13,
+    4.28,
+    4.84,
+    3.16,
+    3.39,
+    4.41,
+    4.79,
+    3.39
+   ]
+  },
+  "stops": {
+   "yaw +25 deg at 3 s": {
+    "stop": "heading",
+    "stop_t_s": 3.02,
+    "walking_ticks": 151
+   },
+   "pitch +17 deg at 3 s": {
+    "stop": "broke",
+    "stop_t_s": 3.02,
+    "walking_ticks": 151
+   }
+  },
+  "npz": {
+   "base_actor.npz": "7123b8bee54a60c98fb1c1615255fd5b2e54b0d1973334a0da044094a8e52290",
+   "base_norm.npz": "90f18d0aef9bd93859dca2705c275449fc341d996faed6bc9e566a5d50aeb931",
+   "residual_actor.npz": "a1ab23205b6c9754c53367ad9023e63068916362a3629e13a55215852b2f4dcb",
+   "startup_actor.npz": "8e07fb1b670624cd961aa6904477faaf5f30fe61d8dd543ca1881ce87137b9e3"
+  }
+ }
+}

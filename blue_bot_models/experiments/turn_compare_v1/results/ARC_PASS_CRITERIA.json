@@ -1,0 +1,28 @@
+{
+ "criteria": {
+  "H1_mean_abs_bias_deg": 1.0,
+  "H1_p95_base_deg": 3.0,
+  "H1_p95_frac": 0.05,
+  "H2_overshoot_p95_deg": 3.0,
+  "P1_dev_base_mm": 15.0,
+  "P1_dev_per_len": 0.1,
+  "P2_end_base_mm": 20.0,
+  "P2_end_per_len": 0.15,
+  "T5_unsafe_nominal": 0,
+  "T5_unsafe_rate": 0.01,
+  "T6_hold_rate": 0.99,
+  "T6_time_base_s": 10.0,
+  "T6_time_per_deg_s": 0.6,
+  "T6_yaw_drift_p95_deg": 0.5,
+  "T6_drift_p95_mm": 5.0,
+  "T6_foot_slide_p95_mm": 3.0,
+  "T6_both_loaded": 0.99,
+  "T6_liftoffs": 0,
+  "T6_tilt_p95_deg": 3.0,
+  "T7_rate": 1.0,
+  "T8_bias_diff_deg": 1.0
+ },
+ "frozen_at": "2026-11-27T14:49:38",
+ "sha256": "ed82853b06a12a00ac90f53230b083534355815c9baa9c8e3612642473d3da5d",
+ "doc": "Pass criteria for the ARC candidates B and C (frozen before any CMP_FINAL evaluation -> results/ARC_PASS_CRITERIA.json).\nSIMULATION ONLY. Candidate A keeps turn_in_place_v1's own frozen criteria (T1-T8, turn_in_place_v1/results/PASS_CRITERIA.json).\n\nEvery criterion is evaluated SEPARATELY for left and right turns (matched conditions), on standable starts (V06 rule; excluded starts\nare counted). A = |target angle| (deg), L = R x A (arc length of the intended path, mm). Simulator ground truth.\n  H1 heading accuracy   final heading change minus the target: |mean| <= 1.0 deg and p95 |error| <= max(3.0, 0.05 A) deg (= T1)\n  H2 overshoot          p95 <= 3.0 deg past the target (= T2)\n  P1 follows the arc    largest distance of the torso path from the intended arc: p95 <= 15 mm + 0.10 L\n                        (20 mm at B 15 deg, 23 mm at C 15 deg)\n  P2 ends where planned distance from the final torso position to the intended endpoint: p95 <= 20 mm + 0.15 L\n                        (28 mm at B 15 deg, 32 mm at C 15 deg)\n  T5 protective stops   none in the nominal cell, <= 1 % overall (= turn_in_place_v1 T5)\n  T6 stable afterwards  HOLD_HOME >= 99 %, turn time p95 <= 10 + 0.6 A s, 5 s hold: yaw drift p95 <= 0.5 deg, torso drift p95 <= 5 mm,\n                        foot slide p95 <= 3 mm, both feet loaded >= 99 %, no lift-off, mean tilt change p95 <= 3 deg (= T6)\n  T7 commands           duplicate / stop / invalid commands never move it; walking only on move_forward: 100 % (= T7)\n  T8 left = right       |mean signed error left - mirrored right| <= 1.0 deg and both directions pass (= T8)\nMASTERY (training gate): both directions pass H1, H2, P1, P2, T5, T6 on matched CMP_SELECT seeds at two consecutive checkpoints.\n"
+}

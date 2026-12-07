@@ -1,0 +1,73 @@
+{
+  "experiment": "BlueBot Walk V8",
+  "branch": "A",
+  "friction": {
+    "kind": "fixed",
+    "mu": 0.4
+  },
+  "parent": "V06-A2 400K composite (frozen; the Pi walker)",
+  "init": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/repo/runs_v2/v06_A2_startup/checkpoints/checkpoint_400k.zip with action_net zeroed; critic kept",
+  "resumed": false,
+  "k8": 0.5,
+  "learner_std": 0.18,
+  "applied_std": 0.09,
+  "ppo": {
+    "learning_rate": 3e-05,
+    "clip_range": 0.1,
+    "target_kl": 0.01,
+    "n_epochs": 10,
+    "n_steps": 512,
+    "batch_size": 512,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "ent_coef": 0.0,
+    "vf_coef": 0.5,
+    "max_grad_norm": 1.0
+  },
+  "critic_warmup": 40960,
+  "monitor": {
+    "every": 250000,
+    "n": 12,
+    "stop_margin": 0.08,
+    "normal_margin": 0.05,
+    "native_margin": 0.08,
+    "ret_margin": 0.08,
+    "severe": 0.25
+  },
+  "mass": {
+    "placements": [
+      "v7_shell",
+      "v7_cad"
+    ],
+    "heavy_kg": [
+      1.755,
+      1.855
+    ],
+    "p_heavy": 1.0,
+    "heavy_scale": [
+      0.98,
+      1.02
+    ]
+  },
+  "parent_sha256": {
+    "a2_zip": "4c365294eb82e2be9b0b748bcbb3f71304bb9557ff15d82df74a689e18bfcdc7",
+    "a2_vecnormalize": "bc909ef5280317b65cca7ba2468d097771b5120836250b693131e1fdf61a3afe",
+    "a2_config": "8acbebfad2d79d0563d8acec4e28419dca4aca718278b6f26f8a4d6d55c58b13",
+    "v05a_zip": "12f817ad29bf7bc3722bb99d64a28e720fc032f70d01676c533b737b8c5c5c47",
+    "v05a_vecnormalize": "d300eb44e62578dfad2ca1f8decda046599e90f56b19fa7e327b6ce2cb0150e6",
+    "v05a_curriculum": "0aa8114773525cf83aa3530c8f9b7ae543e7f3d5386c27835838d91c00e6fa94"
+  },
+  "simulation_only": true,
+  "argv": [
+    "experiments/walk_v8/v8/v8_train.py",
+    "--branch",
+    "A",
+    "--run-dir",
+    "experiments/walk_v8/runs/v8_A",
+    "--max-steps",
+    "8750000"
+  ],
+  "cwd": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123",
+  "pid": 64336,
+  "started": "20261130_010526"
+}
