@@ -1,0 +1,377 @@
+{
+ "run": "smoke_v21",
+ "pid": 80567,
+ "started": "2026-12-06 23:17:19",
+ "deadline": "2026-12-06 23:20:19",
+ "train_end": "2026-12-06 23:19:49",
+ "parent": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v13/runs/v13_20261203/CL_clearance/checkpoints/checkpoint_3500k.zip",
+ "parent_sha256": "c218db63c7f07fe94315362b876dc9f16997e0c9dfa05dfffe54affacbec2644",
+ "target": {
+  "lift_m": 0.04,
+  "speed_gain": 2.5,
+  "crouch_m": 0.009,
+  "ref_amp": 0.9,
+  "v_cmd": 0.06
+ },
+ "relaxed": {
+  "stop_tilt_deg": 35.0,
+  "stop_gyro": 8.0,
+  "stop_heading_deg": 60.0,
+  "speed_cap": 0.15,
+  "break_impact_bw": 6.0,
+  "break_joint_speed": 2.0
+ },
+ "human": {
+  "w_height": 0.6,
+  "h_base_m": 0.025,
+  "h_gain_m": 0.03,
+  "w_step": 1.5,
+  "w_upright": 0.4,
+  "up_free_deg": 6.0,
+  "up_full_deg": 20.0,
+  "p_replay": 0.2,
+  "episode_s": 15.0
+ },
+ "ppo": {
+  "lr": 5e-05,
+  "clip": 0.15,
+  "kl": 0.02,
+  "epochs": 10,
+  "rollout": 4608,
+  "batch": 512,
+  "gamma": 0.99,
+  "lambda": 0.95
+ },
+ "curriculum": {
+  "every": 100000,
+  "up_complete": 0.65,
+  "up_apex_frac": 0.8,
+  "down_complete": 0.3,
+  "step": 0.05,
+  "min_eps": 40
+ },
+ "level": 0.05,
+ "history": [
+  {
+   "steps": 100008,
+   "elapsed_h": 0.02,
+   "level": 0.0,
+   "level_before": 0.0,
+   "recent": {
+    "n": 129,
+    "completed": 0.9612403100775194,
+    "apex_med_mm": 24.597650513417957,
+    "apex_target_mm": 25.0,
+    "step_len_med_mm": 24.68391557485868,
+    "pitch_max_med_deg": 9.522002764539677,
+    "stops": {
+     "tilt": 5
+    }
+   },
+   "rate_sps": 1540.5,
+   "at": "23:18:27"
+  },
+  {
+   "steps": 200007,
+   "elapsed_h": 0.04,
+   "level": 0.05,
+   "level_before": 0.0,
+   "recent": {
+    "n": 265,
+    "completed": 0.9660377358490566,
+    "apex_med_mm": 24.75137525037723,
+    "apex_target_mm": 25.0,
+    "step_len_med_mm": 24.617385569877182,
+    "pitch_max_med_deg": 9.35436182508229,
+    "stops": {
+     "tilt": 9
+    }
+   },
+   "rate_sps": 1526.3,
+   "at": "23:19:33"
+  }
+ ],
+ "checkpoints": [
+  {
+   "steps": 20007,
+   "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v21/runs/smoke_v21/checkpoints/v21_20k",
+   "level": 0.0,
+   "recent": null,
+   "at": "23:17:35"
+  },
+  {
+   "steps": 40005,
+   "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v21/runs/smoke_v21/checkpoints/v21_40k",
+   "level": 0.0,
+   "recent": {
+    "n": 47,
+    "completed": 0.9574468085106383,
+    "apex_med_mm": 25.14524101458434,
+    "apex_target_mm": 25.0,
+    "step_len_med_mm": 24.534250782960836,
+    "pitch_max_med_deg": 10.114310716656918,
+    "stops": {
+     "tilt": 2
+    }
+   },
+   "at": "23:17:48"
+  },
+  {
+   "steps": 60003,
+   "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v21/runs/smoke_v21/checkpoints/v21_60k",
+   "level": 0.0,
+   "recent": {
+    "n": 74,
+    "completed": 0.972972972972973,
+    "apex_med_mm": 24.52562184378464,
+    "apex_target_mm": 25.0,
+    "step_len_med_mm": 24.89252786675798,
+    "pitch_max_med_deg": 9.900733589553408,
+    "stops": {
+     "tilt": 2
+    }
+   },
+   "at": "23:18:01"
+  },
+  {
+   "steps": 80001,
+   "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v21/runs/smoke_v21/checkpoints/v21_80k",
+   "level": 0.0,
+   "recent": {
+    "n": 102,
+    "completed": 0.9607843137254902,
+    "apex_med_mm": 24.65547571478148,
+    "apex_target_mm": 25.0,
+    "step_len_med_mm": 24.68708637003547,
+    "pitch_max_med_deg": 9.870210287114709,
+    "stops": {
+     "tilt": 4
+    }
+   },
+   "at": "23:18:14"
+  },
+  {
+   "steps": 100008,
+   "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v21/runs/smoke_v21/checkpoints/v21_100k",
+   "level": 0.0,
+   "recent": {
+    "n": 129,
+    "completed": 0.9612403100775194,
+    "apex_med_mm": 24.597650513417957,
+    "apex_target_mm": 25.0,
+    "step_len_med_mm": 24.68391557485868,
+    "pitch_max_med_deg": 9.522002764539677,
+    "stops": {
+     "tilt": 5
+    }
+   },
+   "at": "23:18:27"
+  },
+  {
+   "steps": 120006,
+   "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v21/runs/smoke_v21/checkpoints/v21_120k",
+   "level": 0.0,
+   "recent": {
+    "n": 156,
+    "completed": 0.967948717948718,
+    "apex_med_mm": 24.427702396710284,
+    "apex_target_mm": 25.0,
+    "step_len_med_mm": 24.67323314543068,
+    "pitch_max_med_deg": 9.447528712745404,
+    "stops": {
+     "tilt": 5
+    }
+   },
+   "at": "23:18:40"
+  },
+  {
+   "steps": 140004,
+   "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v21/runs/smoke_v21/checkpoints/v21_140k",
+   "level": 0.0,
+   "recent": {
+    "n": 183,
+    "completed": 0.9726775956284153,
+    "apex_med_mm": 24.401811619269246,
+    "apex_target_mm": 25.0,
+    "step_len_med_mm": 24.652475249386335,
+    "pitch_max_med_deg": 9.35436182508229,
+    "stops": {
+     "tilt": 5
+    }
+   },
+   "at": "23:18:53"
+  },
+  {
+   "steps": 160002,
+   "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v21/runs/smoke_v21/checkpoints/v21_160k",
+   "level": 0.0,
+   "recent": {
+    "n": 211,
+    "completed": 0.966824644549763,
+    "apex_med_mm": 24.453593174151322,
+    "apex_target_mm": 25.0,
+    "step_len_med_mm": 24.611537819884344,
+    "pitch_max_med_deg": 9.499881358368238,
+    "stops": {
+     "tilt": 7
+    }
+   },
+   "at": "23:19:06"
+  },
+  {
+   "steps": 180000,
+   "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v21/runs/smoke_v21/checkpoints/v21_180k",
+   "level": 0.0,
+   "recent": {
+    "n": 238,
+    "completed": 0.9705882352941176,
+    "apex_med_mm": 24.605731138061252,
+    "apex_target_mm": 25.0,
+    "step_len_med_mm": 24.62457550036807,
+    "pitch_max_med_deg": 9.25914946804389,
+    "stops": {
+     "tilt": 7
+    }
+   },
+   "at": "23:19:20"
+  },
+  {
+   "steps": 200007,
+   "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v21/runs/smoke_v21/checkpoints/v21_200k",
+   "level": 0.05,
+   "recent": null,
+   "at": "23:19:33"
+  },
+  {
+   "steps": 220005,
+   "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v21/runs/smoke_v21/checkpoints/v21_220k",
+   "level": 0.05,
+   "recent": null,
+   "at": "23:19:46"
+  }
+ ],
+ "best": {
+  "steps": 40005,
+  "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v21/runs/smoke_v21/checkpoints/v21_40k",
+  "level": 0.0,
+  "recent": {
+   "n": 47,
+   "completed": 0.9574468085106383,
+   "apex_med_mm": 25.14524101458434,
+   "apex_target_mm": 25.0,
+   "step_len_med_mm": 24.534250782960836,
+   "pitch_max_med_deg": 10.114310716656918,
+   "stops": {
+    "tilt": 2
+   }
+  },
+  "at": "23:17:48"
+ },
+ "phase": "done",
+ "simulation_only": true,
+ "eval_seeds": 1,
+ "eval_videos": 1,
+ "updated": "2026-12-06 23:20:19",
+ "final": {
+  "steps": 223335,
+  "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v21/runs/smoke_v21/final/v21_final_223k",
+  "level": 0.05
+ },
+ "eval": {
+  "summary": {
+   "parent V13 CL clr 3500k @L0.00": {
+    "n": 2,
+    "completed": 2,
+    "apex_med_mm": 26.254014338473183,
+    "step_len_med_mm": 25.65390605933775,
+    "pitch_abs_max_med_deg": 6.025347922795627,
+    "travel_med_m": 1.124785606161446,
+    "stops": {}
+   },
+   "parent V13 CL clr 3500k @L0.05": {
+    "n": 2,
+    "completed": 2,
+    "apex_med_mm": 26.468698515794628,
+    "step_len_med_mm": 25.395261042213647,
+    "pitch_abs_max_med_deg": 11.427246985599261,
+    "travel_med_m": 1.0990818442303318,
+    "stops": {}
+   },
+   "parent V13 CL clr 3500k @L1.00": {
+    "n": 2,
+    "completed": 0,
+    "apex_med_mm": 36.854513489255694,
+    "step_len_med_mm": 23.753832021210755,
+    "pitch_abs_max_med_deg": 35.88633283099261,
+    "travel_med_m": 0.05914319837618272,
+    "stops": {
+     "tilt": 2
+    }
+   },
+   "V21 best 40k (L 0.00) @L0.00": {
+    "n": 2,
+    "completed": 2,
+    "apex_med_mm": 25.72458886389785,
+    "step_len_med_mm": 25.282867089857557,
+    "pitch_abs_max_med_deg": 5.740072878307895,
+    "travel_med_m": 1.1105146992540975,
+    "stops": {}
+   },
+   "V21 best 40k (L 0.00) @L0.05": {
+    "n": 2,
+    "completed": 2,
+    "apex_med_mm": 26.417762129183057,
+    "step_len_med_mm": 25.235606612392754,
+    "pitch_abs_max_med_deg": 15.661100692418845,
+    "travel_med_m": 1.099631699890157,
+    "stops": {}
+   },
+   "V21 best 40k (L 0.00) @L1.00": {
+    "n": 2,
+    "completed": 0,
+    "apex_med_mm": 31.68545208017121,
+    "step_len_med_mm": 28.546239898286743,
+    "pitch_abs_max_med_deg": 35.134351117126535,
+    "travel_med_m": 0.06911934342530321,
+    "stops": {
+     "tilt": 2
+    }
+   },
+   "V21 final 223k (L 0.05) @L0.00": {
+    "n": 2,
+    "completed": 2,
+    "apex_med_mm": 26.719827714519383,
+    "step_len_med_mm": 24.96751717023124,
+    "pitch_abs_max_med_deg": 5.639715977330315,
+    "travel_med_m": 1.0956522213391937,
+    "stops": {}
+   },
+   "V21 final 223k (L 0.05) @L0.05": {
+    "n": 2,
+    "completed": 2,
+    "apex_med_mm": 27.616735050150204,
+    "step_len_med_mm": 25.353241381334804,
+    "pitch_abs_max_med_deg": 15.806484720134382,
+    "travel_med_m": 1.1095349352353931,
+    "stops": {}
+   },
+   "V21 final 223k (L 0.05) @L1.00": {
+    "n": 2,
+    "completed": 0,
+    "apex_med_mm": 36.59216090518273,
+    "step_len_med_mm": 23.31750224598668,
+    "pitch_abs_max_med_deg": 35.321025459570805,
+    "travel_med_m": 0.043924537741393564,
+    "stops": {
+     "tilt": 2
+    }
+   }
+  },
+  "videos": [
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v21/runs/smoke_v21/eval/side_L0.05_seed21900000.mp4",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v21/runs/smoke_v21/eval/side_L1.00_seed21900000.mp4"
+  ],
+  "errors": [],
+  "report": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v21/runs/smoke_v21/eval/REPORT_V21.md"
+ }
+}
