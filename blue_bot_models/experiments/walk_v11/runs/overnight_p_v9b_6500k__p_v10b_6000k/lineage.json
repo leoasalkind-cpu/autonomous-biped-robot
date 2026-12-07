@@ -1,0 +1,992 @@
+{
+ "V9B": {
+  "run": "p_v9b_6500k",
+  "parent": {
+   "label": "V9-B 6500k",
+   "stem": "experiments/walk_v9/runs/v9_B/checkpoints/checkpoint_6500k",
+   "zip_sha256": "54c07e91ea3b632649640f604ef5199542bddf1fc2fe7a0ad839840ef613b420",
+   "vecnormalize_sha256": "a071d02725ef87b445f21716b73daef8f6a7db641bedee410804650c61f3924c",
+   "config_sha256": "96f38a15103b3ada8a2e1b725acb26668c1d440ab06f88db378bf2309d2b3f05",
+   "parity": {
+    "own_env": "V9Env",
+    "ticks": 499,
+    "max_obs_diff": 0.0,
+    "max_composite_action_diff": 0.0,
+    "max_qpos_diff": 0.0,
+    "v05a_normaliser_same_frozen": true,
+    "k8": 0.5,
+    "k_startup": 1.0,
+    "gait_period": 0.5135092091068567
+   },
+   "selected": "2026-12-02T01:16:24"
+  },
+  "stack_sha256_16": {
+   "a2_zip": "4c365294eb82e2be",
+   "a2_vecnormalize": "bc909ef5280317b6",
+   "a2_config": "8acbebfad2d79d05",
+   "v05a_zip": "12f817ad29bf7bc3",
+   "v05a_vecnormalize": "d300eb44e62578df",
+   "v05a_curriculum": "0aa8114773525cf8"
+  },
+  "branches": {
+   "A25": {
+    "init": "experiments/walk_v9/runs/v9_B/checkpoints/checkpoint_6500k.zip",
+    "init_sha256": "54c07e91ea3b632649640f604ef5199542bddf1fc2fe7a0ad839840ef613b420",
+    "init_how": "parent",
+    "clear_target_m": 0.025,
+    "terms": [
+     "clearance"
+    ],
+    "budget_steps": 3000000,
+    "fork_parity": [
+     {
+      "weights_max_abs_diff": 0.0,
+      "same_tensors": true,
+      "ticks": 300,
+      "max_action_diff": 0.0,
+      "ok": true,
+      "at": "20261202_011651"
+     }
+    ],
+    "done": {
+     "branch": "A25",
+     "stopped": "budget 3000k reached",
+     "stop_kind": "budget",
+     "steps": 3000000,
+     "budget": 3000000,
+     "hours_last_session": 0.8521509305636088,
+     "steps_per_s_last_session": 977.9175182955479,
+     "best": {
+      "checkpoint": "checkpoint_2500k",
+      "score": 0.7420677460608098,
+      "steps": 2500000
+     },
+     "finished": "2026-12-02T02:08:05"
+    },
+    "best": {
+     "checkpoint": "checkpoint_2500k",
+     "score": 0.7420677460608098,
+     "steps": 2500000
+    },
+    "checkpoints": [
+     {
+      "checkpoint": "checkpoint_500k",
+      "zip_sha256": "91241f6f58c92d8321521f8748b3ac99576400afea695b26336623aa9c72e9d4",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_1000k",
+      "zip_sha256": "2fe0a4b04ce4fa703e37276054660010b1d71fe8fd707956e62592c307c63ec7",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_1500k",
+      "zip_sha256": "f6c7a714f69aafbb569199937b4555aaacec735d3fde6aeab979b968f201d758",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_2000k",
+      "zip_sha256": "c05c2d0c24586c321515c31ecc31d0b2e13bf33639cacc84c99986a17e9f522a",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_2500k",
+      "zip_sha256": "77983e63bc0c4070893c6b4f96479bdcdb14fdda902b86b5e38f867f3583282d",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_3000k",
+      "zip_sha256": "f5c4e82886de627bda40f43dac9e540885e91da1059c2d4abd30dfe74a307552",
+      "verdict": "ELIGIBLE"
+     }
+    ]
+   },
+   "A50": {
+    "init": "experiments/walk_v9/runs/v9_B/checkpoints/checkpoint_6500k.zip",
+    "init_sha256": "54c07e91ea3b632649640f604ef5199542bddf1fc2fe7a0ad839840ef613b420",
+    "init_how": "parent",
+    "clear_target_m": 0.05,
+    "terms": [
+     "clearance"
+    ],
+    "budget_steps": 3000000,
+    "fork_parity": [
+     {
+      "weights_max_abs_diff": 0.0,
+      "same_tensors": true,
+      "ticks": 300,
+      "max_action_diff": 0.0,
+      "ok": true,
+      "at": "20261202_020807"
+     }
+    ],
+    "done": {
+     "branch": "A50",
+     "stopped": "budget 3000k reached",
+     "stop_kind": "budget",
+     "steps": 3000000,
+     "budget": 3000000,
+     "hours_last_session": 0.8333562893999947,
+     "steps_per_s_last_session": 999.9723494546067,
+     "best": {
+      "checkpoint": "checkpoint_500k",
+      "score": 0.6085839122382048,
+      "steps": 500000
+     },
+     "finished": "2026-12-02T02:58:14"
+    },
+    "best": {
+     "checkpoint": "checkpoint_500k",
+     "score": 0.6085839122382048,
+     "steps": 500000
+    },
+    "checkpoints": [
+     {
+      "checkpoint": "checkpoint_500k",
+      "zip_sha256": "7f7ed9278aebcc381dc8fe04950fb00b5b5906ba4ea0cd9f74ac5d692e97cbb6",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_1000k",
+      "zip_sha256": "27e5cce7b811e321957103403089634cafb3981d6385179f2b2d0a569b84bacd",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_1500k",
+      "zip_sha256": "6e0d6a1e63d703ec9e3c183389400b7c831d29ea3e4ae4e7e4a0167ba1dc5298",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_2000k",
+      "zip_sha256": "3597b0e2f32b9c9d5b5d64334299032cfe1779278a780ea9922762eb01de6be0",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_2500k",
+      "zip_sha256": "235dc61b0da2b1c927caf57cbf45063daa469cd3c00f36a669ac03adff171d4f",
+      "verdict": "NOT_ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_3000k",
+      "zip_sha256": "cb9c6a1a4a30bdd767cd050ea5997843cc0bd2d60ec115c9e66a1ed9123e4523",
+      "verdict": "ELIGIBLE"
+     }
+    ]
+   },
+   "B1": {
+    "init": "experiments/walk_v11/runs/p_v9b_6500k/A25/checkpoints/checkpoint_3000k.zip",
+    "init_sha256": "f5c4e82886de627bda40f43dac9e540885e91da1059c2d4abd30dfe74a307552",
+    "init_how": "selected A = A25@3000k checkpoint_3000k",
+    "clear_target_m": 0.025,
+    "terms": [
+     "clearance",
+     "straight"
+    ],
+    "budget_steps": 3000000,
+    "fork_parity": [
+     {
+      "weights_max_abs_diff": 0.0,
+      "same_tensors": true,
+      "ticks": 300,
+      "max_action_diff": 0.0,
+      "ok": true,
+      "at": "20261202_030235"
+     }
+    ],
+    "done": {
+     "branch": "B1",
+     "stopped": "budget 3000k reached",
+     "stop_kind": "budget",
+     "steps": 3000000,
+     "budget": 3000000,
+     "hours_last_session": 0.839618743856748,
+     "steps_per_s_last_session": 992.5139578536258,
+     "best": {
+      "checkpoint": "checkpoint_2000k",
+      "score": 0.7493321614280286,
+      "steps": 2000000
+     },
+     "finished": "2026-12-02T03:53:04"
+    },
+    "best": {
+     "checkpoint": "checkpoint_2000k",
+     "score": 0.7493321614280286,
+     "steps": 2000000
+    },
+    "checkpoints": [
+     {
+      "checkpoint": "checkpoint_500k",
+      "zip_sha256": "5e934e9b6e479c77d20246ce42d47478ee801b6759307f63cbe0ec77a4145952",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_1000k",
+      "zip_sha256": "7a8a2ff865f5bd4b68bfae7c3cbdbc9caf9440fc4d706e846b77da8acaf714bc",
+      "verdict": "NOT_ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_1500k",
+      "zip_sha256": "bc87e73104bee3369caf7fe3f66aa7792edcba71aefe591dc754207bbc94c945",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_2000k",
+      "zip_sha256": "6bb7164bb96b4cf16781d3ced818533abf8116e74549c7713eb0899ca009d119",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_2500k",
+      "zip_sha256": "3f2506ec8ef2cbcdf2395f38013b6a0b0a5afc748bc93fd7ac424ff996fa9be1",
+      "verdict": "NOT_ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_3000k",
+      "zip_sha256": "ff718046af8776ea01a31bd26ca6509419d3e9abfb64197b11568d53db08e81b",
+      "verdict": "ELIGIBLE"
+     }
+    ]
+   },
+   "B2": {
+    "init": "experiments/walk_v11/runs/p_v9b_6500k/A25/checkpoints/checkpoint_3000k.zip",
+    "init_sha256": "f5c4e82886de627bda40f43dac9e540885e91da1059c2d4abd30dfe74a307552",
+    "init_how": "selected A = A25@3000k checkpoint_3000k",
+    "clear_target_m": 0.025,
+    "terms": [
+     "clearance",
+     "width"
+    ],
+    "budget_steps": 3000000,
+    "fork_parity": [
+     {
+      "weights_max_abs_diff": 0.0,
+      "same_tensors": true,
+      "ticks": 300,
+      "max_action_diff": 0.0,
+      "ok": true,
+      "at": "20261202_035307"
+     }
+    ],
+    "done": {
+     "branch": "B2",
+     "stopped": "budget 3000k reached",
+     "stop_kind": "budget",
+     "steps": 3000000,
+     "budget": 3000000,
+     "hours_last_session": 0.8231155416700575,
+     "steps_per_s_last_session": 1012.4134506596191,
+     "best": {
+      "checkpoint": "checkpoint_3000k",
+      "score": 0.7554719746843188,
+      "steps": 3000000
+     },
+     "finished": "2026-12-02T04:42:35"
+    },
+    "best": {
+     "checkpoint": "checkpoint_3000k",
+     "score": 0.7554719746843188,
+     "steps": 3000000
+    },
+    "checkpoints": [
+     {
+      "checkpoint": "checkpoint_500k",
+      "zip_sha256": "292aff0408e2dff4e28b5ac7acbb8a50b790d13da40e4d5e608389345930ca74",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_1000k",
+      "zip_sha256": "b73688682adfc93a9ed54954938c48469e0236e1bfe56a15b9da90b2b1824577",
+      "verdict": "NOT_ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_1500k",
+      "zip_sha256": "01e119158e99aa3ea7211629442b3a2017ed095b56886a811a6e274ea4832f28",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_2000k",
+      "zip_sha256": "7bb543e2b439649b23d61938857b5e04eb9cfca72008d696ffe08b7ce97a1e44",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_2500k",
+      "zip_sha256": "e205d4ac07acef07a33fef67395a546d1971d5138099952444f5f63622bf0bd8",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_3000k",
+      "zip_sha256": "6567412b2cb74513d3457b66b54947e8782f65477bab14f5326760ec9581d06e",
+      "verdict": "ELIGIBLE"
+     }
+    ]
+   },
+   "C1": {
+    "init": "experiments/walk_v11/runs/p_v9b_6500k/B1/checkpoints/checkpoint_2000k.zip",
+    "init_sha256": "6bb7164bb96b4cf16781d3ced818533abf8116e74549c7713eb0899ca009d119",
+    "init_how": "selected B1 checkpoint_2000k",
+    "clear_target_m": 0.025,
+    "terms": [
+     "clearance",
+     "straight",
+     "width"
+    ],
+    "budget_steps": 3000000,
+    "fork_parity": [
+     {
+      "weights_max_abs_diff": 0.0,
+      "same_tensors": true,
+      "ticks": 300,
+      "max_action_diff": 0.0,
+      "ok": true,
+      "at": "20261202_044238"
+     }
+    ],
+    "done": {
+     "branch": "C1",
+     "stopped": "budget 3000k reached",
+     "stop_kind": "budget",
+     "steps": 3000000,
+     "budget": 3000000,
+     "hours_last_session": 0.8285382830434376,
+     "steps_per_s_last_session": 1005.7872326210966,
+     "best": {
+      "checkpoint": "checkpoint_1500k",
+      "score": 0.7728496863313958,
+      "steps": 1500000
+     },
+     "finished": "2026-12-02T05:32:24"
+    },
+    "best": {
+     "checkpoint": "checkpoint_1500k",
+     "score": 0.7728496863313958,
+     "steps": 1500000
+    },
+    "checkpoints": [
+     {
+      "checkpoint": "checkpoint_500k",
+      "zip_sha256": "8a13bf54fdfb04c6be7903f6819a8800cc50b2916c27368f6e0ed7d99e829f90",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_1000k",
+      "zip_sha256": "f1d51da5d4edcd4c3855cf11193c9278f41a98d351350cd79b3d62ba3b346205",
+      "verdict": "NOT_ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_1500k",
+      "zip_sha256": "21bf43b045c22690943d0fb55df1392bc2cdcda003340526151f1e0223d1dcf4",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_2000k",
+      "zip_sha256": "70b9ef02c7ef420680dd73dace15d5671f4263aae243f053730ecd39bf7ef0b1",
+      "verdict": "NOT_ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_2500k",
+      "zip_sha256": "e7243f54959c5ca0d49eb8be950009d8cf09cb13eb6b7d08c02518bd73533cd8",
+      "verdict": "NOT_ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_3000k",
+      "zip_sha256": "28bfefcb72d4f10260e467f4dc662b609a96ef5fd256b058554dd79e9aa21a1a",
+      "verdict": "NOT_ELIGIBLE"
+     }
+    ]
+   },
+   "C2": {
+    "init": "experiments/walk_v11/runs/p_v9b_6500k/B2/checkpoints/checkpoint_3000k.zip",
+    "init_sha256": "6567412b2cb74513d3457b66b54947e8782f65477bab14f5326760ec9581d06e",
+    "init_how": "selected B2 checkpoint_3000k",
+    "clear_target_m": 0.025,
+    "terms": [
+     "clearance",
+     "straight",
+     "width"
+    ],
+    "budget_steps": 3000000,
+    "fork_parity": [
+     {
+      "weights_max_abs_diff": 0.0,
+      "same_tensors": true,
+      "ticks": 300,
+      "max_action_diff": 0.0,
+      "ok": true,
+      "at": "20261202_053226"
+     }
+    ],
+    "done": {
+     "branch": "C2",
+     "stopped": "budget 3000k reached",
+     "stop_kind": "budget",
+     "steps": 3000000,
+     "budget": 3000000,
+     "hours_last_session": 0.8372190633085039,
+     "steps_per_s_last_session": 995.3587582079467,
+     "best": {
+      "checkpoint": "checkpoint_2000k",
+      "score": 0.7612877522286383,
+      "steps": 2000000
+     },
+     "finished": "2026-12-02T06:22:46"
+    },
+    "best": {
+     "checkpoint": "checkpoint_2000k",
+     "score": 0.7612877522286383,
+     "steps": 2000000
+    },
+    "checkpoints": [
+     {
+      "checkpoint": "checkpoint_500k",
+      "zip_sha256": "c479f131d0c30da61eaeba8016ff278a3349d353baa2670eddc4592bcffd63f0",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_1000k",
+      "zip_sha256": "79978a128da7e1d78940ceeef98298815b44bd7e5a3b13771ac832020137adb8",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_1500k",
+      "zip_sha256": "01305f00be8ba0af23605371592ff1ad3dd4f3fa493f214b075c31a69295f389",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_2000k",
+      "zip_sha256": "a47d69407021983cf108da3d77405db3c71eaeb01ce59e8863af17b328e40bdc",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_2500k",
+      "zip_sha256": "afdae939e6897890f81387c896a693c8eb09e3deb9133ca9b841cc02440553d1",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_3000k",
+      "zip_sha256": "fd4ef27576d4c5a277f79f06d9a4f99dd9aef1bf884229aa9c7879ac84f5ad4e",
+      "verdict": "ELIGIBLE"
+     }
+    ]
+   }
+  },
+  "select_A": {
+   "choice": "A25@3000k",
+   "checkpoint": "checkpoint_3000k",
+   "stem": "experiments/walk_v11/runs/p_v9b_6500k/A25/checkpoints/checkpoint_3000k",
+   "sha256": "f5c4e82886de627bda40f43dac9e540885e91da1059c2d4abd30dfe74a307552",
+   "clear_target_m": 0.025,
+   "source": "simulation rule (A_rule)",
+   "simulation_recommendation": "A25@3000k",
+   "frozen": "2026-12-02T03:02:34"
+  },
+  "select_B": {
+   "clear_target_m": 0.025,
+   "frozen": "2026-12-02T04:42:37",
+   "rule": "Within every branch (same procedure everywhere): the monitored checkpoint (0k = the branch's own init) with the highest mean score11 over the low and normal DEV grips among ELIGIBLE checkpoints: walking-stop rate <= the init's + max_stop_increase in each grip AND travel >= min_travel_frac x the init's. score11 uses the branch's own clearance target (B/C: the selected A's target).",
+   "B1": {
+    "checkpoint": "checkpoint_2000k",
+    "stem": "experiments/walk_v11/runs/p_v9b_6500k/B1/checkpoints/checkpoint_2000k",
+    "sha256": "6bb7164bb96b4cf16781d3ced818533abf8116e74549c7713eb0899ca009d119"
+   },
+   "B2": {
+    "checkpoint": "checkpoint_3000k",
+    "stem": "experiments/walk_v11/runs/p_v9b_6500k/B2/checkpoints/checkpoint_3000k",
+    "sha256": "6567412b2cb74513d3457b66b54947e8782f65477bab14f5326760ec9581d06e"
+   }
+  }
+ },
+ "V10B": {
+  "run": "p_v10b_6000k",
+  "parent": {
+   "label": "V10-B 6000k",
+   "stem": "experiments/walk_v10/runs/v10_B/checkpoints/checkpoint_6000k",
+   "zip_sha256": "9ae2e99916acbc539f3d039eee5402105d090be96332bbe685db2774dfcd11d9",
+   "vecnormalize_sha256": "c55e099381766115b72df21c5feb26caa996590a515a5a03632fd7d863550e29",
+   "config_sha256": "c2e948ae6962e000253c93a508649ef6bccbe8b811356976646929d5246de6af",
+   "parity": {
+    "own_env": "V10Env",
+    "ticks": 499,
+    "max_obs_diff": 0.0,
+    "max_composite_action_diff": 0.0,
+    "max_qpos_diff": 0.0,
+    "v05a_normaliser_same_frozen": true,
+    "k8": 0.5,
+    "k_startup": 1.0,
+    "gait_period": 0.5135092091068567
+   },
+   "selected": "2026-12-02T01:16:27"
+  },
+  "stack_sha256_16": {
+   "a2_zip": "4c365294eb82e2be",
+   "a2_vecnormalize": "bc909ef5280317b6",
+   "a2_config": "8acbebfad2d79d05",
+   "v05a_zip": "12f817ad29bf7bc3",
+   "v05a_vecnormalize": "d300eb44e62578df",
+   "v05a_curriculum": "0aa8114773525cf8"
+  },
+  "branches": {
+   "A25": {
+    "init": "experiments/walk_v10/runs/v10_B/checkpoints/checkpoint_6000k.zip",
+    "init_sha256": "9ae2e99916acbc539f3d039eee5402105d090be96332bbe685db2774dfcd11d9",
+    "init_how": "parent",
+    "clear_target_m": 0.025,
+    "terms": [
+     "clearance"
+    ],
+    "budget_steps": 3000000,
+    "fork_parity": [
+     {
+      "weights_max_abs_diff": 0.0,
+      "same_tensors": true,
+      "ticks": 300,
+      "max_action_diff": 0.0,
+      "ok": true,
+      "at": "20261202_011724"
+     }
+    ],
+    "done": {
+     "branch": "A25",
+     "stopped": "budget 3000k reached",
+     "stop_kind": "budget",
+     "steps": 3000000,
+     "budget": 3000000,
+     "hours_last_session": 0.8400528297159406,
+     "steps_per_s_last_session": 992.0009914838197,
+     "best": {
+      "checkpoint": "checkpoint_500k",
+      "score": 0.6917438384365644,
+      "steps": 500000
+     },
+     "finished": "2026-12-02T02:07:53"
+    },
+    "best": {
+     "checkpoint": "checkpoint_500k",
+     "score": 0.6917438384365644,
+     "steps": 500000
+    },
+    "checkpoints": [
+     {
+      "checkpoint": "checkpoint_500k",
+      "zip_sha256": "87198e5b571227bac6d228334c9dc216b9b2f0639c6cc0abfc10c052ebe8eff7",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_1000k",
+      "zip_sha256": "f708e856a39ed66f48567743337936392fae61b532543b2cfb867778b6651549",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_1500k",
+      "zip_sha256": "a9890b9f3203c23d1836fe7e5c1a31a5bd37e84a0d1b9c95eeacec72fb24a4a4",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_2000k",
+      "zip_sha256": "0dc952fbdb1f142b03b34ffb27d87e6089aafd06a114ad0c1e80cfb01c00fff9",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_2500k",
+      "zip_sha256": "56762b7c84a882be17cfd7d92b35d82b6189b9d34e092749a53e60068a958c91",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_3000k",
+      "zip_sha256": "4843df14851d9f8202ecf345b0c930de1cabe5c19c6021e257e172118c51dc81",
+      "verdict": "ELIGIBLE"
+     }
+    ]
+   },
+   "A50": {
+    "init": "experiments/walk_v10/runs/v10_B/checkpoints/checkpoint_6000k.zip",
+    "init_sha256": "9ae2e99916acbc539f3d039eee5402105d090be96332bbe685db2774dfcd11d9",
+    "init_how": "parent",
+    "clear_target_m": 0.05,
+    "terms": [
+     "clearance"
+    ],
+    "budget_steps": 3000000,
+    "fork_parity": [
+     {
+      "weights_max_abs_diff": 0.0,
+      "same_tensors": true,
+      "ticks": 300,
+      "max_action_diff": 0.0,
+      "ok": true,
+      "at": "20261202_020755"
+     }
+    ],
+    "done": {
+     "branch": "A50",
+     "stopped": "budget 3000k reached",
+     "stop_kind": "budget",
+     "steps": 3000000,
+     "budget": 3000000,
+     "hours_last_session": 0.8446271285745832,
+     "steps_per_s_last_session": 986.6285488627275,
+     "best": {
+      "checkpoint": "checkpoint_1000k",
+      "score": 0.6676984259390402,
+      "steps": 1000000
+     },
+     "finished": "2026-12-02T02:58:41"
+    },
+    "best": {
+     "checkpoint": "checkpoint_1000k",
+     "score": 0.6676984259390402,
+     "steps": 1000000
+    },
+    "checkpoints": [
+     {
+      "checkpoint": "checkpoint_500k",
+      "zip_sha256": "23c5c8500979c9dd89c30ab518e12ec5d157cc2e2229176e4c649a8811eb4317",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_1000k",
+      "zip_sha256": "f5656c027110cc6626bc785403fea02f88d4021cbc064f6bfda1904a5c62eebf",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_1500k",
+      "zip_sha256": "22bcb5009472967bd2e161d7cacbd0478bbcc6970a5c008f4dd670b9c0fcf875",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_2000k",
+      "zip_sha256": "0f959a958a24c9d73f9d18ae955447a634691cb41222770d851df85f1adfc3dd",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_2500k",
+      "zip_sha256": "0cb1f858d6d4202e2c528baf285ef3a7715bd4d8711f58bf21f3393f4267950f",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_3000k",
+      "zip_sha256": "a2d8a2eb1fbacb2cac1a5ea30cfce34b5893cc1c7a86bd7e26db74ebba194e75",
+      "verdict": "ELIGIBLE"
+     }
+    ]
+   },
+   "B1": {
+    "init": "experiments/walk_v11/runs/p_v10b_6000k/A25/checkpoints/checkpoint_2000k.zip",
+    "init_sha256": "0dc952fbdb1f142b03b34ffb27d87e6089aafd06a114ad0c1e80cfb01c00fff9",
+    "init_how": "selected A = A25@2000k checkpoint_2000k",
+    "clear_target_m": 0.025,
+    "terms": [
+     "clearance",
+     "straight"
+    ],
+    "budget_steps": 3000000,
+    "fork_parity": [
+     {
+      "weights_max_abs_diff": 0.0,
+      "same_tensors": true,
+      "ticks": 300,
+      "max_action_diff": 0.0,
+      "ok": true,
+      "at": "20261202_030304"
+     }
+    ],
+    "done": {
+     "branch": "B1",
+     "stopped": "budget 3000k reached",
+     "stop_kind": "budget",
+     "steps": 3000000,
+     "budget": 3000000,
+     "hours_last_session": 0.8246456917126973,
+     "steps_per_s_last_session": 1010.5349091797247,
+     "best": {
+      "checkpoint": "checkpoint_3000k",
+      "score": 0.737781857883011,
+      "steps": 3000000
+     },
+     "finished": "2026-12-02T03:52:38"
+    },
+    "best": {
+     "checkpoint": "checkpoint_3000k",
+     "score": 0.737781857883011,
+     "steps": 3000000
+    },
+    "checkpoints": [
+     {
+      "checkpoint": "checkpoint_500k",
+      "zip_sha256": "f94d39cb4f2f1d3c0fb8b6a12ad1f29d2c43700469ea18ab2a20ee041019ca4d",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_1000k",
+      "zip_sha256": "84b85b50c6a3500d138eb7ca0d272972075a2fd0a4b47c801a9ce07dd4ca4f3d",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_1500k",
+      "zip_sha256": "6238da42678dfa314de303db08a604c600bf250c433c8a0d3403c84e7e21a05b",
+      "verdict": "NOT_ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_2000k",
+      "zip_sha256": "7fb75a8ea80277b6082a81498b64166e08ed42d9690fba20b523dc9348c69459",
+      "verdict": "NOT_ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_2500k",
+      "zip_sha256": "5787108e24f3b3c6d00e165893fae7c906872211dc1220bed725e3bc0e923071",
+      "verdict": "NOT_ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_3000k",
+      "zip_sha256": "440583aaac341b4383c7544b83afe4df69ac21ca901535eb98fa4eb396f7575b",
+      "verdict": "ELIGIBLE"
+     }
+    ]
+   },
+   "B2": {
+    "init": "experiments/walk_v11/runs/p_v10b_6000k/A25/checkpoints/checkpoint_2000k.zip",
+    "init_sha256": "0dc952fbdb1f142b03b34ffb27d87e6089aafd06a114ad0c1e80cfb01c00fff9",
+    "init_how": "selected A = A25@2000k checkpoint_2000k",
+    "clear_target_m": 0.025,
+    "terms": [
+     "clearance",
+     "width"
+    ],
+    "budget_steps": 3000000,
+    "fork_parity": [
+     {
+      "weights_max_abs_diff": 0.0,
+      "same_tensors": true,
+      "ticks": 300,
+      "max_action_diff": 0.0,
+      "ok": true,
+      "at": "20261202_035241"
+     }
+    ],
+    "done": {
+     "branch": "B2",
+     "stopped": "budget 3000k reached",
+     "stop_kind": "budget",
+     "steps": 3000000,
+     "budget": 3000000,
+     "hours_last_session": 0.8394714913103316,
+     "steps_per_s_last_session": 992.687967314674,
+     "best": {
+      "checkpoint": "checkpoint_0k",
+      "score": 0.6762616526157185,
+      "steps": 0
+     },
+     "finished": "2026-12-02T04:43:06"
+    },
+    "best": {
+     "checkpoint": "checkpoint_0k",
+     "score": 0.6762616526157185,
+     "steps": 0
+    },
+    "checkpoints": [
+     {
+      "checkpoint": "checkpoint_500k",
+      "zip_sha256": "96664448f66ecc9361fc9698e7c3e956c9b79780d2d0928c91888c59f976df87",
+      "verdict": "NOT_ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_1000k",
+      "zip_sha256": "f43141ec3fa008c5eb0def152029bb9d72e67a3aaa6a2ef8d5775915b06d1fee",
+      "verdict": "NOT_ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_1500k",
+      "zip_sha256": "91963ed4f6d22b39f1b0cd55618da220e4f93b047803ebc3ce219355931722ab",
+      "verdict": "NOT_ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_2000k",
+      "zip_sha256": "1a221f5ad5bd6d1b06c615d13442654ec549cb640a4198d7098008a13d74a55d",
+      "verdict": "NOT_ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_2500k",
+      "zip_sha256": "c8eb4aad8ca54146ce0e3d9f9537af82700110ecaf14b2e439c1c7f9b78c3309",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_3000k",
+      "zip_sha256": "91a8f3820a5316ab4833709e6a3397662fc64396da7eb7d5b0f5133033be47a9",
+      "verdict": "NOT_ELIGIBLE"
+     }
+    ]
+   },
+   "C1": {
+    "init": "experiments/walk_v11/runs/p_v10b_6000k/B1/checkpoints/checkpoint_3000k.zip",
+    "init_sha256": "440583aaac341b4383c7544b83afe4df69ac21ca901535eb98fa4eb396f7575b",
+    "init_how": "selected B1 checkpoint_3000k",
+    "clear_target_m": 0.025,
+    "terms": [
+     "clearance",
+     "straight",
+     "width"
+    ],
+    "budget_steps": 3000000,
+    "fork_parity": [
+     {
+      "weights_max_abs_diff": 0.0,
+      "same_tensors": true,
+      "ticks": 300,
+      "max_action_diff": 0.0,
+      "ok": true,
+      "at": "20261202_044309"
+     }
+    ],
+    "done": {
+     "branch": "C1",
+     "stopped": "budget 3000k reached",
+     "stop_kind": "budget",
+     "steps": 3000000,
+     "budget": 3000000,
+     "hours_last_session": 0.8252153488662508,
+     "steps_per_s_last_session": 1009.8374055425197,
+     "best": {
+      "checkpoint": "checkpoint_3000k",
+      "score": 0.7639941915081755,
+      "steps": 3000000
+     },
+     "finished": "2026-12-02T05:32:44"
+    },
+    "best": {
+     "checkpoint": "checkpoint_3000k",
+     "score": 0.7639941915081755,
+     "steps": 3000000
+    },
+    "checkpoints": [
+     {
+      "checkpoint": "checkpoint_500k",
+      "zip_sha256": "fcefc6c2a9b6e3ede82665b45650f3e7989c62d5506f3c7b628ebd8796d937c5",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_1000k",
+      "zip_sha256": "72a36e0e126599dc2ada9b63c9fad64f0316951412308f6b1f5b5728b5fa71fe",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_1500k",
+      "zip_sha256": "7135e2f9617193ca8d026894d6de8885186675d61059587ed77b166dbd4c6d1b",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_2000k",
+      "zip_sha256": "0d219a301dbe90846e4d469189a7c5d407df7926c4d013c963c309cfd436e5e3",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_2500k",
+      "zip_sha256": "0af81baceef1fade0311f7f68f9ca4476465139ab3e3b82ca35a56d6b8c8964f",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_3000k",
+      "zip_sha256": "0a89464a7259b1453c5cd4002f73d2eb24ea232869a72cfa103707847500e9cf",
+      "verdict": "ELIGIBLE"
+     }
+    ]
+   },
+   "C2": {
+    "init": "experiments/walk_v11/runs/p_v10b_6000k/A25/checkpoints/checkpoint_2000k.zip",
+    "init_sha256": "0dc952fbdb1f142b03b34ffb27d87e6089aafd06a114ad0c1e80cfb01c00fff9",
+    "init_how": "selected B2 checkpoint_0k (= its init: no eligible improvement)",
+    "clear_target_m": 0.025,
+    "terms": [
+     "clearance",
+     "straight",
+     "width"
+    ],
+    "budget_steps": 3000000,
+    "fork_parity": [
+     {
+      "weights_max_abs_diff": 0.0,
+      "same_tensors": true,
+      "ticks": 300,
+      "max_action_diff": 0.0,
+      "ok": true,
+      "at": "20261202_053245"
+     }
+    ],
+    "done": {
+     "branch": "C2",
+     "stopped": "budget 3000k reached",
+     "stop_kind": "budget",
+     "steps": 3000000,
+     "budget": 3000000,
+     "hours_last_session": 0.8355082052283817,
+     "steps_per_s_last_session": 997.3969462655741,
+     "best": {
+      "checkpoint": "checkpoint_1500k",
+      "score": 0.7360812689736795,
+      "steps": 1500000
+     },
+     "finished": "2026-12-02T06:22:59"
+    },
+    "best": {
+     "checkpoint": "checkpoint_1500k",
+     "score": 0.7360812689736795,
+     "steps": 1500000
+    },
+    "checkpoints": [
+     {
+      "checkpoint": "checkpoint_500k",
+      "zip_sha256": "4ba7f94153c79053c1ffd6ebaa36169b212cc89a8e655a79dc3a0f3a233f61cb",
+      "verdict": "NOT_ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_1000k",
+      "zip_sha256": "260219bfd55bcc47e66886bfc09c47a61836829d424888f1a9cdc2e4948a22ae",
+      "verdict": "NOT_ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_1500k",
+      "zip_sha256": "67938232d6a263aa45d2edc3d7fbda033e7dc0b97ecd5091f02089dce27189ac",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_2000k",
+      "zip_sha256": "7392725624e932e3f6ae3e8bf0bc2e96b832116cbd9fddc09a75fefc5bfca622",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_2500k",
+      "zip_sha256": "196c6345ccacf24c501d34dc8eaf99870f08ebad50730e2730fe56b0b7bf69e5",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_3000k",
+      "zip_sha256": "300673769144762ad721323465846cbc8f0475073497dc2e10666b49be19d999",
+      "verdict": "ELIGIBLE"
+     }
+    ]
+   }
+  },
+  "select_A": {
+   "choice": "A25@2000k",
+   "checkpoint": "checkpoint_2000k",
+   "stem": "experiments/walk_v11/runs/p_v10b_6000k/A25/checkpoints/checkpoint_2000k",
+   "sha256": "0dc952fbdb1f142b03b34ffb27d87e6089aafd06a114ad0c1e80cfb01c00fff9",
+   "clear_target_m": 0.025,
+   "source": "simulation rule (A_rule)",
+   "simulation_recommendation": "A25@2000k",
+   "frozen": "2026-12-02T03:03:03"
+  },
+  "select_B": {
+   "clear_target_m": 0.025,
+   "frozen": "2026-12-02T04:43:08",
+   "rule": "Within every branch (same procedure everywhere): the monitored checkpoint (0k = the branch's own init) with the highest mean score11 over the low and normal DEV grips among ELIGIBLE checkpoints: walking-stop rate <= the init's + max_stop_increase in each grip AND travel >= min_travel_frac x the init's. score11 uses the branch's own clearance target (B/C: the selected A's target).",
+   "B1": {
+    "checkpoint": "checkpoint_3000k",
+    "stem": "experiments/walk_v11/runs/p_v10b_6000k/B1/checkpoints/checkpoint_3000k",
+    "sha256": "440583aaac341b4383c7544b83afe4df69ac21ca901535eb98fa4eb396f7575b"
+   },
+   "B2": {
+    "checkpoint": "checkpoint_0k (= its init: no eligible improvement)",
+    "stem": "experiments/walk_v11/runs/p_v10b_6000k/A25/checkpoints/checkpoint_2000k",
+    "sha256": "0dc952fbdb1f142b03b34ffb27d87e6089aafd06a114ad0c1e80cfb01c00fff9"
+   }
+  }
+ }
+}

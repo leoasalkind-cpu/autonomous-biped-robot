@@ -1,0 +1,42 @@
+{
+ "experiment": "BlueBot Walk V11",
+ "branch": "A50",
+ "label": "V11-A50 swing clearance 50 mm",
+ "terms": [
+  "clearance"
+ ],
+ "clear_target_m": 0.05,
+ "init": "experiments/walk_v10/runs/v10_B/checkpoints/checkpoint_6000k.zip",
+ "init_sha256": "9ae2e99916acbc539f3d039eee5402105d090be96332bbe685db2774dfcd11d9",
+ "init_how": "parent",
+ "loaded_from": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v10/runs/v10_B/checkpoints/checkpoint_6000k.zip",
+ "resumed": false,
+ "ppo": {
+  "learning_rate": 3e-05,
+  "clip_range": 0.1,
+  "target_kl": 0.01,
+  "n_epochs": 10,
+  "n_steps": 512,
+  "batch_size": 512,
+  "gamma": 0.99,
+  "gae_lambda": 0.95,
+  "ent_coef": 0.0,
+  "vf_coef": 0.5,
+  "max_grad_norm": 1.0
+ },
+ "parent": "experiments/walk_v10/runs/v10_B/checkpoints/checkpoint_6000k",
+ "parent_sha256": "9ae2e99916acbc539f3d039eee5402105d090be96332bbe685db2774dfcd11d9",
+ "handoff_rule": "IDENTICAL for every handoff (parent -> A25/A50, selected A -> B1/B2, selected B1 -> C1, selected B2 -> C2): load actor, critic and learned log-std from the selected checkpoint; FRESH Adam optimizer state; constant learning rate (ppo.lr, no schedule) restarted; fresh reward normaliser; critic warm-up with the actor frozen for critic_warmup steps (the reward formula changes at every handoff); the step counter restarts at 0; the same training seed for both branches of a stage. A RESUME inside a branch restores everything saved with the checkpoint (weights, Adam state, reward normaliser, step counter) and does not repeat the warm-up.",
+ "simulation_only": true,
+ "argv": [
+  "experiments/walk_v11/v11/v11_train.py",
+  "--run",
+  "FIXTURE_p_v10b_6000k",
+  "--fixture",
+  "--branch",
+  "A50"
+ ],
+ "pid": 98631,
+ "started": "20261202_005854",
+ "budget": 40960
+}

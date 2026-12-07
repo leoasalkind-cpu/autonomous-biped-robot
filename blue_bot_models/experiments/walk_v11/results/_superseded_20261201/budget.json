@@ -1,0 +1,35 @@
+{
+ "measured": "2026-12-01T16:23:02",
+ "train_steps_per_s": 1594.1,
+ "monitor_eval_s": 9.5,
+ "steps_per_s_incl_monitor": 1547.2,
+ "episode_10s_s": 0.238,
+ "episode_20s_s": 0.504,
+ "selection_eval_h": 0.02,
+ "final_h": 0.47,
+ "night_h": 8.0,
+ "steps": {
+  "A": 5500000,
+  "B": 5500000,
+  "C": 5500000
+ },
+ "hours_per_branch": 0.99,
+ "stage_hours": {
+  "A (A25 + A50, then the shared-A evaluation)": 1.99,
+  "B (B1 + B2, then freeze B for C)": 1.97,
+  "C (C1 + C2)": 1.97,
+  "final (held-out comparison + videos)": 0.47
+ },
+ "plan_default": "ONE night, stage \"all\": 6.65 h for the whole tree at 5.5M steps per branch (needs a conclusive simulation A choice; otherwise it stops after A, ~2.2 h, for the physical A25 / A50 comparison, and \"run_v11.sh C\" after \"B\" finishes the rest in ~4.9 h)",
+ "plan_alternative_full_nights": {
+  "per_branch_steps": {
+   "A": 21500000,
+   "B": 21500000,
+   "C": 20000000
+  },
+  "nights": 3,
+  "hours_each": 8.0,
+  "note": "one stage per ~8 h night at the largest equal budget per stage (set \"steps\" to these values before freezing a parent to use it)"
+ },
+ "total_h_default": 6.65
+}

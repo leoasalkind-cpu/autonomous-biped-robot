@@ -1,0 +1,139 @@
+{
+ "written": "2026-12-01T16:17:18",
+ "select": {
+  "_doc": "Within every branch (same procedure everywhere): the monitored checkpoint (0k = the branch's own init) with the highest mean score11 over the low and normal DEV grips among ELIGIBLE checkpoints: walking-stop rate <= the init's + max_stop_increase in each grip AND travel >= min_travel_frac x the init's. score11 uses the branch's own clearance target (B/C: the selected A's target).",
+  "max_stop_increase": 0.05,
+  "min_travel_frac": 0.8,
+  "A_rule": {
+   "_doc": "choosing the shared A on SELECT seeds (disjoint from DEV and FINAL), every candidate on identical episodes, common 25 mm basis: gates vs the frozen parent: stops <= parent + 0.03 per grip; travel >= 0.9 x parent and >= 219 mm commanded; peak cross-track <= parent + 10 mm; weaker-foot step-through >= 0.8. A candidate IMPROVES if its weaker-foot 25 mm clearance hit rate exceeds the parent's by >= 0.10 and its swing toe-contact share is not higher. Among improving candidates passing every gate, the larger paired score11 gain over the parent; within 0.01 -> the higher weaker-foot 50 mm hit rate. None -> 'retain parent' (B starts from the parent with clear_target_if_parent). INCONCLUSIVE (paired score11 95 % intervals of A25 and A50 overlap AND both improve) -> the choice is left to a physical A25 / A50 comparison (v11_select.py --choose).",
+   "max_stop_increase": 0.03,
+   "min_travel_frac": 0.9,
+   "min_travel_m": 0.219,
+   "max_xt_peak_increase_m": 0.01,
+   "min_bilateral": 0.8,
+   "min_hit_gain": 0.1,
+   "tie": 0.01,
+   "clear_target_if_parent": 0.025,
+   "inconclusive_requires_physical": true
+  }
+ },
+ "compare": {
+  "_doc": "final: paired 95 % intervals on identical held-out FINAL episodes. TIE (C1 vs C2): the paired score11 interval contains 0, or |mean| < tie. LOST (C vs its B; B vs selected A): a paired mean drop with the 95 % interval below 0 and |drop| >= lost_rate in weaker-foot 25 mm hit rate / straight_q / width_q, or a stop-rate increase >= lost_stops.",
+  "tie": 0.01,
+  "lost_rate": 0.05,
+  "lost_stops": 0.03
+ },
+ "score11": {
+  "_doc": "common scorecard (evaluation only, never a training reward): 0.25 prog_q + 0.20 clear_q + 0.15 straight_q + 0.10 width_q + 0.15 bilateral + 0.15 grip_q - 1.0 stopped. prog_q = clip(travel along the starting line / commanded distance, 0, 1); clear_q = WEAKER foot's mean over expected swings of min(1, h / H); straight_q = V10's (peak and final cross-track over 100 mm, max heading over 20 deg); width_q = 1 - mean touchdown width cost; bilateral = weaker-foot share of alternating load-bearing touchdowns that land ahead of the other foot and of the own hip; grip_q = V10's (loaded-foot slip, swing-toe scraping).",
+  "w": {
+   "prog": 0.25,
+   "clear": 0.2,
+   "straight": 0.15,
+   "width": 0.1,
+   "bilateral": 0.15,
+   "grip": 0.15
+  }
+ },
+ "eval": {
+  "grips": {
+   "low": [
+    0.4,
+    0.5
+   ],
+   "normal": [
+    0.725,
+    1.2
+   ]
+  },
+  "rank_grips": [
+   "low",
+   "normal"
+  ],
+  "common_clear_m": 0.025,
+  "seeds": {
+   "DEV": 14100000,
+   "SELECT": 14300000,
+   "FINAL": 14600000,
+   "CHECK": 14050000,
+   "FEAS": 14020000
+  },
+  "final_seeds": 30,
+  "select_seeds": 20,
+  "final_seconds": [
+   10,
+   20
+  ]
+ },
+ "handoff": {
+  "_doc": "IDENTICAL for every handoff (parent -> A25/A50, selected A -> B1/B2, selected B1 -> C1, selected B2 -> C2): load actor, critic and learned log-std from the selected checkpoint; FRESH Adam optimizer state; constant learning rate (ppo.lr, no schedule) restarted; fresh reward normaliser; critic warm-up with the actor frozen for critic_warmup steps (the reward formula changes at every handoff); the step counter restarts at 0; the same training seed for both branches of a stage. A RESUME inside a branch restores everything saved with the checkpoint (weights, Adam state, reward normaliser, step counter) and does not repeat the warm-up.",
+  "reset_optimizer": true,
+  "fresh_reward_normaliser": true,
+  "critic_warmup": 102400
+ },
+ "budgets_equal_within_stage": true,
+ "stages": {
+  "A25": {
+   "stage": "A",
+   "init": "parent",
+   "terms": [
+    "clearance"
+   ],
+   "clear_target_m": 0.025,
+   "label": "V11-A25 swing clearance 25 mm"
+  },
+  "A50": {
+   "stage": "A",
+   "init": "parent",
+   "terms": [
+    "clearance"
+   ],
+   "clear_target_m": 0.05,
+   "label": "V11-A50 swing clearance 50 mm"
+  },
+  "B1": {
+   "stage": "B",
+   "init": "selected_A",
+   "terms": [
+    "clearance",
+    "straight"
+   ],
+   "label": "V11-B1 clearance + straight walking"
+  },
+  "B2": {
+   "stage": "B",
+   "init": "selected_A",
+   "terms": [
+    "clearance",
+    "width"
+   ],
+   "label": "V11-B2 clearance + stance width"
+  },
+  "C1": {
+   "stage": "C",
+   "init": "selected_B1",
+   "terms": [
+    "clearance",
+    "straight",
+    "width"
+   ],
+   "label": "V11-C1 clearance -> straight -> width"
+  },
+  "C2": {
+   "stage": "C",
+   "init": "selected_B2",
+   "terms": [
+    "clearance",
+    "straight",
+    "width"
+   ],
+   "label": "V11-C2 clearance -> width -> straight"
+  },
+  "D": {
+   "stage": "D",
+   "deferred": true,
+   "label": "V11-D torso tilt (deferred; excluded from the automatic sequence; hypothesis to be defined after physical testing)"
+  }
+ },
+ "final": "v11_final.py: FINAL seeds x 2 placements x low / normal x 10 s and 20 s; every stage vs its immediate parent and the frozen V11 parent; B1 / B2 vs shared A; C1 vs C2 head to head with TIE rule; LOST checks C vs B and B vs A",
+ "videos": "representative = normal-grip 20 s episode of the latest-stage policy (C1, else B1, else shared A) closest to its median score11; failure = its 20 s episode with a stop, else the largest (1 - weaker-foot 25 mm hit + |final cross-track| / 100 mm); every policy rendered on both episodes"
+}

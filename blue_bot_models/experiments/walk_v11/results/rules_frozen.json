@@ -1,0 +1,175 @@
+{
+ "written": "2026-12-02T00:54:38",
+ "select": {
+  "_doc": "Within every branch (same procedure everywhere): the monitored checkpoint (0k = the branch's own init) with the highest mean score11 over the low and normal DEV grips among ELIGIBLE checkpoints: walking-stop rate <= the init's + max_stop_increase in each grip AND travel >= min_travel_frac x the init's. score11 uses the branch's own clearance target (B/C: the selected A's target).",
+  "max_stop_increase": 0.05,
+  "min_travel_frac": 0.8,
+  "A_rule": {
+   "_doc": "ONE shared A per parent, chosen automatically on SELECT seeds (disjoint from DEV and FINAL) x 2 mass placements x low / normal grips, 20 s profile, identical episodes, COMMON absolute 25 mm basis for both arms. Candidates: the frozen parent (= A at 0k) and the top_per_branch ELIGIBLE checkpoints of A25 and of A50 by their DEV score. GATES vs the parent on the same episodes: stops <= parent + max_stop_increase in each grip; travel >= min_travel_frac x parent; stance-foot slip <= parent x max_slip_ratio + slip_allow_mmps; bilateral clean forward steps >= parent - max_bilateral_drop; peak forward pitch <= parent + max_pitch_increase_deg. A_score = 0.35 clear_q25 (weaker foot, gated credit at 25 mm) + 0.25 (1 - min(1, weaker-foot swing toe-contact share / toe_full)) + 0.25 bilateral + 0.15 prog_q. Highest A_score among candidates passing every gate (the parent always passes). TIE (|difference| < tie): less weaker-foot toe contact, then the higher clear_q25, then the earlier step count, then A25 before A50. Frozen before training; no physical step is required, so the overnight sequence continues to B.",
+   "top_per_branch": 2,
+   "max_stop_increase": 0.03,
+   "min_travel_frac": 0.9,
+   "max_slip_ratio": 1.25,
+   "slip_allow_mmps": 2.0,
+   "max_bilateral_drop": 0.05,
+   "max_pitch_increase_deg": 2.0,
+   "toe_full": 0.3,
+   "w": {
+    "clear25": 0.35,
+    "toe": 0.25,
+    "bilateral": 0.25,
+    "prog": 0.15
+   },
+   "tie": 0.01
+  }
+ },
+ "compare": {
+  "_doc": "final: paired 95 % intervals on identical held-out FINAL episodes. TIE (C1 vs C2): the paired score11 interval contains 0, or |mean| < tie. LOST (C vs its B; B vs selected A): a paired mean drop with the 95 % interval below 0 and |drop| >= lost_rate in weaker-foot 25 mm hit rate / straight_q / align_q, or a stop-rate increase >= lost_stops.",
+  "tie": 0.01,
+  "lost_rate": 0.05,
+  "lost_stops": 0.03
+ },
+ "score11": {
+  "_doc": "common scorecard (evaluation only, never a training reward): 0.25 prog_q + 0.20 clear_q + 0.15 straight_q + 0.10 align_q + 0.15 bilateral + 0.15 grip_q - 1.0 stopped. prog_q = clip(travel along the starting line / commanded distance, 0, 1); clear_q = WEAKER foot's mean over expected swings of min(1, h / H) x landing gate; straight_q = V10's (peak and final cross-track over 100 mm, max heading over 20 deg); align_q = 1 - mean touchdown (width cost + lean cost) / 2; bilateral = weaker-foot share of alternating load-bearing touchdowns that land ahead of the other foot and of the own hip; grip_q = V10's (loaded-foot slip, swing-toe scraping) minus stance-lift share.",
+  "w": {
+   "prog": 0.25,
+   "clear": 0.2,
+   "straight": 0.15,
+   "width": 0.1,
+   "bilateral": 0.15,
+   "grip": 0.15
+  }
+ },
+ "eval": {
+  "grips": {
+   "low": [
+    0.4,
+    0.5
+   ],
+   "normal": [
+    0.725,
+    1.2
+   ]
+  },
+  "rank_grips": [
+   "low",
+   "normal"
+  ],
+  "common_clear_m": 0.025,
+  "seeds": {
+   "DEV": 14100000,
+   "SELECT": 14300000,
+   "FINAL": 14600000,
+   "CHECK": 14050000,
+   "FEAS": 14020000,
+   "LEAN": 14400000
+  },
+  "final_seeds": 30,
+  "select_seeds": 20,
+  "final_seconds": [
+   10,
+   20
+  ],
+  "select_seconds": 20,
+  "_doc": "DEV = within-branch monitors (10 s); SELECT = shared-A choice (20 s; disjoint); FINAL = held-out test (10 s and 20 s; disjoint; never used for any choice); LEAN = forward-pitch allowance study."
+ },
+ "handoff": {
+  "_doc": "IDENTICAL for every handoff (parent -> A25/A50, selected A -> B1/B2, selected B1 -> C1, selected B2 -> C2): load actor, critic and learned log-std from the selected checkpoint; FRESH Adam optimizer state; constant learning rate (ppo.lr, no schedule) restarted; fresh reward normaliser; critic warm-up with the actor frozen for critic_warmup steps (the reward formula changes at every handoff); the step counter restarts at 0; the same training seed for both branches of a stage. A RESUME inside a branch restores everything saved with the checkpoint (weights, Adam state, reward normaliser, step counter) and does not repeat the warm-up.",
+  "reset_optimizer": true,
+  "fresh_reward_normaliser": true,
+  "critic_warmup": 102400
+ },
+ "budgets_equal_within_stage": true,
+ "stages": {
+  "A25": {
+   "stage": "A",
+   "init": "parent",
+   "terms": [
+    "clearance"
+   ],
+   "clear_target_m": 0.025,
+   "label": "V11-A25 swing clearance 25 mm"
+  },
+  "A50": {
+   "stage": "A",
+   "init": "parent",
+   "terms": [
+    "clearance"
+   ],
+   "clear_target_m": 0.05,
+   "label": "V11-A50 swing clearance 50 mm"
+  },
+  "B1": {
+   "stage": "B",
+   "init": "selected_A",
+   "terms": [
+    "clearance",
+    "straight"
+   ],
+   "label": "V11-B1 clearance + straight walking"
+  },
+  "B2": {
+   "stage": "B",
+   "init": "selected_A",
+   "terms": [
+    "clearance",
+    "width"
+   ],
+   "label": "V11-B2 clearance + stance width"
+  },
+  "C1": {
+   "stage": "C",
+   "init": "selected_B1",
+   "terms": [
+    "clearance",
+    "straight",
+    "width"
+   ],
+   "label": "V11-C1 clearance -> straight -> width"
+  },
+  "C2": {
+   "stage": "C",
+   "init": "selected_B2",
+   "terms": [
+    "clearance",
+    "straight",
+    "width"
+   ],
+   "label": "V11-C2 clearance -> width -> straight"
+  },
+  "D": {
+   "stage": "D",
+   "deferred": true,
+   "label": "V11-D torso tilt (deferred; excluded from the automatic sequence; hypothesis to be defined after physical testing)"
+  }
+ },
+ "lean_study": {
+  "_doc": "Forward-pitch allowance (EVALUATION ONLY; the deployed Pi limits and the reference evaluation stay at 15.0 deg total tilt): episodes re-run with the total-tilt stop replaced by a forward-only allowance (forward pitch up to allow_deg while roll stays within the reference 15 deg and total tilt within allow_deg); every event where the reference would have tripped (total tilt > 15 deg) is classified at that tick as SETTLING (the swing foot has landed ahead of the own hip within settle_window_s and pitch rate is falling) or GROWING (lunge / toe catch: pitch rate still rising or the swing foot touching inside its window), then followed for follow_s: STEP = another alternating load-bearing touchdown ahead and tilt back under 15 deg; FALL = tilt > fall_deg or torso height < fall_height_frac x start; SIDE = roll beyond 15 deg first; STOP = another protective stop (relaxed tilt, heading, gyro); NONE = none of these by the end of the window.",
+  "allow_deg": [
+   18.0,
+   20.0,
+   22.0
+  ],
+  "ref_deg": 15.0,
+  "follow_s": 1.0,
+  "settle_window_s": 0.15,
+  "fall_deg": 35.0,
+  "fall_height_frac": 0.75,
+  "seeds": 40,
+  "push": {
+   "share": 0.5,
+   "force_n": [
+    3.0,
+    6.0
+   ],
+   "dur_s": 0.1,
+   "t_s": [
+    4.0,
+    16.0
+   ],
+   "_doc": "half of the LEAN episodes (seeded per seed / placement / grip, identical for every policy) get one forward push on the torso (force along its heading, uniform force_n, dur_s, at a uniform time in t_s) to create near-trip states; natural and pushed events are reported separately"
+  }
+ },
+ "final": "v11_overnight.py: both frozen parents + all twelve candidates (each branch DEV-selected; shared A if different) on FINAL seeds x 2 placements x low / normal x 10 s and 20 s, common 25 mm basis; each candidate vs its immediate parent and its frozen parent; C1 vs C2 per parent with the TIE rule; LOST checks C vs B and B vs the shared A; same stage across parents (paired)",
+ "videos": "representative = the normal-grip 20 s FINAL episode whose mean score11 over the four C finalists is closest to the median, rendered for both parents and the four finalists; failure = each finalist's worst 20 s episode (a stop first, then the lowest score11), rendered with its own parent"
+}

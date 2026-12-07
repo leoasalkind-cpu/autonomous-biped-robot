@@ -1,0 +1,667 @@
+{
+ "built": "20261201_160402",
+ "collect": {
+  "A": {
+   "arm": "A",
+   "run_dir": "experiments/walk_v10/runs/v10_A",
+   "state": "complete",
+   "trained_steps_saved": 7500000,
+   "budget_steps": 7500000,
+   "budget_fraction": 1.0,
+   "checkpoints_evaluated": 16,
+   "rule": "V10 existing rule: ELIGIBLE (walking-stop rate <= V9-D + 0.05 in low and in normal grip) with the highest mean dev-seed score10",
+   "evaluation": "monitor-evaluated during training",
+   "checkpoint": "checkpoint_2500k",
+   "steps": 2500000,
+   "walker": "v10_a_2500k",
+   "stem": "experiments/walk_v10/runs/v10_A/checkpoints/checkpoint_2500k",
+   "zip_sha256": "9a988e26d6a9050dcbc1ff3e40ecf307326414cbb250a41ed868b4448e799e7e",
+   "vecnormalize_sha256": "ca49fb0be02c5a7a730594f4e3f9064a169ec744f274adcb8740d35a3a0592ce",
+   "config_sha256": "eb49d0f3c2e450de739a29186d1e2d249fa51f7781281226f8c8de78b84346c1",
+   "verdict": "ELIGIBLE",
+   "dev_score10": 0.72,
+   "dev_score10_v9d": 0.7129,
+   "dev_episodes": {
+    "low": 20,
+    "normal": 20
+   },
+   "dev": {
+    "low": {
+     "travel_m": 0.6008,
+     "xt_peak_m": 0.1039,
+     "xt_final_abs_m": 0.0945,
+     "stopped": 0.0,
+     "bilateral": 0.9746,
+     "slip_rate": 17.8679,
+     "ret_success": 0.9
+    },
+    "normal": {
+     "travel_m": 0.5782,
+     "xt_peak_m": 0.1044,
+     "xt_final_abs_m": 0.0981,
+     "stopped": 0.0,
+     "bilateral": 0.9838,
+     "slip_rate": 13.758,
+     "ret_success": 0.9
+    }
+   },
+   "dev_v9d": {
+    "low": {
+     "travel_m": 0.607,
+     "xt_peak_m": 0.1015,
+     "xt_final_abs_m": 0.0914,
+     "stopped": 0.0,
+     "bilateral": 0.9627,
+     "slip_rate": 16.3909,
+     "ret_success": 1.0
+    },
+    "normal": {
+     "travel_m": 0.6079,
+     "xt_peak_m": 0.1068,
+     "xt_final_abs_m": 0.0955,
+     "stopped": 0.0,
+     "bilateral": 0.95,
+     "slip_rate": 13.3624,
+     "ret_success": 1.0
+    }
+   },
+   "held_out_final_v10": "not run (V10 sequence paused before its final)",
+   "label": "V10-A 2500k"
+  },
+  "B": {
+   "arm": "B",
+   "run_dir": "experiments/walk_v10/runs/v10_B",
+   "state": "PARTIAL",
+   "trained_steps_saved": 6500000,
+   "budget_steps": 7500000,
+   "budget_fraction": 0.867,
+   "checkpoints_evaluated": 14,
+   "rule": "V10 existing rule: ELIGIBLE (walking-stop rate <= V9-D + 0.05 in low and in normal grip) with the highest mean dev-seed score10",
+   "evaluation": "monitor-evaluated during training",
+   "checkpoint": "checkpoint_6000k",
+   "steps": 6000000,
+   "walker": "v10_b_6000k",
+   "stem": "experiments/walk_v10/runs/v10_B/checkpoints/checkpoint_6000k",
+   "zip_sha256": "9ae2e99916acbc539f3d039eee5402105d090be96332bbe685db2774dfcd11d9",
+   "vecnormalize_sha256": "c55e099381766115b72df21c5feb26caa996590a515a5a03632fd7d863550e29",
+   "config_sha256": "c2e948ae6962e000253c93a508649ef6bccbe8b811356976646929d5246de6af",
+   "verdict": "ELIGIBLE",
+   "dev_score10": 0.7197,
+   "dev_score10_v9d": 0.7129,
+   "dev_episodes": {
+    "low": 20,
+    "normal": 20
+   },
+   "dev": {
+    "low": {
+     "travel_m": 0.6693,
+     "xt_peak_m": 0.0897,
+     "xt_final_abs_m": 0.0797,
+     "stopped": 0.0,
+     "bilateral": 0.9789,
+     "slip_rate": 19.7168,
+     "ret_success": 1.0
+    },
+    "normal": {
+     "travel_m": 0.6456,
+     "xt_peak_m": 0.0884,
+     "xt_final_abs_m": 0.0787,
+     "stopped": 0.0,
+     "bilateral": 0.9974,
+     "slip_rate": 14.6206,
+     "ret_success": 0.9
+    }
+   },
+   "dev_v9d": {
+    "low": {
+     "travel_m": 0.607,
+     "xt_peak_m": 0.1015,
+     "xt_final_abs_m": 0.0914,
+     "stopped": 0.0,
+     "bilateral": 0.9627,
+     "slip_rate": 16.3909,
+     "ret_success": 1.0
+    },
+    "normal": {
+     "travel_m": 0.6079,
+     "xt_peak_m": 0.1068,
+     "xt_final_abs_m": 0.0955,
+     "stopped": 0.0,
+     "bilateral": 0.95,
+     "slip_rate": 13.3624,
+     "ret_success": 1.0
+    }
+   },
+   "held_out_final_v10": "not run (V10 sequence paused before its final)",
+   "label": "V10-B 6000k (PARTIAL: 6.5M of 7.5M steps)"
+  }
+ },
+ "verify": {
+  "v10_a_2500k": {
+   "zip_sha256": "9a988e26d6a9050dcbc1ff3e40ecf307326414cbb250a41ed868b4448e799e7e",
+   "params": 267857,
+   "config_same_as_v9d_outside_reward": [],
+   "stack": {
+    "k8": 0.5,
+    "k_startup": 1.0,
+    "gait_period": 0.5135092091068567,
+    "window_end_s": 2.5,
+    "v05a_vecnormalize_sha256": "d300eb44e62578df"
+   },
+   "replay": {
+    "episodes": 4,
+    "ticks_each_max": 1000,
+    "open_loop_max_action_diff": 1.5178901002776968e-07,
+    "open_loop_max_e_diff": 2.0801890121546762e-07,
+    "closed_loop_max_action_diff": 0.3108719068797164,
+    "closed_loop_max_joint_target_diff_rad": 0.07389648799457715,
+    "closed_loop_ticks_identical_to_1e-4_rad": [
+     1000,
+     255,
+     270,
+     1000
+    ],
+    "control_sb3_vs_sb3_plus_1e-7_noise_ticks_identical": [
+     1000,
+     308,
+     235,
+     1000
+    ],
+    "note": "closed-loop separation after a few hundred ticks is contact chaos: the SB3 controller separates from itself the same way with 1e-7 action noise (control row); the open-loop agreement is the port check"
+   },
+   "tracking_deg": {
+    "joint_order": "physical L hip roll, L hip pitch, L knee, L ankle, R hip roll, R hip pitch, R knee, R ankle (sim order)",
+    "max_abs": [
+     10.28,
+     9.63,
+     11.01,
+     6.65,
+     8.95,
+     8.38,
+     12.03,
+     8.41
+    ],
+    "rms": [
+     2.9,
+     3.52,
+     3.94,
+     2.14,
+     3.36,
+     3.4,
+     3.9,
+     2.5
+    ]
+   },
+   "stops": {
+    "yaw +25 deg at 3 s": {
+     "stop": "heading",
+     "stop_t_s": 3.02,
+     "walking_ticks": 151
+    },
+    "pitch +17 deg at 3 s": {
+     "stop": "tilt",
+     "stop_t_s": 3.02,
+     "walking_ticks": 151
+    }
+   },
+   "npz": {
+    "base_actor.npz": "7123b8bee54a60c98fb1c1615255fd5b2e54b0d1973334a0da044094a8e52290",
+    "base_norm.npz": "90f18d0aef9bd93859dca2705c275449fc341d996faed6bc9e566a5d50aeb931",
+    "residual_actor.npz": "445853912773ad4a2f9bcdddfb3f7a7b95be112704645baecc2950e2fa1f1c10",
+    "startup_actor.npz": "8e07fb1b670624cd961aa6904477faaf5f30fe61d8dd543ca1881ce87137b9e3"
+   }
+  },
+  "v10_b_6000k": {
+   "zip_sha256": "9ae2e99916acbc539f3d039eee5402105d090be96332bbe685db2774dfcd11d9",
+   "params": 267857,
+   "config_same_as_v9d_outside_reward": [],
+   "stack": {
+    "k8": 0.5,
+    "k_startup": 1.0,
+    "gait_period": 0.5135092091068567,
+    "window_end_s": 2.5,
+    "v05a_vecnormalize_sha256": "d300eb44e62578df"
+   },
+   "replay": {
+    "episodes": 4,
+    "ticks_each_max": 1000,
+    "open_loop_max_action_diff": 1.6635419614052793e-07,
+    "open_loop_max_e_diff": 2.3515568703391665e-07,
+    "closed_loop_max_action_diff": 0.5470115821212083,
+    "closed_loop_max_joint_target_diff_rad": 0.13308850864678928,
+    "closed_loop_ticks_identical_to_1e-4_rad": [
+     1000,
+     105,
+     141,
+     1000
+    ],
+    "control_sb3_vs_sb3_plus_1e-7_noise_ticks_identical": [
+     1000,
+     158,
+     234,
+     1000
+    ],
+    "note": "closed-loop separation after a few hundred ticks is contact chaos: the SB3 controller separates from itself the same way with 1e-7 action noise (control row); the open-loop agreement is the port check"
+   },
+   "tracking_deg": {
+    "joint_order": "physical L hip roll, L hip pitch, L knee, L ankle, R hip roll, R hip pitch, R knee, R ankle (sim order)",
+    "max_abs": [
+     8.93,
+     10.26,
+     11.31,
+     6.93,
+     8.72,
+     9.83,
+     12.84,
+     9.68
+    ],
+    "rms": [
+     2.63,
+     4.05,
+     4.2,
+     2.25,
+     3.19,
+     3.72,
+     4.24,
+     2.6
+    ]
+   },
+   "stops": {
+    "yaw +25 deg at 3 s": {
+     "stop": "heading",
+     "stop_t_s": 3.02,
+     "walking_ticks": 151
+    },
+    "pitch +17 deg at 3 s": {
+     "stop": "tilt",
+     "stop_t_s": 3.02,
+     "walking_ticks": 151
+    }
+   },
+   "npz": {
+    "base_actor.npz": "7123b8bee54a60c98fb1c1615255fd5b2e54b0d1973334a0da044094a8e52290",
+    "base_norm.npz": "90f18d0aef9bd93859dca2705c275449fc341d996faed6bc9e566a5d50aeb931",
+    "residual_actor.npz": "12d2ec30601af22181866194be1f64572424d6225f0bab945b5f283a6c767706",
+    "startup_actor.npz": "8e07fb1b670624cd961aa6904477faaf5f30fe61d8dd543ca1881ce87137b9e3"
+   }
+  },
+  "v9_b_6500k": {
+   "zip_sha256": "54c07e91ea3b632649640f604ef5199542bddf1fc2fe7a0ad839840ef613b420",
+   "params": 267857,
+   "config_same_as_v9d_outside_reward": [],
+   "stack": {
+    "k8": 0.5,
+    "k_startup": 1.0,
+    "gait_period": 0.5135092091068567,
+    "window_end_s": 2.5,
+    "v05a_vecnormalize_sha256": "d300eb44e62578df"
+   },
+   "replay": {
+    "episodes": 4,
+    "ticks_each_max": 1000,
+    "open_loop_max_action_diff": 1.7455044382108653e-07,
+    "open_loop_max_e_diff": 2.109912679015835e-07,
+    "closed_loop_max_action_diff": 0.2553125647549561,
+    "closed_loop_max_joint_target_diff_rad": 0.05589167829453798,
+    "closed_loop_ticks_identical_to_1e-4_rad": [
+     970,
+     283,
+     219,
+     1000
+    ],
+    "control_sb3_vs_sb3_plus_1e-7_noise_ticks_identical": [
+     1000,
+     283,
+     219,
+     1000
+    ],
+    "note": "closed-loop separation after a few hundred ticks is contact chaos: the SB3 controller separates from itself the same way with 1e-7 action noise (control row); the open-loop agreement is the port check"
+   },
+   "tracking_deg": {
+    "joint_order": "physical L hip roll, L hip pitch, L knee, L ankle, R hip roll, R hip pitch, R knee, R ankle (sim order)",
+    "max_abs": [
+     10.07,
+     8.86,
+     12.07,
+     6.86,
+     10.26,
+     10.44,
+     11.35,
+     7.71
+    ],
+    "rms": [
+     3.0,
+     3.4,
+     4.22,
+     2.0,
+     3.5,
+     3.37,
+     4.13,
+     2.26
+    ]
+   },
+   "stops": {
+    "yaw +25 deg at 3 s": {
+     "stop": "heading",
+     "stop_t_s": 3.02,
+     "walking_ticks": 151
+    },
+    "pitch +17 deg at 3 s": {
+     "stop": "tilt",
+     "stop_t_s": 3.02,
+     "walking_ticks": 151
+    }
+   },
+   "npz": {
+    "base_actor.npz": "7123b8bee54a60c98fb1c1615255fd5b2e54b0d1973334a0da044094a8e52290",
+    "base_norm.npz": "90f18d0aef9bd93859dca2705c275449fc341d996faed6bc9e566a5d50aeb931",
+    "residual_actor.npz": "b44f01fa7c03d69d03b691100fd59fd0e8b12d250354ab4fcc23d6937357ff48",
+    "startup_actor.npz": "8e07fb1b670624cd961aa6904477faaf5f30fe61d8dd543ca1881ce87137b9e3"
+   }
+  }
+ },
+ "screen": {
+  "v10_a_2500k": {
+   "low": {
+    "n": 40,
+    "score10": 0.626919472506013,
+    "stopped": 0.05,
+    "walking_ticks": 974.425,
+    "travel_m": 1.1321016315845243,
+    "xt_peak_m": 0.13103737707436847,
+    "xt_final_abs_m": 0.1172431411777318,
+    "head_max_deg": 7.975423122680167,
+    "slip_rate": 18.311667782623157,
+    "drag_share": 0.10716585784930013,
+    "bilateral": 0.9014219163793467,
+    "first_two": 0.175,
+    "ret_success": 0.925,
+    "pitch_max_fwd_deg": 8.513492491109261,
+    "pitch_max_back_deg": 0.7752050441794991,
+    "clear_med_mm_L": 7.986155370988053,
+    "clear_p10_mm_L": 5.020518999865327,
+    "gap_med_mm_L": 14.71810690345905,
+    "hip_med_mm_L": 29.510797868399003,
+    "width_med_mm_L": 79.1368947653197,
+    "through_rate_L": 0.9573457805268951,
+    "clear_med_mm_R": 7.856607107647802,
+    "clear_p10_mm_R": 5.3407635541533995,
+    "gap_med_mm_R": 14.622019835106169,
+    "hip_med_mm_R": 31.01097292644558,
+    "width_med_mm_R": 78.80689758223657,
+    "through_rate_R": 0.9440761358524515,
+    "stops": {
+     "tilt": 2
+    }
+   },
+   "normal": {
+    "n": 40,
+    "score10": 0.5630843891012843,
+    "stopped": 0.1,
+    "walking_ticks": 916.675,
+    "travel_m": 1.0080008279236576,
+    "xt_peak_m": 0.13176663362967095,
+    "xt_final_abs_m": 0.11752946613506557,
+    "head_max_deg": 8.139914755518527,
+    "slip_rate": 14.256292272659005,
+    "drag_share": 0.08380425379504222,
+    "bilateral": 0.8468514668514668,
+    "first_two": 0.15,
+    "ret_success": 0.9,
+    "pitch_max_fwd_deg": 8.402977761643069,
+    "pitch_max_back_deg": 1.0148894263895356,
+    "clear_med_mm_L": 7.4799761511295255,
+    "clear_p10_mm_L": 4.640155511400226,
+    "gap_med_mm_L": 14.175813879152685,
+    "hip_med_mm_L": 30.354704980562722,
+    "width_med_mm_L": 79.13828330099331,
+    "through_rate_L": 0.9133745942298575,
+    "clear_med_mm_R": 7.3245132380437905,
+    "clear_p10_mm_R": 5.094656182973382,
+    "gap_med_mm_R": 14.337877484307558,
+    "hip_med_mm_R": 32.12300407500419,
+    "width_med_mm_R": 78.58721352752902,
+    "through_rate_R": 0.9321433022090917,
+    "stops": {
+     "tilt": 4
+    }
+   },
+   "both": {
+    "n": 80,
+    "score10": 0.5950019308036486,
+    "stopped": 0.075,
+    "walking_ticks": 945.55,
+    "travel_m": 1.0700512297540907,
+    "xt_peak_m": 0.13140200535201968,
+    "xt_final_abs_m": 0.11738630365639868,
+    "head_max_deg": 8.057668939099347,
+    "slip_rate": 16.283980027641082,
+    "drag_share": 0.09548505582217118,
+    "bilateral": 0.8741366916154067,
+    "first_two": 0.1625,
+    "ret_success": 0.9125,
+    "pitch_max_fwd_deg": 8.458235126376163,
+    "pitch_max_back_deg": 0.8950472352845175,
+    "clear_med_mm_L": 7.733065761058789,
+    "clear_p10_mm_L": 4.8303372556327755,
+    "gap_med_mm_L": 14.446960391305865,
+    "hip_med_mm_L": 29.932751424480863,
+    "width_med_mm_L": 79.1375890331565,
+    "through_rate_L": 0.9353601873783763,
+    "clear_med_mm_R": 7.590560172845796,
+    "clear_p10_mm_R": 5.217709868563391,
+    "gap_med_mm_R": 14.47994865970686,
+    "hip_med_mm_R": 31.566988500724886,
+    "width_med_mm_R": 78.69705555488278,
+    "through_rate_R": 0.9381097190307717,
+    "stops": {
+     "tilt": 6
+    }
+   }
+  },
+  "v10_b_6000k": {
+   "low": {
+    "n": 40,
+    "score10": 0.5920009094713292,
+    "stopped": 0.075,
+    "walking_ticks": 951.125,
+    "travel_m": 1.2361042981212427,
+    "xt_peak_m": 0.11643657171701931,
+    "xt_final_abs_m": 0.10302348505915929,
+    "head_max_deg": 9.368685804021101,
+    "slip_rate": 20.86116700677209,
+    "drag_share": 0.11179837284190328,
+    "bilateral": 0.9175131502763083,
+    "first_two": 0.05,
+    "ret_success": 0.825,
+    "pitch_max_fwd_deg": 7.442762213720506,
+    "pitch_max_back_deg": 1.8602752069378905,
+    "clear_med_mm_L": 8.118995526329597,
+    "clear_p10_mm_L": 4.83188676141909,
+    "gap_med_mm_L": 16.688825848585758,
+    "hip_med_mm_L": 29.503905316742866,
+    "width_med_mm_L": 75.42118055393618,
+    "through_rate_L": 0.9527418902418902,
+    "clear_med_mm_R": 7.8871722895234,
+    "clear_p10_mm_R": 5.043464655136686,
+    "gap_med_mm_R": 15.67149461181196,
+    "hip_med_mm_R": 30.268989367488405,
+    "width_med_mm_R": 75.13320422061508,
+    "through_rate_R": 0.960821156084314,
+    "stops": {
+     "heading": 1,
+     "tilt": 2
+    }
+   },
+   "normal": {
+    "n": 40,
+    "score10": 0.595696904004955,
+    "stopped": 0.1,
+    "walking_ticks": 940.075,
+    "travel_m": 1.132379509530287,
+    "xt_peak_m": 0.11475522725382,
+    "xt_final_abs_m": 0.09946401732238377,
+    "head_max_deg": 9.64134649044438,
+    "slip_rate": 14.701682567487381,
+    "drag_share": 0.08346663448455902,
+    "bilateral": 0.898867456433246,
+    "first_two": 0.1,
+    "ret_success": 0.775,
+    "pitch_max_fwd_deg": 7.431835602230491,
+    "pitch_max_back_deg": 2.3534865156028992,
+    "clear_med_mm_L": 7.75912485256035,
+    "clear_p10_mm_L": 4.626782680014108,
+    "gap_med_mm_L": 16.97111085285548,
+    "hip_med_mm_L": 30.035679236221778,
+    "width_med_mm_L": 75.24978536958454,
+    "through_rate_L": 0.9419173475094528,
+    "clear_med_mm_R": 7.628125573067024,
+    "clear_p10_mm_R": 4.883881731641043,
+    "gap_med_mm_R": 15.161089238664136,
+    "hip_med_mm_R": 30.807006908196975,
+    "width_med_mm_R": 74.83021666038053,
+    "through_rate_R": 0.9569501089237932,
+    "stops": {
+     "gyro": 1,
+     "heading": 1,
+     "tilt": 2
+    }
+   },
+   "both": {
+    "n": 80,
+    "score10": 0.5938489067381422,
+    "stopped": 0.0875,
+    "walking_ticks": 945.6,
+    "travel_m": 1.184241903825765,
+    "xt_peak_m": 0.11559589948541966,
+    "xt_final_abs_m": 0.10124375119077152,
+    "head_max_deg": 9.505016147232741,
+    "slip_rate": 17.781424787129737,
+    "drag_share": 0.09763250366323115,
+    "bilateral": 0.9081903033547771,
+    "first_two": 0.075,
+    "ret_success": 0.8,
+    "pitch_max_fwd_deg": 7.4372989079755,
+    "pitch_max_back_deg": 2.106880861270395,
+    "clear_med_mm_L": 7.939060189444973,
+    "clear_p10_mm_L": 4.729334720716599,
+    "gap_med_mm_L": 16.829968350720616,
+    "hip_med_mm_L": 29.76979227648232,
+    "width_med_mm_L": 75.33548296176036,
+    "through_rate_L": 0.9473296188756717,
+    "clear_med_mm_R": 7.757648931295212,
+    "clear_p10_mm_R": 4.963673193388865,
+    "gap_med_mm_R": 15.416291925238047,
+    "hip_med_mm_R": 30.537998137842692,
+    "width_med_mm_R": 74.98171044049782,
+    "through_rate_R": 0.9588856325040535,
+    "stops": {
+     "gyro": 1,
+     "heading": 2,
+     "tilt": 4
+    }
+   }
+  },
+  "v9_b_6500k": {
+   "low": {
+    "n": 40,
+    "score10": 0.6407064494429275,
+    "stopped": 0.05,
+    "walking_ticks": 969.125,
+    "travel_m": 0.9671004422170704,
+    "xt_peak_m": 0.11102755888906539,
+    "xt_final_abs_m": 0.0931608778881806,
+    "head_max_deg": 6.513771677013611,
+    "slip_rate": 18.80008599699808,
+    "drag_share": 0.10065200934189093,
+    "bilateral": 0.8430843318014369,
+    "first_two": 0.3,
+    "ret_success": 0.95,
+    "pitch_max_fwd_deg": 7.590328521624005,
+    "pitch_max_back_deg": 0.7469228125567746,
+    "clear_med_mm_L": 9.481960773531188,
+    "clear_p10_mm_L": 5.977945279863307,
+    "gap_med_mm_L": 11.566310192229077,
+    "hip_med_mm_L": 26.272516487775228,
+    "width_med_mm_L": 80.58540313121873,
+    "through_rate_L": 0.9226073581172265,
+    "clear_med_mm_R": 9.10511633908867,
+    "clear_p10_mm_R": 6.0718911797895325,
+    "gap_med_mm_R": 12.633066482111774,
+    "hip_med_mm_R": 27.61445883347664,
+    "width_med_mm_R": 79.82813440023992,
+    "through_rate_R": 0.9176155533063428,
+    "stops": {
+     "tilt": 2
+    }
+   },
+   "normal": {
+    "n": 40,
+    "score10": 0.6466007403180508,
+    "stopped": 0.05,
+    "walking_ticks": 966.375,
+    "travel_m": 0.8871532118380092,
+    "xt_peak_m": 0.13094362722517458,
+    "xt_final_abs_m": 0.11288855992476192,
+    "head_max_deg": 6.734616559462516,
+    "slip_rate": 13.648534259639689,
+    "drag_share": 0.07749882430819721,
+    "bilateral": 0.8576069179358654,
+    "first_two": 0.2,
+    "ret_success": 0.9,
+    "pitch_max_fwd_deg": 7.67087512049523,
+    "pitch_max_back_deg": 1.2324040572036545,
+    "clear_med_mm_L": 8.909551514994934,
+    "clear_p10_mm_L": 5.705026135233185,
+    "gap_med_mm_L": 11.810530270001204,
+    "hip_med_mm_L": 26.946310676898815,
+    "width_med_mm_L": 80.58266772430031,
+    "through_rate_L": 0.9150641025641025,
+    "clear_med_mm_R": 8.748418745724317,
+    "clear_p10_mm_R": 5.680795959236889,
+    "gap_med_mm_R": 12.233627277863633,
+    "hip_med_mm_R": 27.8066358023318,
+    "width_med_mm_R": 79.78166622969859,
+    "through_rate_R": 0.9412607640897115,
+    "stops": {
+     "tilt": 2
+    }
+   },
+   "both": {
+    "n": 80,
+    "score10": 0.6436535948804891,
+    "stopped": 0.05,
+    "walking_ticks": 967.75,
+    "travel_m": 0.9271268270275398,
+    "xt_peak_m": 0.12098559305711998,
+    "xt_final_abs_m": 0.10302471890647125,
+    "head_max_deg": 6.624194118238063,
+    "slip_rate": 16.224310128318884,
+    "drag_share": 0.08907541682504408,
+    "bilateral": 0.8503456248686512,
+    "first_two": 0.25,
+    "ret_success": 0.925,
+    "pitch_max_fwd_deg": 7.630601821059618,
+    "pitch_max_back_deg": 0.9896634348802145,
+    "clear_med_mm_L": 9.195756144263061,
+    "clear_p10_mm_L": 5.841485707548245,
+    "gap_med_mm_L": 11.68842023111514,
+    "hip_med_mm_L": 26.60941358233702,
+    "width_med_mm_L": 80.58403542775952,
+    "through_rate_L": 0.9188357303406647,
+    "clear_med_mm_R": 8.926767542406491,
+    "clear_p10_mm_R": 5.876343569513211,
+    "gap_med_mm_R": 12.4333468799877,
+    "hip_med_mm_R": 27.71054731790422,
+    "width_med_mm_R": 79.80490031496927,
+    "through_rate_R": 0.9294381586980272,
+    "stops": {
+     "tilt": 4
+    }
+   }
+  }
+ },
+ "minutes": 2.7,
+ "archive": "experiments/walk_v10/physical/export_20261201_160402/BlueBot_V10_Pi_inputs_20261201_160402.tar.gz",
+ "archive_sha256": "a54adafc8a8518c267aa36551eb1124dae7229772a8825f3690dba05091e6d96"
+}

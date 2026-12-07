@@ -1,0 +1,2185 @@
+{
+ "passed": true,
+ "checks": [
+  {
+   "check": 1,
+   "name": "parent: fixture frozen (labelled FIXTURE) + every candidate parent compatible with identical step-zero rollouts",
+   "pass": true,
+   "detail": {
+    "fixture": {
+     "stem": "experiments/walk_v9/runs/v9_D/checkpoints/checkpoint_2000k",
+     "zip_sha256": "8de54519325c29d7",
+     "parity": {
+      "own_env": "V9Env",
+      "ticks": 499,
+      "max_obs_diff": 0.0,
+      "max_composite_action_diff": 0.0,
+      "max_qpos_diff": 0.0,
+      "v05a_normaliser_same_frozen": true,
+      "k8": 0.5,
+      "k_startup": 1.0,
+      "gait_period": 0.5135092091068567
+     }
+    },
+    "V9-B 6500k": {
+     "compatible": true,
+     "own_env": "V9Env",
+     "parity_ticks": 499,
+     "max_action_diff": 0.0,
+     "max_qpos_diff": 0.0,
+     "zip_sha256": "54c07e91ea3b6326"
+    },
+    "V10-A 2500k": {
+     "compatible": true,
+     "own_env": "V10Env",
+     "parity_ticks": 499,
+     "max_action_diff": 0.0,
+     "max_qpos_diff": 0.0,
+     "zip_sha256": "9a988e26d6a9050d"
+    },
+    "V10-B 6000k (partial run)": {
+     "compatible": true,
+     "own_env": "V10Env",
+     "parity_ticks": 499,
+     "max_action_diff": 0.0,
+     "max_qpos_diff": 0.0,
+     "zip_sha256": "9ae2e99916acbc53"
+    }
+   }
+  },
+  {
+   "check": 2,
+   "name": "candidate parents and fixture on the V11 measures (CHECK seeds; 10 s; low + normal)",
+   "pass": true,
+   "detail": {
+    "FIXTURE V9-D 2000k": {
+     "travel_m": 0.603,
+     "stopped": 0.0,
+     "xt_peak_m": 0.068,
+     "xt_final_abs_m": 0.053,
+     "head_max_deg": 6.25,
+     "clear_med_mm_L": 11.039,
+     "clear_med_mm_R": 9.622,
+     "hit25_L": 0.0,
+     "hit25_R": 0.0,
+     "hit50_L": 0.0,
+     "hit50_R": 0.0,
+     "toe_share_L": 0.226,
+     "toe_share_R": 0.283,
+     "kick_drag_L": 0.002,
+     "kick_drag_R": 0.0,
+     "W0_mm": 130.918,
+     "width_med_mm_L": 86.172,
+     "width_med_mm_R": 85.865,
+     "width_ratio_L": 0.658,
+     "width_ratio_R": 0.656,
+     "width_cost_L": 0.18,
+     "width_cost_R": 0.195,
+     "frontal_deg_L": -12.212,
+     "frontal_deg_R": -13.181,
+     "hip_roll_deg_L": 5.463,
+     "hip_roll_deg_R": -5.652,
+     "bilateral": 0.897,
+     "slip_rate": 14.798,
+     "pitch_fwd_max": 7.548,
+     "pitch_back_max": 0.814,
+     "pr_before": 6.884,
+     "pr_after": -4.392,
+     "travel_2p5": 0.126,
+     "xt_2p5": 0.012,
+     "hit25_startup_L": 0.117,
+     "hit25_startup_R": 0.133,
+     "hit25_est_L": 0.0,
+     "hit25_est_R": 0.0,
+     "score11": 0.712,
+     "r_walk": 322.484,
+     "r11_pen_clear": -113.653,
+     "r11_pen_straight": -85.024,
+     "r11_pen_width": -18.001,
+     "swing_peak_mm_quantiles_L": [
+      5.6,
+      10.9,
+      17.7
+     ],
+     "swing_peak_mm_quantiles_R": [
+      4.1,
+      9.4,
+      15.7
+     ]
+    },
+    "V9-B 6500k": {
+     "travel_m": 0.462,
+     "stopped": 0.0,
+     "xt_peak_m": 0.042,
+     "xt_final_abs_m": 0.027,
+     "head_max_deg": 5.031,
+     "clear_med_mm_L": 9.683,
+     "clear_med_mm_R": 8.14,
+     "hit25_L": 0.0,
+     "hit25_R": 0.0,
+     "hit50_L": 0.0,
+     "hit50_R": 0.0,
+     "toe_share_L": 0.225,
+     "toe_share_R": 0.278,
+     "kick_drag_L": 0.048,
+     "kick_drag_R": 0.044,
+     "W0_mm": 130.918,
+     "width_med_mm_L": 74.692,
+     "width_med_mm_R": 74.531,
+     "width_ratio_L": 0.571,
+     "width_ratio_R": 0.569,
+     "width_cost_L": 0.492,
+     "width_cost_R": 0.509,
+     "frontal_deg_L": -12.572,
+     "frontal_deg_R": -13.73,
+     "hip_roll_deg_L": 5.921,
+     "hip_roll_deg_R": -6.225,
+     "bilateral": 0.787,
+     "slip_rate": 16.818,
+     "pitch_fwd_max": 7.89,
+     "pitch_back_max": 1.465,
+     "pr_before": 4.151,
+     "pr_after": 0.945,
+     "travel_2p5": 0.102,
+     "xt_2p5": 0.011,
+     "hit25_startup_L": 0.15,
+     "hit25_startup_R": 0.117,
+     "hit25_est_L": 0.0,
+     "hit25_est_R": 0.0,
+     "score11": 0.67,
+     "r_walk": 264.875,
+     "r11_pen_clear": -124.178,
+     "r11_pen_straight": -73.747,
+     "r11_pen_width": -48.093,
+     "swing_peak_mm_quantiles_L": [
+      3.7,
+      9.5,
+      17.7
+     ],
+     "swing_peak_mm_quantiles_R": [
+      2.4,
+      7.4,
+      14.6
+     ]
+    },
+    "V10-A 2500k": {
+     "travel_m": 0.541,
+     "stopped": 0.0,
+     "xt_peak_m": 0.044,
+     "xt_final_abs_m": 0.032,
+     "head_max_deg": 6.621,
+     "clear_med_mm_L": 8.28,
+     "clear_med_mm_R": 7.301,
+     "hit25_L": 0.0,
+     "hit25_R": 0.0,
+     "hit50_L": 0.0,
+     "hit50_R": 0.0,
+     "toe_share_L": 0.257,
+     "toe_share_R": 0.302,
+     "kick_drag_L": 0.019,
+     "kick_drag_R": 0.046,
+     "W0_mm": 130.918,
+     "width_med_mm_L": 75.039,
+     "width_med_mm_R": 74.268,
+     "width_ratio_L": 0.573,
+     "width_ratio_R": 0.567,
+     "width_cost_L": 0.49,
+     "width_cost_R": 0.53,
+     "frontal_deg_L": -12.913,
+     "frontal_deg_R": -13.679,
+     "hip_roll_deg_L": 6.258,
+     "hip_roll_deg_R": -6.191,
+     "bilateral": 0.914,
+     "slip_rate": 16.525,
+     "pitch_fwd_max": 8.591,
+     "pitch_back_max": 0.885,
+     "pr_before": 4.744,
+     "pr_after": 0.282,
+     "travel_2p5": 0.114,
+     "xt_2p5": 0.015,
+     "hit25_startup_L": 0.167,
+     "hit25_startup_R": 0.133,
+     "hit25_est_L": 0.0,
+     "hit25_est_R": 0.0,
+     "score11": 0.682,
+     "r_walk": 295.254,
+     "r11_pen_clear": -131.652,
+     "r11_pen_straight": -76.18,
+     "r11_pen_width": -48.02,
+     "swing_peak_mm_quantiles_L": [
+      3.0,
+      8.4,
+      13.2
+     ],
+     "swing_peak_mm_quantiles_R": [
+      2.4,
+      7.0,
+      12.6
+     ]
+    },
+    "V10-B 6000k (partial run)": {
+     "travel_m": 0.605,
+     "stopped": 0.042,
+     "xt_peak_m": 0.046,
+     "xt_final_abs_m": 0.038,
+     "head_max_deg": 7.747,
+     "clear_med_mm_L": 8.109,
+     "clear_med_mm_R": 7.559,
+     "hit25_L": 0.0,
+     "hit25_R": 0.0,
+     "hit50_L": 0.0,
+     "hit50_R": 0.0,
+     "toe_share_L": 0.257,
+     "toe_share_R": 0.287,
+     "kick_drag_L": 0.056,
+     "kick_drag_R": 0.154,
+     "W0_mm": 130.918,
+     "width_med_mm_L": 71.741,
+     "width_med_mm_R": 70.878,
+     "width_ratio_L": 0.548,
+     "width_ratio_R": 0.541,
+     "width_cost_L": 0.612,
+     "width_cost_R": 0.661,
+     "frontal_deg_L": -12.994,
+     "frontal_deg_R": -13.716,
+     "hip_roll_deg_L": 6.052,
+     "hip_roll_deg_R": -6.01,
+     "bilateral": 0.88,
+     "slip_rate": 18.654,
+     "pitch_fwd_max": 6.924,
+     "pitch_back_max": 0.974,
+     "pr_before": 5.18,
+     "pr_after": 1.003,
+     "travel_2p5": 0.133,
+     "xt_2p5": 0.007,
+     "hit25_startup_L": 0.167,
+     "hit25_startup_R": 0.117,
+     "hit25_est_L": 0.0,
+     "hit25_est_R": 0.0,
+     "score11": 0.606,
+     "r_walk": 280.614,
+     "r11_pen_clear": -128.919,
+     "r11_pen_straight": -82.484,
+     "r11_pen_width": -60.202,
+     "swing_peak_mm_quantiles_L": [
+      2.5,
+      8.3,
+      14.4
+     ],
+     "swing_peak_mm_quantiles_R": [
+      2.3,
+      8.1,
+      12.3
+     ]
+    }
+   }
+  },
+  {
+   "check": 3,
+   "name": "feasibility of 25 / 50 mm swing clearance (kinematic and dynamic, per foot)",
+   "pass": true,
+   "detail": {
+    "swing_time_s": 0.204,
+    "cadence_touchdowns_per_s": 3.89,
+    "reference_lift_mm": 8.6,
+    "servo_no_load_speed_rad_s": 5.8,
+    "kinematic": {
+     "L": {
+      "reference": {
+       "clear_mm": 1.3,
+       "offsets_deg_hip_knee_ankle_stanceknee": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "composite +-0.25 rad": {
+       "clear_mm": 21.8,
+       "offsets_deg_hip_knee_ankle_stanceknee": [
+        -14.3,
+        7.2,
+        3.6,
+        -14.3
+       ]
+      },
+      "correction only +-0.125 rad": {
+       "clear_mm": 15.0,
+       "offsets_deg_hip_knee_ankle_stanceknee": [
+        -7.2,
+        1.8,
+        -7.2,
+        -7.2
+       ]
+      }
+     },
+     "R": {
+      "reference": {
+       "clear_mm": 1.7,
+       "offsets_deg_hip_knee_ankle_stanceknee": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "composite +-0.25 rad": {
+       "clear_mm": 22.4,
+       "offsets_deg_hip_knee_ankle_stanceknee": [
+        -14.3,
+        7.2,
+        3.6,
+        -14.3
+       ]
+      },
+      "correction only +-0.125 rad": {
+       "clear_mm": 15.5,
+       "offsets_deg_hip_knee_ankle_stanceknee": [
+        -7.2,
+        1.8,
+        -7.2,
+        -7.2
+       ]
+      }
+     }
+    },
+    "dynamic_scripted": {
+     "+0 mm scripted lift": {
+      "stopped": 0.0,
+      "travel_m": 0.558,
+      "sat_share": 0.0,
+      "clear_med_mm_L": 9.198,
+      "hit25_L": 0.0,
+      "hit50_L": 0.0,
+      "toe_L": 0.17,
+      "clear_med_mm_R": 11.127,
+      "hit25_R": 0.0,
+      "hit50_R": 0.0,
+      "toe_R": 0.104,
+      "stops": []
+     },
+     "+15 mm scripted lift": {
+      "stopped": 0.75,
+      "travel_m": 0.08,
+      "sat_share": 0.011,
+      "clear_med_mm_L": 14.074,
+      "hit25_L": 0.072,
+      "hit50_L": 0.0,
+      "toe_L": 0.355,
+      "clear_med_mm_R": 14.546,
+      "hit25_R": 0.105,
+      "hit50_R": 0.0,
+      "toe_R": 0.394,
+      "stops": [
+       "tilt"
+      ]
+     },
+     "+30 mm scripted lift": {
+      "stopped": 0.75,
+      "travel_m": 0.046,
+      "sat_share": 0.015,
+      "clear_med_mm_L": 14.736,
+      "hit25_L": 0.14,
+      "hit50_L": 0.0,
+      "toe_L": 0.338,
+      "clear_med_mm_R": 15.702,
+      "hit25_R": 0.103,
+      "hit50_R": 0.0,
+      "toe_R": 0.342,
+      "stops": [
+       "gyro",
+       "tilt"
+      ]
+     },
+     "+50 mm scripted lift": {
+      "stopped": 0.833,
+      "travel_m": 0.035,
+      "sat_share": 0.012,
+      "clear_med_mm_L": 15.157,
+      "hit25_L": 0.13,
+      "hit50_L": 0.0,
+      "toe_L": 0.298,
+      "clear_med_mm_R": 14.119,
+      "hit25_R": 0.139,
+      "hit50_R": 0.0,
+      "toe_R": 0.44,
+      "stops": [
+       "broke",
+       "gyro",
+       "tilt"
+      ]
+     }
+    },
+    "verdict": {
+     "25 mm": {
+      "kinematically reachable L / R (composite authority)": [
+       false,
+       false
+      ],
+      "best scripted hit rate L / R": [
+       0.13,
+       0.139
+      ]
+     },
+     "50 mm": {
+      "kinematically reachable L / R (composite authority)": [
+       false,
+       false
+      ],
+      "best scripted hit rate L / R": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   }
+  },
+  {
+   "check": 4,
+   "name": "reward scenarios: clean straight steps at the target beat every failure mode per stage; normal weight transfer free",
+   "pass": true,
+   "detail": {
+    "why": [],
+    "A25": {
+     "clean straight steps, target clearance, W0 width, 16 mm gap": 491.2,
+     "clean straight steps at the commanded pace (6 mm gap)": 460.8,
+     "same + normal lateral weight transfer (20 mm sway)": 490.4,
+     "parent-like low clearance (10 mm), otherwise clean": 378.5,
+     "brief 30 mm kick then dragging the toe": 459.3,
+     "narrow landings (0.55 x W0; V9-B on the mat)": 491.2,
+     "wide landings (1.55 x W0)": 491.2,
+     "sideways drift 8 mm/s + 6 deg/s heading change": 374.0,
+     "V04-A-style sideways shuffle (2 mm lifts, drifting right)": -56.2,
+     "high marching in place (60 mm)": 141.1,
+     "sliding forward on planted feet": 25.4,
+     "lunge into a stop at 1.6 s": -94.5
+    },
+    "A50": {
+     "clean straight steps, target clearance, W0 width, 16 mm gap": 491.3,
+     "clean straight steps at the commanded pace (6 mm gap)": 460.8,
+     "same + normal lateral weight transfer (20 mm sway)": 490.6,
+     "parent-like low clearance (10 mm), otherwise clean": 339.1,
+     "brief 30 mm kick then dragging the toe": 380.3,
+     "narrow landings (0.55 x W0; V9-B on the mat)": 491.3,
+     "wide landings (1.55 x W0)": 491.3,
+     "sideways drift 8 mm/s + 6 deg/s heading change": 374.1,
+     "V04-A-style sideways shuffle (2 mm lifts, drifting right)": -64.8,
+     "high marching in place (60 mm)": 141.1,
+     "sliding forward on planted feet": 25.4,
+     "lunge into a stop at 1.6 s": -103.0
+    },
+    "B1": {
+     "clean straight steps, target clearance, W0 width, 16 mm gap": 491.2,
+     "clean straight steps at the commanded pace (6 mm gap)": 460.8,
+     "same + normal lateral weight transfer (20 mm sway)": 489.3,
+     "parent-like low clearance (10 mm), otherwise clean": 378.5,
+     "brief 30 mm kick then dragging the toe": 459.3,
+     "narrow landings (0.55 x W0; V9-B on the mat)": 491.2,
+     "wide landings (1.55 x W0)": 491.2,
+     "sideways drift 8 mm/s + 6 deg/s heading change": 260.8,
+     "V04-A-style sideways shuffle (2 mm lifts, drifting right)": -151.2,
+     "high marching in place (60 mm)": 141.1,
+     "sliding forward on planted feet": 25.4,
+     "lunge into a stop at 1.6 s": -220.5
+    },
+    "B2": {
+     "clean straight steps, target clearance, W0 width, 16 mm gap": 491.2,
+     "clean straight steps at the commanded pace (6 mm gap)": 460.8,
+     "same + normal lateral weight transfer (20 mm sway)": 490.4,
+     "parent-like low clearance (10 mm), otherwise clean": 378.5,
+     "brief 30 mm kick then dragging the toe": 459.3,
+     "narrow landings (0.55 x W0; V9-B on the mat)": 430.4,
+     "wide landings (1.55 x W0)": 395.6,
+     "sideways drift 8 mm/s + 6 deg/s heading change": 374.0,
+     "V04-A-style sideways shuffle (2 mm lifts, drifting right)": -56.2,
+     "high marching in place (60 mm)": 141.1,
+     "sliding forward on planted feet": 25.4,
+     "lunge into a stop at 1.6 s": -179.1
+    },
+    "C1": {
+     "clean straight steps, target clearance, W0 width, 16 mm gap": 491.2,
+     "clean straight steps at the commanded pace (6 mm gap)": 460.8,
+     "same + normal lateral weight transfer (20 mm sway)": 489.3,
+     "parent-like low clearance (10 mm), otherwise clean": 378.5,
+     "brief 30 mm kick then dragging the toe": 459.3,
+     "narrow landings (0.55 x W0; V9-B on the mat)": 430.4,
+     "wide landings (1.55 x W0)": 395.6,
+     "sideways drift 8 mm/s + 6 deg/s heading change": 260.8,
+     "V04-A-style sideways shuffle (2 mm lifts, drifting right)": -151.2,
+     "high marching in place (60 mm)": 141.1,
+     "sliding forward on planted feet": 25.4,
+     "lunge into a stop at 1.6 s": -305.1
+    }
+   }
+  },
+  {
+   "check": 5,
+   "name": "ending early never pays (synthetic stops at 1/3/6/9.5 s; real fixture episodes tick by tick, discounted)",
+   "pass": true,
+   "detail": {
+    "A50": {
+     "synthetic": {
+      "clean stopped at 1.0 s": {
+       "total": -120.5,
+       "full": 491.3
+      },
+      "clean stopped at 3.0 s": {
+       "total": 6.2,
+       "full": 491.3
+      },
+      "clean stopped at 6.0 s": {
+       "total": 187.2,
+       "full": 491.3
+      },
+      "clean stopped at 9.5 s": {
+       "total": 408.9,
+       "full": 491.3
+      },
+      "poor (5 mm lift, narrow, drifting) stopped at 1.0 s": {
+       "total": -140.7,
+       "full": 213.4
+      },
+      "poor (5 mm lift, narrow, drifting) stopped at 3.0 s": {
+       "total": -70.2,
+       "full": 213.4
+      },
+      "poor (5 mm lift, narrow, drifting) stopped at 6.0 s": {
+       "total": 27.8,
+       "full": 213.4
+      },
+      "poor (5 mm lift, narrow, drifting) stopped at 9.5 s": {
+       "total": 145.9,
+       "full": 213.4
+      }
+     },
+     "real_fixture_min_margin_continue_minus_stop": [
+      51.65,
+      51.73,
+      51.77,
+      51.69
+     ]
+    },
+    "C1": {
+     "synthetic": {
+      "clean stopped at 1.0 s": {
+       "total": -347.8,
+       "full": 491.2
+      },
+      "clean stopped at 3.0 s": {
+       "total": -170.6,
+       "full": 491.2
+      },
+      "clean stopped at 6.0 s": {
+       "total": 86.1,
+       "full": 491.2
+      },
+      "clean stopped at 9.5 s": {
+       "total": 396.3,
+       "full": 491.2
+      },
+      "poor (5 mm lift, narrow, drifting) stopped at 1.0 s": {
+       "total": -374.2,
+       "full": 52.3
+      },
+      "poor (5 mm lift, narrow, drifting) stopped at 3.0 s": {
+       "total": -288.1,
+       "full": 52.3
+      },
+      "poor (5 mm lift, narrow, drifting) stopped at 6.0 s": {
+       "total": -164.6,
+       "full": 52.3
+      },
+      "poor (5 mm lift, narrow, drifting) stopped at 9.5 s": {
+       "total": -19.1,
+       "full": 52.3
+      }
+     },
+     "real_fixture_min_margin_continue_minus_stop": [
+      54.27,
+      54.3,
+      54.21,
+      54.32
+     ]
+    }
+   }
+  },
+  {
+   "check": 6,
+   "name": "every non-reward setting = the parent (Pi stop limits, joint limits, gait, filter); handoff + dry run of every branch",
+   "pass": true,
+   "detail": {
+    "non_reward_config_keys_changed": [],
+    "limits": {
+     "stop_tilt_deg": 15.0,
+     "stop_gyro_rad_s": 3.0,
+     "stop_heading_deg": 20.0,
+     "break_impact_bw": 3.0,
+     "residual_scale": 0.25,
+     "residual_filter": 0.6,
+     "joint_lo_deg": [
+      -66.2,
+      -63.1,
+      0.0,
+      -19.8,
+      -13.4,
+      -63.1,
+      0.0,
+      -19.8
+     ],
+     "joint_hi_deg": [
+      13.4,
+      79.0,
+      67.7,
+      21.1,
+      66.2,
+      79.0,
+      67.7,
+      21.1
+     ]
+    },
+    "dry_run": {
+     "A25": {
+      "finite": true,
+      "terms": [
+       "clearance"
+      ],
+      "H_mm": 25.0,
+      "optimizer_state_fresh_at_handoff": true,
+      "steps_start": 0
+     },
+     "A50": {
+      "finite": true,
+      "terms": [
+       "clearance"
+      ],
+      "H_mm": 50.0,
+      "optimizer_state_fresh_at_handoff": true,
+      "steps_start": 0
+     },
+     "B1": {
+      "finite": true,
+      "terms": [
+       "clearance",
+       "straight"
+      ],
+      "H_mm": 25.0,
+      "optimizer_state_fresh_at_handoff": true,
+      "steps_start": 0
+     },
+     "B2": {
+      "finite": true,
+      "terms": [
+       "clearance",
+       "width"
+      ],
+      "H_mm": 25.0,
+      "optimizer_state_fresh_at_handoff": true,
+      "steps_start": 0
+     },
+     "C1": {
+      "finite": true,
+      "terms": [
+       "clearance",
+       "straight",
+       "width"
+      ],
+      "H_mm": 25.0,
+      "optimizer_state_fresh_at_handoff": true,
+      "steps_start": 0
+     },
+     "C2": {
+      "finite": true,
+      "terms": [
+       "clearance",
+       "straight",
+       "width"
+      ],
+      "H_mm": 25.0,
+      "optimizer_state_fresh_at_handoff": true,
+      "steps_start": 0
+     }
+    }
+   }
+  },
+  {
+   "check": 7,
+   "name": "selection / comparison rules frozen before any V11 training",
+   "pass": true,
+   "detail": {
+    "file": "experiments/walk_v11/results/rules_frozen.json",
+    "written": "2026-12-01T16:17:18",
+    "matches_config": true
+   }
+  }
+ ],
+ "examples": {
+  "FIXTURE V9-D 2000k": {
+   "travel_m": 0.603,
+   "stopped": 0.0,
+   "xt_peak_m": 0.068,
+   "xt_final_abs_m": 0.053,
+   "head_max_deg": 6.25,
+   "clear_med_mm_L": 11.039,
+   "clear_med_mm_R": 9.622,
+   "hit25_L": 0.0,
+   "hit25_R": 0.0,
+   "hit50_L": 0.0,
+   "hit50_R": 0.0,
+   "toe_share_L": 0.226,
+   "toe_share_R": 0.283,
+   "kick_drag_L": 0.002,
+   "kick_drag_R": 0.0,
+   "W0_mm": 130.918,
+   "width_med_mm_L": 86.172,
+   "width_med_mm_R": 85.865,
+   "width_ratio_L": 0.658,
+   "width_ratio_R": 0.656,
+   "width_cost_L": 0.18,
+   "width_cost_R": 0.195,
+   "frontal_deg_L": -12.212,
+   "frontal_deg_R": -13.181,
+   "hip_roll_deg_L": 5.463,
+   "hip_roll_deg_R": -5.652,
+   "bilateral": 0.897,
+   "slip_rate": 14.798,
+   "pitch_fwd_max": 7.548,
+   "pitch_back_max": 0.814,
+   "pr_before": 6.884,
+   "pr_after": -4.392,
+   "travel_2p5": 0.126,
+   "xt_2p5": 0.012,
+   "hit25_startup_L": 0.117,
+   "hit25_startup_R": 0.133,
+   "hit25_est_L": 0.0,
+   "hit25_est_R": 0.0,
+   "score11": 0.712,
+   "r_walk": 322.484,
+   "r11_pen_clear": -113.653,
+   "r11_pen_straight": -85.024,
+   "r11_pen_width": -18.001,
+   "swing_peak_mm_quantiles_L": [
+    5.6,
+    10.9,
+    17.7
+   ],
+   "swing_peak_mm_quantiles_R": [
+    4.1,
+    9.4,
+    15.7
+   ]
+  },
+  "V9-B 6500k": {
+   "travel_m": 0.462,
+   "stopped": 0.0,
+   "xt_peak_m": 0.042,
+   "xt_final_abs_m": 0.027,
+   "head_max_deg": 5.031,
+   "clear_med_mm_L": 9.683,
+   "clear_med_mm_R": 8.14,
+   "hit25_L": 0.0,
+   "hit25_R": 0.0,
+   "hit50_L": 0.0,
+   "hit50_R": 0.0,
+   "toe_share_L": 0.225,
+   "toe_share_R": 0.278,
+   "kick_drag_L": 0.048,
+   "kick_drag_R": 0.044,
+   "W0_mm": 130.918,
+   "width_med_mm_L": 74.692,
+   "width_med_mm_R": 74.531,
+   "width_ratio_L": 0.571,
+   "width_ratio_R": 0.569,
+   "width_cost_L": 0.492,
+   "width_cost_R": 0.509,
+   "frontal_deg_L": -12.572,
+   "frontal_deg_R": -13.73,
+   "hip_roll_deg_L": 5.921,
+   "hip_roll_deg_R": -6.225,
+   "bilateral": 0.787,
+   "slip_rate": 16.818,
+   "pitch_fwd_max": 7.89,
+   "pitch_back_max": 1.465,
+   "pr_before": 4.151,
+   "pr_after": 0.945,
+   "travel_2p5": 0.102,
+   "xt_2p5": 0.011,
+   "hit25_startup_L": 0.15,
+   "hit25_startup_R": 0.117,
+   "hit25_est_L": 0.0,
+   "hit25_est_R": 0.0,
+   "score11": 0.67,
+   "r_walk": 264.875,
+   "r11_pen_clear": -124.178,
+   "r11_pen_straight": -73.747,
+   "r11_pen_width": -48.093,
+   "swing_peak_mm_quantiles_L": [
+    3.7,
+    9.5,
+    17.7
+   ],
+   "swing_peak_mm_quantiles_R": [
+    2.4,
+    7.4,
+    14.6
+   ]
+  },
+  "V10-A 2500k": {
+   "travel_m": 0.541,
+   "stopped": 0.0,
+   "xt_peak_m": 0.044,
+   "xt_final_abs_m": 0.032,
+   "head_max_deg": 6.621,
+   "clear_med_mm_L": 8.28,
+   "clear_med_mm_R": 7.301,
+   "hit25_L": 0.0,
+   "hit25_R": 0.0,
+   "hit50_L": 0.0,
+   "hit50_R": 0.0,
+   "toe_share_L": 0.257,
+   "toe_share_R": 0.302,
+   "kick_drag_L": 0.019,
+   "kick_drag_R": 0.046,
+   "W0_mm": 130.918,
+   "width_med_mm_L": 75.039,
+   "width_med_mm_R": 74.268,
+   "width_ratio_L": 0.573,
+   "width_ratio_R": 0.567,
+   "width_cost_L": 0.49,
+   "width_cost_R": 0.53,
+   "frontal_deg_L": -12.913,
+   "frontal_deg_R": -13.679,
+   "hip_roll_deg_L": 6.258,
+   "hip_roll_deg_R": -6.191,
+   "bilateral": 0.914,
+   "slip_rate": 16.525,
+   "pitch_fwd_max": 8.591,
+   "pitch_back_max": 0.885,
+   "pr_before": 4.744,
+   "pr_after": 0.282,
+   "travel_2p5": 0.114,
+   "xt_2p5": 0.015,
+   "hit25_startup_L": 0.167,
+   "hit25_startup_R": 0.133,
+   "hit25_est_L": 0.0,
+   "hit25_est_R": 0.0,
+   "score11": 0.682,
+   "r_walk": 295.254,
+   "r11_pen_clear": -131.652,
+   "r11_pen_straight": -76.18,
+   "r11_pen_width": -48.02,
+   "swing_peak_mm_quantiles_L": [
+    3.0,
+    8.4,
+    13.2
+   ],
+   "swing_peak_mm_quantiles_R": [
+    2.4,
+    7.0,
+    12.6
+   ]
+  },
+  "V10-B 6000k (partial run)": {
+   "travel_m": 0.605,
+   "stopped": 0.042,
+   "xt_peak_m": 0.046,
+   "xt_final_abs_m": 0.038,
+   "head_max_deg": 7.747,
+   "clear_med_mm_L": 8.109,
+   "clear_med_mm_R": 7.559,
+   "hit25_L": 0.0,
+   "hit25_R": 0.0,
+   "hit50_L": 0.0,
+   "hit50_R": 0.0,
+   "toe_share_L": 0.257,
+   "toe_share_R": 0.287,
+   "kick_drag_L": 0.056,
+   "kick_drag_R": 0.154,
+   "W0_mm": 130.918,
+   "width_med_mm_L": 71.741,
+   "width_med_mm_R": 70.878,
+   "width_ratio_L": 0.548,
+   "width_ratio_R": 0.541,
+   "width_cost_L": 0.612,
+   "width_cost_R": 0.661,
+   "frontal_deg_L": -12.994,
+   "frontal_deg_R": -13.716,
+   "hip_roll_deg_L": 6.052,
+   "hip_roll_deg_R": -6.01,
+   "bilateral": 0.88,
+   "slip_rate": 18.654,
+   "pitch_fwd_max": 6.924,
+   "pitch_back_max": 0.974,
+   "pr_before": 5.18,
+   "pr_after": 1.003,
+   "travel_2p5": 0.133,
+   "xt_2p5": 0.007,
+   "hit25_startup_L": 0.167,
+   "hit25_startup_R": 0.117,
+   "hit25_est_L": 0.0,
+   "hit25_est_R": 0.0,
+   "score11": 0.606,
+   "r_walk": 280.614,
+   "r11_pen_clear": -128.919,
+   "r11_pen_straight": -82.484,
+   "r11_pen_width": -60.202,
+   "swing_peak_mm_quantiles_L": [
+    2.5,
+    8.3,
+    14.4
+   ],
+   "swing_peak_mm_quantiles_R": [
+    2.3,
+    8.1,
+    12.3
+   ]
+  }
+ },
+ "feasibility": {
+  "swing_time_s": 0.204,
+  "cadence_touchdowns_per_s": 3.89,
+  "reference_lift_mm": 8.6,
+  "servo_no_load_speed_rad_s": 5.8,
+  "kinematic": {
+   "L": {
+    "reference": {
+     "clear_mm": 1.3,
+     "offsets_deg_hip_knee_ankle_stanceknee": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "composite +-0.25 rad": {
+     "clear_mm": 21.8,
+     "offsets_deg_hip_knee_ankle_stanceknee": [
+      -14.3,
+      7.2,
+      3.6,
+      -14.3
+     ]
+    },
+    "correction only +-0.125 rad": {
+     "clear_mm": 15.0,
+     "offsets_deg_hip_knee_ankle_stanceknee": [
+      -7.2,
+      1.8,
+      -7.2,
+      -7.2
+     ]
+    }
+   },
+   "R": {
+    "reference": {
+     "clear_mm": 1.7,
+     "offsets_deg_hip_knee_ankle_stanceknee": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "composite +-0.25 rad": {
+     "clear_mm": 22.4,
+     "offsets_deg_hip_knee_ankle_stanceknee": [
+      -14.3,
+      7.2,
+      3.6,
+      -14.3
+     ]
+    },
+    "correction only +-0.125 rad": {
+     "clear_mm": 15.5,
+     "offsets_deg_hip_knee_ankle_stanceknee": [
+      -7.2,
+      1.8,
+      -7.2,
+      -7.2
+     ]
+    }
+   }
+  },
+  "dynamic_scripted": {
+   "+0 mm scripted lift": {
+    "stopped": 0.0,
+    "travel_m": 0.558,
+    "sat_share": 0.0,
+    "clear_med_mm_L": 9.198,
+    "hit25_L": 0.0,
+    "hit50_L": 0.0,
+    "toe_L": 0.17,
+    "clear_med_mm_R": 11.127,
+    "hit25_R": 0.0,
+    "hit50_R": 0.0,
+    "toe_R": 0.104,
+    "stops": []
+   },
+   "+15 mm scripted lift": {
+    "stopped": 0.75,
+    "travel_m": 0.08,
+    "sat_share": 0.011,
+    "clear_med_mm_L": 14.074,
+    "hit25_L": 0.072,
+    "hit50_L": 0.0,
+    "toe_L": 0.355,
+    "clear_med_mm_R": 14.546,
+    "hit25_R": 0.105,
+    "hit50_R": 0.0,
+    "toe_R": 0.394,
+    "stops": [
+     "tilt"
+    ]
+   },
+   "+30 mm scripted lift": {
+    "stopped": 0.75,
+    "travel_m": 0.046,
+    "sat_share": 0.015,
+    "clear_med_mm_L": 14.736,
+    "hit25_L": 0.14,
+    "hit50_L": 0.0,
+    "toe_L": 0.338,
+    "clear_med_mm_R": 15.702,
+    "hit25_R": 0.103,
+    "hit50_R": 0.0,
+    "toe_R": 0.342,
+    "stops": [
+     "gyro",
+     "tilt"
+    ]
+   },
+   "+50 mm scripted lift": {
+    "stopped": 0.833,
+    "travel_m": 0.035,
+    "sat_share": 0.012,
+    "clear_med_mm_L": 15.157,
+    "hit25_L": 0.13,
+    "hit50_L": 0.0,
+    "toe_L": 0.298,
+    "clear_med_mm_R": 14.119,
+    "hit25_R": 0.139,
+    "hit50_R": 0.0,
+    "toe_R": 0.44,
+    "stops": [
+     "broke",
+     "gyro",
+     "tilt"
+    ]
+   }
+  },
+  "verdict": {
+   "25 mm": {
+    "kinematically reachable L / R (composite authority)": [
+     false,
+     false
+    ],
+    "best scripted hit rate L / R": [
+     0.13,
+     0.139
+    ]
+   },
+   "50 mm": {
+    "kinematically reachable L / R (composite authority)": [
+     false,
+     false
+    ],
+    "best scripted hit rate L / R": [
+     0.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "scenarios": {
+  "A25": {
+   "clean straight steps, target clearance, W0 width, 16 mm gap": {
+    "total": 491.2,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 66.8,
+     "straight": 67.1,
+     "steps": 147.8,
+     "startup": 75.0
+    },
+    "penalties": {
+     "clear": -0.7,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 132.2,
+    "swings": 39
+   },
+   "clean straight steps at the commanded pace (6 mm gap)": {
+    "total": 460.8,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 67.1,
+     "straight": 67.1,
+     "steps": 117.7,
+     "startup": 74.5
+    },
+    "penalties": {
+     "clear": -0.7,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 127.9,
+    "swings": 39
+   },
+   "same + normal lateral weight transfer (20 mm sway)": {
+    "total": 490.4,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 66.8,
+     "straight": 66.3,
+     "steps": 147.8,
+     "startup": 75.0
+    },
+    "penalties": {
+     "clear": -0.7,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 132.0,
+    "swings": 39
+   },
+   "parent-like low clearance (10 mm), otherwise clean": {
+    "total": 378.5,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 66.3,
+     "straight": 67.1,
+     "steps": 147.8,
+     "startup": 75.0
+    },
+    "penalties": {
+     "clear": -112.9,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 115.4,
+    "swings": 39
+   },
+   "brief 30 mm kick then dragging the toe": {
+    "total": 459.3,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 48.4,
+     "straight": 67.1,
+     "steps": 147.8,
+     "startup": 75.0
+    },
+    "penalties": {
+     "clear": -14.2,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 126.4,
+    "swings": 39
+   },
+   "narrow landings (0.55 x W0; V9-B on the mat)": {
+    "total": 491.2,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 66.8,
+     "straight": 67.1,
+     "steps": 147.8,
+     "startup": 75.0
+    },
+    "penalties": {
+     "clear": -0.7,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 132.2,
+    "swings": 39
+   },
+   "wide landings (1.55 x W0)": {
+    "total": 491.2,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 66.8,
+     "straight": 67.1,
+     "steps": 147.8,
+     "startup": 75.0
+    },
+    "penalties": {
+     "clear": -0.7,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 132.2,
+    "swings": 39
+   },
+   "sideways drift 8 mm/s + 6 deg/s heading change": {
+    "total": 374.0,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 66.8,
+     "straight": 3.4,
+     "steps": 94.3,
+     "startup": 75.0
+    },
+    "penalties": {
+     "clear": -0.7,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 119.5,
+    "swings": 39
+   },
+   "V04-A-style sideways shuffle (2 mm lifts, drifting right)": {
+    "total": -56.2,
+    "walk_parts": {
+     "progress": 34.3,
+     "grip": 67.1,
+     "straight": 3.4,
+     "steps": 0.2,
+     "startup": 15.9
+    },
+    "penalties": {
+     "clear": -178.0,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 13.2,
+    "swings": 39
+   },
+   "high marching in place (60 mm)": {
+    "total": 141.1,
+    "walk_parts": {
+     "progress": 5.9,
+     "grip": 67.1,
+     "straight": 67.1,
+     "steps": 0.0,
+     "startup": 0.0
+    },
+    "penalties": {
+     "clear": 0.0,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 32.0,
+    "swings": 39
+   },
+   "sliding forward on planted feet": {
+    "total": 25.4,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 23.4,
+     "straight": 67.1,
+     "steps": 0.0,
+     "startup": 0.0
+    },
+    "penalties": {
+     "clear": -200.3,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 10.3,
+    "swings": 39
+   },
+   "lunge into a stop at 1.6 s": {
+    "total": -94.5,
+    "walk_parts": {
+     "progress": 21.5,
+     "grip": 10.7,
+     "straight": 10.7,
+     "steps": 9.7,
+     "startup": 74.2
+    },
+    "penalties": {
+     "clear": -0.1,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": -169.2
+    },
+    "discounted": -9.5,
+    "swings": 6
+   }
+  },
+  "A50": {
+   "clean straight steps, target clearance, W0 width, 16 mm gap": {
+    "total": 491.3,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 67.0,
+     "straight": 67.1,
+     "steps": 147.8,
+     "startup": 75.0
+    },
+    "penalties": {
+     "clear": -0.7,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 132.2,
+    "swings": 39
+   },
+   "clean straight steps at the commanded pace (6 mm gap)": {
+    "total": 460.8,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 67.1,
+     "straight": 67.1,
+     "steps": 117.7,
+     "startup": 74.5
+    },
+    "penalties": {
+     "clear": -0.7,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 127.9,
+    "swings": 39
+   },
+   "same + normal lateral weight transfer (20 mm sway)": {
+    "total": 490.6,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 67.0,
+     "straight": 66.3,
+     "steps": 147.8,
+     "startup": 75.0
+    },
+    "penalties": {
+     "clear": -0.7,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 132.0,
+    "swings": 39
+   },
+   "parent-like low clearance (10 mm), otherwise clean": {
+    "total": 339.1,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 66.3,
+     "straight": 67.1,
+     "steps": 147.8,
+     "startup": 75.0
+    },
+    "penalties": {
+     "clear": -152.3,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 108.4,
+    "swings": 39
+   },
+   "brief 30 mm kick then dragging the toe": {
+    "total": 380.3,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 48.4,
+     "straight": 67.1,
+     "steps": 147.8,
+     "startup": 75.0
+    },
+    "penalties": {
+     "clear": -93.2,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 114.9,
+    "swings": 39
+   },
+   "narrow landings (0.55 x W0; V9-B on the mat)": {
+    "total": 491.3,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 67.0,
+     "straight": 67.1,
+     "steps": 147.8,
+     "startup": 75.0
+    },
+    "penalties": {
+     "clear": -0.7,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 132.2,
+    "swings": 39
+   },
+   "wide landings (1.55 x W0)": {
+    "total": 491.3,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 67.0,
+     "straight": 67.1,
+     "steps": 147.8,
+     "startup": 75.0
+    },
+    "penalties": {
+     "clear": -0.7,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 132.2,
+    "swings": 39
+   },
+   "sideways drift 8 mm/s + 6 deg/s heading change": {
+    "total": 374.1,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 67.0,
+     "straight": 3.4,
+     "steps": 94.3,
+     "startup": 75.0
+    },
+    "penalties": {
+     "clear": -0.7,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 119.5,
+    "swings": 39
+   },
+   "V04-A-style sideways shuffle (2 mm lifts, drifting right)": {
+    "total": -64.8,
+    "walk_parts": {
+     "progress": 34.3,
+     "grip": 67.1,
+     "straight": 3.4,
+     "steps": 0.2,
+     "startup": 15.9
+    },
+    "penalties": {
+     "clear": -186.6,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 11.2,
+    "swings": 39
+   },
+   "high marching in place (60 mm)": {
+    "total": 141.1,
+    "walk_parts": {
+     "progress": 5.9,
+     "grip": 67.1,
+     "straight": 67.1,
+     "steps": 0.0,
+     "startup": 0.0
+    },
+    "penalties": {
+     "clear": 0.0,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 32.0,
+    "swings": 39
+   },
+   "sliding forward on planted feet": {
+    "total": 25.4,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 23.4,
+     "straight": 67.1,
+     "steps": 0.0,
+     "startup": 0.0
+    },
+    "penalties": {
+     "clear": -200.3,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 10.3,
+    "swings": 39
+   },
+   "lunge into a stop at 1.6 s": {
+    "total": -103.0,
+    "walk_parts": {
+     "progress": 21.5,
+     "grip": 10.7,
+     "straight": 10.7,
+     "steps": 9.7,
+     "startup": 74.2
+    },
+    "penalties": {
+     "clear": -8.5,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": -169.2
+    },
+    "discounted": -14.2,
+    "swings": 6
+   }
+  },
+  "B1": {
+   "clean straight steps, target clearance, W0 width, 16 mm gap": {
+    "total": 491.2,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 66.8,
+     "straight": 67.1,
+     "steps": 147.8,
+     "startup": 75.0
+    },
+    "penalties": {
+     "clear": -0.7,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 132.2,
+    "swings": 39
+   },
+   "clean straight steps at the commanded pace (6 mm gap)": {
+    "total": 460.8,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 67.1,
+     "straight": 67.1,
+     "steps": 117.7,
+     "startup": 74.5
+    },
+    "penalties": {
+     "clear": -0.7,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 127.9,
+    "swings": 39
+   },
+   "same + normal lateral weight transfer (20 mm sway)": {
+    "total": 489.3,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 66.8,
+     "straight": 66.3,
+     "steps": 147.8,
+     "startup": 75.0
+    },
+    "penalties": {
+     "clear": -0.7,
+     "straight": -1.1,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 131.6,
+    "swings": 39
+   },
+   "parent-like low clearance (10 mm), otherwise clean": {
+    "total": 378.5,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 66.3,
+     "straight": 67.1,
+     "steps": 147.8,
+     "startup": 75.0
+    },
+    "penalties": {
+     "clear": -112.9,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 115.4,
+    "swings": 39
+   },
+   "brief 30 mm kick then dragging the toe": {
+    "total": 459.3,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 48.4,
+     "straight": 67.1,
+     "steps": 147.8,
+     "startup": 75.0
+    },
+    "penalties": {
+     "clear": -14.2,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 126.4,
+    "swings": 39
+   },
+   "narrow landings (0.55 x W0; V9-B on the mat)": {
+    "total": 491.2,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 66.8,
+     "straight": 67.1,
+     "steps": 147.8,
+     "startup": 75.0
+    },
+    "penalties": {
+     "clear": -0.7,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 132.2,
+    "swings": 39
+   },
+   "wide landings (1.55 x W0)": {
+    "total": 491.2,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 66.8,
+     "straight": 67.1,
+     "steps": 147.8,
+     "startup": 75.0
+    },
+    "penalties": {
+     "clear": -0.7,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 132.2,
+    "swings": 39
+   },
+   "sideways drift 8 mm/s + 6 deg/s heading change": {
+    "total": 260.8,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 66.8,
+     "straight": 3.4,
+     "steps": 94.3,
+     "startup": 75.0
+    },
+    "penalties": {
+     "clear": -0.7,
+     "straight": -113.2,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 103.6,
+    "swings": 39
+   },
+   "V04-A-style sideways shuffle (2 mm lifts, drifting right)": {
+    "total": -151.2,
+    "walk_parts": {
+     "progress": 34.3,
+     "grip": 67.1,
+     "straight": 3.4,
+     "steps": 0.2,
+     "startup": 15.9
+    },
+    "penalties": {
+     "clear": -178.0,
+     "straight": -95.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": -2.3,
+    "swings": 39
+   },
+   "high marching in place (60 mm)": {
+    "total": 141.1,
+    "walk_parts": {
+     "progress": 5.9,
+     "grip": 67.1,
+     "straight": 67.1,
+     "steps": 0.0,
+     "startup": 0.0
+    },
+    "penalties": {
+     "clear": 0.0,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 32.0,
+    "swings": 39
+   },
+   "sliding forward on planted feet": {
+    "total": 25.4,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 23.4,
+     "straight": 67.1,
+     "steps": 0.0,
+     "startup": 0.0
+    },
+    "penalties": {
+     "clear": -200.3,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 10.3,
+    "swings": 39
+   },
+   "lunge into a stop at 1.6 s": {
+    "total": -220.5,
+    "walk_parts": {
+     "progress": 21.5,
+     "grip": 10.7,
+     "straight": 10.7,
+     "steps": 9.7,
+     "startup": 74.2
+    },
+    "penalties": {
+     "clear": -0.1,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": -295.2
+    },
+    "discounted": -66.4,
+    "swings": 6
+   }
+  },
+  "B2": {
+   "clean straight steps, target clearance, W0 width, 16 mm gap": {
+    "total": 491.2,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 66.8,
+     "straight": 67.1,
+     "steps": 147.8,
+     "startup": 75.0
+    },
+    "penalties": {
+     "clear": -0.7,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 132.2,
+    "swings": 39
+   },
+   "clean straight steps at the commanded pace (6 mm gap)": {
+    "total": 460.8,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 67.1,
+     "straight": 67.1,
+     "steps": 117.7,
+     "startup": 74.5
+    },
+    "penalties": {
+     "clear": -0.7,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 127.9,
+    "swings": 39
+   },
+   "same + normal lateral weight transfer (20 mm sway)": {
+    "total": 490.4,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 66.8,
+     "straight": 66.3,
+     "steps": 147.8,
+     "startup": 75.0
+    },
+    "penalties": {
+     "clear": -0.7,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 132.0,
+    "swings": 39
+   },
+   "parent-like low clearance (10 mm), otherwise clean": {
+    "total": 378.5,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 66.3,
+     "straight": 67.1,
+     "steps": 147.8,
+     "startup": 75.0
+    },
+    "penalties": {
+     "clear": -112.9,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 115.4,
+    "swings": 39
+   },
+   "brief 30 mm kick then dragging the toe": {
+    "total": 459.3,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 48.4,
+     "straight": 67.1,
+     "steps": 147.8,
+     "startup": 75.0
+    },
+    "penalties": {
+     "clear": -14.2,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 126.4,
+    "swings": 39
+   },
+   "narrow landings (0.55 x W0; V9-B on the mat)": {
+    "total": 430.4,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 66.8,
+     "straight": 67.1,
+     "steps": 87.0,
+     "startup": 75.0
+    },
+    "penalties": {
+     "clear": -0.7,
+     "straight": 0.0,
+     "width": -60.8,
+     "stop_charge": 0.0
+    },
+    "discounted": 122.7,
+    "swings": 39
+   },
+   "wide landings (1.55 x W0)": {
+    "total": 395.6,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 66.8,
+     "straight": 67.1,
+     "steps": 52.2,
+     "startup": 75.0
+    },
+    "penalties": {
+     "clear": -0.7,
+     "straight": 0.0,
+     "width": -95.6,
+     "stop_charge": 0.0
+    },
+    "discounted": 116.8,
+    "swings": 39
+   },
+   "sideways drift 8 mm/s + 6 deg/s heading change": {
+    "total": 374.0,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 66.8,
+     "straight": 3.4,
+     "steps": 94.3,
+     "startup": 75.0
+    },
+    "penalties": {
+     "clear": -0.7,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 119.5,
+    "swings": 39
+   },
+   "V04-A-style sideways shuffle (2 mm lifts, drifting right)": {
+    "total": -56.2,
+    "walk_parts": {
+     "progress": 34.3,
+     "grip": 67.1,
+     "straight": 3.4,
+     "steps": 0.2,
+     "startup": 15.9
+    },
+    "penalties": {
+     "clear": -178.0,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 13.2,
+    "swings": 39
+   },
+   "high marching in place (60 mm)": {
+    "total": 141.1,
+    "walk_parts": {
+     "progress": 5.9,
+     "grip": 67.1,
+     "straight": 67.1,
+     "steps": 0.0,
+     "startup": 0.0
+    },
+    "penalties": {
+     "clear": 0.0,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 32.0,
+    "swings": 39
+   },
+   "sliding forward on planted feet": {
+    "total": 25.4,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 23.4,
+     "straight": 67.1,
+     "steps": 0.0,
+     "startup": 0.0
+    },
+    "penalties": {
+     "clear": -200.3,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 10.3,
+    "swings": 39
+   },
+   "lunge into a stop at 1.6 s": {
+    "total": -179.1,
+    "walk_parts": {
+     "progress": 21.5,
+     "grip": 10.7,
+     "straight": 10.7,
+     "steps": 9.7,
+     "startup": 74.2
+    },
+    "penalties": {
+     "clear": -0.1,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": -253.8
+    },
+    "discounted": -47.7,
+    "swings": 6
+   }
+  },
+  "C1": {
+   "clean straight steps, target clearance, W0 width, 16 mm gap": {
+    "total": 491.2,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 66.8,
+     "straight": 67.1,
+     "steps": 147.8,
+     "startup": 75.0
+    },
+    "penalties": {
+     "clear": -0.7,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 132.2,
+    "swings": 39
+   },
+   "clean straight steps at the commanded pace (6 mm gap)": {
+    "total": 460.8,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 67.1,
+     "straight": 67.1,
+     "steps": 117.7,
+     "startup": 74.5
+    },
+    "penalties": {
+     "clear": -0.7,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 127.9,
+    "swings": 39
+   },
+   "same + normal lateral weight transfer (20 mm sway)": {
+    "total": 489.3,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 66.8,
+     "straight": 66.3,
+     "steps": 147.8,
+     "startup": 75.0
+    },
+    "penalties": {
+     "clear": -0.7,
+     "straight": -1.1,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 131.6,
+    "swings": 39
+   },
+   "parent-like low clearance (10 mm), otherwise clean": {
+    "total": 378.5,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 66.3,
+     "straight": 67.1,
+     "steps": 147.8,
+     "startup": 75.0
+    },
+    "penalties": {
+     "clear": -112.9,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 115.4,
+    "swings": 39
+   },
+   "brief 30 mm kick then dragging the toe": {
+    "total": 459.3,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 48.4,
+     "straight": 67.1,
+     "steps": 147.8,
+     "startup": 75.0
+    },
+    "penalties": {
+     "clear": -14.2,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 126.4,
+    "swings": 39
+   },
+   "narrow landings (0.55 x W0; V9-B on the mat)": {
+    "total": 430.4,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 66.8,
+     "straight": 67.1,
+     "steps": 87.0,
+     "startup": 75.0
+    },
+    "penalties": {
+     "clear": -0.7,
+     "straight": 0.0,
+     "width": -60.8,
+     "stop_charge": 0.0
+    },
+    "discounted": 122.7,
+    "swings": 39
+   },
+   "wide landings (1.55 x W0)": {
+    "total": 395.6,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 66.8,
+     "straight": 67.1,
+     "steps": 52.2,
+     "startup": 75.0
+    },
+    "penalties": {
+     "clear": -0.7,
+     "straight": 0.0,
+     "width": -95.6,
+     "stop_charge": 0.0
+    },
+    "discounted": 116.8,
+    "swings": 39
+   },
+   "sideways drift 8 mm/s + 6 deg/s heading change": {
+    "total": 260.8,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 66.8,
+     "straight": 3.4,
+     "steps": 94.3,
+     "startup": 75.0
+    },
+    "penalties": {
+     "clear": -0.7,
+     "straight": -113.2,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 103.6,
+    "swings": 39
+   },
+   "V04-A-style sideways shuffle (2 mm lifts, drifting right)": {
+    "total": -151.2,
+    "walk_parts": {
+     "progress": 34.3,
+     "grip": 67.1,
+     "straight": 3.4,
+     "steps": 0.2,
+     "startup": 15.9
+    },
+    "penalties": {
+     "clear": -178.0,
+     "straight": -95.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": -2.3,
+    "swings": 39
+   },
+   "high marching in place (60 mm)": {
+    "total": 141.1,
+    "walk_parts": {
+     "progress": 5.9,
+     "grip": 67.1,
+     "straight": 67.1,
+     "steps": 0.0,
+     "startup": 0.0
+    },
+    "penalties": {
+     "clear": 0.0,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 32.0,
+    "swings": 39
+   },
+   "sliding forward on planted feet": {
+    "total": 25.4,
+    "walk_parts": {
+     "progress": 134.2,
+     "grip": 23.4,
+     "straight": 67.1,
+     "steps": 0.0,
+     "startup": 0.0
+    },
+    "penalties": {
+     "clear": -200.3,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": 0.0
+    },
+    "discounted": 10.3,
+    "swings": 39
+   },
+   "lunge into a stop at 1.6 s": {
+    "total": -305.1,
+    "walk_parts": {
+     "progress": 21.5,
+     "grip": 10.7,
+     "straight": 10.7,
+     "steps": 9.7,
+     "startup": 74.2
+    },
+    "penalties": {
+     "clear": -0.1,
+     "straight": 0.0,
+     "width": 0.0,
+     "stop_charge": -379.8
+    },
+    "discounted": -104.7,
+    "swings": 6
+   }
+  }
+ },
+ "minutes": 0.8
+}

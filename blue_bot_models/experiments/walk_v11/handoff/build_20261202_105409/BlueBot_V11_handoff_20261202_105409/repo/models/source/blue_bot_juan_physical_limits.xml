@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="blue_bot_v1_juan_physical_limits_SIM_ONLY">
+  <!-- PHYSICAL-LIMITS VARIANT (simulation only): joint ranges = verified Blue Bot permitted ranges (measured limits minus 3 deg margin); ctrlrange = source ctrlrange intersected with those. MJCF names unchanged: left_* chain = physical RIGHT leg (servo IDs 1-4), right_* = physical LEFT (IDs 5-8). Calibration: 2026-11-19T20:28:01+00:00. Never send directly to real servos. -->
+  <!-- SIMULATION DIAGNOSTIC ONLY: ankle lower joint AND actuator target bounds -25 to -45 deg; physical joint limits unverified. Never send directly to real servos. Source XML unchanged. -->
+  <compiler angle="radian" />
+  <option timestep="0.001" gravity="0 0 -9.81" integrator="implicitfast" />
+  <visual>
+    <headlight ambient="0.4 0.4 0.4" diffuse="0.7 0.7 0.7" specular="0.15 0.15 0.15" />
+  </visual>
+  <worldbody>
+    <light name="overhead" pos="0 0 1.5" directional="true" dir="0 0 -1" />
+    <geom name="ground" type="plane" pos="0 0 0" size="2 2 0.1" rgba="0.40 0.43 0.47 1" friction="1 0.005 0.0001" contype="1" conaffinity="2" condim="3" />
+    <body name="torso" pos="0 0 0.008">
+      <freejoint name="floating_base" />
+      <inertial pos="-0.00013933135333 -0.0116521691346 0.359238255667" mass="0.841513665141018" fullinertia="0.00301182638206854 0.00444846964608957 0.00250123234858166 -3.00865649496841e-05 9.85094792004278e-07 -3.32908841898198e-05" />
+      <geom name="torso_torso_shell" type="box" pos="0 -0.0085 0.39310892691" size="0.0778001 0.0579 0.07380767541" rgba="0.30 0.54 0.83 1" contype="2" conaffinity="1" friction="1 0.005 0.0001" condim="3" />
+      <geom name="torso_pelvis_shell" type="box" pos="0 -0.01474995 0.290949935654" size="0.0805 0.04125005 0.03325" rgba="0.30 0.54 0.83 1" contype="2" conaffinity="1" friction="1 0.005 0.0001" condim="3" />
+      <geom name="torso_lidar_bracket" type="box" pos="0 -0.0068 0.461458268987" size="0.0647 0.0282 0.01554166666665" rgba="0.30 0.54 0.83 1" contype="2" conaffinity="1" friction="1 0.005 0.0001" condim="3" />
+      <body name="left_hip_carrier" pos="-0.0655000000108 -0.03555 0.272199935654">
+        <joint name="left_hip_roll" type="hinge" pos="0 0 0" axis="0 1 0" limited="true" range="-0.234572251468 1.15610609652" damping="0.05" armature="0.00005" />
+        <inertial pos="-0.00199389891935 0.0255772755468 -0.0486784514638" mass="0.0900027387827426" fullinertia="4.93532973706733e-05 5.0284839279135e-05 2.07536342166046e-05 -4.75449647273587e-09 -2.31423994718232e-06 -3.06611107135633e-08" />
+        <geom name="left_hip_carrier_carrier" type="box" pos="2.75690581475e-15 0.02555 -0.0222499789243" size="0.0235 0.0298 0.03424997892435" rgba="0.62 0.67 0.74 1" contype="2" conaffinity="1" friction="1 0.005 0.0001" condim="3" />
+        <body name="left_thigh" pos="-0.02055 0.02555 -0.07">
+          <joint name="left_hip_pitch" type="hinge" pos="0 0 0" axis="1 0 0" limited="true" range="-1.39486713819 1.37811197737" damping="0.05" armature="0.00005" />
+          <inertial pos="0.0205499987212 -0.000139979126194 -0.0406213923278" mass="0.0653215172769" fullinertia="3.38234450529431e-05 5.72204896705943e-05 3.24072486188688e-05 -1.09182481487636e-14 -7.85132231647544e-08 -9.52904830642274e-08" />
+          <geom name="left_thigh_cover_envelope" type="box" pos="0.0205499954879 -2.75335310107e-15 -0.0404999578487" size="0.035 0.0155 0.0255" rgba="0.62 0.67 0.74 1" contype="2" conaffinity="1" friction="1 0.005 0.0001" condim="3" />
+          <body name="left_shin" pos="0.0205500000215 -2.75335310107e-15 -0.0807500421513">
+            <joint name="left_knee" type="hinge" pos="0 0 0" axis="1 0 1.22464679915e-16" limited="true" range="-1.26082585164 1.49539810311" damping="0.05" armature="0.00005" />
+            <inertial pos="0.00147928679655 8.5501733022e-05 -0.0363434480885" mass="0.130162078997849" fullinertia="0.000123168352526516 0.000150660847812666 4.36964733581687e-05 -1.9840949006424e-07 -4.53059335497253e-06 3.42906388377854e-07" />
+            <geom name="left_shin_cover_envelope" type="box" pos="-4.5336050789e-09 0 -0.0572499156974" size="0.035 0.0155 0.026" rgba="0.62 0.67 0.74 1" contype="2" conaffinity="1" friction="1 0.005 0.0001" condim="3" />
+            <body name="left_foot" pos="-0.0255500000215 2.75335310107e-15 -0.0982499244414">
+              <joint name="left_ankle" type="hinge" pos="0 0 0" axis="1 0 0" limited="true" range="-0.397935069455 0.435634181298" damping="0.05" armature="0.00005" />
+              <inertial pos="0.0242090881236 -0.0151981315827 -0.00806031110673" mass="0.136756833311251" fullinertia="0.000112888548803991 4.73610038080939e-05 0.000134005191169583 1.22027596044591e-06 1.43070840903505e-06 -4.53743716334067e-06" />
+              <geom name="left_foot_sole" type="box" pos="0.02555 -0.0194999999892 -0.0185999690608" size="0.0325 0.0625 0.0046" rgba="0.12 0.23 0.39 1" contype="2" conaffinity="1" friction="1 0.005 0.0001" condim="3" />
+              <geom name="left_foot_shoe" type="box" pos="0.02555 -0.0195 -0.000374991258371" size="0.0352087699372 0.064 0.0136249999976" rgba="0.14 0.36 0.70 1" contype="2" conaffinity="1" friction="1 0.005 0.0001" condim="3" />
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="right_hip_carrier" pos="0.0654999999892 0.01555 0.272199935654">
+        <joint name="right_hip_roll" type="hinge" pos="0 0 0" axis="0 1 0" limited="true" range="-1.18542762795 0.284837733925" damping="0.05" armature="0.00005" />
+        <inertial pos="0.00199254915691 -0.0255773251947 -0.0486639163964" mass="0.0900644112249441" fullinertia="4.94033097841675e-05 5.03298276182562e-05 2.07768503667452e-05 -4.76280644427994e-09 2.31684242892403e-06 3.08942085190216e-08" />
+        <geom name="right_hip_carrier_carrier" type="box" pos="2.74269496003e-15 -0.02555 -0.0222499789243" size="0.0235 0.0298 0.03424997892435" rgba="0.62 0.67 0.74 1" contype="2" conaffinity="1" friction="1 0.005 0.0001" condim="3" />
+        <body name="right_thigh" pos="0.02155 -0.02555 -0.07">
+          <joint name="right_hip_pitch" type="hinge" pos="0 0 0" axis="1 0 0" limited="true" range="-1.10165182386 1.41581108922" damping="0.05" armature="0.00005" />
+          <inertial pos="-0.021549999214 0.000280583176709 -0.0405964378851" mass="0.0653097548477323" fullinertia="3.38602934684692e-05 5.72908347337122e-05 3.2465100485589e-05 -7.76550101644473e-10 7.90566189744462e-08 1.95817690307248e-07" />
+          <geom name="right_thigh_cover_envelope" type="box" pos="-0.0215499976392 0.000334644168492 -0.0404985752732" size="0.035 0.01571017272155 0.0256272031664" rgba="0.62 0.67 0.74 1" contype="2" conaffinity="1" friction="1 0.005 0.0001" condim="3" />
+          <body name="right_shin" pos="-0.0215499999785 0.000801493193996 -0.080753353504">
+            <joint name="right_knee" type="hinge" pos="0 0 0" axis="1 -0 1.22464679915e-16" limited="true" range="-1.59174027782 1.18123883775" damping="0.05" armature="0.00005" />
+            <inertial pos="-0.00148013046761 -6.35569523143e-06 -0.0363460641872" mass="0.130112166907386" fullinertia="0.000123212962043681 0.00015071793453742 4.3716029592383e-05 2.08906019611743e-07 4.5299257649516e-06 4.74822426413126e-07" />
+            <geom name="right_shin_cover_envelope" type="box" pos="2.33927904958e-09 8.881784197e-18 -0.0572432929921" size="0.035 0.0155 0.026" rgba="0.62 0.67 0.74 1" contype="2" conaffinity="1" friction="1 0.005 0.0001" condim="3" />
+            <body name="right_foot" pos="0.0255499999785 2.76578759895e-15 -0.0982432570354">
+              <joint name="right_ankle" type="hinge" pos="0 0 0" axis="1 0 0" limited="true" range="-0.460766922527 0.368613538021" damping="0.05" armature="0.00005" />
+              <inertial pos="-0.0242084072514 -0.0151972696935 -0.00801724918846" mass="0.136756833510177" fullinertia="0.000112764580806644 4.72792513364908e-05 0.000134161981988054 -1.22085433273216e-06 -1.42485264610955e-06 -4.47940052992416e-06" />
+              <geom name="right_foot_sole" type="box" pos="-0.02555 -0.0194999999892 -0.0185000137615" size="0.0325 0.0625 0.0045" rgba="0.12 0.23 0.39 1" contype="2" conaffinity="1" friction="1 0.005 0.0001" condim="3" />
+              <geom name="right_foot_shoe" type="box" pos="-0.0255497476392 -0.0195 -0.000375035959047" size="0.0352087699372 0.064 0.0136249999976" rgba="0.14 0.36 0.70 1" contype="2" conaffinity="1" friction="1 0.005 0.0001" condim="3" />
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="hold_left_hip_roll" joint="left_hip_roll" kp="12" kv="0.8" ctrllimited="true" ctrlrange="-0.234572251468 0.261799387799" forcelimited="true" forcerange="-3 3" />
+    <position name="hold_left_hip_pitch" joint="left_hip_pitch" kp="18" kv="1.1" ctrllimited="true" ctrlrange="-0.785398163397 0.785398163397" forcelimited="true" forcerange="-3 3" />
+    <position name="hold_left_knee" joint="left_knee" kp="18" kv="1.1" ctrllimited="true" ctrlrange="-1.26082585164 1.49539810311" forcelimited="true" forcerange="-3 3" />
+    <position name="hold_left_ankle" joint="left_ankle" kp="12" kv="0.8" ctrllimited="true" ctrlrange="-0.397935069455 0.435634181298" forcelimited="true" forcerange="-3 3" />
+    <position name="hold_right_hip_roll" joint="right_hip_roll" kp="12" kv="0.8" ctrllimited="true" ctrlrange="-0.261799387799 0.261799387799" forcelimited="true" forcerange="-3 3" />
+    <position name="hold_right_hip_pitch" joint="right_hip_pitch" kp="18" kv="1.1" ctrllimited="true" ctrlrange="-0.785398163397 0.785398163397" forcelimited="true" forcerange="-3 3" />
+    <position name="hold_right_knee" joint="right_knee" kp="18" kv="1.1" ctrllimited="true" ctrlrange="-1.57079632679 1.18123883775" forcelimited="true" forcerange="-3 3" />
+    <position name="hold_right_ankle" joint="right_ankle" kp="12" kv="0.8" ctrllimited="true" ctrlrange="-0.460766922527 0.368613538021" forcelimited="true" forcerange="-3 3" />
+  </actuator>
+</mujoco>

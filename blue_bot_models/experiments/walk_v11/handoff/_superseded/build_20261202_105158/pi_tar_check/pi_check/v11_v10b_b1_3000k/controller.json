@@ -1,0 +1,13 @@
+{
+ "type": "v8_composite",
+ "formula": "a = clip(a_V05A + k_startup * w(t) * d_A2 + k8 * e, -1, 1)",
+ "k_startup": 1.0,
+ "k8": 0.5,
+ "window_s": [
+  1.5,
+  2.5
+ ],
+ "inputs": "116 = V05-A-normalised obs[:106], w(t), min(t, 2.5) / 2.5, a_V05A[8]",
+ "source_zip": "experiments/walk_v11/runs/p_v10b_6000k/B1/checkpoints/checkpoint_3000k.zip",
+ "source_zip_sha256": "440583aaac341b4383c7544b83afe4df69ac21ca901535eb98fa4eb396f7575b"
+}

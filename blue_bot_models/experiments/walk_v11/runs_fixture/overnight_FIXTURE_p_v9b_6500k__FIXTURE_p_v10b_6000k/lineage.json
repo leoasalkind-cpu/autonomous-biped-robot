@@ -1,0 +1,760 @@
+{
+ "V9B": {
+  "run": "FIXTURE_p_v9b_6500k",
+  "parent": {
+   "label": "FIXTURE (test only): V9-B 6500k",
+   "stem": "experiments/walk_v9/runs/v9_B/checkpoints/checkpoint_6500k",
+   "zip_sha256": "54c07e91ea3b632649640f604ef5199542bddf1fc2fe7a0ad839840ef613b420",
+   "vecnormalize_sha256": "a071d02725ef87b445f21716b73daef8f6a7db641bedee410804650c61f3924c",
+   "config_sha256": "96f38a15103b3ada8a2e1b725acb26668c1d440ab06f88db378bf2309d2b3f05",
+   "parity": {
+    "own_env": "V9Env",
+    "ticks": 499,
+    "max_obs_diff": 0.0,
+    "max_composite_action_diff": 0.0,
+    "max_qpos_diff": 0.0,
+    "v05a_normaliser_same_frozen": true,
+    "k8": 0.5,
+    "k_startup": 1.0,
+    "gait_period": 0.5135092091068567
+   },
+   "selected": "2026-12-02T00:56:57"
+  },
+  "stack_sha256_16": {
+   "a2_zip": "4c365294eb82e2be",
+   "a2_vecnormalize": "bc909ef5280317b6",
+   "a2_config": "8acbebfad2d79d05",
+   "v05a_zip": "12f817ad29bf7bc3",
+   "v05a_vecnormalize": "d300eb44e62578df",
+   "v05a_curriculum": "0aa8114773525cf8"
+  },
+  "branches": {
+   "A25": {
+    "init": "experiments/walk_v9/runs/v9_B/checkpoints/checkpoint_6500k.zip",
+    "init_sha256": "54c07e91ea3b632649640f604ef5199542bddf1fc2fe7a0ad839840ef613b420",
+    "init_how": "parent",
+    "clear_target_m": 0.025,
+    "terms": [
+     "clearance"
+    ],
+    "budget_steps": 40960,
+    "fork_parity": [
+     {
+      "weights_max_abs_diff": 0.0,
+      "same_tensors": true,
+      "ticks": 300,
+      "max_action_diff": 0.0,
+      "ok": true,
+      "at": "20261202_005723"
+     }
+    ],
+    "done": {
+     "branch": "A25",
+     "stopped": "budget 40k reached",
+     "stop_kind": "budget",
+     "steps": 40960,
+     "budget": 40960,
+     "hours_last_session": 0.016397050817807516,
+     "steps_per_s_last_session": 693.8916965351013,
+     "best": {
+      "checkpoint": "checkpoint_0k",
+      "score": 0.7410330073483737,
+      "steps": 0
+     },
+     "finished": "2026-12-02T00:58:27"
+    },
+    "best": {
+     "checkpoint": "checkpoint_0k",
+     "score": 0.7410330073483737,
+     "steps": 0
+    },
+    "checkpoints": [
+     {
+      "checkpoint": "checkpoint_20k",
+      "zip_sha256": "63c641169c78e98dda863fbb022281b070d4e934dfda5521de2d1e56c2778f0f",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_40k",
+      "zip_sha256": "63c9ab56f5e25d34a4da6abf2315120e5b4a5c8ec3fa48e47bdf65973832548c",
+      "verdict": "ELIGIBLE"
+     }
+    ]
+   },
+   "A50": {
+    "init": "experiments/walk_v9/runs/v9_B/checkpoints/checkpoint_6500k.zip",
+    "init_sha256": "54c07e91ea3b632649640f604ef5199542bddf1fc2fe7a0ad839840ef613b420",
+    "init_how": "parent",
+    "clear_target_m": 0.05,
+    "terms": [
+     "clearance"
+    ],
+    "budget_steps": 40960,
+    "fork_parity": [
+     {
+      "weights_max_abs_diff": 0.0,
+      "same_tensors": true,
+      "ticks": 300,
+      "max_action_diff": 0.0,
+      "ok": true,
+      "at": "20261202_005828"
+     }
+    ],
+    "done": {
+     "branch": "A50",
+     "stopped": "budget 40k reached",
+     "stop_kind": "budget",
+     "steps": 40960,
+     "budget": 40960,
+     "hours_last_session": 0.016563981109195287,
+     "steps_per_s_last_session": 686.8985327511716,
+     "best": {
+      "checkpoint": "checkpoint_40k",
+      "score": 0.7089269565331013,
+      "steps": 40000
+     },
+     "finished": "2026-12-02T00:59:32"
+    },
+    "best": {
+     "checkpoint": "checkpoint_40k",
+     "score": 0.7089269565331013,
+     "steps": 40000
+    },
+    "checkpoints": [
+     {
+      "checkpoint": "checkpoint_20k",
+      "zip_sha256": "02de96da0f33aca013b3365a26c5312d57ff9c509e6c7fc9e6a7b2617feb2680",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_40k",
+      "zip_sha256": "461f4be48ddcff225660598205f7a18d279d72d3c2c775e28af917abc421c5fd",
+      "verdict": "ELIGIBLE"
+     }
+    ]
+   },
+   "B1": {
+    "init": "experiments/walk_v11/runs_fixture/FIXTURE_p_v9b_6500k/A25/checkpoints/checkpoint_40k.zip",
+    "init_sha256": "63c9ab56f5e25d34a4da6abf2315120e5b4a5c8ec3fa48e47bdf65973832548c",
+    "init_how": "selected A = A25@40k checkpoint_40k",
+    "clear_target_m": 0.025,
+    "terms": [
+     "clearance",
+     "straight"
+    ],
+    "budget_steps": 40960,
+    "fork_parity": [
+     {
+      "weights_max_abs_diff": 0.0,
+      "same_tensors": true,
+      "ticks": 300,
+      "max_action_diff": 0.0,
+      "ok": true,
+      "at": "20261202_005959"
+     },
+     {
+      "weights_max_abs_diff": 0.0,
+      "same_tensors": true,
+      "ticks": 300,
+      "max_action_diff": 0.0,
+      "ok": true,
+      "at": "20261202_010106"
+     }
+    ],
+    "done": {
+     "branch": "B1",
+     "stopped": "budget 40k reached",
+     "stop_kind": "budget",
+     "steps": 40960,
+     "budget": 40960,
+     "hours_last_session": 0.017626081440183853,
+     "steps_per_s_last_session": 645.5078764452596,
+     "best": {
+      "checkpoint": "checkpoint_0k",
+      "score": 0.7407035137937568,
+      "steps": 0
+     },
+     "finished": "2026-12-02T01:02:14"
+    },
+    "best": {
+     "checkpoint": "checkpoint_0k",
+     "score": 0.7407035137937568,
+     "steps": 0
+    },
+    "checkpoints": [
+     {
+      "checkpoint": "checkpoint_20k",
+      "zip_sha256": "000376da447a7b2482e365ad4d88c4bb37c2a97d4c0b4f18e47427afb0220714",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_40k",
+      "zip_sha256": "6d18ae39d79cff35f5feba0130a5ce3f0fc310f10a32ccb977ffba9f71c62ee1",
+      "verdict": "ELIGIBLE"
+     }
+    ]
+   },
+   "B2": {
+    "init": "experiments/walk_v11/runs_fixture/FIXTURE_p_v9b_6500k/A25/checkpoints/checkpoint_40k.zip",
+    "init_sha256": "63c9ab56f5e25d34a4da6abf2315120e5b4a5c8ec3fa48e47bdf65973832548c",
+    "init_how": "selected A = A25@40k checkpoint_40k",
+    "clear_target_m": 0.025,
+    "terms": [
+     "clearance",
+     "width"
+    ],
+    "budget_steps": 40960,
+    "fork_parity": [
+     {
+      "weights_max_abs_diff": 0.0,
+      "same_tensors": true,
+      "ticks": 300,
+      "max_action_diff": 0.0,
+      "ok": true,
+      "at": "20261202_010216"
+     }
+    ],
+    "done": {
+     "branch": "B2",
+     "stopped": "budget 40k reached",
+     "stop_kind": "budget",
+     "steps": 40960,
+     "budget": 40960,
+     "hours_last_session": 0.016192525492774116,
+     "steps_per_s_last_session": 702.6560015870494,
+     "best": {
+      "checkpoint": "checkpoint_0k",
+      "score": 0.7407035137937568,
+      "steps": 0
+     },
+     "finished": "2026-12-02T01:03:18"
+    },
+    "best": {
+     "checkpoint": "checkpoint_0k",
+     "score": 0.7407035137937568,
+     "steps": 0
+    },
+    "checkpoints": [
+     {
+      "checkpoint": "checkpoint_20k",
+      "zip_sha256": "f30af81ca6bf548df04f9a2a7a0d26453e6eb9af7fd7f1d74ef63b121b10bf88",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_40k",
+      "zip_sha256": "2332bae00f8b0ec57ab0189d6a27ae4c869645a3b2e1bad6e524690e95dc7e89",
+      "verdict": "ELIGIBLE"
+     }
+    ]
+   },
+   "C1": {
+    "init": "experiments/walk_v11/runs_fixture/FIXTURE_p_v9b_6500k/A25/checkpoints/checkpoint_40k.zip",
+    "init_sha256": "63c9ab56f5e25d34a4da6abf2315120e5b4a5c8ec3fa48e47bdf65973832548c",
+    "init_how": "selected B1 checkpoint_0k (= its init: no eligible improvement)",
+    "clear_target_m": 0.025,
+    "terms": [
+     "clearance",
+     "straight",
+     "width"
+    ],
+    "budget_steps": 40960,
+    "fork_parity": [
+     {
+      "weights_max_abs_diff": 0.0,
+      "same_tensors": true,
+      "ticks": 300,
+      "max_action_diff": 0.0,
+      "ok": true,
+      "at": "20261202_010320"
+     }
+    ],
+    "done": {
+     "branch": "C1",
+     "stopped": "budget 40k reached",
+     "stop_kind": "budget",
+     "steps": 40960,
+     "budget": 40960,
+     "hours_last_session": 0.016183249685499404,
+     "steps_per_s_last_session": 703.0588775329102,
+     "best": {
+      "checkpoint": "checkpoint_0k",
+      "score": 0.7407035137937568,
+      "steps": 0
+     },
+     "finished": "2026-12-02T01:04:24"
+    },
+    "best": {
+     "checkpoint": "checkpoint_0k",
+     "score": 0.7407035137937568,
+     "steps": 0
+    },
+    "checkpoints": [
+     {
+      "checkpoint": "checkpoint_20k",
+      "zip_sha256": "5fe3626ee792d0b4e2e8c4aca2ae73560f2249837db03d4fa8cb1d3d6390d331",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_40k",
+      "zip_sha256": "28834a9b519d2a04f59da8334185e741bb0fb1452bb1db75050aa4a1bafe67d3",
+      "verdict": "ELIGIBLE"
+     }
+    ]
+   },
+   "C2": {
+    "init": "experiments/walk_v11/runs_fixture/FIXTURE_p_v9b_6500k/A25/checkpoints/checkpoint_40k.zip",
+    "init_sha256": "63c9ab56f5e25d34a4da6abf2315120e5b4a5c8ec3fa48e47bdf65973832548c",
+    "init_how": "selected B2 checkpoint_0k (= its init: no eligible improvement)",
+    "clear_target_m": 0.025,
+    "terms": [
+     "clearance",
+     "straight",
+     "width"
+    ],
+    "budget_steps": 40960,
+    "fork_parity": [
+     {
+      "weights_max_abs_diff": 0.0,
+      "same_tensors": true,
+      "ticks": 300,
+      "max_action_diff": 0.0,
+      "ok": true,
+      "at": "20261202_010425"
+     }
+    ],
+    "done": {
+     "branch": "C2",
+     "stopped": "budget 40k reached",
+     "stop_kind": "budget",
+     "steps": 40960,
+     "budget": 40960,
+     "hours_last_session": 0.016674376328786215,
+     "steps_per_s_last_session": 682.3508189431943,
+     "best": {
+      "checkpoint": "checkpoint_0k",
+      "score": 0.7407035137937568,
+      "steps": 0
+     },
+     "finished": "2026-12-02T01:05:32"
+    },
+    "best": {
+     "checkpoint": "checkpoint_0k",
+     "score": 0.7407035137937568,
+     "steps": 0
+    },
+    "checkpoints": [
+     {
+      "checkpoint": "checkpoint_20k",
+      "zip_sha256": "aa5f1ea6e04a13c7ee7730b048364892c3ec7e69a92c919aa0769e428fba3412",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_40k",
+      "zip_sha256": "1f62cb1499c6d4cc56577356f23014531db7b5baf5732996ff0911c1683a5895",
+      "verdict": "ELIGIBLE"
+     }
+    ]
+   }
+  },
+  "select_A": {
+   "choice": "A25@40k",
+   "checkpoint": "checkpoint_40k",
+   "stem": "experiments/walk_v11/runs_fixture/FIXTURE_p_v9b_6500k/A25/checkpoints/checkpoint_40k",
+   "sha256": "63c9ab56f5e25d34a4da6abf2315120e5b4a5c8ec3fa48e47bdf65973832548c",
+   "clear_target_m": 0.025,
+   "source": "simulation rule (A_rule)",
+   "simulation_recommendation": "A25@40k",
+   "frozen": "2026-12-02T00:59:58"
+  },
+  "select_B": {
+   "clear_target_m": 0.025,
+   "frozen": "2026-12-02T01:03:19",
+   "rule": "Within every branch (same procedure everywhere): the monitored checkpoint (0k = the branch's own init) with the highest mean score11 over the low and normal DEV grips among ELIGIBLE checkpoints: walking-stop rate <= the init's + max_stop_increase in each grip AND travel >= min_travel_frac x the init's. score11 uses the branch's own clearance target (B/C: the selected A's target).",
+   "B1": {
+    "checkpoint": "checkpoint_0k (= its init: no eligible improvement)",
+    "stem": "experiments/walk_v11/runs_fixture/FIXTURE_p_v9b_6500k/A25/checkpoints/checkpoint_40k",
+    "sha256": "63c9ab56f5e25d34a4da6abf2315120e5b4a5c8ec3fa48e47bdf65973832548c"
+   },
+   "B2": {
+    "checkpoint": "checkpoint_0k (= its init: no eligible improvement)",
+    "stem": "experiments/walk_v11/runs_fixture/FIXTURE_p_v9b_6500k/A25/checkpoints/checkpoint_40k",
+    "sha256": "63c9ab56f5e25d34a4da6abf2315120e5b4a5c8ec3fa48e47bdf65973832548c"
+   }
+  }
+ },
+ "V10B": {
+  "run": "FIXTURE_p_v10b_6000k",
+  "parent": {
+   "label": "FIXTURE (test only): V10-B 6000k",
+   "stem": "experiments/walk_v10/runs/v10_B/checkpoints/checkpoint_6000k",
+   "zip_sha256": "9ae2e99916acbc539f3d039eee5402105d090be96332bbe685db2774dfcd11d9",
+   "vecnormalize_sha256": "c55e099381766115b72df21c5feb26caa996590a515a5a03632fd7d863550e29",
+   "config_sha256": "c2e948ae6962e000253c93a508649ef6bccbe8b811356976646929d5246de6af",
+   "parity": {
+    "own_env": "V10Env",
+    "ticks": 499,
+    "max_obs_diff": 0.0,
+    "max_composite_action_diff": 0.0,
+    "max_qpos_diff": 0.0,
+    "v05a_normaliser_same_frozen": true,
+    "k8": 0.5,
+    "k_startup": 1.0,
+    "gait_period": 0.5135092091068567
+   },
+   "selected": "2026-12-02T00:57:00"
+  },
+  "stack_sha256_16": {
+   "a2_zip": "4c365294eb82e2be",
+   "a2_vecnormalize": "bc909ef5280317b6",
+   "a2_config": "8acbebfad2d79d05",
+   "v05a_zip": "12f817ad29bf7bc3",
+   "v05a_vecnormalize": "d300eb44e62578df",
+   "v05a_curriculum": "0aa8114773525cf8"
+  },
+  "branches": {
+   "A25": {
+    "init": "experiments/walk_v10/runs/v10_B/checkpoints/checkpoint_6000k.zip",
+    "init_sha256": "9ae2e99916acbc539f3d039eee5402105d090be96332bbe685db2774dfcd11d9",
+    "init_how": "parent",
+    "clear_target_m": 0.025,
+    "terms": [
+     "clearance"
+    ],
+    "budget_steps": 40960,
+    "fork_parity": [
+     {
+      "weights_max_abs_diff": 0.0,
+      "same_tensors": true,
+      "ticks": 300,
+      "max_action_diff": 0.0,
+      "ok": true,
+      "at": "20261202_005749"
+     }
+    ],
+    "done": {
+     "branch": "A25",
+     "stopped": "budget 40k reached",
+     "stop_kind": "budget",
+     "steps": 40960,
+     "budget": 40960,
+     "hours_last_session": 0.016709405051337348,
+     "steps_per_s_last_session": 680.9205016605451,
+     "best": {
+      "checkpoint": "checkpoint_0k",
+      "score": 0.6917582447281152,
+      "steps": 0
+     },
+     "finished": "2026-12-02T00:58:53"
+    },
+    "best": {
+     "checkpoint": "checkpoint_0k",
+     "score": 0.6917582447281152,
+     "steps": 0
+    },
+    "checkpoints": [
+     {
+      "checkpoint": "checkpoint_20k",
+      "zip_sha256": "4b81e7125205655c9f90730ce105c89b5eabe9849314cea5b784b057eb4a36c2",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_40k",
+      "zip_sha256": "7697c2757c4e02200553599a244f3e70a242976f051ddf7e702589bdbcbb0739",
+      "verdict": "ELIGIBLE"
+     }
+    ]
+   },
+   "A50": {
+    "init": "experiments/walk_v10/runs/v10_B/checkpoints/checkpoint_6000k.zip",
+    "init_sha256": "9ae2e99916acbc539f3d039eee5402105d090be96332bbe685db2774dfcd11d9",
+    "init_how": "parent",
+    "clear_target_m": 0.05,
+    "terms": [
+     "clearance"
+    ],
+    "budget_steps": 40960,
+    "fork_parity": [
+     {
+      "weights_max_abs_diff": 0.0,
+      "same_tensors": true,
+      "ticks": 300,
+      "max_action_diff": 0.0,
+      "ok": true,
+      "at": "20261202_005854"
+     }
+    ],
+    "done": {
+     "branch": "A50",
+     "stopped": "budget 40k reached",
+     "stop_kind": "budget",
+     "steps": 40960,
+     "budget": 40960,
+     "hours_last_session": 0.019054645564821032,
+     "steps_per_s_last_session": 597.1129322622668,
+     "best": {
+      "checkpoint": "checkpoint_0k",
+      "score": 0.658695266836874,
+      "steps": 0
+     },
+     "finished": "2026-12-02T01:00:07"
+    },
+    "best": {
+     "checkpoint": "checkpoint_0k",
+     "score": 0.658695266836874,
+     "steps": 0
+    },
+    "checkpoints": [
+     {
+      "checkpoint": "checkpoint_20k",
+      "zip_sha256": "170237a3d4fcffe2094e31ae96beb5fb54854f9baeb85ee1784fdd78b724f33b",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_40k",
+      "zip_sha256": "10aebf2876c4456e7cbcb9f88e6255b43c384856dc1ddf4cd831007931c2cefd",
+      "verdict": "ELIGIBLE"
+     }
+    ]
+   },
+   "B1": {
+    "init": "experiments/walk_v11/runs_fixture/FIXTURE_p_v10b_6000k/A25/checkpoints/checkpoint_40k.zip",
+    "init_sha256": "7697c2757c4e02200553599a244f3e70a242976f051ddf7e702589bdbcbb0739",
+    "init_how": "selected A = A25@40k checkpoint_40k",
+    "clear_target_m": 0.025,
+    "terms": [
+     "clearance",
+     "straight"
+    ],
+    "budget_steps": 40960,
+    "fork_parity": [
+     {
+      "weights_max_abs_diff": 0.0,
+      "same_tensors": true,
+      "ticks": 300,
+      "max_action_diff": 0.0,
+      "ok": true,
+      "at": "20261202_010203"
+     }
+    ],
+    "done": {
+     "branch": "B1",
+     "stopped": "budget 40k reached",
+     "stop_kind": "budget",
+     "steps": 40960,
+     "budget": 40960,
+     "hours_last_session": 0.01744125783443451,
+     "steps_per_s_last_session": 652.3484254708519,
+     "best": {
+      "checkpoint": "checkpoint_20k",
+      "score": 0.6830933879039551,
+      "steps": 20000
+     },
+     "finished": "2026-12-02T01:03:11"
+    },
+    "best": {
+     "checkpoint": "checkpoint_20k",
+     "score": 0.6830933879039551,
+     "steps": 20000
+    },
+    "checkpoints": [
+     {
+      "checkpoint": "checkpoint_20k",
+      "zip_sha256": "b6bb70b51291c38afdfdcfe248ab38cb25f88e9d0a3749a13b967340101b124c",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_40k",
+      "zip_sha256": "76794dde351542f446f8ba7a59c148d2b9b5b509a6d3f1c16480e91eb0b53265",
+      "verdict": "ELIGIBLE"
+     }
+    ]
+   },
+   "B2": {
+    "init": "experiments/walk_v11/runs_fixture/FIXTURE_p_v10b_6000k/A25/checkpoints/checkpoint_40k.zip",
+    "init_sha256": "7697c2757c4e02200553599a244f3e70a242976f051ddf7e702589bdbcbb0739",
+    "init_how": "selected A = A25@40k checkpoint_40k",
+    "clear_target_m": 0.025,
+    "terms": [
+     "clearance",
+     "width"
+    ],
+    "budget_steps": 40960,
+    "fork_parity": [
+     {
+      "weights_max_abs_diff": 0.0,
+      "same_tensors": true,
+      "ticks": 300,
+      "max_action_diff": 0.0,
+      "ok": true,
+      "at": "20261202_010312"
+     }
+    ],
+    "done": {
+     "branch": "B2",
+     "stopped": "budget 40k reached",
+     "stop_kind": "budget",
+     "steps": 40960,
+     "budget": 40960,
+     "hours_last_session": 0.01707103278901842,
+     "steps_per_s_last_session": 666.4960939908483,
+     "best": {
+      "checkpoint": "checkpoint_0k",
+      "score": 0.6825192732644598,
+      "steps": 0
+     },
+     "finished": "2026-12-02T01:04:18"
+    },
+    "best": {
+     "checkpoint": "checkpoint_0k",
+     "score": 0.6825192732644598,
+     "steps": 0
+    },
+    "checkpoints": [
+     {
+      "checkpoint": "checkpoint_20k",
+      "zip_sha256": "5381b2520b62f0373d2b82c23982520d23e58a9a653b6573a54629966c98ebde",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_40k",
+      "zip_sha256": "fb142e686633fb012d315f99b2497e268f91c8768312f3b44619f4d09887ce20",
+      "verdict": "ELIGIBLE"
+     }
+    ]
+   },
+   "C1": {
+    "init": "experiments/walk_v11/runs_fixture/FIXTURE_p_v10b_6000k/B1/checkpoints/checkpoint_20k.zip",
+    "init_sha256": "b6bb70b51291c38afdfdcfe248ab38cb25f88e9d0a3749a13b967340101b124c",
+    "init_how": "selected B1 checkpoint_20k",
+    "clear_target_m": 0.025,
+    "terms": [
+     "clearance",
+     "straight",
+     "width"
+    ],
+    "budget_steps": 40960,
+    "fork_parity": [
+     {
+      "weights_max_abs_diff": 0.0,
+      "same_tensors": true,
+      "ticks": 300,
+      "max_action_diff": 0.0,
+      "ok": true,
+      "at": "20261202_010420"
+     }
+    ],
+    "done": {
+     "branch": "C1",
+     "stopped": "budget 40k reached",
+     "stop_kind": "budget",
+     "steps": 40960,
+     "budget": 40960,
+     "hours_last_session": 0.017343034678035312,
+     "steps_per_s_last_session": 656.0430010668914,
+     "best": {
+      "checkpoint": "checkpoint_0k",
+      "score": 0.6830933879039551,
+      "steps": 0
+     },
+     "finished": "2026-12-02T01:05:27"
+    },
+    "best": {
+     "checkpoint": "checkpoint_0k",
+     "score": 0.6830933879039551,
+     "steps": 0
+    },
+    "checkpoints": [
+     {
+      "checkpoint": "checkpoint_20k",
+      "zip_sha256": "13a0ae071c5eff0e42fba9c78c2fed9d2c0511549351f55237fe08aad7253459",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_40k",
+      "zip_sha256": "2767a270e4350734243ea2552e7bd7466eb70f2f8f82d11c2a0907b92688655c",
+      "verdict": "ELIGIBLE"
+     }
+    ]
+   },
+   "C2": {
+    "init": "experiments/walk_v11/runs_fixture/FIXTURE_p_v10b_6000k/A25/checkpoints/checkpoint_40k.zip",
+    "init_sha256": "7697c2757c4e02200553599a244f3e70a242976f051ddf7e702589bdbcbb0739",
+    "init_how": "selected B2 checkpoint_0k (= its init: no eligible improvement)",
+    "clear_target_m": 0.025,
+    "terms": [
+     "clearance",
+     "straight",
+     "width"
+    ],
+    "budget_steps": 40960,
+    "fork_parity": [
+     {
+      "weights_max_abs_diff": 0.0,
+      "same_tensors": true,
+      "ticks": 300,
+      "max_action_diff": 0.0,
+      "ok": true,
+      "at": "20261202_010528"
+     }
+    ],
+    "done": {
+     "branch": "C2",
+     "stopped": "budget 40k reached",
+     "stop_kind": "budget",
+     "steps": 40960,
+     "budget": 40960,
+     "hours_last_session": 0.01287786192364163,
+     "steps_per_s_last_session": 883.5144666978646,
+     "best": {
+      "checkpoint": "checkpoint_40k",
+      "score": 0.6866187675732303,
+      "steps": 40000
+     },
+     "finished": "2026-12-02T01:06:20"
+    },
+    "best": {
+     "checkpoint": "checkpoint_40k",
+     "score": 0.6866187675732303,
+     "steps": 40000
+    },
+    "checkpoints": [
+     {
+      "checkpoint": "checkpoint_20k",
+      "zip_sha256": "63646d54694d535fbc3a6822a9e19374f25ab732d1056bda994fdfa2fd4f5b95",
+      "verdict": "ELIGIBLE"
+     },
+     {
+      "checkpoint": "checkpoint_40k",
+      "zip_sha256": "e5e7026764dc3676dda6bf37898b1cdf2aafb59986584a70604411cc32c67c5f",
+      "verdict": "ELIGIBLE"
+     }
+    ]
+   }
+  },
+  "select_A": {
+   "choice": "A25@40k",
+   "checkpoint": "checkpoint_40k",
+   "stem": "experiments/walk_v11/runs_fixture/FIXTURE_p_v10b_6000k/A25/checkpoints/checkpoint_40k",
+   "sha256": "7697c2757c4e02200553599a244f3e70a242976f051ddf7e702589bdbcbb0739",
+   "clear_target_m": 0.025,
+   "source": "simulation rule (A_rule)",
+   "simulation_recommendation": "A25@40k",
+   "frozen": "2026-12-02T01:02:02"
+  },
+  "select_B": {
+   "clear_target_m": 0.025,
+   "frozen": "2026-12-02T01:04:19",
+   "rule": "Within every branch (same procedure everywhere): the monitored checkpoint (0k = the branch's own init) with the highest mean score11 over the low and normal DEV grips among ELIGIBLE checkpoints: walking-stop rate <= the init's + max_stop_increase in each grip AND travel >= min_travel_frac x the init's. score11 uses the branch's own clearance target (B/C: the selected A's target).",
+   "B1": {
+    "checkpoint": "checkpoint_20k",
+    "stem": "experiments/walk_v11/runs_fixture/FIXTURE_p_v10b_6000k/B1/checkpoints/checkpoint_20k",
+    "sha256": "b6bb70b51291c38afdfdcfe248ab38cb25f88e9d0a3749a13b967340101b124c"
+   },
+   "B2": {
+    "checkpoint": "checkpoint_0k (= its init: no eligible improvement)",
+    "stem": "experiments/walk_v11/runs_fixture/FIXTURE_p_v10b_6000k/A25/checkpoints/checkpoint_40k",
+    "sha256": "7697c2757c4e02200553599a244f3e70a242976f051ddf7e702589bdbcbb0739"
+   }
+  }
+ }
+}

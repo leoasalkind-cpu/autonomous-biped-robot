@@ -1,0 +1,262 @@
+{
+ "_doc": "FIXTURE (timed end-to-end test): tiny budgets and seed counts; BlueBot Walk V11 overnight (two parents) - the ONE editable config (simulation only). Frozen per run into runs/<parent_tag>/config_used.json when the parent is selected. Units m, s, deg, BW. Shared walking objective = V10's R10 (unchanged). Stage objectives ADD bounded penalties: A = swing clearance (graded, gated by an alternating forward landing with torso progress) + stance foot on the floor; B1 = A + straightness; B2 = A + leg alignment (stance width + frontal-plane leg lean vs the calibrated neutral); C1 = C2 = A + straightness + leg alignment (identical formula). A walking stop charges -50 plus every remaining penalty at its maximum, so ending early never pays.",
+ "episode": {
+  "v": 0.025,
+  "accel": 0.01,
+  "walk_ticks": 500,
+  "p_pi": 1.0,
+  "kick_p": 0.5,
+  "settle_s": [
+   0.5,
+   1.5
+  ],
+  "eval_settle_s": 2.0,
+  "_doc": "TRAINING + DEV monitor episodes = the 10 s Pi profile V9/V10 were trained on (both parents); SELECT (shared-A choice) and the held-out FINAL use the 20 s physical-trial profile (0 -> 0.025 m/s at 0.010 m/s^2, then the Pi return to crouch); the final also repeats the 10 s profile. Mass 1.806 kg (EVAL_KG, both cover placements)."
+ },
+ "shared": {
+  "steps.gap_target_m": 0.016,
+  "friction_kind": "original",
+  "_doc": "R10 settings (config10 arm A values). TRAINING FRICTION (common to both parents and all twelve candidates): V9's 'original' bands - low 0.40-0.50, mid 0.50-0.725, normal 0.725-1.20 - in strict rotation over episodes (1/3 each, uniform inside a band). Evaluation: low 0.40-0.50 and normal 0.725-1.20 (paired seeds, identical episodes for every policy)."
+ },
+ "clearance": {
+  "_doc": "Per EXPECTED swing (gait clock; one per leg per cycle; missed lift-offs count): h = peak over the scheduled mid-swing (u in [u_lo, u_hi]) of the LOWEST sole point (toe or heel) above the local floor. height credit q = min(1, h / (H * ramp(t))) (no bonus above H). LANDING GATE g, settled when that foot's next touchdown is scored (R10 touchdown record): g = 1 for an alternating load-bearing (>= min_load_bw) touchdown landing ahead of the other foot AND of its own hip with torso progress dx >= progress_frac x commanded progress since the previous touchdown (or the command moved < progress_min_m); g = landed_partial for any other load-bearing touchdown; g = 0 if the foot does not land before its next expected swing begins. Penalty = w * T / N_exp * (1 - q * g) once per expected swing, so full credit needs the height AND a clean forward step. STANCE FOOT ON THE FLOOR: while the other foot is in its scheduled mid-swing, the stance foot's lowest sole point above the floor costs stance.w per tick x min(1, ((z - free) / (full - free))^2). Toe contact (< toe_contact_mm) per swing window, first touch after the peak (kick-then-drag) and stance lift are logged per foot.",
+  "w": 0.4,
+  "u_lo": 0.15,
+  "u_hi": 0.85,
+  "toe_contact_mm": 1.0,
+  "gate": {
+   "landed_partial": 0.5,
+   "progress_frac": 0.5,
+   "progress_min_m": 0.002,
+   "min_load_bw": 0.5
+  },
+  "stance": {
+   "w": 0.1,
+   "free_mm": 3.0,
+   "full_mm": 10.0
+  }
+ },
+ "straight_b": {
+  "_doc": "Straightness objective (B1 and C): per-tick penalty = T-normalised  w_lat * min(1, c(|stride-mean cross-track|; xt_free, xt_scale) + c(|stride lateral velocity|; lv_free, lv_scale)) + w_head * c(|stride-mean heading error|; head_free, head_scale). Cross-track and heading are measured from the STARTING line / heading (the torso progress term of R10 already projects onto the starting heading). Stride = one gait cycle (0.51 s) moving average, so normal left-right weight transfer is free. c(x; f, s) = min(1, (max(0, x - f) / s)^2).",
+  "w_lat": 0.2,
+  "w_head": 0.1,
+  "xt_free_m": 0.005,
+  "xt_scale_m": 0.02,
+  "lv_free_mps": 0.002,
+  "lv_scale_mps": 0.006,
+  "head_free_deg": 2.0,
+  "head_scale_deg": 8.0
+ },
+ "width": {
+  "_doc": "LEG ALIGNMENT (B2 and C), scored once per alternating load-bearing touchdown, in the robot's own lateral frame: (1) stance width = |(landing sole - other sole) . body lateral|; W0 = the same on the settled crouch of that episode (calibrated neutral); free band [lo_frac, hi_frac] x W0, quadratic to full cost at lo_full / hi_full; penalty w * T / N_exp * c. (2) frontal-plane leg lean = angle of the hip-to-sole line from vertical in the frontal plane (positive = foot outward), RELATIVE to the same leg's angle on the settled crouch (calibrated neutral); free within +-lean.free_deg (the roll needed to unload a foot), quadratic to full cost at +-lean.full_deg, inward AND outward; penalty lean.w * T / N_exp * c. Torso roll between touchdowns is never charged, so side-to-side weight transfer is free.",
+  "w": 0.2,
+  "lo_frac": 0.75,
+  "hi_frac": 1.15,
+  "lo_full_frac": 0.5,
+  "hi_full_frac": 1.4,
+  "lean": {
+   "w": 0.1,
+   "free_deg": 5.0,
+   "full_deg": 15.0
+  }
+ },
+ "terminal": {
+  "stop_penalty": -50.0,
+  "ret_ok": 1.0,
+  "ret_fail": -1.0,
+  "charge_remaining_on_stop": true
+ },
+ "stages": {
+  "A25": {
+   "stage": "A",
+   "init": "parent",
+   "terms": [
+    "clearance"
+   ],
+   "clear_target_m": 0.025,
+   "label": "V11-A25 swing clearance 25 mm"
+  },
+  "A50": {
+   "stage": "A",
+   "init": "parent",
+   "terms": [
+    "clearance"
+   ],
+   "clear_target_m": 0.05,
+   "label": "V11-A50 swing clearance 50 mm"
+  },
+  "B1": {
+   "stage": "B",
+   "init": "selected_A",
+   "terms": [
+    "clearance",
+    "straight"
+   ],
+   "label": "V11-B1 clearance + straight walking"
+  },
+  "B2": {
+   "stage": "B",
+   "init": "selected_A",
+   "terms": [
+    "clearance",
+    "width"
+   ],
+   "label": "V11-B2 clearance + stance width"
+  },
+  "C1": {
+   "stage": "C",
+   "init": "selected_B1",
+   "terms": [
+    "clearance",
+    "straight",
+    "width"
+   ],
+   "label": "V11-C1 clearance -> straight -> width"
+  },
+  "C2": {
+   "stage": "C",
+   "init": "selected_B2",
+   "terms": [
+    "clearance",
+    "straight",
+    "width"
+   ],
+   "label": "V11-C2 clearance -> width -> straight"
+  },
+  "D": {
+   "stage": "D",
+   "deferred": true,
+   "label": "V11-D torso tilt (deferred; excluded from the automatic sequence; hypothesis to be defined after physical testing)"
+  }
+ },
+ "budgets": {
+  "_doc": "steps per branch; equal within a stage (A25 = A50, B1 = B2, C1 = C2); the measured plan in results/budget.json overrides these and is frozen into each run when its parent is selected.",
+  "A": 5500000,
+  "B": 5500000,
+  "C": 5500000
+ },
+ "handoff": {
+  "_doc": "IDENTICAL for every handoff (parent -> A25/A50, selected A -> B1/B2, selected B1 -> C1, selected B2 -> C2): load actor, critic and learned log-std from the selected checkpoint; FRESH Adam optimizer state; constant learning rate (ppo.lr, no schedule) restarted; fresh reward normaliser; critic warm-up with the actor frozen for critic_warmup steps (the reward formula changes at every handoff); the step counter restarts at 0; the same training seed for both branches of a stage. A RESUME inside a branch restores everything saved with the checkpoint (weights, Adam state, reward normaliser, step counter) and does not repeat the warm-up.",
+  "reset_optimizer": true,
+  "fresh_reward_normaliser": true,
+  "critic_warmup": 8192
+ },
+ "train": {
+  "monitor_every": 20000,
+  "monitor_seeds": 2,
+  "n_envs": 8,
+  "workers": 9,
+  "seed": 0,
+  "ppo": {
+   "lr": 3e-05,
+   "clip": 0.1,
+   "kl": 0.01,
+   "epochs": 10,
+   "rollout": 4096,
+   "batch": 512,
+   "gamma": 0.99,
+   "lambda": 0.95,
+   "kl_stop": 0.04
+  }
+ },
+ "eval": {
+  "grips": {
+   "low": [
+    0.4,
+    0.5
+   ],
+   "normal": [
+    0.725,
+    1.2
+   ]
+  },
+  "rank_grips": [
+   "low",
+   "normal"
+  ],
+  "common_clear_m": 0.025,
+  "seeds": {
+   "DEV": 14100000,
+   "SELECT": 14300000,
+   "FINAL": 14600000,
+   "CHECK": 14050000,
+   "FEAS": 14020000,
+   "LEAN": 14400000
+  },
+  "final_seeds": 2,
+  "select_seeds": 2,
+  "final_seconds": [
+   10,
+   20
+  ],
+  "select_seconds": 20,
+  "_doc": "DEV = within-branch monitors (10 s); SELECT = shared-A choice (20 s; disjoint); FINAL = held-out test (10 s and 20 s; disjoint; never used for any choice); LEAN = forward-pitch allowance study."
+ },
+ "select": {
+  "_doc": "Within every branch (same procedure everywhere): the monitored checkpoint (0k = the branch's own init) with the highest mean score11 over the low and normal DEV grips among ELIGIBLE checkpoints: walking-stop rate <= the init's + max_stop_increase in each grip AND travel >= min_travel_frac x the init's. score11 uses the branch's own clearance target (B/C: the selected A's target).",
+  "max_stop_increase": 0.05,
+  "min_travel_frac": 0.8,
+  "A_rule": {
+   "_doc": "ONE shared A per parent, chosen automatically on SELECT seeds (disjoint from DEV and FINAL) x 2 mass placements x low / normal grips, 20 s profile, identical episodes, COMMON absolute 25 mm basis for both arms. Candidates: the frozen parent (= A at 0k) and the top_per_branch ELIGIBLE checkpoints of A25 and of A50 by their DEV score. GATES vs the parent on the same episodes: stops <= parent + max_stop_increase in each grip; travel >= min_travel_frac x parent; stance-foot slip <= parent x max_slip_ratio + slip_allow_mmps; bilateral clean forward steps >= parent - max_bilateral_drop; peak forward pitch <= parent + max_pitch_increase_deg. A_score = 0.35 clear_q25 (weaker foot, gated credit at 25 mm) + 0.25 (1 - min(1, weaker-foot swing toe-contact share / toe_full)) + 0.25 bilateral + 0.15 prog_q. Highest A_score among candidates passing every gate (the parent always passes). TIE (|difference| < tie): less weaker-foot toe contact, then the higher clear_q25, then the earlier step count, then A25 before A50. Frozen before training; no physical step is required, so the overnight sequence continues to B.",
+   "top_per_branch": 2,
+   "max_stop_increase": 0.03,
+   "min_travel_frac": 0.9,
+   "max_slip_ratio": 1.25,
+   "slip_allow_mmps": 2.0,
+   "max_bilateral_drop": 0.05,
+   "max_pitch_increase_deg": 2.0,
+   "toe_full": 0.3,
+   "w": {
+    "clear25": 0.35,
+    "toe": 0.25,
+    "bilateral": 0.25,
+    "prog": 0.15
+   },
+   "tie": 0.01
+  }
+ },
+ "score11": {
+  "_doc": "common scorecard (evaluation only, never a training reward): 0.25 prog_q + 0.20 clear_q + 0.15 straight_q + 0.10 align_q + 0.15 bilateral + 0.15 grip_q - 1.0 stopped. prog_q = clip(travel along the starting line / commanded distance, 0, 1); clear_q = WEAKER foot's mean over expected swings of min(1, h / H) x landing gate; straight_q = V10's (peak and final cross-track over 100 mm, max heading over 20 deg); align_q = 1 - mean touchdown (width cost + lean cost) / 2; bilateral = weaker-foot share of alternating load-bearing touchdowns that land ahead of the other foot and of the own hip; grip_q = V10's (loaded-foot slip, swing-toe scraping) minus stance-lift share.",
+  "w": {
+   "prog": 0.25,
+   "clear": 0.2,
+   "straight": 0.15,
+   "width": 0.1,
+   "bilateral": 0.15,
+   "grip": 0.15
+  }
+ },
+ "compare": {
+  "_doc": "final: paired 95 % intervals on identical held-out FINAL episodes. TIE (C1 vs C2): the paired score11 interval contains 0, or |mean| < tie. LOST (C vs its B; B vs selected A): a paired mean drop with the 95 % interval below 0 and |drop| >= lost_rate in weaker-foot 25 mm hit rate / straight_q / align_q, or a stop-rate increase >= lost_stops.",
+  "tie": 0.01,
+  "lost_rate": 0.05,
+  "lost_stops": 0.03
+ },
+ "lean_study": {
+  "_doc": "Forward-pitch allowance (EVALUATION ONLY; the deployed Pi limits and the reference evaluation stay at 15.0 deg total tilt): episodes re-run with the total-tilt stop replaced by a forward-only allowance (forward pitch up to allow_deg while roll stays within the reference 15 deg and total tilt within allow_deg); every event where the reference would have tripped (total tilt > 15 deg) is classified at that tick as SETTLING (the swing foot has landed ahead of the own hip within settle_window_s and pitch rate is falling) or GROWING (lunge / toe catch: pitch rate still rising or the swing foot touching inside its window), then followed for follow_s: STEP = another alternating load-bearing touchdown ahead and tilt back under 15 deg; FALL = tilt > fall_deg or torso height < fall_height_frac x start; SIDE = roll beyond 15 deg first; STOP = another protective stop (relaxed tilt, heading, gyro); NONE = none of these by the end of the window.",
+  "allow_deg": [
+   18.0,
+   20.0,
+   22.0
+  ],
+  "ref_deg": 15.0,
+  "follow_s": 1.0,
+  "settle_window_s": 0.15,
+  "fall_deg": 35.0,
+  "fall_height_frac": 0.75,
+  "seeds": 2,
+  "push": {
+   "share": 0.5,
+   "force_n": [
+    3.0,
+    6.0
+   ],
+   "dur_s": 0.1,
+   "t_s": [
+    4.0,
+    16.0
+   ],
+   "_doc": "half of the LEAN episodes (seeded per seed / placement / grip, identical for every policy) get one forward push on the torso (force along its heading, uniform force_n, dur_s, at a uniform time in t_s) to create near-trip states; natural and pushed events are reported separately"
+  }
+ }
+}

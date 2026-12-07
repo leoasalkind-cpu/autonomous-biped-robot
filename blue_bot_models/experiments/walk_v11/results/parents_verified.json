@@ -1,0 +1,134 @@
+{
+ "V9B_6500k": {
+  "stem": "experiments/walk_v9/runs/v9_B/checkpoints/checkpoint_6500k",
+  "archive": "/Users/leosalkind/Desktop/BlueBot_V9_Pi_inputs_20261201_122703.tar.gz",
+  "checks": {
+   "identity .zip": {
+    "ok": true,
+    "repo": "54c07e91ea3b632649640f604ef5199542bddf1fc2fe7a0ad839840ef613b420",
+    "archive": "54c07e91ea3b632649640f604ef5199542bddf1fc2fe7a0ad839840ef613b420"
+   },
+   "identity _vecnormalize.pkl": {
+    "ok": true,
+    "repo": "a071d02725ef87b445f21716b73daef8f6a7db641bedee410804650c61f3924c",
+    "archive": "a071d02725ef87b445f21716b73daef8f6a7db641bedee410804650c61f3924c"
+   },
+   "identity _config.json": {
+    "ok": true,
+    "repo": "96f38a15103b3ada8a2e1b725acb26668c1d440ab06f88db378bf2309d2b3f05",
+    "archive": "96f38a15103b3ada8a2e1b725acb26668c1d440ab06f88db378bf2309d2b3f05"
+   },
+   "inherited layers + observation normalisation": {
+    "base_norm.npz": {
+     "ok": true,
+     "arrays": 4
+    },
+    "base_actor.npz": {
+     "ok": true,
+     "arrays": 14
+    },
+    "startup_actor.npz": {
+     "ok": true,
+     "arrays": 12
+    },
+    "residual_actor.npz": {
+     "ok": true,
+     "arrays": 12
+    },
+    "controller.json (k_startup, k8, window, formula, source sha)": {
+     "ok": true,
+     "k_startup": 1.0,
+     "k8": 0.5
+    }
+   },
+   "replay of the deployed test vectors": {
+    "ok": true,
+    "vectors": 1000,
+    "max_abs_diff": 1.5106792461416774e-07
+   }
+  },
+  "observation_normalisation": {
+   "n": 137,
+   "clip_obs": 10.0,
+   "epsilon": 1e-08,
+   "mean_sha256_16": "a5cf97d02cd17b87",
+   "var_sha256_16": "4fc9335c44bfe9b4"
+  },
+  "checkpoint_vecnormalize": {
+   "norm_obs": false,
+   "norm_reward": true,
+   "note": "the residual reads the V05-A-normalised observation (base_norm); its own VecNormalize carries only the reward normaliser"
+  },
+  "zip_sha256": "54c07e91ea3b632649640f604ef5199542bddf1fc2fe7a0ad839840ef613b420",
+  "pi_actor_hash_prefix": null,
+  "ok": true
+ },
+ "V10B_6000k": {
+  "stem": "experiments/walk_v10/runs/v10_B/checkpoints/checkpoint_6000k",
+  "archive": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v10/physical/export_20261201_160402/BlueBot_V10_Pi_inputs_20261201_160402.tar.gz",
+  "checks": {
+   "identity .zip": {
+    "ok": true,
+    "repo": "9ae2e99916acbc539f3d039eee5402105d090be96332bbe685db2774dfcd11d9",
+    "archive": "9ae2e99916acbc539f3d039eee5402105d090be96332bbe685db2774dfcd11d9"
+   },
+   "identity _vecnormalize.pkl": {
+    "ok": true,
+    "repo": "c55e099381766115b72df21c5feb26caa996590a515a5a03632fd7d863550e29",
+    "archive": "c55e099381766115b72df21c5feb26caa996590a515a5a03632fd7d863550e29"
+   },
+   "identity _config.json": {
+    "ok": true,
+    "repo": "c2e948ae6962e000253c93a508649ef6bccbe8b811356976646929d5246de6af",
+    "archive": "c2e948ae6962e000253c93a508649ef6bccbe8b811356976646929d5246de6af"
+   },
+   "manifest model_sha256": {
+    "ok": true,
+    "manifest": "9ae2e99916acbc539f3d039eee5402105d090be96332bbe685db2774dfcd11d9"
+   },
+   "inherited layers + observation normalisation": {
+    "base_norm.npz": {
+     "ok": true,
+     "arrays": 4
+    },
+    "base_actor.npz": {
+     "ok": true,
+     "arrays": 14
+    },
+    "startup_actor.npz": {
+     "ok": true,
+     "arrays": 12
+    },
+    "residual_actor.npz": {
+     "ok": true,
+     "arrays": 12
+    },
+    "controller.json (k_startup, k8, window, formula, source sha)": {
+     "ok": true,
+     "k_startup": 1.0,
+     "k8": 0.5
+    }
+   },
+   "replay of the deployed test vectors": {
+    "ok": true,
+    "vectors": 1000,
+    "max_abs_diff": 1.486571475917131e-07
+   }
+  },
+  "observation_normalisation": {
+   "n": 137,
+   "clip_obs": 10.0,
+   "epsilon": 1e-08,
+   "mean_sha256_16": "a5cf97d02cd17b87",
+   "var_sha256_16": "4fc9335c44bfe9b4"
+  },
+  "checkpoint_vecnormalize": {
+   "norm_obs": false,
+   "norm_reward": true,
+   "note": "the residual reads the V05-A-normalised observation (base_norm); its own VecNormalize carries only the reward normaliser"
+  },
+  "zip_sha256": "9ae2e99916acbc539f3d039eee5402105d090be96332bbe685db2774dfcd11d9",
+  "pi_actor_hash_prefix": "305ef414b6ab",
+  "ok": true
+ }
+}

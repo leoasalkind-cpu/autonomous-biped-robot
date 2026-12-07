@@ -1,0 +1,472 @@
+{
+ "rule": "Forward-pitch allowance (EVALUATION ONLY; the deployed Pi limits and the reference evaluation stay at 15.0 deg total tilt): episodes re-run with the total-tilt stop replaced by a forward-only allowance (forward pitch up to allow_deg while roll stays within the reference 15 deg and total tilt within allow_deg); every event where the reference would have tripped (total tilt > 15 deg) is classified at that tick as SETTLING (the swing foot has landed ahead of the own hip within settle_window_s and pitch rate is falling) or GROWING (lunge / toe catch: pitch rate still rising or the swing foot touching inside its window), then followed for follow_s: STEP = another alternating load-bearing touchdown ahead and tilt back under 15 deg; FALL = tilt > fall_deg or torso height < fall_height_frac x start; SIDE = roll beyond 15 deg first; STOP = another protective stop (relaxed tilt, heading, gyro); NONE = none of these by the end of the window.",
+ "allow_deg": [
+  18.0,
+  20.0,
+  22.0
+ ],
+ "ref_deg": 15.0,
+ "seeds": 40,
+ "summary": {
+  "V9-B 6500k (natural)": {
+   "policy": "V9-B 6500k",
+   "episodes_kind": "natural",
+   "episodes": 80,
+   "episodes_with_event": 3,
+   "events": 6,
+   "by_class": {
+    "SETTLING": 0,
+    "GROWING": 6,
+    "SIDEWAYS": 0,
+    "BACKWARD": 0
+   },
+   "growing_subtypes": {
+    "toe catch": 0,
+    "lunge": 6
+   },
+   "outcomes": {
+    "18": {
+     "SETTLING": {
+      "STEP": 0,
+      "FALL": 0,
+      "SIDE": 0,
+      "STOP": 0,
+      "NONE": 0
+     },
+     "GROWING": {
+      "STEP": 2,
+      "FALL": 0,
+      "SIDE": 0,
+      "STOP": 3,
+      "NONE": 1
+     },
+     "SIDEWAYS": {
+      "STEP": 0,
+      "FALL": 0,
+      "SIDE": 0,
+      "STOP": 0,
+      "NONE": 0
+     },
+     "BACKWARD": {
+      "STEP": 0,
+      "FALL": 0,
+      "SIDE": 0,
+      "STOP": 0,
+      "NONE": 0
+     }
+    },
+    "20": {
+     "SETTLING": {
+      "STEP": 0,
+      "FALL": 0,
+      "SIDE": 0,
+      "STOP": 0,
+      "NONE": 0
+     },
+     "GROWING": {
+      "STEP": 2,
+      "FALL": 0,
+      "SIDE": 0,
+      "STOP": 3,
+      "NONE": 1
+     },
+     "SIDEWAYS": {
+      "STEP": 0,
+      "FALL": 0,
+      "SIDE": 0,
+      "STOP": 0,
+      "NONE": 0
+     },
+     "BACKWARD": {
+      "STEP": 0,
+      "FALL": 0,
+      "SIDE": 0,
+      "STOP": 0,
+      "NONE": 0
+     }
+    },
+    "22": {
+     "SETTLING": {
+      "STEP": 0,
+      "FALL": 0,
+      "SIDE": 0,
+      "STOP": 0,
+      "NONE": 0
+     },
+     "GROWING": {
+      "STEP": 2,
+      "FALL": 0,
+      "SIDE": 0,
+      "STOP": 3,
+      "NONE": 1
+     },
+     "SIDEWAYS": {
+      "STEP": 0,
+      "FALL": 0,
+      "SIDE": 0,
+      "STOP": 0,
+      "NONE": 0
+     },
+     "BACKWARD": {
+      "STEP": 0,
+      "FALL": 0,
+      "SIDE": 0,
+      "STOP": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "completed": {
+    "15": 0.9625,
+    "18": 0.9625,
+    "20": 0.9625,
+    "22": 0.9625
+   }
+  },
+  "V9-B 6500k (pushed)": {
+   "policy": "V9-B 6500k",
+   "episodes_kind": "pushed",
+   "episodes": 80,
+   "episodes_with_event": 47,
+   "events": 53,
+   "by_class": {
+    "SETTLING": 8,
+    "GROWING": 37,
+    "SIDEWAYS": 1,
+    "BACKWARD": 7
+   },
+   "growing_subtypes": {
+    "toe catch": 0,
+    "lunge": 37
+   },
+   "outcomes": {
+    "18": {
+     "SETTLING": {
+      "STEP": 2,
+      "FALL": 0,
+      "SIDE": 0,
+      "STOP": 6,
+      "NONE": 0
+     },
+     "GROWING": {
+      "STEP": 5,
+      "FALL": 0,
+      "SIDE": 0,
+      "STOP": 29,
+      "NONE": 3
+     },
+     "SIDEWAYS": {
+      "STEP": 0,
+      "FALL": 0,
+      "SIDE": 1,
+      "STOP": 0,
+      "NONE": 0
+     },
+     "BACKWARD": {
+      "STEP": 0,
+      "FALL": 0,
+      "SIDE": 0,
+      "STOP": 7,
+      "NONE": 0
+     }
+    },
+    "20": {
+     "SETTLING": {
+      "STEP": 2,
+      "FALL": 0,
+      "SIDE": 0,
+      "STOP": 5,
+      "NONE": 1
+     },
+     "GROWING": {
+      "STEP": 8,
+      "FALL": 0,
+      "SIDE": 0,
+      "STOP": 25,
+      "NONE": 4
+     },
+     "SIDEWAYS": {
+      "STEP": 0,
+      "FALL": 0,
+      "SIDE": 1,
+      "STOP": 0,
+      "NONE": 0
+     },
+     "BACKWARD": {
+      "STEP": 0,
+      "FALL": 0,
+      "SIDE": 0,
+      "STOP": 7,
+      "NONE": 0
+     }
+    },
+    "22": {
+     "SETTLING": {
+      "STEP": 2,
+      "FALL": 0,
+      "SIDE": 0,
+      "STOP": 5,
+      "NONE": 1
+     },
+     "GROWING": {
+      "STEP": 10,
+      "FALL": 0,
+      "SIDE": 0,
+      "STOP": 22,
+      "NONE": 5
+     },
+     "SIDEWAYS": {
+      "STEP": 0,
+      "FALL": 0,
+      "SIDE": 1,
+      "STOP": 0,
+      "NONE": 0
+     },
+     "BACKWARD": {
+      "STEP": 0,
+      "FALL": 0,
+      "SIDE": 0,
+      "STOP": 7,
+      "NONE": 0
+     }
+    }
+   },
+   "completed": {
+    "15": 0.375,
+    "18": 0.4375,
+    "20": 0.4625,
+    "22": 0.4875
+   }
+  },
+  "V10-B 6000k (natural)": {
+   "policy": "V10-B 6000k",
+   "episodes_kind": "natural",
+   "episodes": 80,
+   "episodes_with_event": 3,
+   "events": 7,
+   "by_class": {
+    "SETTLING": 0,
+    "GROWING": 6,
+    "SIDEWAYS": 1,
+    "BACKWARD": 0
+   },
+   "growing_subtypes": {
+    "toe catch": 0,
+    "lunge": 6
+   },
+   "outcomes": {
+    "18": {
+     "SETTLING": {
+      "STEP": 0,
+      "FALL": 0,
+      "SIDE": 0,
+      "STOP": 0,
+      "NONE": 0
+     },
+     "GROWING": {
+      "STEP": 4,
+      "FALL": 0,
+      "SIDE": 0,
+      "STOP": 2,
+      "NONE": 0
+     },
+     "SIDEWAYS": {
+      "STEP": 0,
+      "FALL": 0,
+      "SIDE": 1,
+      "STOP": 0,
+      "NONE": 0
+     },
+     "BACKWARD": {
+      "STEP": 0,
+      "FALL": 0,
+      "SIDE": 0,
+      "STOP": 0,
+      "NONE": 0
+     }
+    },
+    "20": {
+     "SETTLING": {
+      "STEP": 0,
+      "FALL": 0,
+      "SIDE": 0,
+      "STOP": 0,
+      "NONE": 0
+     },
+     "GROWING": {
+      "STEP": 4,
+      "FALL": 0,
+      "SIDE": 0,
+      "STOP": 2,
+      "NONE": 0
+     },
+     "SIDEWAYS": {
+      "STEP": 0,
+      "FALL": 0,
+      "SIDE": 1,
+      "STOP": 0,
+      "NONE": 0
+     },
+     "BACKWARD": {
+      "STEP": 0,
+      "FALL": 0,
+      "SIDE": 0,
+      "STOP": 0,
+      "NONE": 0
+     }
+    },
+    "22": {
+     "SETTLING": {
+      "STEP": 0,
+      "FALL": 0,
+      "SIDE": 0,
+      "STOP": 0,
+      "NONE": 0
+     },
+     "GROWING": {
+      "STEP": 4,
+      "FALL": 0,
+      "SIDE": 0,
+      "STOP": 2,
+      "NONE": 0
+     },
+     "SIDEWAYS": {
+      "STEP": 0,
+      "FALL": 0,
+      "SIDE": 1,
+      "STOP": 0,
+      "NONE": 0
+     },
+     "BACKWARD": {
+      "STEP": 0,
+      "FALL": 0,
+      "SIDE": 0,
+      "STOP": 0,
+      "NONE": 0
+     }
+    }
+   },
+   "completed": {
+    "15": 0.925,
+    "18": 0.925,
+    "20": 0.925,
+    "22": 0.925
+   }
+  },
+  "V10-B 6000k (pushed)": {
+   "policy": "V10-B 6000k",
+   "episodes_kind": "pushed",
+   "episodes": 80,
+   "episodes_with_event": 44,
+   "events": 52,
+   "by_class": {
+    "SETTLING": 4,
+    "GROWING": 41,
+    "SIDEWAYS": 3,
+    "BACKWARD": 4
+   },
+   "growing_subtypes": {
+    "toe catch": 3,
+    "lunge": 38
+   },
+   "outcomes": {
+    "18": {
+     "SETTLING": {
+      "STEP": 0,
+      "FALL": 0,
+      "SIDE": 0,
+      "STOP": 4,
+      "NONE": 0
+     },
+     "GROWING": {
+      "STEP": 7,
+      "FALL": 0,
+      "SIDE": 0,
+      "STOP": 30,
+      "NONE": 4
+     },
+     "SIDEWAYS": {
+      "STEP": 0,
+      "FALL": 0,
+      "SIDE": 3,
+      "STOP": 0,
+      "NONE": 0
+     },
+     "BACKWARD": {
+      "STEP": 0,
+      "FALL": 0,
+      "SIDE": 0,
+      "STOP": 4,
+      "NONE": 0
+     }
+    },
+    "20": {
+     "SETTLING": {
+      "STEP": 0,
+      "FALL": 0,
+      "SIDE": 0,
+      "STOP": 4,
+      "NONE": 0
+     },
+     "GROWING": {
+      "STEP": 11,
+      "FALL": 0,
+      "SIDE": 0,
+      "STOP": 26,
+      "NONE": 4
+     },
+     "SIDEWAYS": {
+      "STEP": 0,
+      "FALL": 0,
+      "SIDE": 3,
+      "STOP": 0,
+      "NONE": 0
+     },
+     "BACKWARD": {
+      "STEP": 0,
+      "FALL": 0,
+      "SIDE": 0,
+      "STOP": 4,
+      "NONE": 0
+     }
+    },
+    "22": {
+     "SETTLING": {
+      "STEP": 0,
+      "FALL": 0,
+      "SIDE": 0,
+      "STOP": 4,
+      "NONE": 0
+     },
+     "GROWING": {
+      "STEP": 12,
+      "FALL": 0,
+      "SIDE": 0,
+      "STOP": 24,
+      "NONE": 5
+     },
+     "SIDEWAYS": {
+      "STEP": 0,
+      "FALL": 0,
+      "SIDE": 3,
+      "STOP": 0,
+      "NONE": 0
+     },
+     "BACKWARD": {
+      "STEP": 0,
+      "FALL": 0,
+      "SIDE": 0,
+      "STOP": 4,
+      "NONE": 0
+     }
+    }
+   },
+   "completed": {
+    "15": 0.3375,
+    "18": 0.4125,
+    "20": 0.425,
+    "22": 0.4375
+   }
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "clear_target_m": 0.025,
+ "frozen": "2026-12-02T01:04:19",
+ "rule": "Within every branch (same procedure everywhere): the monitored checkpoint (0k = the branch's own init) with the highest mean score11 over the low and normal DEV grips among ELIGIBLE checkpoints: walking-stop rate <= the init's + max_stop_increase in each grip AND travel >= min_travel_frac x the init's. score11 uses the branch's own clearance target (B/C: the selected A's target).",
+ "B1": {
+  "checkpoint": "checkpoint_20k",
+  "stem": "experiments/walk_v11/runs_fixture/FIXTURE_p_v10b_6000k/B1/checkpoints/checkpoint_20k",
+  "sha256": "b6bb70b51291c38afdfdcfe248ab38cb25f88e9d0a3749a13b967340101b124c"
+ },
+ "B2": {
+  "checkpoint": "checkpoint_0k (= its init: no eligible improvement)",
+  "stem": "experiments/walk_v11/runs_fixture/FIXTURE_p_v10b_6000k/A25/checkpoints/checkpoint_40k",
+  "sha256": "7697c2757c4e02200553599a244f3e70a242976f051ddf7e702589bdbcbb0739"
+ }
+}
