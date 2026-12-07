@@ -1,0 +1,145 @@
+  [compare] 48/480, 30 s
+  [compare] 96/480, 52 s
+  [compare] 144/480, 75 s
+  [compare] 192/480, 99 s
+  [compare] 240/480, 123 s
+  [compare] 288/480, 145 s
+  [compare] 336/480, 165 s
+  [compare] 384/480, 185 s
+  [compare] 432/480, 201 s
+  [compare] 480/480, 218 s
+baseline 90 {'left': (46, 96, 20), 'right': (42, 96, 21)} miss 42 hf 21 trig 0 |err| med/p95 1.9762532568092297 6.00575630171619 slide 3.8869088082134793 t 15.799999999999837
+baseline 45 {'left': (27, 49, 5), 'right': (20, 49, 7)} miss 28 hf 11 trig 0 |err| med/p95 1.9437099310941832 5.802898835159878 slide 4.462992337286391 t 12.8299999999999
+baseline 15 {'left': (27, 49, 5), 'right': (24, 49, 5)} miss 26 hf 11 trig 0 |err| med/p95 2.0867799706626275 6.3746974847466005 slide 4.544412405145209 t 9.679999999999966
+wait 90 {'left': (50, 96, 20), 'right': (48, 96, 21)} miss 44 hf 9 trig 0 |err| med/p95 2.0280796715234715 6.219898806445379 slide 3.9076660179903797 t 16.799999999999816
+wait 45 {'left': (30, 49, 5), 'right': (25, 49, 7)} miss 28 hf 3 trig 0 |err| med/p95 2.071040217542219 6.0365321788616555 slide 4.467155663280908 t 13.82999999999988
+wait 15 {'left': (29, 49, 5), 'right': (27, 49, 5)} miss 27 hf 5 trig 0 |err| med/p95 2.157495472417467 6.444363550496198 slide 4.548471155612331 t 10.679999999999945
+pivot 90 {'left': (60, 96, 20), 'right': (59, 96, 21)} miss 18 hf 14 trig 29 |err| med/p95 1.4553308608148967 3.5372230518637338 slide 3.9910247517042405 t 16.859999999999815
+pivot 45 {'left': (40, 49, 7), 'right': (33, 49, 9)} miss 1 hf 8 trig 29 |err| med/p95 1.0252722955515985 2.6858558877851566 slide 3.9824663864568066 t 14.069999999999874
+pivot 15 {'left': (36, 49, 6), 'right': (40, 49, 5)} miss 3 hf 8 trig 24 |err| med/p95 0.8082944829319771 2.8320946975964127 slide 4.443691141073648 t 10.679999999999945
+{
+"baseline->wait": {
+"90": {
+"gained": 12,
+"lost": 2,
+"misses_to_success": 0,
+"mcnemar_one_sided_p": 0.0064697265625,
+"transitions": {
+"success->success": 86,
+"heading_miss->heading_miss": 42,
+"stop->stop": 41,
+"hold_fail->success": 12,
+"hold_fail->hold_fail": 9,
+"success->heading_miss": 2
+}
+},
+"45": {
+"gained": 8,
+"lost": 0,
+"misses_to_success": 0,
+"mcnemar_one_sided_p": 0.00390625,
+"transitions": {
+"success->success": 47,
+"heading_miss->heading_miss": 28,
+"stop->stop": 12,
+"hold_fail->success": 8,
+"hold_fail->hold_fail": 3
+}
+},
+"15": {
+"gained": 6,
+"lost": 1,
+"misses_to_success": 0,
+"mcnemar_one_sided_p": 0.0625,
+"transitions": {
+"success->success": 50,
+"heading_miss->heading_miss": 26,
+"stop->stop": 10,
+"hold_fail->success": 6,
+"hold_fail->hold_fail": 5,
+"success->heading_miss": 1
+}
+}
+},
+"baseline->pivot": {
+"90": {
+"gained": 33,
+"lost": 2,
+"misses_to_success": 20,
+"mcnemar_one_sided_p": 1.8364517018198967e-08,
+"transitions": {
+"success->success": 86,
+"stop->stop": 41,
+"heading_miss->success": 20,
+"heading_miss->heading_miss": 16,
+"hold_fail->success": 13,
+"hold_fail->hold_fail": 8,
+"heading_miss->hold_fail": 6,
+"success->heading_miss": 2
+}
+},
+"45": {
+"gained": 27,
+"lost": 1,
+"misses_to_success": 19,
+"mcnemar_one_sided_p": 1.0803341865539551e-07,
+"transitions": {
+"success->success": 46,
+"heading_miss->success": 19,
+"stop->stop": 12,
+"hold_fail->success": 8,
+"heading_miss->stop": 4,
+"heading_miss->hold_fail": 4,
+"hold_fail->hold_fail": 3,
+"heading_miss->heading_miss": 1,
+"success->hold_fail": 1
+}
+},
+"15": {
+"gained": 26,
+"lost": 1,
+"misses_to_success": 20,
+"mcnemar_one_sided_p": 2.086162567138672e-07,
+"transitions": {
+"success->success": 50,
+"heading_miss->success": 20,
+"stop->stop": 10,
+"hold_fail->success": 6,
+"hold_fail->hold_fail": 5,
+"heading_miss->hold_fail": 3,
+"heading_miss->heading_miss": 2,
+"success->heading_miss": 1,
+"heading_miss->stop": 1
+}
+}
+},
+"wait->pivot": {
+"90": {
+"gained": 21,
+"lost": 0,
+"misses_to_success": 20,
+"mcnemar_one_sided_p": 4.76837158203125e-07,
+"transitions": {
+"success->success": 98,
+"stop->stop": 41,
+"heading_miss->success": 20,
+"heading_miss->heading_miss": 18,
+"hold_fail->hold_fail": 8,
+"heading_miss->hold_fail": 6,
+"hold_fail->success": 1
+}
+},
+"45": {
+"gained": 19,
+"lost": 1,
+"misses_to_success": 19,
+"mcnemar_one_sided_p": 2.002716064453125e-05,
+"transitions": {
+"success->success": 54,
+"heading_miss->success": 19,
+"stop->stop": 12,
+"heading_miss->stop": 4,
+"heading_miss->hold_fail": 4,
+"hold_fail->hold_fail": 3,
+"hea
+{'n': 82, 'stopped': 5, 'request_abs_median': 5.060744429020521, 'residual_true_err_after_median': 0.6183160739202052, 'outcomes': {'success': 62, 'heading_miss': 0, 'hold_fail': 15, 'stop': 5, 'no_hold': 0}}

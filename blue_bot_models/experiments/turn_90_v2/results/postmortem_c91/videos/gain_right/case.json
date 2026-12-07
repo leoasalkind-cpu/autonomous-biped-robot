@@ -1,0 +1,71 @@
+{
+ "name": "gain_right",
+ "pattern": "gain: heading_miss:undershoot decided in slowing (braking -> touchdown)",
+ "pattern_size": 5,
+ "cell": "grip_high",
+ "seed": 702003022,
+ "angle_deg": -90.0,
+ "outcome_s0": "heading_miss",
+ "outcome_c91": "success",
+ "watch_t": 7.619999999999905,
+ "first_brake_t": 7.579999999999906,
+ "heading_diff_at_brake_deg": -15.74681733149184,
+ "heading_diff_at_watch_deg": -15.234572123715793,
+ "first_joint": {
+  "index": 3,
+  "name": "left_ankle",
+  "target_diff_deg": 1.0578032995410809,
+  "track_err_s0_deg": -0.49873957052034357,
+  "track_err_c91_deg": -0.8869198124690623
+ },
+ "t_body_sep": 2.5600000000000023,
+ "joint_order": "body motion first",
+ "s0": {
+  "heading_err_deg": -6.945304410280258,
+  "err_at_brake_deg": -1.891532572546467,
+  "rate_at_brake_dps": 13.330267473661984,
+  "turned_brake_to_touchdown_deg": -4.4380728309581485,
+  "turned_touchdown_to_hold_deg": -0.6156990067756425,
+  "t_brake": 7.579999999999906,
+  "t_touchdown": 9.059999999999874,
+  "t_hold": 10.65999999999984
+ },
+ "c91": {
+  "heading_err_deg": -2.480456598547434,
+  "err_at_brake_deg": -1.7636883064583913,
+  "rate_at_brake_dps": 4.454382561750086,
+  "turned_brake_to_touchdown_deg": -0.27433937029627486,
+  "turned_touchdown_to_hold_deg": -0.44242892179276794,
+  "t_brake": 9.039999999999875,
+  "t_touchdown": 10.439999999999845,
+  "t_hold": 12.139999999999809
+ },
+ "marks": {
+  "s0": {
+   "t_brake": 7.579999999999906,
+   "t_touchdown": 9.059999999999874,
+   "t_hold": 10.65999999999984,
+   "t_hold_end": 15.65999999999984,
+   "t_stop": null,
+   "stop_reason": null
+  },
+  "c91": {
+   "t_brake": 9.039999999999875,
+   "t_touchdown": 10.439999999999845,
+   "t_hold": 12.139999999999809,
+   "t_hold_end": 17.13999999999981,
+   "t_stop": null,
+   "stop_reason": null
+  }
+ },
+ "videos": [
+  "gain_right_motion.mp4",
+  "gain_right_joints.mp4"
+ ],
+ "csv": [
+  "gain_right_s0_trace.csv",
+  "gain_right_c91_trace.csv"
+ ],
+ "frames_per_video": 1382,
+ "conventions": "PHYSICAL side in deploy order (index 0-3 = physical left leg, 4-7 = physical right; the MJCF chain named left_* is the\nphysical right leg), servo frame (true angle minus the per-servo zero offset). Foot 0 / 1 = the plant's foot order (load_l / load_r)."
+}

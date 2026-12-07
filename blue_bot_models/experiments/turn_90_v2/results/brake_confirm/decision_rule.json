@@ -1,0 +1,63 @@
+{
+ "title": "Confirmation of BOTH on the 30 cm arc, and a later distance backstop for BOTH. Rule frozen before any episode (screen or confirmation)",
+ "frozen_at": "2026-11-28, before t91/brake_confirm.py was first executed; sha256 stored in screen.json and summary.json",
+ "backstop_check": {
+  "finding": "the distance backstop is a normal completion rule, not a safety limit",
+  "evidence": [
+   "turn_90_v1 t90_controllers.py:44 ARC90_DEFAULTS extra_m=0.15 is an arc-controller setting; :61 sets the walking goal distance to d_cmd + extra_m ('odometry backstop only'); docstring :8-9 'so a turn that cannot reach the heading still stops, at most extra_m further along'",
+   "the protective layer (stop_and_stand_v1 sas_controller.protective: tilt, rotation rate; plant: heading 20 deg, fall, impact; watchdog; joint / training limits; ankle floor; stall-lag) never reads it; the turn_90_v1 docstring states 'no setting here names any of them'",
+   "the plant has no floor-distance limit; stop_and_stand_v1 max_distance_m 5.0 is a command-acceptance limit far above any value here; the walking goal timeout scales with the goal distance; the arc turn timeout (20 s + 0.6 s/deg) is unchanged"
+  ],
+  "bound": "the variant may only raise extra_m, to at most 0.35 m (at most 0.20 m more walking by odometry than BOTH when the heading never arrives); every protective limit is unchanged"
+ },
+ "versions": {
+  "BASE": "c91_0k + C90 arc controller at 0.30 m, lead 80 mm, raw odometry, extra_m 0.15 + multi-step correction (= results/lead_odo_probe BASE)",
+  "BOTH": "exactly as tested in results/lead_odo_probe: lead 30 mm + the frozen calibration (calibration.json sha256 f2f25e88..., s_cal = 0.7567 s + 37.3 mm in the heading plan only) + extra_m 0.15",
+  "BOTH_X": "BOTH with extra_m raised to the screened value (one change)"
+ },
+ "screen": {
+  "seeds": "fresh T91_DEV offset 220, 20 per cell, +-90, versions BOTH, BOTH_E25 (extra_m 0.25), BOTH_E35 (extra_m 0.35)",
+  "eligible": "success >= BOTH - max(2, 0.03 x scored); protective stops <= BOTH + max(2, 0.03 x scored); median endpoint error (HOLD_HOME) <= BOTH + 15 mm; p90 clearance radius <= BOTH p90 + 40 mm",
+  "choice": "among eligible candidates the one with the larger share of turns braking on heading; if the two shares are within 5 percentage points, the smaller extra_m. If none is eligible: extra_m 0.25 (the smaller change), stated as such",
+  "frozen": "written to screen.json before the confirmation block is booked"
+ },
+ "confirmation": {
+  "seeds": "fresh T91_DEV offset 310: 40 per cell at +-90 (primary), 20 per cell at +-45 and +-15 (regression), identical for all three versions",
+  "counting": "every standable attempt counts, early stops included; left and right reported separately and pooled"
+ },
+ "definitions": {
+  "brake_reason": "heading (the controller's brake_on_heading event), backstop (braking began without that event and without a timeout / abort), timeout, or none (a protective stop before braking)",
+  "scan_ready": "end of the qualifying 5 s still hold = time from the command to HOLD_HOME + 5 s, successful turns only",
+  "endpoint_before_correction": "torso position when the arc has settled (before any corrective pivot) vs the intended endpoint (R sin A, R (1 - cos A))",
+  "endpoint_after_correction": "torso position at HOLD_HOME vs the intended endpoint",
+  "floor_space": "torso + feet bounding box to HOLD_HOME (as radius_probe) and the swept whole-robot area (cmp_sim, +-90 only)",
+  "clearance": "the swept area's maximum radius from the start point (cmp_sim clearance_radius_mm, +-90 only)",
+  "pivots": "physical corrective pivots per scored attempt"
+ },
+ "decision_1_replication_BASE_vs_BOTH_at_90": {
+  "R1_success": "paired net successes BOTH - BASE >= 1",
+  "R2_stops": "BOTH has fewer protective stops, paired one-sided sign test p <= 0.05 (the significant finding of the original run)",
+  "R3_geometry": "median endpoint error (HOLD_HOME) lower by >= 20 mm AND median arc coverage at braking higher by >= 0.10",
+  "R4_direction": "neither direction's successes lower than BASE's by more than 5 % of that direction's scored attempts",
+  "R5_regression_15_45": "at each of +-45 and +-15: BOTH successes >= BASE - 5 % of scored and stops <= BASE + max(2, 0.03 x scored)",
+  "verdict": "REPLICATED if R1-R5 all pass; PARTIAL if R2 and R3 pass but not all; NOT_REPLICATED otherwise. The original success gain was not significant (p 0.055), so R1 only asks for the same sign"
+ },
+ "decision_2_BOTH_X_vs_BOTH": {
+  "S1_fewer_pivots": "fewer physical pivots per scored attempt at +-90, paired sign test on per-turn pivot counts, one-sided p <= 0.05",
+  "S2_scan_ready_sooner": "over pairs where both succeeded at +-90: median paired time-to-scan-ready reduction >= 0.5 s AND paired sign test one-sided p <= 0.05",
+  "G1_success": "paired net (BOTH_X - BOTH) >= -max(2, 0.02 x scored) AND not (BOTH better with one-sided p <= 0.05)",
+  "G2_endpoint": "median endpoint error (HOLD_HOME) <= BOTH + 10 mm",
+  "G3_clearance": "median clearance radius <= BOTH + 20 mm AND p90 <= BOTH p90 + 30 mm",
+  "G4_stops": "protective stops <= BOTH + max(2, 0.02 x scored)",
+  "G5_direction": "neither direction's successes lower than BOTH's by more than 5 % of that direction's scored attempts",
+  "G6_regression_15_45": "at each of +-45 and +-15: BOTH_X successes >= BOTH - 5 % of scored and stops <= BOTH + max(2, 0.03 x scored)",
+  "verdict": "IMPROVES if S1, S2 and G1-G6 all pass; otherwise KEEP_BOTH (the report states which tests failed)"
+ },
+ "videos": {
+  "pair": "BOTH vs BOTH_X at +-90",
+  "helps": "paired gains (BOTH not success, BOTH_X success); prefer those where BOTH braked on the backstop and BOTH_X on heading; the one whose BOTH_X time to scan-ready is closest to that group's median; ties -> lowest seed",
+  "hurts": "paired losses (BOTH success, BOTH_X not); BOTH_X's most common failure category; the one closest to that category's median failure time; ties -> lowest seed",
+  "if_absent": "a case is rendered only if it occurs"
+ },
+ "integrity": "before the screen: BOTH here reproduces results/lead_odo_probe BOTH outcomes and final errors exactly on already-booked offset-900 seeds"
+}

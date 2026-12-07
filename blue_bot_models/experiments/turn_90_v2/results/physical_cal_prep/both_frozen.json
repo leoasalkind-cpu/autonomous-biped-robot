@@ -1,0 +1,73 @@
+{
+ "title": "BOTH, frozen exactly as confirmed in results/brake_confirm (decision 1 REPLICATED; decision 2 KEEP_BOTH)",
+ "frozen_at": "2026-11-29",
+ "status": "FROZEN: no parameter here may change without a new decision",
+ "version": {
+  "name": "BOTH+multi",
+  "kind": "arc",
+  "policy": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_90_v2/runs/C91/checkpoints/c91_0k.actor.npz",
+  "settings": {
+   "arc": {
+    "lead_m": 0.03,
+    "odo_cal_a": 0.7566709743181319,
+    "odo_cal_b": 0.03733031274324543
+   },
+   "sas": {
+    "inplace_s": 1.0,
+    "fade_after_brake": true,
+    "settle_hold_s": 1.0
+   },
+   "pivot": {},
+   "t90": {
+    "brake_on_heading": true,
+    "brake_tau_s": 0.0,
+    "brake_margin_deg": 2.0,
+    "steer_over_deg": 5.0
+   }
+  },
+  "radius": 0.3,
+  "t91": {
+   "rate_source": "heading"
+  },
+  "corr": {
+   "mode": "pivot",
+   "force_deg": null
+  }
+ },
+ "extra_m": 0.15,
+ "radius_m": 0.3,
+ "lead_m": 0.03,
+ "correction": "multi-step P90 pivot (corr mode pivot), p90_0k",
+ "walker": {
+  "checkpoint": "portable/v06b3a_300k (V06-B3-A 300K composite: base + startup + cruise actors, window 1.5-2.5 s)",
+  "source": "repo/runs_v2/v06_B3_A/checkpoints/checkpoint_300k.zip",
+  "operating_mps": 0.07
+ },
+ "walking_profile": {
+  "v_cruise_mps": 0.07,
+  "accel_mps2": 0.014,
+  "ramp_to_cruise_s": 5.0,
+  "reference_ramp_s": 1.0,
+  "brake_decel_mps2": 0.5,
+  "fade_s": 0.45,
+  "control_hz": 50
+ },
+ "odometry": {
+  "raw": "integral of the commanded speed v_cmd dt (metres)",
+  "sim_odo_gain": 1.1927,
+  "sim_estimate": "odo_gain x raw (what the arc controller calls s)",
+  "sim_calibration_SIM_ONLY": "s_cal = max(0, 0.7567 s + 0.03733 m), heading plan only; calibration.json; NOT to be applied to or fitted from physical data"
+ },
+ "sha256": {
+  "portable/v06b3a_300k/base_actor.npz": "40597612fa821a1acf04785ce471dcb23e877296a140041ef0abb84f6c6a1978",
+  "portable/v06b3a_300k/controller.json": "3fceba820acc68552a0d310c0460cb21ed2c6d0920cc3d7548547144cb23e264",
+  "portable/v06b3a_300k/cruise_actor.npz": "971e5f23c010d4521744bd64eb26b3d0b257a1d88e1e884b8d7a19ae1067b264",
+  "portable/v06b3a_300k/startup_actor.npz": "5340f676e577bf0225cb822bd1188530e848bc6bc77c1ad246a11b1f4b0913b7",
+  "portable/v06b3a_300k/test_vectors.npz": "cfff385a223bfeba08994e990ebb31a6a367c40caba19175c3f3dca925e92bdc",
+  "experiments/turn_90_v2/runs/C91/checkpoints/c91_0k.actor.npz": "31ba034fbefbf7797349feef822d74c782246184448f9682fdba23fb865e8049",
+  "experiments/turn_90_v1/runs/P90/checkpoints/p90_0k.actor.npz": "9339f09fb2246fc85ad290d11e073dd24ded9bd8fb25347ef6fb683bff0a080e",
+  "experiments/turn_90_v2/results/lead_odo_probe/calibration.json": "f2f25e889c2bf9f323fec18f38d12be2c7951edf056b4ec85d9a6202c9de1d82",
+  "experiments/stop_and_stand_v1/results/baseline_params.json": "95e879fa6e8cbd92142802f481f798dc8e8127940a25e3935ea2f39ed4c7040f",
+  "experiments/turn_90_v2/results/brake_confirm/decision_rule.json": "5611f0bc562cced96dedd1fe66218efa603a2e49a602762636289cf75df843b2"
+ }
+}

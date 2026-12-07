@@ -1,0 +1,18 @@
+[V14 B_clearance] fork parity vs parent: {"weights_max_abs_diff": 0.0, "same_tensors": true, "ticks": 300, "max_action_diff": 0.0, "ok": true}
+[V14 B_clearance] 2026-12-04 04:15:17 parent V13 CL clearance 3500k | HANDOFF from parent | steps 0 -> 24,576 (budget 24,576)
+[critic warm-up] actor frozen until 102,400 steps
+[V14 B_clearance] clearance target now 30 mm
+[V14 B_clearance checkpoint_0k 04:15:32] ELIGIBLE | target 30 mm reliable 0 mm | score 0.740 (balance_q 1.000 moving 1.00 obj 0.257) | nominal: bal-fail 0/4 falls 0 travel 1.270 pitch max 10.0 toe L/R 21/27 |xt| 64mm | robust: bal-fail 0/4 (parent 0/4)
+[V14 B_clearance checkpoint_8k 04:16:06] ELIGIBLE | target 30 mm reliable 0 mm | score 0.740 (balance_q 1.000 moving 1.00 obj 0.257) | nominal: bal-fail 0/4 falls 0 travel 1.270 pitch max 10.0 toe L/R 21/27 |xt| 64mm | robust: bal-fail 0/4 (parent 0/4)
+[V14 B_clearance] MILESTONE 30 mm (graduated): best checkpoint_8k -> experiments/walk_v14/runs/_test_041512/B_clearance/milestones/30mm; reliable 0 mm
+[V14 B_clearance] clearance target now 35 mm
+[V14 B_clearance checkpoint_16k 04:16:39] ELIGIBLE | target 35 mm reliable 0 mm | score 0.740 (balance_q 1.000 moving 1.00 obj 0.257) | nominal: bal-fail 0/4 falls 0 travel 1.270 pitch max 10.0 toe L/R 21/27 |xt| 64mm | robust: bal-fail 0/4 (parent 0/4)
+[V14 B_clearance] MILESTONE 35 mm (graduated): best checkpoint_16k -> experiments/walk_v14/runs/_test_041512/B_clearance/milestones/35mm; reliable 0 mm
+[V14 B_clearance] clearance target now 75 mm
+[V14 B_clearance checkpoint_24k 04:17:16] ELIGIBLE | target 75 mm reliable 0 mm | score 0.740 (balance_q 1.000 moving 1.00 obj 0.257) | nominal: bal-fail 0/4 falls 0 travel 1.270 pitch max 10.0 toe L/R 21/27 |xt| 64mm | robust: bal-fail 0/4 (parent 0/4)
+[V14 B_clearance] MILESTONE 75 mm (graduated): best checkpoint_24k -> experiments/walk_v14/runs/_test_041512/B_clearance/milestones/75mm; reliable 0 mm
+[V14 B_clearance] clearance target now 75 mm
+[V14 B_clearance] STOPPING (budget): budget 24k reached
+[V14 B_clearance] 24,576 steps, 0.03 h this session, 206 steps/s
+[V14 B_clearance] DONE {"lane": "B_clearance", "stopped": "budget 24k reached", "stop_kind": "budget", "steps": 24576, "budget": 24576, "best": {"checkpoint": "checkpoint_8k", "score": 0.7400940597216628, "steps": 8192}, "final": "checkpoint_24k", "finished": "2026-12-04T04:17:17"}
+exit 0

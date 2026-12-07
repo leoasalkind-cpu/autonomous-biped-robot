@@ -1,0 +1,169 @@
+
+===== 2026-12-04 04:16:19 supervisor launch B_clearance -> 5000000 =====
+[V14 B_clearance] fork parity vs parent: {"weights_max_abs_diff": 0.0, "same_tensors": true, "ticks": 300, "max_action_diff": 0.0, "ok": true}
+[V14 B_clearance] 2026-12-04 04:16:25 parent V13 CL clearance 3500k | HANDOFF from parent | steps 0 -> 5,000,000 (budget 30,000,000)
+[critic warm-up] actor frozen until 102,400 steps
+[V14 B_clearance] clearance target now 30 mm
+[V14 B_clearance checkpoint_0k 04:17:33] ELIGIBLE | target 30 mm reliable 20 mm | score 0.729 (balance_q 0.955 moving 0.96 obj 0.305) | nominal: bal-fail 0/40 falls 0 travel 1.318 pitch max 8.3 toe L/R 26/25 |xt| 43mm | robust: bal-fail 3/40 (parent 3/40)
+[critic warm-up] done at 102,400 steps
+[V14 B_clearance checkpoint_1000k 04:35:09] ELIGIBLE | target 30 mm reliable 20 mm | score 0.752 (balance_q 0.985 moving 0.99 obj 0.317) | nominal: bal-fail 0/40 falls 0 travel 1.323 pitch max 7.7 toe L/R 27/26 |xt| 44mm | robust: bal-fail 1/40 (parent 3/40)
+[V14 B_clearance checkpoint_2000k 04:53:24] ELIGIBLE | target 30 mm reliable 20 mm | score 0.756 (balance_q 0.985 moving 0.99 obj 0.329) | nominal: bal-fail 0/40 falls 0 travel 1.290 pitch max 7.2 toe L/R 28/28 |xt| 56mm | robust: bal-fail 1/40 (parent 3/40)
+[heartbeat 05:04:23] B_clearance training progressing: episodes_train.csv grew to 785,867 bytes (step 2643416)
+[heartbeat 05:09:23] B_clearance training progressing: episodes_train.csv grew to 883,306 bytes (step 2975032)
+[V14 B_clearance checkpoint_3000k 05:10:19] NOT_ELIGIBLE | target 30 mm reliable 20 mm | score 0.739 (balance_q 0.990 moving 0.90 obj 0.325) | nominal: bal-fail 1/40 falls 0 travel 1.192 pitch max 6.3 toe L/R 28/27 |xt| 50mm | robust: bal-fail 0/40 (parent 3/40) | nominal moving completion 0.90 < parent 1.00 - 0.05
+[heartbeat 05:14:23] B_clearance training progressing: episodes_train.csv grew to 964,603 bytes (step 3236096)
+[heartbeat 05:19:23] B_clearance training progressing: episodes_train.csv grew to 1,070,088 bytes (step 3576712)
+[heartbeat 05:24:23] B_clearance training progressing: episodes_train.csv grew to 1,167,672 bytes (step 3900096)
+[V14 B_clearance checkpoint_4000k 05:26:33] NOT_ELIGIBLE | target 30 mm reliable 25 mm | score 0.730 (balance_q 0.975 moving 0.88 obj 0.332) | nominal: bal-fail 1/40 falls 0 travel 1.182 pitch max 6.5 toe L/R 30/30 |xt| 51mm | robust: bal-fail 1/40 (parent 3/40) | nominal moving completion 0.90 < parent 1.00 - 0.05; toe drag share 0.17 > parent 0.11 + 0.05
+[heartbeat 05:29:23] B_clearance training progressing: episodes_train.csv grew to 1,254,763 bytes (step 4181176)
+[heartbeat 05:34:23] B_clearance training progressing: episodes_train.csv grew to 1,352,471 bytes (step 4479664)
+[heartbeat 05:39:23] B_clearance training progressing: episodes_train.csv grew to 1,466,039 bytes (step 4818984)
+[V14 B_clearance checkpoint_5000k 05:42:47] NOT_ELIGIBLE | target 30 mm reliable 25 mm | score 0.699 (balance_q 0.905 moving 0.89 obj 0.325) | nominal: bal-fail 2/40 falls 0 travel 1.233 pitch max 6.7 toe L/R 28/28 |xt| 55mm | robust: bal-fail 5/40 (parent 3/40) | nominal moving completion 0.90 < parent 1.00 - 0.05
+[V14 B_clearance] STOPPING (chunk): chunk 5000k reached
+[V14 B_clearance] 5,000,000 steps, 1.44 h this session, 965 steps/s
+
+===== 2026-12-04 05:42:54 supervisor launch B_clearance -> 10000000 =====
+[V14 B_clearance] 2026-12-04 05:42:59 parent V13 CL clearance 3500k | RESUME from checkpoint_5000k | steps 5,000,000 -> 10,000,000 (budget 30,000,000)
+[V14 B_clearance] clearance target now 30 mm
+[heartbeat 05:44:23] B_clearance training progressing: episodes_train.csv grew to 1,547,863 bytes (step 5074216)
+[heartbeat 05:49:23] B_clearance training progressing: episodes_train.csv grew to 1,645,332 bytes (step 5383144)
+[heartbeat 05:54:23] B_clearance training progressing: episodes_train.csv grew to 1,742,742 bytes (step 5689944)
+[heartbeat 05:59:23] B_clearance training progressing: episodes_train.csv grew to 1,840,133 bytes (step 5999008)
+[V14 B_clearance checkpoint_6000k 06:00:06] ELIGIBLE | target 30 mm reliable 25 mm | score 0.732 (balance_q 0.940 moving 0.95 obj 0.339) | nominal: bal-fail 0/40 falls 0 travel 1.328 pitch max 6.8 toe L/R 30/30 |xt| 51mm | robust: bal-fail 4/40 (parent 3/40)
+[heartbeat 06:04:23] B_clearance training progressing: episodes_train.csv grew to 1,913,619 bytes (step 6240520)
+[heartbeat 06:09:23] B_clearance training progressing: episodes_train.csv grew to 2,011,125 bytes (step 6538528)
+[heartbeat 06:14:23] B_clearance training progressing: episodes_train.csv grew to 2,108,551 bytes (step 6845456)
+[V14 B_clearance checkpoint_7000k 06:17:24] ELIGIBLE | target 30 mm reliable 25 mm | score 0.748 (balance_q 0.955 moving 0.96 obj 0.361) | nominal: bal-fail 0/40 falls 0 travel 1.288 pitch max 6.6 toe L/R 31/31 |xt| 48mm | robust: bal-fail 3/40 (parent 3/40)
+[heartbeat 06:19:23] B_clearance training progressing: episodes_train.csv grew to 2,191,284 bytes (step 7101320)
+[heartbeat 06:24:23] B_clearance training progressing: episodes_train.csv grew to 2,288,231 bytes (step 7412216)
+[heartbeat 06:29:23] B_clearance training progressing: episodes_train.csv grew to 2,385,665 bytes (step 7712192)
+[heartbeat 06:34:23] B_clearance training progressing: episodes_train.csv grew to 2,473,996 bytes (step 7998864)
+[V14 B_clearance checkpoint_8000k 06:34:39] NOT_ELIGIBLE | target 30 mm reliable 25 mm | score 0.741 (balance_q 1.000 moving 0.93 obj 0.301) | nominal: bal-fail 0/40 falls 0 travel 1.262 pitch max 6.5 toe L/R 29/29 |xt| 47mm | robust: bal-fail 0/40 (parent 3/40) | toe drag share 0.21 > parent 0.11 + 0.05
+[heartbeat 06:39:23] B_clearance training progressing: episodes_train.csv grew to 2,555,196 bytes (step 8264536)
+[heartbeat 06:44:23] B_clearance training progressing: episodes_train.csv grew to 2,652,733 bytes (step 8582096)
+[heartbeat 06:49:23] B_clearance training progressing: episodes_train.csv grew to 2,749,967 bytes (step 8885232)
+[V14 B_clearance checkpoint_9000k 06:51:51] NOT_ELIGIBLE | target 30 mm reliable 25 mm | score 0.692 (balance_q 0.905 moving 0.89 obj 0.308) | nominal: bal-fail 2/40 falls 0 travel 1.273 pitch max 6.7 toe L/R 30/30 |xt| 52mm | robust: bal-fail 5/40 (parent 3/40) | nominal moving completion 0.90 < parent 1.00 - 0.05; toe drag share 0.21 > parent 0.11 + 0.05
+[heartbeat 06:54:23] B_clearance training progressing: episodes_train.csv grew to 2,827,051 bytes (step 9129912)
+[heartbeat 06:59:23] B_clearance training progressing: episodes_train.csv grew to 2,932,640 bytes (step 9456120)
+[heartbeat 07:04:23] B_clearance training progressing: episodes_train.csv grew to 3,029,737 bytes (step 9748456)
+[V14 B_clearance checkpoint_10000k 07:08:52] NOT_ELIGIBLE | target 30 mm reliable 25 mm | score 0.704 (balance_q 0.895 moving 0.86 obj 0.368) | nominal: bal-fail 3/40 falls 1 travel 1.295 pitch max 6.9 toe L/R 31/31 |xt| 54mm | robust: bal-fail 5/40 (parent 3/40) | nominal moving completion 0.85 < parent 1.00 - 0.05
+[V14 B_clearance] STOPPING (chunk): chunk 10000k reached
+[V14 B_clearance] 10,000,000 steps, 1.43 h this session, 970 steps/s
+
+===== 2026-12-04 07:09:00 supervisor launch B_clearance -> 15000000 =====
+[V14 B_clearance] 2026-12-04 07:09:04 parent V13 CL clearance 3500k | RESUME from checkpoint_10000k | steps 10,000,000 -> 15,000,000 (budget 30,000,000)
+[V14 B_clearance] clearance target now 30 mm
+[heartbeat 07:09:23] B_clearance training progressing: episodes_train.csv grew to 3,109,423 bytes (step 9999984)
+[heartbeat 07:14:23] B_clearance training progressing: episodes_train.csv grew to 3,214,905 bytes (step 10327000)
+[heartbeat 07:19:23] B_clearance training progressing: episodes_train.csv grew to 3,312,109 bytes (step 10623024)
+[heartbeat 07:24:23] B_clearance training progressing: episodes_train.csv grew to 3,417,646 bytes (step 10952728)
+[V14 B_clearance checkpoint_11000k 07:25:45] NOT_ELIGIBLE | target 30 mm reliable 25 mm | score 0.753 (balance_q 1.000 moving 0.91 obj 0.344) | nominal: bal-fail 0/40 falls 0 travel 1.408 pitch max 7.3 toe L/R 32/32 |xt| 62mm | robust: bal-fail 0/40 (parent 3/40) | nominal moving completion 0.90 < parent 1.00 - 0.05; toe drag share 0.19 > parent 0.11 + 0.05
+[heartbeat 07:29:23] B_clearance training progressing: episodes_train.csv grew to 3,496,589 bytes (step 11212264)
+[heartbeat 07:34:23] B_clearance training progressing: episodes_train.csv grew to 3,593,908 bytes (step 11516848)
+[heartbeat 07:39:23] B_clearance training progressing: episodes_train.csv grew to 3,691,194 bytes (step 11817872)
+[V14 B_clearance checkpoint_12000k 07:42:38] NOT_ELIGIBLE | target 30 mm reliable 25 mm | score 0.725 (balance_q 0.930 moving 0.91 obj 0.354) | nominal: bal-fail 1/40 falls 0 travel 1.366 pitch max 7.2 toe L/R 31/31 |xt| 58mm | robust: bal-fail 4/40 (parent 3/40) | nominal moving completion 0.93 < parent 1.00 - 0.05
+[heartbeat 07:44:23] B_clearance training progressing: episodes_train.csv grew to 3,782,228 bytes (step 12091720)
+[heartbeat 07:49:23] B_clearance training progressing: episodes_train.csv grew to 3,880,000 bytes (step 12386024)
+[heartbeat 07:54:23] B_clearance training progressing: episodes_train.csv grew to 3,977,112 bytes (step 12692040)
+[heartbeat 07:59:23] B_clearance training progressing: episodes_train.csv grew to 4,080,358 bytes (step 12999568)
+[V14 B_clearance checkpoint_13000k 07:59:47] ELIGIBLE | target 30 mm reliable 25 mm | score 0.750 (balance_q 0.985 moving 0.91 obj 0.356) | nominal: bal-fail 0/40 falls 0 travel 1.376 pitch max 7.4 toe L/R 31/31 |xt| 55mm | robust: bal-fail 1/40 (parent 3/40)
+[heartbeat 08:04:23] B_clearance training progressing: episodes_train.csv grew to 4,129,061 bytes (step 13153264)
+[heartbeat 08:09:23] B_clearance training progressing: episodes_train.csv grew to 4,210,090 bytes (step 13394872)
+[heartbeat 08:14:24] B_clearance training progressing: episodes_train.csv grew to 4,306,839 bytes (step 13706680)
+[heartbeat 08:19:24] B_clearance training progressing: episodes_train.csv grew to 4,401,948 bytes (step 13999880)
+[V14 B_clearance checkpoint_14000k 08:19:45] NOT_ELIGIBLE | target 30 mm reliable 25 mm | score 0.727 (balance_q 0.970 moving 0.85 obj 0.343) | nominal: bal-fail 0/40 falls 0 travel 1.327 pitch max 7.3 toe L/R 31/31 |xt| 56mm | robust: bal-fail 2/40 (parent 3/40) | nominal moving completion 0.85 < parent 1.00 - 0.05; toe drag share 0.16 > parent 0.11 + 0.05
+[heartbeat 08:24:24] B_clearance training progressing: episodes_train.csv grew to 4,491,404 bytes (step 14262560)
+[heartbeat 08:29:24] B_clearance training progressing: episodes_train.csv grew to 4,596,792 bytes (step 14587312)
+[heartbeat 08:34:24] B_clearance training progressing: episodes_train.csv grew to 4,686,374 bytes (step 14880264)
+[V14 B_clearance checkpoint_15000k 08:36:42] NOT_ELIGIBLE | target 30 mm reliable 25 mm | score 0.747 (balance_q 0.975 moving 0.93 obj 0.352) | nominal: bal-fail 1/40 falls 1 travel 1.339 pitch max 7.1 toe L/R 32/32 |xt| 62mm | robust: bal-fail 1/40 (parent 3/40) | nominal moving completion 0.88 < parent 1.00 - 0.05; toe drag share 0.17 > parent 0.11 + 0.05
+[V14 B_clearance] STOPPING (chunk): chunk 15000k reached
+[V14 B_clearance] 15,000,000 steps, 1.46 h this session, 951 steps/s
+
+===== 2026-12-04 08:36:46 supervisor launch B_clearance -> 20000000 =====
+[V14 B_clearance] 2026-12-04 08:36:50 parent V13 CL clearance 3500k | RESUME from checkpoint_15000k | steps 15,000,000 -> 20,000,000 (budget 30,000,000)
+[V14 B_clearance] clearance target now 30 mm
+[heartbeat 08:39:24] B_clearance training progressing: episodes_train.csv grew to 4,771,521 bytes (step 15156680)
+[heartbeat 08:44:24] B_clearance training progressing: episodes_train.csv grew to 4,868,749 bytes (step 15469224)
+[heartbeat 08:49:24] B_clearance training progressing: episodes_train.csv grew to 4,965,663 bytes (step 15779896)
+[V14 B_clearance checkpoint_16000k 08:53:30] NOT_ELIGIBLE | target 30 mm reliable 25 mm | score 0.712 (balance_q 0.945 moving 0.88 obj 0.319) | nominal: bal-fail 1/40 falls 0 travel 1.255 pitch max 7.0 toe L/R 31/30 |xt| 50mm | robust: bal-fail 3/40 (parent 3/40) | nominal moving completion 0.82 < parent 1.00 - 0.05; toe drag share 0.20 > parent 0.11 + 0.05
+[heartbeat 08:54:24] B_clearance training progressing: episodes_train.csv grew to 5,051,126 bytes (step 16049648)
+[heartbeat 08:59:24] B_clearance training progressing: episodes_train.csv grew to 5,148,198 bytes (step 16345960)
+[heartbeat 09:04:24] B_clearance training progressing: episodes_train.csv grew to 5,245,369 bytes (step 16650536)
+[heartbeat 09:09:24] B_clearance training progressing: episodes_train.csv grew to 5,350,700 bytes (step 16977648)
+[V14 B_clearance checkpoint_17000k 09:10:20] NOT_ELIGIBLE | target 30 mm reliable 25 mm | score 0.683 (balance_q 0.895 moving 0.84 obj 0.323) | nominal: bal-fail 3/40 falls 0 travel 1.249 pitch max 6.8 toe L/R 32/31 |xt| 56mm | robust: bal-fail 5/40 (parent 3/40) | nominal moving completion 0.80 < parent 1.00 - 0.05; toe drag share 0.25 > parent 0.11 + 0.05
+[heartbeat 09:14:24] B_clearance training progressing: episodes_train.csv grew to 5,430,825 bytes (step 17227752)
+[heartbeat 09:19:24] B_clearance training progressing: episodes_train.csv grew to 5,535,967 bytes (step 17552808)
+[heartbeat 09:24:24] B_clearance training progressing: episodes_train.csv grew to 5,633,219 bytes (step 17850392)
+[V14 B_clearance checkpoint_18000k 09:27:14] NOT_ELIGIBLE | target 30 mm reliable 25 mm | score 0.673 (balance_q 0.905 moving 0.88 obj 0.258) | nominal: bal-fail 2/40 falls 0 travel 1.278 pitch max 7.5 toe L/R 30/29 |xt| 54mm | robust: bal-fail 5/40 (parent 3/40) | nominal moving completion 0.88 < parent 1.00 - 0.05; toe drag share 0.29 > parent 0.11 + 0.05
+[heartbeat 09:29:24] B_clearance training progressing: episodes_train.csv grew to 5,721,413 bytes (step 18124448)
+[heartbeat 09:34:24] B_clearance training progressing: episodes_train.csv grew to 5,818,281 bytes (step 18418328)
+[heartbeat 09:39:24] B_clearance training progressing: episodes_train.csv grew to 5,923,711 bytes (step 18730672)
+[V14 B_clearance checkpoint_19000k 09:44:02] NOT_ELIGIBLE | target 30 mm reliable 25 mm | score 0.655 (balance_q 0.885 moving 0.84 obj 0.255) | nominal: bal-fail 4/40 falls 0 travel 1.227 pitch max 6.9 toe L/R 28/28 |xt| 57mm | robust: bal-fail 5/40 (parent 3/40) | nominal moving completion 0.80 < parent 1.00 - 0.05; toe drag share 0.27 > parent 0.11 + 0.05
+[heartbeat 09:44:24] B_clearance training progressing: episodes_train.csv grew to 6,017,888 bytes (step 18998888)
+[heartbeat 09:49:24] B_clearance training progressing: episodes_train.csv grew to 6,123,128 bytes (step 19307544)
+[heartbeat 09:54:24] B_clearance training progressing: episodes_train.csv grew to 6,228,557 bytes (step 19617104)
+[heartbeat 09:59:24] B_clearance training progressing: episodes_train.csv grew to 6,334,204 bytes (step 19934280)
+[V14 B_clearance checkpoint_20000k 10:01:03] NOT_ELIGIBLE | target 30 mm reliable 25 mm | score 0.724 (balance_q 0.970 moving 0.93 obj 0.294) | nominal: bal-fail 0/40 falls 0 travel 1.360 pitch max 7.4 toe L/R 30/29 |xt| 65mm | robust: bal-fail 2/40 (parent 3/40) | nominal moving completion 0.90 < parent 1.00 - 0.05; toe drag share 0.22 > parent 0.11 + 0.05
+[V14 B_clearance] STOPPING (chunk): chunk 20000k reached
+[V14 B_clearance] 20,000,000 steps, 1.40 h this session, 989 steps/s
+
+===== 2026-12-04 10:01:11 supervisor launch B_clearance -> 25000000 =====
+[V14 B_clearance] 2026-12-04 10:01:15 parent V13 CL clearance 3500k | RESUME from checkpoint_20000k | steps 20,000,000 -> 25,000,000 (budget 30,000,000)
+[V14 B_clearance] clearance target now 30 mm
+[heartbeat 10:04:24] B_clearance training progressing: episodes_train.csv grew to 6,421,322 bytes (step 20196320)
+[heartbeat 10:09:24] B_clearance training progressing: episodes_train.csv grew to 6,526,749 bytes (step 20496072)
+[heartbeat 10:14:24] B_clearance training progressing: episodes_train.csv grew to 6,640,610 bytes (step 20809288)
+[V14 B_clearance checkpoint_21000k 10:18:05] NOT_ELIGIBLE | target 30 mm reliable 25 mm | score 0.716 (balance_q 0.960 moving 0.90 obj 0.298) | nominal: bal-fail 1/40 falls 0 travel 1.313 pitch max 7.6 toe L/R 30/30 |xt| 58mm | robust: bal-fail 2/40 (parent 3/40) | nominal moving completion 0.88 < parent 1.00 - 0.05; toe drag share 0.23 > parent 0.11 + 0.05
+[heartbeat 10:19:24] B_clearance training progressing: episodes_train.csv grew to 6,725,723 bytes (step 21074040)
+[heartbeat 10:24:24] B_clearance training progressing: episodes_train.csv grew to 6,823,115 bytes (step 21378584)
+[heartbeat 10:29:24] B_clearance training progressing: episodes_train.csv grew to 6,920,921 bytes (step 21671232)
+[heartbeat 10:34:24] B_clearance training progressing: episodes_train.csv grew to 7,026,261 bytes (step 21987600)
+[V14 B_clearance checkpoint_22000k 10:35:09] NOT_ELIGIBLE | target 30 mm reliable 25 mm | score 0.678 (balance_q 0.855 moving 0.85 obj 0.351) | nominal: bal-fail 4/40 falls 0 travel 1.358 pitch max 8.0 toe L/R 32/32 |xt| 58mm | robust: bal-fail 7/40 (parent 3/40) | nominal moving completion 0.88 < parent 1.00 - 0.05; toe drag share 0.17 > parent 0.11 + 0.05
+[heartbeat 10:39:24] B_clearance training progressing: episodes_train.csv grew to 7,111,559 bytes (step 22240360)
+[heartbeat 10:44:24] B_clearance training progressing: episodes_train.csv grew to 7,216,511 bytes (step 22554768)
+[heartbeat 10:49:24] B_clearance training progressing: episodes_train.csv grew to 7,314,096 bytes (step 22846064)
+[V14 B_clearance checkpoint_23000k 10:52:21] NOT_ELIGIBLE | target 30 mm reliable 25 mm | score 0.699 (balance_q 0.895 moving 0.89 obj 0.339) | nominal: bal-fail 0/40 falls 0 travel 1.421 pitch max 7.9 toe L/R 33/33 |xt| 69mm | robust: bal-fail 7/40 (parent 3/40) | toe drag share 0.22 > parent 0.11 + 0.05
+[heartbeat 10:54:24] B_clearance training progressing: episodes_train.csv grew to 7,406,758 bytes (step 23119944)
+[heartbeat 10:59:24] B_clearance training progressing: episodes_train.csv grew to 7,503,788 bytes (step 23418056)
+[heartbeat 11:04:24] B_clearance training progressing: episodes_train.csv grew to 7,600,814 bytes (step 23728416)
+[V14 B_clearance checkpoint_24000k 11:09:20] NOT_ELIGIBLE | target 30 mm reliable 25 mm | score 0.680 (balance_q 0.890 moving 0.86 obj 0.306) | nominal: bal-fail 2/40 falls 0 travel 1.333 pitch max 7.7 toe L/R 32/32 |xt| 73mm | robust: bal-fail 6/40 (parent 3/40) | nominal moving completion 0.88 < parent 1.00 - 0.05; toe drag share 0.26 > parent 0.11 + 0.05
+[V14 B_clearance] MILESTONE 30 mm (reserve: direct 75 mm attempt starts (stage did not graduate)): best checkpoint_13000k -> experiments/walk_v14/runs/v14_20261204/B_clearance/milestones/30mm; reliable 25 mm
+[V14 B_clearance] clearance target now 75 mm
+[heartbeat 11:09:24] B_clearance training progressing: episodes_train.csv grew to 7,689,526 bytes (step 23997768)
+[heartbeat 11:14:24] B_clearance training progressing: episodes_train.csv grew to 7,786,878 bytes (step 24302632)
+[heartbeat 11:19:24] B_clearance training progressing: episodes_train.csv grew to 7,884,062 bytes (step 24596440)
+[heartbeat 11:24:24] B_clearance training progressing: episodes_train.csv grew to 7,981,289 bytes (step 24896928)
+[V14 B_clearance checkpoint_25000k 11:26:28] NOT_ELIGIBLE | target 75 mm reliable 25 mm | score 0.676 (balance_q 0.875 moving 0.85 obj 0.322) | nominal: bal-fail 2/40 falls 0 travel 1.360 pitch max 7.6 toe L/R 32/32 |xt| 80mm | robust: bal-fail 7/40 (parent 3/40) | nominal moving completion 0.88 < parent 1.00 - 0.05; toe drag share 0.24 > parent 0.11 + 0.05
+[V14 B_clearance] STOPPING (chunk): chunk 25000k reached
+[V14 B_clearance] 25,000,000 steps, 1.42 h this session, 978 steps/s
+
+===== 2026-12-04 11:26:37 supervisor launch B_clearance -> 30000000 =====
+[V14 B_clearance] 2026-12-04 11:26:41 parent V13 CL clearance 3500k | RESUME from checkpoint_25000k | steps 25,000,000 -> 30,000,000 (budget 30,000,000)
+[V14 B_clearance] clearance target now 75 mm
+[heartbeat 11:29:24] B_clearance training progressing: episodes_train.csv grew to 8,064,025 bytes (step 25154360)
+[heartbeat 11:34:24] B_clearance training progressing: episodes_train.csv grew to 8,169,208 bytes (step 25472536)
+[heartbeat 11:39:24] B_clearance training progressing: episodes_train.csv grew to 8,274,628 bytes (step 25782904)
+[V14 B_clearance checkpoint_26000k 11:43:12] NOT_ELIGIBLE | target 75 mm reliable 25 mm | score 0.639 (balance_q 0.815 moving 0.80 obj 0.321) | nominal: bal-fail 5/40 falls 0 travel 1.333 pitch max 7.0 toe L/R 31/31 |xt| 62mm | robust: bal-fail 9/40 (parent 3/40) | nominal moving completion 0.82 < parent 1.00 - 0.05; toe drag share 0.20 > parent 0.11 + 0.05
+[heartbeat 11:44:24] B_clearance training progressing: episodes_train.csv grew to 8,364,129 bytes (step 26047920)
+[heartbeat 11:49:24] B_clearance training progressing: episodes_train.csv grew to 8,469,527 bytes (step 26350976)
+[heartbeat 11:54:24] B_clearance training progressing: episodes_train.csv grew to 8,575,086 bytes (step 26650280)
+[heartbeat 11:59:24] B_clearance training progressing: episodes_train.csv grew to 8,680,531 bytes (step 26956352)
+[V14 B_clearance checkpoint_27000k 12:00:32] NOT_ELIGIBLE | target 75 mm reliable 25 mm | score 0.686 (balance_q 0.885 moving 0.80 obj 0.365) | nominal: bal-fail 4/40 falls 0 travel 1.332 pitch max 7.2 toe L/R 34/34 |xt| 64mm | robust: bal-fail 5/40 (parent 3/40) | nominal moving completion 0.82 < parent 1.00 - 0.05; toe drag share 0.20 > parent 0.11 + 0.05
+[heartbeat 12:04:24] B_clearance training progressing: episodes_train.csv grew to 8,768,184 bytes (step 27218296)
+[heartbeat 12:09:24] B_clearance training progressing: episodes_train.csv grew to 8,865,412 bytes (step 27517400)
+[heartbeat 12:14:24] B_clearance training progressing: episodes_train.csv grew to 8,962,747 bytes (step 27821160)
+[V14 B_clearance checkpoint_28000k 12:17:49] NOT_ELIGIBLE | target 75 mm reliable 25 mm | score 0.644 (balance_q 0.805 moving 0.81 obj 0.339) | nominal: bal-fail 6/40 falls 0 travel 1.312 pitch max 7.1 toe L/R 32/33 |xt| 51mm | robust: bal-fail 9/40 (parent 3/40) | nominal moving completion 0.85 < parent 1.00 - 0.05; toe drag share 0.21 > parent 0.11 + 0.05
+[heartbeat 12:19:24] B_clearance training progressing: episodes_train.csv grew to 9,046,666 bytes (step 28074024)
+[heartbeat 12:24:24] B_clearance training progressing: episodes_train.csv grew to 9,143,688 bytes (step 28375008)
+[heartbeat 12:29:24] B_clearance training progressing: episodes_train.csv grew to 9,240,883 bytes (step 28681048)
+[heartbeat 12:34:24] B_clearance training progressing: episodes_train.csv grew to 9,338,453 bytes (step 28984448)
+[V14 B_clearance checkpoint_29000k 12:35:11] NOT_ELIGIBLE | target 75 mm reliable 25 mm | score 0.666 (balance_q 0.860 moving 0.88 obj 0.296) | nominal: bal-fail 2/40 falls 0 travel 1.423 pitch max 7.5 toe L/R 30/31 |xt| 72mm | robust: bal-fail 8/40 (parent 3/40) | toe drag share 0.24 > parent 0.11 + 0.05
+[heartbeat 12:39:24] B_clearance training progressing: episodes_train.csv grew to 9,424,770 bytes (step 29247864)
+[heartbeat 12:44:24] B_clearance training progressing: episodes_train.csv grew to 9,521,988 bytes (step 29555336)
+[heartbeat 12:49:24] B_clearance training progressing: episodes_train.csv grew to 9,611,177 bytes (step 29841696)
+[V14 B_clearance checkpoint_30000k 12:53:02] NOT_ELIGIBLE | target 75 mm reliable 20 mm | score 0.649 (balance_q 0.850 moving 0.86 obj 0.269) | nominal: bal-fail 3/40 falls 0 travel 1.378 pitch max 7.5 toe L/R 27/28 |xt| 66mm | robust: bal-fail 8/40 (parent 3/40) | nominal moving completion 0.93 < parent 1.00 - 0.05; toe drag share 0.22 > parent 0.11 + 0.05
+[V14 B_clearance] MILESTONE 75 mm (budget end (stage in progress)): best checkpoint_27000k -> experiments/walk_v14/runs/v14_20261204/B_clearance/milestones/75mm_direct; reliable 25 mm
+[V14 B_clearance] STOPPING (budget): budget 30000k reached
+[V14 B_clearance] 30,000,000 steps, 1.44 h this session, 965 steps/s
+[V14 B_clearance] DONE {"lane": "B_clearance", "stopped": "budget 30000k reached", "stop_kind": "budget", "steps": 30000000, "budget": 30000000, "best": {"checkpoint": "checkpoint_2000k", "score": 0.7558699382166766, "steps": 2000000}, "final": "checkpoint_30000k", "finished": "2026-12-04T12:53:03"}
+[heartbeat 12:54:24] B_clearance training progressing: episodes_train.csv grew to 9,661,379 bytes (step 29999400)

@@ -1,0 +1,1147 @@
+{
+ "base": {
+  "robot": {
+   "model_path": "models/blue_bot_rl.xml",
+   "calibration_path": "",
+   "stall_torque": 3.43,
+   "no_load_speed": 5.8,
+   "kp": 15.0,
+   "kd": 0.2,
+   "armature": 0.0,
+   "nominal_latency_s": 0.0,
+   "nominal_action_delay_steps": 0
+  },
+  "command": {
+   "lateral_range": [
+    -0.1,
+    0.1
+   ],
+   "yaw_rate_range": [
+    -0.5,
+    0.5
+   ],
+   "backward_speed": 0.0,
+   "stand_prob": 0.0,
+   "turn_in_place_prob": 0.0,
+   "backward_prob": 0.0,
+   "sideways_prob": 0.0,
+   "straight_prob": 1.0,
+   "resample_interval": [
+    1000000000.0,
+    1000000000.0
+   ],
+   "speed_range": [
+    0.05,
+    0.05
+   ],
+   "speed_curriculum": false,
+   "speed_limit": 0.4,
+   "curriculum_step": 0.025,
+   "gait_period": 0.5135092091068567,
+   "gait_period_fast": 0.5135092091068567,
+   "fast_speed": 0.4,
+   "swing_ratio": 0.39670189006182005,
+   "swing_height": 0.008568707491773601
+  },
+  "rewards": {
+   "tracking_vel": 2.0,
+   "tracking_rel_sigma2": 0.25,
+   "tracking_broad_rel_sigma2": 1.0,
+   "tracking_broad_share": 0.3,
+   "tracking_speed_floor": 0.05,
+   "tracking_lat_yaw": 0.5,
+   "heading": 1.0,
+   "gait_contact": 1.0,
+   "feet_clearance": 0.5,
+   "step_gate_min": 0.2,
+   "alive": 0.2,
+   "termination": -10.0,
+   "path_offset": 2.0,
+   "lateral_velocity": 4.0,
+   "stand_still": 1.5,
+   "stand_pose": 20.0,
+   "orientation": 2.0,
+   "ang_vel_xy": 0.05,
+   "lin_vel_z": 0.5,
+   "base_height": 50.0,
+   "knee_hyperextension": 5.0,
+   "hip_roll": 1.0,
+   "hip_roll_inward": 5.0,
+   "action_rate": 0.5,
+   "action_acc": 0.2,
+   "joint_acc": 1e-06,
+   "joint_speed": 0.5,
+   "servo_load": 0.5,
+   "servo_saturation": 1.0,
+   "servo_overload": 30.0,
+   "backdrive": 5.0,
+   "joint_limits": 5.0,
+   "energy": 0.01,
+   "impact": 3.0,
+   "impact_threshold": 1.5,
+   "foot_slip": 3.0,
+   "feet_distance": 5.0,
+   "min_feet_distance": 0.085,
+   "leg_collision": 2.0,
+   "gait_mismatch": 0.5,
+   "footstep": 1.0,
+   "reversals": 0.1,
+   "symmetry": 3.0,
+   "break_impact": 3.0,
+   "break_joint_speed": 1.3,
+   "break_requires_load": 0.5,
+   "break_leg_penetration": 0.004,
+   "safe_torque": 0.8,
+   "safe_joint_speed": 1.0,
+   "safe_impact": 2.0
+  },
+  "randomization": {
+   "enabled": true,
+   "friction": [
+    0.5,
+    1.2
+   ],
+   "floor_tilt_deg": 2.0,
+   "mass_scale": [
+    0.95,
+    1.05
+   ],
+   "total_mass_scale": [
+    0.95,
+    1.1
+   ],
+   "torso_mass_scale": [
+    0.95,
+    1.15
+   ],
+   "com_offset": 0.01,
+   "servo_strength": [
+    0.9,
+    1.1
+   ],
+   "kp_scale": [
+    0.55,
+    1.15
+   ],
+   "kd_scale": [
+    0.7,
+    1.3
+   ],
+   "armature_scale": [
+    0.5,
+    1.5
+   ],
+   "frictionloss_scale": [
+    0.5,
+    2.0
+   ],
+   "backlash": [
+    0.0,
+    0.02
+   ],
+   "joint_resolution": 0.0041887902047863905,
+   "joint_offset": 0.02,
+   "latency": [
+    0.005,
+    0.019
+   ],
+   "action_delay_steps": [
+    0,
+    0
+   ],
+   "obs_delay_steps": [
+    0,
+    0
+   ],
+   "imu_tilt_bias_deg": 1.0,
+   "gyro_bias": 0.02,
+   "gyro_vibration": [
+    0.0,
+    0.3
+   ],
+   "gyro_vibration_hz": [
+    14.0,
+    20.0
+   ],
+   "gyro_lowpass_hz": 4.0,
+   "noise_gravity": 0.03,
+   "noise_gyro": 0.1,
+   "noise_yaw": 0.03,
+   "noise_joint_pos": 0.01,
+   "noise_joint_vel": 0.5,
+   "reset_joint_scale": [
+    1.0,
+    1.0
+   ],
+   "reset_lin_vel": 0.0,
+   "reset_ang_vel": 0.0,
+   "push_interval": [
+    2.0,
+    4.0
+   ],
+   "push_velocity": 0.0,
+   "push_curriculum": false,
+   "push_start": 0.05,
+   "push_step": 0.02,
+   "push_window": 10,
+   "push_success": 0.9,
+   "physics_curriculum": false,
+   "difficulty_start": 0.0,
+   "difficulty_step": 0.05,
+   "difficulty_window": 20,
+   "difficulty_success": 0.8
+  },
+  "control_hz": 50.0,
+  "action_scale": 0.5,
+  "action_filter": 0.5,
+  "history": 3,
+  "episode_seconds": 40.0,
+  "stage": "walk"
+ },
+ "reference": {
+  "period": 0.5135092091068567,
+  "sway_deg": 3.2800204296546096,
+  "sway_phase": 0.1933257503703634,
+  "lift_m": 0.008568707491773601,
+  "swing_frac": 0.39670189006182005,
+  "swing_abd_deg": 2.3988250404279343,
+  "crouch_m": 0.012805535206633172,
+  "foot_fwd_m": 0.010152642477090858,
+  "ankle_offset_deg": 0.053213359289297955,
+  "stance_ext_m": 0.0011153902470050093,
+  "lift_peak": 0.45863896176986263,
+  "ramp_s": 1.0,
+  "speed_gain": 1.0
+ },
+ "residual": {
+  "residual_scale": 0.25,
+  "residual_filter": 0.6,
+  "ref_amp_start": 1.0,
+  "ref_amp_min": 0.5,
+  "imitation_start": 1.0,
+  "imitation_min": 0.2,
+  "reliance_curriculum": false,
+  "reliance_step": 0.05,
+  "reliance_window": 20,
+  "reliance_success": 0.8,
+  "speed_target": 0.05,
+  "speed_level_start": 0.0,
+  "speed_curriculum": false,
+  "mixed_commands": true,
+  "zero_command_prob": 0.3,
+  "speed_step": 0.1,
+  "success_min_seconds_frac": 1.0,
+  "success_step_rate_frac": 0.7,
+  "success_min_clear_mm": 8.0,
+  "success_max_lateral_m": 0.1,
+  "success_speed_frac": 0.5
+ },
+ "rewards": {
+  "alive": 0.3,
+  "termination": -10.0,
+  "imitation": 1.0,
+  "imitation_sigma2": 0.02,
+  "contact_match": 0.6,
+  "clearance": 1.2,
+  "clearance_sigma": 0.006,
+  "step_event": 3.0,
+  "tracking": 1.0,
+  "tracking_sigma": 0.03,
+  "upright": 0.4,
+  "slip": 100,
+  "lateral_offset": 8.0,
+  "lateral_velocity": 6.0,
+  "yaw": 4.0,
+  "orientation": 2.0,
+  "ang_vel_xy": 0.02,
+  "leg_collision": 2.0,
+  "joint_limits": 20,
+  "servo_load": 0.5,
+  "servo_overload": 30.0,
+  "backdrive": 5.0,
+  "impact": 2.0,
+  "impact_threshold": 1.5,
+  "action_rate": 0.3,
+  "residual": 0.1
+ },
+ "stage": "v2_inplace_to_005",
+ "reference_source": "models/v2/stepping_reference.json",
+ "impact_filter_ms": 5,
+ "break_impact_bw": 3.0,
+ "robust": {
+  "enabled": true,
+  "dead_ms": [
+   30.0,
+   70.0
+  ],
+  "reads_per_tick": [
+   2.4,
+   3.1
+  ],
+  "compute_ms": [
+   1.0,
+   4.0
+  ],
+  "extrap_cap_s": 0.08,
+  "slow_every": 5,
+  "frictionloss_nm": [
+   0.0,
+   0.05
+  ],
+  "imu_stale_prob": 0.05,
+  "command_set": [
+   0.0,
+   0.025,
+   0.05
+  ],
+  "step_advance": 2.0,
+  "ankle_min_deg": -19.8,
+  "goal": {
+   "distances": [
+    0.25,
+    0.5,
+    1.0
+   ],
+   "level_start": 0,
+   "mix_lower": 0.2,
+   "window": 10,
+   "advance_at": 0.7,
+   "v_max": 0.05,
+   "accel": 0.01,
+   "decel": 0.01,
+   "success_radius": 0.1,
+   "hold_s": 1.0,
+   "after_success_s": 3.0,
+   "progress": 3.0,
+   "success_bonus": 50.0,
+   "stay": 0.5,
+   "stop_tilt_deg": 15.0,
+   "stop_gyro": 3.0,
+   "stop_heading_deg": 20.0,
+   "com_fore_aft": [
+    -0.035,
+    0.025
+   ],
+   "version": 3,
+   "ema": 0.1,
+   "mix_start": [
+    0.45,
+    0.35,
+    0.2
+   ],
+   "mix_end": [
+    0.15,
+    0.2,
+    0.65
+   ],
+   "mix_step": 0.05,
+   "mix_bonus": 0.05,
+   "mix_bonus_at": 0.5,
+   "physics_start": 0.3,
+   "physics_step": 0.1,
+   "physics_up_success": 0.5,
+   "physics_up_unsafe": 0.35,
+   "physics_down_unsafe": 0.6,
+   "com_back_mm": [
+    10.0,
+    35.0
+   ],
+   "com_fwd_mm": 25.0,
+   "ankle_lo_deg": [
+    -1.0,
+    -2.0
+   ],
+   "ankle_hi_deg": [
+    1.0,
+    2.0
+   ],
+   "imu_pitch_deg": [
+    1.0,
+    2.5
+   ],
+   "lean_cap_deg": [
+    1.5,
+    4.0
+   ],
+   "lean_per_mm": 0.096,
+   "lean_per_ankle_deg": 1.5,
+   "backfall_prob": [
+    0.1,
+    0.25
+   ],
+   "backfall": {
+    "com_mm": -30.0,
+    "ankle_deg": 0.5,
+    "imu_pitch_deg": -2.0,
+    "kp_scale": 0.7,
+    "frictionloss_nm": 0.03
+   },
+   "backfall_jitter": {
+    "com_mm": 5.0,
+    "ankle_deg": 0.3,
+    "imu_pitch_deg": 0.5
+   },
+   "heading_barrier": 3.0,
+   "heading_barrier_start_deg": 10.0,
+   "yaw_rate": 0.5,
+   "residual_asym": 0.5,
+   "residual_asym_rad": 0.05
+  },
+  "hardware_model": {
+   "path": "models/hardware/hw_model_v3_initial.json",
+   "name": "hw_model_v3_initial",
+   "content": {
+    "name": "hw_model_v3_initial",
+    "created": "2026-11-20",
+    "source": "Goal V2 hardware model (env_robust ROBUST_DEFAULTS / RANDOMIZATION, env_goal GOAL_V2 / BACKFALL_FIT, V2_RANDOMIZATION) - fitted to pi_floor_logs ppo_floor_20261120_151348 (servo response, delay) and ppo_floor_20261120_165801 (backward fall)",
+    "bus": {
+     "dead_ms": [
+      30.0,
+      70.0
+     ],
+     "reads_per_tick": [
+      2.4,
+      3.1
+     ],
+     "compute_ms": [
+      1.0,
+      4.0
+     ],
+     "imu_stale_prob": 0.05,
+     "_note": "effective command->motion delay = dead time + ~30-35 ms (tests/sim_delay_calibration.py); real 70-90 ms (151348), 75-105 ms (suspended)"
+    },
+    "servo": {
+     "kp_scale": [
+      0.55,
+      1.15
+     ],
+     "kd_scale": [
+      0.7,
+      1.3
+     ],
+     "servo_strength": [
+      0.9,
+      1.1
+     ],
+     "frictionloss_nm": [
+      0.0,
+      0.05
+     ],
+     "backlash_rad": [
+      0.0,
+      0.02
+     ],
+     "armature_scale": [
+      0.5,
+      1.5
+     ]
+    },
+    "body": {
+     "mass_scale": [
+      0.95,
+      1.05
+     ],
+     "total_mass_scale": [
+      0.95,
+      1.1
+     ],
+     "torso_mass_scale": [
+      0.95,
+      1.15
+     ],
+     "com_offset_m": 0.01,
+     "com_back_mm": [
+      10.0,
+      35.0
+     ],
+     "com_fwd_mm": 10.0
+    },
+    "sensors": {
+     "joint_offset_rad": 0.02,
+     "ankle_lo_deg": [
+      -0.5,
+      -1.0
+     ],
+     "ankle_hi_deg": [
+      0.5,
+      1.5
+     ],
+     "imu_tilt_bias_deg": 1.0,
+     "imu_pitch_deg": [
+      1.0,
+      2.5
+     ],
+     "gyro_bias": 0.02,
+     "gyro_vibration": [
+      0.0,
+      0.3
+     ]
+    },
+    "ground": {
+     "friction": [
+      0.5,
+      1.2
+     ],
+     "floor_tilt_deg": 2.0
+    },
+    "backfall_fit": {
+     "com_mm": -30.0,
+     "ankle_deg": 0.5,
+     "imu_pitch_deg": -2.0,
+     "kp_scale": 0.7,
+     "frictionloss_nm": 0.03
+    },
+    "limits_not_randomized": {
+     "ankle_min_deg": -19.8,
+     "_note": "physical protection (servo ID 1); never relaxed by a hardware-model update"
+    }
+   }
+  },
+  "goal3": {
+   "version": 3,
+   "p_velocity": 0.5,
+   "episode_seconds": 40.0,
+   "goal_vmax": [
+    0.025,
+    0.05
+   ],
+   "goal_accel": [
+    0.008,
+    0.02
+   ],
+   "eval_vmax": 0.05,
+   "eval_accel": 0.01,
+   "gate_hold_s": 0.4,
+   "gate_fade_s": 1.5,
+   "gate": true,
+   "vel_track": 1.0,
+   "vel_sigma": 0.008,
+   "dist_track": 1.0,
+   "dist_sigma": 0.02,
+   "dist_tau_s": 5.0,
+   "lat_vel": 1.0,
+   "lat_vel_scale": 0.01,
+   "stop_vel": 1.0,
+   "stop_vel_scale": 0.005,
+   "stop_dist": 1.0,
+   "stop_dist_free": 0.02,
+   "stop_dist_scale": 0.05,
+   "stop_settle_s": 1.0
+  },
+  "goal31": {
+   "level": 0.0,
+   "p_velocity_max": 0.4,
+   "p_gate_max": 0.5,
+   "gate_fade_s": 1.5,
+   "goal_vmax_min": 0.03,
+   "goal_accel": [
+    0.008,
+    0.015
+   ],
+   "vel_v_min": 0.02,
+   "vel_weights": [
+    0.4,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "vel_hold_s": [
+    1.0,
+    3.0
+   ],
+   "progress_margin": 0.005,
+   "vel_track": 0.5,
+   "dist_track": 0.5,
+   "lat_vel_scale": 0.02,
+   "lat_vel_cap": 0.15,
+   "stop_vel_scale": 0.02,
+   "stop_vel_cap": 0.15,
+   "stop_dist_free": 0.03,
+   "stop_dist_scale": 0.1,
+   "stop_dist_cap": 0.1,
+   "stop_settle_s": 1.0,
+   "ankle_margin": 1.0,
+   "ankle_margin_deg": 2.0,
+   "physics_freeze": 1.0
+  },
+  "juan": {
+   "crouch_m": 0.009,
+   "p_heavy": 1.0,
+   "heavy_kg": [
+    1.755,
+    1.855
+   ],
+   "heavy_scale": [
+    0.98,
+    1.02
+   ],
+   "placements": [
+    "v7_shell",
+    "v7_cad"
+   ]
+  },
+  "startup": {
+   "level": 0.0,
+   "rehearsal": 0.2,
+   "short_frac": 0.15,
+   "short_s": 4.0,
+   "pen_budget": 0.2,
+   "pos_budget": 0.5,
+   "stance_s": 0.25,
+   "first_steps": 2,
+   "first_step_max_s": 1.6,
+   "fade_s": 1.0,
+   "no_step_s": 1.2,
+   "roll": [
+    1.5,
+    3.0,
+    2.0,
+    0.04
+   ],
+   "roll_rate": [
+    25.0,
+    45.0,
+    40.0,
+    0.04
+   ],
+   "lat_v": [
+    50.0,
+    130.0,
+    100.0,
+    0.04
+   ],
+   "lat_com": [
+    10.0,
+    18.0,
+    10.0,
+    0.03
+   ],
+   "pitch": [
+    1.5,
+    2.5,
+    3.0,
+    0.08
+   ],
+   "pitch_rate": [
+    20.0,
+    35.0,
+    40.0,
+    0.06
+   ],
+   "hip_roll_rate": [
+    40.0,
+    70.0,
+    60.0,
+    0.03
+   ],
+   "swing_lat": [
+    8.0,
+    8.0,
+    8.0,
+    0.03
+   ],
+   "slip": [
+    15.0,
+    20.0,
+    30.0,
+    0.02
+   ],
+   "jerk": [
+    0.0,
+    0.25,
+    0.25,
+    0.02
+   ],
+   "no_step_cap": 0.15,
+   "transfer_w": 0.08,
+   "transfer_frac": 0.5,
+   "touchdown_w": 1.5,
+   "touchdown_target_mm": 20.0,
+   "touchdown_load_bw": 0.3,
+   "touchdown_confirm_s": 0.08,
+   "touchdowns_paid": 4,
+   "stable_w": 1.5,
+   "td_window_s": 0.2,
+   "td_roll_deg": 3.5,
+   "td_roll_rate_dps": 60.0,
+   "td_slip_mm_s": 30.0,
+   "swing_fwd_w": 0.1,
+   "swing_fwd_scale_mm_s": 150.0
+  },
+  "goal_ss": {
+   "startup": {
+    "pitch": [
+     1.5,
+     2.5,
+     3.0,
+     0.08
+    ],
+    "pitch_rate": [
+     20.0,
+     35.0,
+     40.0,
+     0.06
+    ]
+   },
+   "physics": {
+    "com_fwd_mm": 25.0,
+    "com_fore_aft": [
+     -0.035,
+     0.025
+    ]
+   }
+  },
+  "ss10": {
+   "edge_cap": 0.03,
+   "edge_quarter": 0.5,
+   "pace_w": 0.25,
+   "pace_cmd_min": 0.02,
+   "pace_pitch_deg": 8.0,
+   "pace_roll_deg": 6.0,
+   "pace_step_window_s": 0.6,
+   "ankle_lo_deg": [
+    -1.0,
+    -2.0
+   ],
+   "ankle_hi_deg": [
+    1.0,
+    2.0
+   ],
+   "slip_free_mm_s": 15.0,
+   "slip_scale_mm_s": 30.0,
+   "slip_cap": 0.03,
+   "inplace_frac": 0.3,
+   "inplace_cap": 0.03
+  },
+  "v03": {
+   "attitude_obs": false,
+   "kp_global": [
+    0.85,
+    1.3
+   ],
+   "corner_p": 0.3,
+   "corner_kp": [
+    1.05,
+    1.3
+   ],
+   "corner_dead_ms": [
+    55.0,
+    70.0
+   ],
+   "kick_p": 0.5,
+   "kick_dps": 12.0,
+   "att_scale_deg": 5.0,
+   "timer_s": 2.0
+  },
+  "v04": {
+   "reference": "v2",
+   "v2_crouch_m": 0.012805535206633172,
+   "short_frac": 0.15,
+   "hard_lo_bw": 2.0,
+   "hard_hi_bw": 3.0,
+   "w_hard": 10.0,
+   "ds_min_ms": 40.0,
+   "w_transfer": 4.0,
+   "vz_free_mm_s": 350.0,
+   "vz_scale_mm_s": 200.0,
+   "w_descent": 1.0,
+   "late_s": 2.0,
+   "pitch_free_deg": 7.0,
+   "pitch_scale_deg": 4.0,
+   "rate_free_dps": 40.0,
+   "rate_scale_dps": 40.0,
+   "pitch_cap": 0.05,
+   "slip_free_mm_s": 15.0,
+   "slip_scale_mm_s": 30.0,
+   "slip_cap": 0.03
+  },
+  "v05": {
+   "base_v": 0.05,
+   "p_base": 0.3,
+   "cap_max": 0.065,
+   "base_accel": 0.01
+  },
+  "v06": {
+   "p_robot": 0.8,
+   "settle_s": [
+    0.5,
+    1.5
+   ],
+   "p_phase0": 0.5,
+   "kick_p": 0.5,
+   "kick_pitch_dps": 12.0,
+   "kick_roll_dps": 8.0,
+   "max_resample": 6,
+   "cont_s": 3.5,
+   "gamma": 0.99,
+   "w_surge_f": 0.5,
+   "surge_free_m": 0.01,
+   "surge_scale_m": 0.02,
+   "w_surge_b": 0.3,
+   "back_free_m": 0.015,
+   "w_att": 0.4,
+   "pitch_free": 2.0,
+   "pitch_scale": 4.0,
+   "rate_free": 25.0,
+   "rate_scale": 40.0,
+   "roll_free": 2.0,
+   "roll_scale": 4.0,
+   "rrate_free": 40.0,
+   "rrate_scale": 60.0,
+   "w_stall": 0.5,
+   "lift_deadline_s": 1.6,
+   "lift_bw": 0.05,
+   "w_stall_end": 5.0,
+   "min_alt_steps": 2,
+   "w_effort": 0.05,
+   "w_smooth": 0.05,
+   "cruise_cap": 0.065,
+   "K": 1.0,
+   "w_full_s": 1.5,
+   "w_end_s": 2.5,
+   "parent": "/Users/leosalkind/Downloads/blue_bot_rl_mac/runs_v2/v05_A_cons/checkpoints/checkpoint_450k"
+  },
+  "v06a2": {
+   "K": 1.0,
+   "early_s": 1.0,
+   "w_vel": 0.38,
+   "vel_free": 0.02,
+   "vel_scale": 0.03,
+   "vel_cap": 9.0,
+   "w_disp": 0.26,
+   "disp_free": 0.005,
+   "disp_scale": 0.02,
+   "disp_cap": 9.0,
+   "w_back": 0.3,
+   "back_free": 0.015,
+   "back_scale": 0.02,
+   "w_att": 0.33,
+   "w_lift": 4.0,
+   "lift_vel_free": 0.03,
+   "lift_vel_scale": 0.03,
+   "lift_ahead_free": 0.0,
+   "lift_ahead_scale": 0.01,
+   "lift_cap": 9.0,
+   "lift_min_t": 0.06,
+   "w_flight": 0.5,
+   "w_stall": 0.5,
+   "lift_deadline_s": 1.0,
+   "lift_bw": 0.05,
+   "w_stall_end": 5.0,
+   "min_alt_steps": 2,
+   "w_effort": 0.05,
+   "w_smooth": 0.05,
+   "init_actor": "/Users/leosalkind/Downloads/blue_bot_rl_mac/runs_v2/v06_A_startup/checkpoints/checkpoint_350k.zip",
+   "parent": "/Users/leosalkind/Downloads/blue_bot_rl_mac/runs_v2/v05_A_cons/checkpoints/checkpoint_450k"
+  },
+  "v8": {
+   "parent": "V06-A2 400K composite (Pi)",
+   "k8": 0.5,
+   "branch": "C",
+   "friction": {
+    "kind": "bands",
+    "bands": [
+     [
+      0.4,
+      0.5
+     ],
+     [
+      0.5,
+      0.725
+     ],
+     [
+      0.725,
+      1.2
+     ]
+    ]
+   },
+   "episodes": {
+    "p_pi": 1.0,
+    "pi": {
+     "v": 0.025,
+     "accel": 0.01,
+     "walk_ticks": 500
+    },
+    "native": {
+     "v": 0.065,
+     "accel": 0.013,
+     "seconds": 8.0
+    },
+    "native_eval_seconds": 10.0,
+    "p_robot": 1.0,
+    "p_phase0": 1.0,
+    "kick_p": 0.5,
+    "settle_s": [
+     0.5,
+     1.5
+    ],
+    "eval_settle_s": 2.0
+   },
+   "reward": {
+    "w_alive8": 1.0,
+    "c8_cap": 1.0,
+    "w_lag": 0.8,
+    "lag_free": 0.015,
+    "lag_scale": 0.03,
+    "w_ahead": 0.3,
+    "ahead_free": 0.03,
+    "ahead_scale": 0.03,
+    "w_slip": 0.4,
+    "slip_scale": 0.04,
+    "planted_bw": 0.25,
+    "w_drag": 0.2,
+    "drag_mm": 1.0,
+    "drag_bw": 0.25,
+    "drag_v": 0.03,
+    "w_lat": 0.3,
+    "lat_free": 0.02,
+    "lat_scale": 0.03,
+    "w_head": 0.3,
+    "head_free": 5.0,
+    "head_scale": 10.0,
+    "w_att": 0.2,
+    "att_free": 4.0,
+    "att_scale": 4.0,
+    "w_step": 0.5,
+    "step_min_fwd": 0.008,
+    "step_min_clear": 0.003,
+    "swing_bw": 0.05,
+    "land_bw": 0.15,
+    "swing_min_s": 0.04,
+    "w_e": 0.02,
+    "w_e_smooth": 0.02,
+    "w_ret_ok": 5.0,
+    "w_ret_fail": -10.0
+   },
+   "mass": {
+    "placements": [
+     "v7_shell",
+     "v7_cad"
+    ],
+    "heavy_kg": [
+     1.755,
+     1.855
+    ],
+    "p_heavy": 1.0,
+    "heavy_scale": [
+     0.98,
+     1.02
+    ]
+   },
+   "meas": {
+    "total_kg": 1.806,
+    "no_cover_kg": 1.665,
+    "cover_front_kg": 0.074,
+    "cover_back_kg": 0.067,
+    "prev_no_cover_no_lidar_kg": 1.569,
+    "lidar_camera_kg": 0.096
+   }
+  },
+  "v9": {
+   "_doc": "BlueBot Walk V9 - the ONE editable config (weights, thresholds, branches, budget). Read by every v9/*.py; frozen into each run dir at launch (config_used.json) so a resumed run keeps its settings. Units: m, s, deg, BW (body weight). Shares must sum to 1 per branch (checked).",
+   "episode": {
+    "_doc": "Primary = the actual Pi floor profile: settled crouch (2 s static hold), gait phase 0, 0 -> 0.025 m/s at 0.010 m/s^2, 10 s walking (500 ticks, ~219 mm commanded), then the Pi return to crouch. Training uses only this profile (p_pi 1.0). kick_p: V06's symmetric random torso spin at the start (pitch +-12 deg/s, roll +-8 deg/s) kept for robustness in TRAINING only; every evaluation starts with no kick (no external push).",
+    "v": 0.025,
+    "accel": 0.01,
+    "walk_ticks": 500,
+    "p_pi": 1.0,
+    "kick_p": 0.5,
+    "settle_s": [
+     0.5,
+     1.5
+    ],
+    "eval_settle_s": 2.0
+   },
+   "shares": {
+    "steps": 0.35,
+    "progress": 0.3,
+    "grip": 0.15,
+    "straight": 0.15,
+    "startup": 0.05
+   },
+   "steps": {
+    "_doc": "Each touchdown is scored once (after its weight-acceptance window). credit = g_fwd * (w_clear g_clear + w_air g_air + w_load g_load) * g_prog * g_slip * g_path, each g in [0, 1] and saturating at its target (exaggeration earns nothing). A touchdown by the same foot as the previous touchdown (not alternating) earns 0. Reward per touchdown = share_steps * T / n_expected * credit; the episode's summed credit is capped at n_expected (= cadence 2 / reference period * walking time).",
+    "clear_target_m": 0.003,
+    "air_target_s": 0.04,
+    "fwd_target_m": 0.008,
+    "w_clear": 0.4,
+    "w_air": 0.3,
+    "w_load": 0.3,
+    "swing_bw": 0.05,
+    "land_bw": 0.15,
+    "min_air_s": 0.02,
+    "accept_s": 0.2,
+    "accept_bw": 0.5,
+    "ramp_floor": 0.4,
+    "_ramp_doc": "partial credit for shorter productive steps during the ramp: the forward target is fwd_target * max(ramp_floor, v_cmd(t) / v_final)",
+    "prog_frac": 0.5,
+    "prog_min_m": 0.001,
+    "_prog_doc": "g_prog = clip(torso advance since the previous touchdown / max(prog_frac * commanded advance over the same interval, prog_min), 0, 1)",
+    "opp_slip_free_m": 0.002,
+    "opp_slip_span_m": 0.006,
+    "path": {
+     "on": false,
+     "lat_allow_m": 0.006,
+     "lat_scale_m": 0.01,
+     "w_lat": 1.0,
+     "rev_hyst_m": 0.002,
+     "w_rev": 0.5,
+     "hip_filter_cycles": 1.0,
+     "_doc": "C / E only: swing foot tracked relative to the hips (hip midpoint low-passed over one gait cycle, so ordinary pelvis sway is not a loop) in a frame aligned with the torso heading at lift-off. Lateral excursion = max |deviation from the lift-off -> touchdown chord|; reversals = fore-aft direction changes larger than rev_hyst. g_path = 1 - min(1, w_lat max(0, lat - lat_allow) / lat_scale + w_rev reversals). Stance phase is never scored."
+    }
+   },
+   "progress": {
+    "_doc": "per tick: q = clip(torso advance along the START heading over the last gait cycle / max(commanded advance over that cycle, min_m), 0, 1) * ahead_factor. Capped at the commanded pace (walking faster earns nothing extra). Sideways motion and rocking advance nothing. ahead_factor = 1 - min(1, (max(0, x - x_cmd - ahead_free) / ahead_scale)^2) is OFF (ahead_free_m null): in simulation V8-C walks ~2.7x the 0.025 m/s command (685 mm in 10 s vs 219 mm), so an ahead penalty would zero this share for most of the episode and train the gait to slow down, while the real robot barely moves. Lunges are handled by the startup lunge guard and the walking stops.",
+    "window_cycles": 1.0,
+    "min_m": 0.001,
+    "ahead_free_m": null,
+    "ahead_scale_m": 0.03
+   },
+   "grip": {
+    "_doc": "per tick: q = 1 - min(1, sum over loaded feet (load >= planted_bw, not within grace_s of touchdown = ordinary foot roll) of min(1, (contact-point speed / slip_scale)^2) + w_scrape * number of scraping toes (sole < scrape_mm, load < planted_bw, horizontal speed > scrape_v))",
+    "planted_bw": 0.25,
+    "slip_scale_mps": 0.04,
+    "grace_s": 0.04,
+    "scrape_mm": 1.0,
+    "scrape_v_mps": 0.03,
+    "w_scrape": 0.5
+   },
+   "straight": {
+    "_doc": "per tick: q = 1 - min(1, c_yaw + c_head + c_lat); c = min(1, (max(0, |value| - free) / scale)^2); yaw rate low-passed with time constant yaw_tau_s (sustained yaw, not the gait's oscillation). Physical V8-C parquet runs hit the 20 deg heading stop near 6 s (~3.3 deg/s).",
+    "yaw_tau_s": 1.0,
+    "yaw_free_dps": 1.0,
+    "yaw_scale_dps": 4.0,
+    "head_free_deg": 3.0,
+    "head_scale_deg": 12.0,
+    "lat_free_m": 0.01,
+    "lat_per_m": 0.05,
+    "lat_scale_m": 0.03,
+    "_lat_doc": "lateral drift allowance = lat_free + lat_per_m * forward travel (about 3 deg of drift angle), so a longer walk is not penalized for the same straightness"
+   },
+   "startup": {
+    "_doc": "one-time credits (sum <= 1) * share_startup * T: first touchdown accepts weight and moves forward (w_transfer, = g_load * g_fwd of that touchdown); the following OPPOSITE-foot touchdown (w_second * its step credit); forward pitch kept under control while that foot swings (w_pitch * g_fwd * g_prog of that touchdown * (1 - clip((max pitch change - pitch_free) / pitch_span, 0, 1)); no credit for a controlled march in place). Lunge guard: if the torso has moved more than lunge_m ahead of the mean of both feet (relative to the start) before the event, that event earns 0. Events after window_s earn 0.",
+    "w_transfer": 0.4,
+    "w_second": 0.4,
+    "w_pitch": 0.2,
+    "pitch_free_deg": 3.0,
+    "pitch_span_deg": 5.0,
+    "lunge_m": 0.02,
+    "window_s": 4.0
+   },
+   "terminal": {
+    "_doc": "Walking stop (fall, tilt 15 deg, rotation 3 rad/s, heading 20 deg, 3 BW break - the env's / Pi's limits, unchanged): stop_penalty, and the episode ends (all remaining non-negative tick rewards are forfeited). Return to crouch (after a completed walk only) is scored SEPARATELY and small: ret_ok / ret_fail.",
+    "stop_penalty": -50.0,
+    "ret_ok": 1.0,
+    "ret_fail": -1.0
+   },
+   "hardware": {
+    "_doc": "Inherited hardware-protection penalties kept as a multiplicative factor on the tick reward (exp(-sum)), exactly the exponents the parent used: impact, servo overload/load, joint limits, leg collision, backdrive, plus V04's hard-landing touchdown cost and an effort term on the learner's correction. Every other inherited term (imitation, contact match, tracking, Goal V2 progress / success, V06-A2 startup costs, V8 R8) is NOT in the V9 reward; all are still computed and logged per episode (reward audit).",
+    "pen_keys": [
+     "impact",
+     "servo_overload",
+     "servo_load",
+     "joint_limits",
+     "leg_collision",
+     "backdrive"
+    ],
+    "w_v04": 1.0,
+    "w_e_smooth": 0.02
+   },
+   "branches": {
+    "A": {
+     "label": "V9-A control",
+     "doc": "shared reward, original full-credit targets 3 mm / 40 ms / 8 mm"
+    },
+    "B": {
+     "label": "V9-B doubled targets",
+     "doc": "A with clearance 6 mm, unloaded 80 ms, forward swing travel 16 mm (only these three)",
+     "set": {
+      "steps.clear_target_m": 0.006,
+      "steps.air_target_s": 0.08,
+      "steps.fwd_target_m": 0.016
+     }
+    },
+    "C": {
+     "label": "V9-C swing path",
+     "doc": "B + swing-path term (lateral excursion, fore-aft reversals) inside the clean-step credit",
+     "set": {
+      "steps.clear_target_m": 0.006,
+      "steps.air_target_s": 0.08,
+      "steps.fwd_target_m": 0.016,
+      "steps.path.on": true
+     }
+    },
+    "D": {
+     "label": "V9-D own startup",
+     "doc": "B + startup share 0.05 -> 0.15 (other shares scaled by 0.85 / 0.95 so the total stays 1)",
+     "set": {
+      "steps.clear_target_m": 0.006,
+      "steps.air_target_s": 0.08,
+      "steps.fwd_target_m": 0.016,
+      "shares.startup": 0.15
+     }
+    },
+    "E": {
+     "label": "V9-E combined",
+     "doc": "B + C's swing-path term + D's startup weighting (same individual settings)",
+     "set": {
+      "steps.clear_target_m": 0.006,
+      "steps.air_target_s": 0.08,
+      "steps.fwd_target_m": 0.016,
+      "steps.path.on": true,
+      "shares.startup": 0.15
+     }
+    }
+   },
+   "train": {
+    "steps_per_branch": 7000000,
+    "hours_target_total": 8.0,
+    "hours_training": 7.0,
+    "rate_assumed": 1400,
+    "monitor_every": 20480,
+    "monitor_seeds": 2,
+    "n_envs": 8,
+    "workers": 9,
+    "seed": 0,
+    "ppo": {
+     "lr": 3e-05,
+     "clip": 0.1,
+     "kl": 0.01,
+     "epochs": 10,
+     "rollout": 4096,
+     "batch": 512,
+     "gamma": 0.99,
+     "lambda": 0.95,
+     "critic_warmup": 8192,
+     "kl_stop": 0.04
+    }
+   },
+   "friction": {
+    "_doc": "V8-C's randomized distribution for every branch: one band per training episode in strict rotation, mu uniform in the band. Evaluation grips: low / medium / normal = the same three bands, mu drawn per seed (identical for every policy).",
+    "bands": {
+     "low": [
+      0.4,
+      0.5
+     ],
+     "medium": [
+      0.5,
+      0.725
+     ],
+     "normal": [
+      0.725,
+      1.2
+     ]
+    }
+   },
+   "select": {
+    "_doc": "per branch, on DEV seeds: the monitored checkpoint (0k = V8-C itself) with the highest mean walk_score9 over the three grips whose walking-stop rate is <= V8-C's + max_stop_increase in every grip. Return to crouch is NOT a criterion.",
+    "max_stop_increase": 0.05
+   },
+   "final": {
+    "seeds": 2,
+    "video_seeds": 2
+   },
+   "branch": "A"
+  }
+ }
+}

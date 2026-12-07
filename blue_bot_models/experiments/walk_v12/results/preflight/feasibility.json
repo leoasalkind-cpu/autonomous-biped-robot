@@ -1,0 +1,816 @@
+{
+ "built": "2026-12-02T11:13:00",
+ "rule": {
+  "seeds": 6,
+  "kin_margin_mm": 1.0,
+  "max_stop_increase": 0.25,
+  "min_bilateral": 0.8,
+  "min_weak_med_frac": 0.6,
+  "_doc": "a milestone H is FEASIBLE with swing lift L if (a) kinematically: the lowest sole point at the reference mid-swing reaches >= H + margin with reference + L + the policy's composite authority (+-0.25 rad per joint) inside the joint limits, for BOTH feet; and (b) dynamically, the UNTRAINED parent with lift L (FEAS seeds x 2 placements x low / normal grip, 10 s): stops <= parent + max_stop_increase, weaker-foot alternating loaded forward landings (bilateral) >= min_bilateral, and the weaker foot's median swing peak >= min_weak_med_frac x H. ff_mm(H) = the smallest such L; the curriculum ceiling = the highest feasible milestone. THRESHOLD NOTE: kin_margin_mm (2 -> 1) and max_stop_increase (0.15 -> 0.25) were set on 2026-12-02 after a first probe showed the UNTRAINED parent fights an instantly applied lift (its learned correction pulls the foot back toward its own pattern); training ramps the lift in over ff_ramp_steps, so the untrained bound is a screen for survivability, not the trained outcome. Both values are frozen before any training."
+ },
+ "kinematic_mm": {
+  "0": {
+   "L": {
+    "reference_plus_lift": 1.3,
+    "with_authority": 21.8,
+    "joint_limits_only": 60.9
+   },
+   "R": {
+    "reference_plus_lift": 1.7,
+    "with_authority": 22.4,
+    "joint_limits_only": 61.7
+   }
+  },
+  "5": {
+   "L": {
+    "reference_plus_lift": 2.9,
+    "with_authority": 24.0,
+    "joint_limits_only": 60.9
+   },
+   "R": {
+    "reference_plus_lift": 3.4,
+    "with_authority": 24.6,
+    "joint_limits_only": 61.7
+   }
+  },
+  "10": {
+   "L": {
+    "reference_plus_lift": 8.0,
+    "with_authority": 26.2,
+    "joint_limits_only": 60.9
+   },
+   "R": {
+    "reference_plus_lift": 8.5,
+    "with_authority": 26.9,
+    "joint_limits_only": 61.7
+   }
+  },
+  "15": {
+   "L": {
+    "reference_plus_lift": 13.3,
+    "with_authority": 29.2,
+    "joint_limits_only": 60.9
+   },
+   "R": {
+    "reference_plus_lift": 13.9,
+    "with_authority": 29.8,
+    "joint_limits_only": 61.7
+   }
+  },
+  "20": {
+   "L": {
+    "reference_plus_lift": 15.7,
+    "with_authority": 32.6,
+    "joint_limits_only": 60.9
+   },
+   "R": {
+    "reference_plus_lift": 16.3,
+    "with_authority": 33.3,
+    "joint_limits_only": 61.7
+   }
+  },
+  "25": {
+   "L": {
+    "reference_plus_lift": 15.3,
+    "with_authority": 32.6,
+    "joint_limits_only": 60.9
+   },
+   "R": {
+    "reference_plus_lift": 15.9,
+    "with_authority": 33.3,
+    "joint_limits_only": 61.7
+   }
+  },
+  "30": {
+   "L": {
+    "reference_plus_lift": 15.3,
+    "with_authority": 32.6,
+    "joint_limits_only": 60.9
+   },
+   "R": {
+    "reference_plus_lift": 16.0,
+    "with_authority": 33.3,
+    "joint_limits_only": 61.7
+   }
+  },
+  "35": {
+   "L": {
+    "reference_plus_lift": 15.8,
+    "with_authority": 32.6,
+    "joint_limits_only": 60.9
+   },
+   "R": {
+    "reference_plus_lift": 16.4,
+    "with_authority": 33.3,
+    "joint_limits_only": 61.7
+   }
+  }
+ },
+ "servo_free_air_mm": {
+  "0": {
+   "L": 3.4,
+   "R": 3.8
+  },
+  "5": {
+   "L": 4.4,
+   "R": 4.9
+  },
+  "10": {
+   "L": 8.4,
+   "R": 8.9
+  },
+  "15": {
+   "L": 13.7,
+   "R": 14.3
+  },
+  "20": {
+   "L": 17.0,
+   "R": 17.6
+  },
+  "25": {
+   "L": 17.1,
+   "R": 17.7
+  },
+  "30": {
+   "L": 16.9,
+   "R": 17.5
+  },
+  "35": {
+   "L": 16.9,
+   "R": 17.5
+  }
+ },
+ "dynamic_10s": {
+  "parent+lift0": {
+   "n": 24,
+   "stopped": 0.0,
+   "stops": {},
+   "travel_m": 0.753,
+   "clear_med_mm_L": 13.776,
+   "clear_med_mm_R": 15.694,
+   "weak_hit20": 0.0,
+   "weak_hit25": 0.0,
+   "weak_hit35": 0.0,
+   "weak_hit50": 0.0,
+   "bilateral": 1.0,
+   "weak_fwd_landing": 0.964,
+   "weak_toe_share": 0.1,
+   "slip_rate": 18.421,
+   "ff_peak_deg": 0.0
+  },
+  "reference+lift0": {
+   "n": 24,
+   "stopped": 0.0,
+   "stops": {},
+   "travel_m": 0.287,
+   "clear_med_mm_L": 6.232,
+   "clear_med_mm_R": 9.345,
+   "weak_hit20": 0.0,
+   "weak_hit25": 0.0,
+   "weak_hit35": 0.0,
+   "weak_hit50": 0.0,
+   "bilateral": 0.659,
+   "weak_fwd_landing": 0.577,
+   "weak_toe_share": 0.482,
+   "slip_rate": 19.827,
+   "ff_peak_deg": 0.0
+  },
+  "parent+lift5": {
+   "n": 24,
+   "stopped": 0.042,
+   "stops": {
+    "broke": 1
+   },
+   "travel_m": 0.749,
+   "clear_med_mm_L": 14.975,
+   "clear_med_mm_R": 17.119,
+   "weak_hit20": 0.054,
+   "weak_hit25": 0.0,
+   "weak_hit35": 0.0,
+   "weak_hit50": 0.0,
+   "bilateral": 0.998,
+   "weak_fwd_landing": 0.962,
+   "weak_toe_share": 0.119,
+   "slip_rate": 19.291,
+   "ff_peak_deg": 4.983
+  },
+  "reference+lift5": {
+   "n": 24,
+   "stopped": 0.0,
+   "stops": {},
+   "travel_m": 0.281,
+   "clear_med_mm_L": 7.086,
+   "clear_med_mm_R": 10.256,
+   "weak_hit20": 0.0,
+   "weak_hit25": 0.0,
+   "weak_hit35": 0.0,
+   "weak_hit50": 0.0,
+   "bilateral": 0.58,
+   "weak_fwd_landing": 0.498,
+   "weak_toe_share": 0.505,
+   "slip_rate": 20.18,
+   "ff_peak_deg": 4.983
+  },
+  "parent+lift10": {
+   "n": 24,
+   "stopped": 0.125,
+   "stops": {
+    "broke": 3
+   },
+   "travel_m": 0.687,
+   "clear_med_mm_L": 14.824,
+   "clear_med_mm_R": 18.166,
+   "weak_hit20": 0.116,
+   "weak_hit25": 0.002,
+   "weak_hit35": 0.0,
+   "weak_hit50": 0.0,
+   "bilateral": 0.996,
+   "weak_fwd_landing": 0.962,
+   "weak_toe_share": 0.185,
+   "slip_rate": 19.212,
+   "ff_peak_deg": 9.586
+  },
+  "reference+lift10": {
+   "n": 24,
+   "stopped": 0.0,
+   "stops": {},
+   "travel_m": 0.253,
+   "clear_med_mm_L": 7.451,
+   "clear_med_mm_R": 10.658,
+   "weak_hit20": 0.0,
+   "weak_hit25": 0.0,
+   "weak_hit35": 0.0,
+   "weak_hit50": 0.0,
+   "bilateral": 0.583,
+   "weak_fwd_landing": 0.477,
+   "weak_toe_share": 0.533,
+   "slip_rate": 21.15,
+   "ff_peak_deg": 9.612
+  },
+  "parent+lift15": {
+   "n": 24,
+   "stopped": 0.5,
+   "stops": {
+    "broke": 12
+   },
+   "travel_m": 0.527,
+   "clear_med_mm_L": 14.857,
+   "clear_med_mm_R": 18.935,
+   "weak_hit20": 0.194,
+   "weak_hit25": 0.019,
+   "weak_hit35": 0.0,
+   "weak_hit50": 0.0,
+   "bilateral": 1.0,
+   "weak_fwd_landing": 0.954,
+   "weak_toe_share": 0.253,
+   "slip_rate": 19.832,
+   "ff_peak_deg": 13.911
+  },
+  "reference+lift15": {
+   "n": 24,
+   "stopped": 0.083,
+   "stops": {
+    "heading": 2
+   },
+   "travel_m": 0.211,
+   "clear_med_mm_L": 8.108,
+   "clear_med_mm_R": 11.452,
+   "weak_hit20": 0.0,
+   "weak_hit25": 0.0,
+   "weak_hit35": 0.0,
+   "weak_hit50": 0.0,
+   "bilateral": 0.546,
+   "weak_fwd_landing": 0.441,
+   "weak_toe_share": 0.547,
+   "slip_rate": 24.052,
+   "ff_peak_deg": 13.961
+  },
+  "parent+lift20": {
+   "n": 24,
+   "stopped": 0.542,
+   "stops": {
+    "broke": 13
+   },
+   "travel_m": 0.505,
+   "clear_med_mm_L": 15.229,
+   "clear_med_mm_R": 19.389,
+   "weak_hit20": 0.247,
+   "weak_hit25": 0.038,
+   "weak_hit35": 0.0,
+   "weak_hit50": 0.0,
+   "bilateral": 0.992,
+   "weak_fwd_landing": 0.921,
+   "weak_toe_share": 0.28,
+   "slip_rate": 21.274,
+   "ff_peak_deg": 18.016
+  },
+  "reference+lift20": {
+   "n": 24,
+   "stopped": 0.042,
+   "stops": {
+    "heading": 1
+   },
+   "travel_m": 0.172,
+   "clear_med_mm_L": 9.692,
+   "clear_med_mm_R": 12.907,
+   "weak_hit20": 0.002,
+   "weak_hit25": 0.0,
+   "weak_hit35": 0.0,
+   "weak_hit50": 0.0,
+   "bilateral": 0.623,
+   "weak_fwd_landing": 0.417,
+   "weak_toe_share": 0.543,
+   "slip_rate": 25.047,
+   "ff_peak_deg": 18.08
+  },
+  "parent+lift25": {
+   "n": 24,
+   "stopped": 0.625,
+   "stops": {
+    "broke": 14,
+    "gyro": 1
+   },
+   "travel_m": 0.501,
+   "clear_med_mm_L": 16.373,
+   "clear_med_mm_R": 20.762,
+   "weak_hit20": 0.341,
+   "weak_hit25": 0.045,
+   "weak_hit35": 0.0,
+   "weak_hit50": 0.0,
+   "bilateral": 1.0,
+   "weak_fwd_landing": 0.921,
+   "weak_toe_share": 0.288,
+   "slip_rate": 24.506,
+   "ff_peak_deg": 21.949
+  },
+  "reference+lift25": {
+   "n": 24,
+   "stopped": 0.0,
+   "stops": {},
+   "travel_m": 0.157,
+   "clear_med_mm_L": 11.655,
+   "clear_med_mm_R": 14.897,
+   "weak_hit20": 0.01,
+   "weak_hit25": 0.002,
+   "weak_hit35": 0.0,
+   "weak_hit50": 0.0,
+   "bilateral": 0.524,
+   "weak_fwd_landing": 0.326,
+   "weak_toe_share": 0.544,
+   "slip_rate": 26.977,
+   "ff_peak_deg": 22.007
+  },
+  "parent+lift30": {
+   "n": 24,
+   "stopped": 0.75,
+   "stops": {
+    "broke": 10,
+    "gyro": 6,
+    "heading": 2
+   },
+   "travel_m": 0.345,
+   "clear_med_mm_L": 15.235,
+   "clear_med_mm_R": 20.024,
+   "weak_hit20": 0.337,
+   "weak_hit25": 0.077,
+   "weak_hit35": 0.0,
+   "weak_hit50": 0.0,
+   "bilateral": 1.0,
+   "weak_fwd_landing": 0.855,
+   "weak_toe_share": 0.373,
+   "slip_rate": 24.673,
+   "ff_peak_deg": 24.146
+  },
+  "reference+lift30": {
+   "n": 24,
+   "stopped": 0.125,
+   "stops": {
+    "heading": 1,
+    "tilt": 2
+   },
+   "travel_m": 0.138,
+   "clear_med_mm_L": 13.459,
+   "clear_med_mm_R": 16.507,
+   "weak_hit20": 0.019,
+   "weak_hit25": 0.0,
+   "weak_hit35": 0.0,
+   "weak_hit50": 0.0,
+   "bilateral": 0.474,
+   "weak_fwd_landing": 0.284,
+   "weak_toe_share": 0.551,
+   "slip_rate": 32.137,
+   "ff_peak_deg": 25.771
+  },
+  "parent+lift35": {
+   "n": 24,
+   "stopped": 0.917,
+   "stops": {
+    "broke": 13,
+    "gyro": 9
+   },
+   "travel_m": 0.17,
+   "clear_med_mm_L": 11.026,
+   "clear_med_mm_R": 17.917,
+   "weak_hit20": 0.138,
+   "weak_hit25": 0.036,
+   "weak_hit35": 0.0,
+   "weak_hit50": 0.0,
+   "bilateral": 0.917,
+   "weak_fwd_landing": 0.798,
+   "weak_toe_share": 0.486,
+   "slip_rate": 25.645,
+   "ff_peak_deg": 23.649
+  },
+  "reference+lift35": {
+   "n": 24,
+   "stopped": 0.208,
+   "stops": {
+    "heading": 2,
+    "tilt": 3
+   },
+   "travel_m": 0.129,
+   "clear_med_mm_L": 15.192,
+   "clear_med_mm_R": 18.15,
+   "weak_hit20": 0.088,
+   "weak_hit25": 0.005,
+   "weak_hit35": 0.0,
+   "weak_hit50": 0.0,
+   "bilateral": 0.466,
+   "weak_fwd_landing": 0.29,
+   "weak_toe_share": 0.54,
+   "slip_rate": 36.33,
+   "ff_peak_deg": 29.395
+  }
+ },
+ "milestones": {
+  "20": {
+   "feasible": true,
+   "ff_mm": 0,
+   "tried": [
+    {
+     "lift_mm": 0,
+     "kinematic_reach_mm_L_R": [
+      21.8,
+      22.4
+     ],
+     "kin_ok": true,
+     "untrained_stops": 0.0,
+     "bilateral": 1.0,
+     "weak_med_mm": 13.8,
+     "dyn_ok": true
+    }
+   ]
+  },
+  "25": {
+   "feasible": false,
+   "ff_mm": null,
+   "tried": [
+    {
+     "lift_mm": 0,
+     "kinematic_reach_mm_L_R": [
+      21.8,
+      22.4
+     ],
+     "kin_ok": false,
+     "untrained_stops": 0.0,
+     "bilateral": 1.0,
+     "weak_med_mm": 13.8,
+     "dyn_ok": false
+    },
+    {
+     "lift_mm": 5,
+     "kinematic_reach_mm_L_R": [
+      24.0,
+      24.6
+     ],
+     "kin_ok": false,
+     "untrained_stops": 0.042,
+     "bilateral": 0.998,
+     "weak_med_mm": 15.0,
+     "dyn_ok": false
+    },
+    {
+     "lift_mm": 10,
+     "kinematic_reach_mm_L_R": [
+      26.2,
+      26.9
+     ],
+     "kin_ok": true,
+     "untrained_stops": 0.125,
+     "bilateral": 0.996,
+     "weak_med_mm": 14.8,
+     "dyn_ok": false
+    },
+    {
+     "lift_mm": 15,
+     "kinematic_reach_mm_L_R": [
+      29.2,
+      29.8
+     ],
+     "kin_ok": true,
+     "untrained_stops": 0.5,
+     "bilateral": 1.0,
+     "weak_med_mm": 14.9,
+     "dyn_ok": false
+    },
+    {
+     "lift_mm": 20,
+     "kinematic_reach_mm_L_R": [
+      32.6,
+      33.3
+     ],
+     "kin_ok": true,
+     "untrained_stops": 0.542,
+     "bilateral": 0.992,
+     "weak_med_mm": 15.2,
+     "dyn_ok": false
+    },
+    {
+     "lift_mm": 25,
+     "kinematic_reach_mm_L_R": [
+      32.6,
+      33.3
+     ],
+     "kin_ok": true,
+     "untrained_stops": 0.625,
+     "bilateral": 1.0,
+     "weak_med_mm": 16.4,
+     "dyn_ok": false
+    },
+    {
+     "lift_mm": 30,
+     "kinematic_reach_mm_L_R": [
+      32.6,
+      33.3
+     ],
+     "kin_ok": true,
+     "untrained_stops": 0.75,
+     "bilateral": 1.0,
+     "weak_med_mm": 15.2,
+     "dyn_ok": false
+    },
+    {
+     "lift_mm": 35,
+     "kinematic_reach_mm_L_R": [
+      32.6,
+      33.3
+     ],
+     "kin_ok": true,
+     "untrained_stops": 0.917,
+     "bilateral": 0.917,
+     "weak_med_mm": 11.0,
+     "dyn_ok": false
+    }
+   ]
+  },
+  "35": {
+   "feasible": false,
+   "ff_mm": null,
+   "tried": [
+    {
+     "lift_mm": 0,
+     "kinematic_reach_mm_L_R": [
+      21.8,
+      22.4
+     ],
+     "kin_ok": false,
+     "untrained_stops": 0.0,
+     "bilateral": 1.0,
+     "weak_med_mm": 13.8,
+     "dyn_ok": false
+    },
+    {
+     "lift_mm": 5,
+     "kinematic_reach_mm_L_R": [
+      24.0,
+      24.6
+     ],
+     "kin_ok": false,
+     "untrained_stops": 0.042,
+     "bilateral": 0.998,
+     "weak_med_mm": 15.0,
+     "dyn_ok": false
+    },
+    {
+     "lift_mm": 10,
+     "kinematic_reach_mm_L_R": [
+      26.2,
+      26.9
+     ],
+     "kin_ok": false,
+     "untrained_stops": 0.125,
+     "bilateral": 0.996,
+     "weak_med_mm": 14.8,
+     "dyn_ok": false
+    },
+    {
+     "lift_mm": 15,
+     "kinematic_reach_mm_L_R": [
+      29.2,
+      29.8
+     ],
+     "kin_ok": false,
+     "untrained_stops": 0.5,
+     "bilateral": 1.0,
+     "weak_med_mm": 14.9,
+     "dyn_ok": false
+    },
+    {
+     "lift_mm": 20,
+     "kinematic_reach_mm_L_R": [
+      32.6,
+      33.3
+     ],
+     "kin_ok": false,
+     "untrained_stops": 0.542,
+     "bilateral": 0.992,
+     "weak_med_mm": 15.2,
+     "dyn_ok": false
+    },
+    {
+     "lift_mm": 25,
+     "kinematic_reach_mm_L_R": [
+      32.6,
+      33.3
+     ],
+     "kin_ok": false,
+     "untrained_stops": 0.625,
+     "bilateral": 1.0,
+     "weak_med_mm": 16.4,
+     "dyn_ok": false
+    },
+    {
+     "lift_mm": 30,
+     "kinematic_reach_mm_L_R": [
+      32.6,
+      33.3
+     ],
+     "kin_ok": false,
+     "untrained_stops": 0.75,
+     "bilateral": 1.0,
+     "weak_med_mm": 15.2,
+     "dyn_ok": false
+    },
+    {
+     "lift_mm": 35,
+     "kinematic_reach_mm_L_R": [
+      32.6,
+      33.3
+     ],
+     "kin_ok": false,
+     "untrained_stops": 0.917,
+     "bilateral": 0.917,
+     "weak_med_mm": 11.0,
+     "dyn_ok": false
+    }
+   ]
+  },
+  "50": {
+   "feasible": false,
+   "ff_mm": null,
+   "tried": [
+    {
+     "lift_mm": 0,
+     "kinematic_reach_mm_L_R": [
+      21.8,
+      22.4
+     ],
+     "kin_ok": false,
+     "untrained_stops": 0.0,
+     "bilateral": 1.0,
+     "weak_med_mm": 13.8,
+     "dyn_ok": false
+    },
+    {
+     "lift_mm": 5,
+     "kinematic_reach_mm_L_R": [
+      24.0,
+      24.6
+     ],
+     "kin_ok": false,
+     "untrained_stops": 0.042,
+     "bilateral": 0.998,
+     "weak_med_mm": 15.0,
+     "dyn_ok": false
+    },
+    {
+     "lift_mm": 10,
+     "kinematic_reach_mm_L_R": [
+      26.2,
+      26.9
+     ],
+     "kin_ok": false,
+     "untrained_stops": 0.125,
+     "bilateral": 0.996,
+     "weak_med_mm": 14.8,
+     "dyn_ok": false
+    },
+    {
+     "lift_mm": 15,
+     "kinematic_reach_mm_L_R": [
+      29.2,
+      29.8
+     ],
+     "kin_ok": false,
+     "untrained_stops": 0.5,
+     "bilateral": 1.0,
+     "weak_med_mm": 14.9,
+     "dyn_ok": false
+    },
+    {
+     "lift_mm": 20,
+     "kinematic_reach_mm_L_R": [
+      32.6,
+      33.3
+     ],
+     "kin_ok": false,
+     "untrained_stops": 0.542,
+     "bilateral": 0.992,
+     "weak_med_mm": 15.2,
+     "dyn_ok": false
+    },
+    {
+     "lift_mm": 25,
+     "kinematic_reach_mm_L_R": [
+      32.6,
+      33.3
+     ],
+     "kin_ok": false,
+     "untrained_stops": 0.625,
+     "bilateral": 1.0,
+     "weak_med_mm": 16.4,
+     "dyn_ok": false
+    },
+    {
+     "lift_mm": 30,
+     "kinematic_reach_mm_L_R": [
+      32.6,
+      33.3
+     ],
+     "kin_ok": false,
+     "untrained_stops": 0.75,
+     "bilateral": 1.0,
+     "weak_med_mm": 15.2,
+     "dyn_ok": false
+    },
+    {
+     "lift_mm": 35,
+     "kinematic_reach_mm_L_R": [
+      32.6,
+      33.3
+     ],
+     "kin_ok": false,
+     "untrained_stops": 0.917,
+     "bilateral": 0.917,
+     "weak_med_mm": 11.0,
+     "dyn_ok": false
+    }
+   ]
+  }
+ },
+ "ladder_mm": [
+  "20"
+ ],
+ "diagnosis": "kinematic ceiling with the swing lift + the policy authority: 32.6 mm (the swing knee reaches its 67.7 deg limit along the reference IK; more lift does not raise the foot further); servo-speed-limited free-air reach of reference + lift saturates at 17.1 mm; the untrained parent trips the hardware-protection stop (impact / loaded overspeed) at 0.54 of episodes with a 20 mm lift.",
+ "alternating_loaded_forward_landings_demonstrated": {
+  "policy": "parent (no lift)",
+  "bilateral": 1.0,
+  "weak_fwd_landing": 0.964,
+  "stops": 0.0
+ },
+ "servo_speed_rad_s": [
+  5.8,
+  5.8,
+  5.8,
+  5.8,
+  5.8,
+  5.8,
+  5.8,
+  5.8
+ ],
+ "joint_lo_deg": [
+  -66.2,
+  -63.1,
+  0.0,
+  -19.8,
+  -13.4,
+  -63.1,
+  0.0,
+  -19.8
+ ],
+ "joint_hi_deg": [
+  13.4,
+  79.0,
+  67.7,
+  21.1,
+  66.2,
+  79.0,
+  67.7,
+  21.1
+ ],
+ "swing_s": 0.20371007381684045,
+ "reference_lift_mm": 8.568707491773601,
+ "ladder_trained_mm": [
+  20
+ ]
+}

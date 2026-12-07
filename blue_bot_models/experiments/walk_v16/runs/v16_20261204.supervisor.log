@@ -1,0 +1,36 @@
+[V16 supervisor 2026-12-04 15:56:54] supervisor pid 63805 (caffeinate pid 63809)
+[V16 supervisor 2026-12-04 15:56:54] STAGE waiting for V15 to finish (training + evaluations + gallery)
+[V16 supervisor 2026-12-04 15:56:54] waiting for V15: stage 'training', 16,000,000 steps; V15 supervisor alive
+[V16 supervisor] already running as pid 63805 - nothing started (safe to rerun)
+[V16 supervisor 2026-12-04 16:26:54] waiting for V15: stage 'training', 19,500,000 steps; V15 supervisor alive
+[V16 supervisor 2026-12-04 16:43:54] V15 finished successfully (stage finished, supervisor exited) -> V16 starts
+[V16 supervisor 2026-12-04 16:43:54] STAGE benchmark: 2 lanes in parallel, no monitor (~3 min)
+[V16 supervisor 2026-12-04 16:45:26] benchmark 2 lanes: ['970', '973'] steps/s per lane, aggregate 1943
+[V16 supervisor 2026-12-04 16:45:26] STAGE benchmark: 3 lanes in parallel, no monitor (~3 min)
+[V16 supervisor 2026-12-04 16:47:38] benchmark 3 lanes: ['679', '677', '686'] steps/s per lane, aggregate 2043
+[V16 supervisor 2026-12-04 16:47:38] STAGE benchmark: 4 lanes in parallel, no monitor (~3 min)
+[V16 supervisor 2026-12-04 16:50:40] benchmark 4 lanes: ['495', '493', '500', '495'] steps/s per lane, aggregate 1984
+[V16 supervisor 2026-12-04 16:50:40] capacity: 3 lanes in parallel (2043 steps/s aggregate); first 5M blocks for ['B_4cm', 'B_5cm', 'A_4cm', 'A_5cm', 'B_3cm'] ETA 4.0 h (~2026-12-04 20:50); worst case with every extension 16.0 h
+[V16 supervisor 2026-12-04 16:50:40] frozen into the run: config16, calibration (parents measured with the V16 ankle-lift definition), feasibility, preflight, budget
+[V16 supervisor 2026-12-04 16:50:40] STAGE training
+[V16 supervisor 2026-12-04 16:50:40] launch B_4cm -> 5,000,000 steps (pid 65158)
+[V16 supervisor 2026-12-04 16:51:00] launch B_5cm -> 5,000,000 steps (pid 65189)
+[V16 supervisor 2026-12-04 16:51:20] launch A_4cm -> 5,000,000 steps (pid 65226)
+[V16 supervisor 2026-12-04 19:04:57] B_5cm -> 5,000,000 block complete (exit 0)
+[V16 supervisor 2026-12-04 19:04:58] B_5cm: block to 5,000,000 done -> STOP (gain -0.004 < 0.005); best checkpoint_3000k, final checkpoint_5000k
+[V16 supervisor 2026-12-04 19:04:58] launch A_5cm -> 5,000,000 steps (pid 68781)
+[V16 supervisor 2026-12-04 19:05:28] B_4cm -> 5,000,000 block complete (exit 0)
+[V16 supervisor 2026-12-04 19:05:28] B_4cm: block to 5,000,000 done -> STOP (gain -0.003 < 0.005); best checkpoint_500k, final checkpoint_5000k
+[V16 supervisor 2026-12-04 19:05:28] launch B_3cm -> 5,000,000 steps (pid 68812)
+[V16 supervisor 2026-12-04 19:06:58] A_4cm -> 5,000,000 block complete (exit 0)
+[V16 supervisor 2026-12-04 19:06:58] A_4cm: block to 5,000,000 done -> STOP (gain -0.002 < 0.005); best checkpoint_3000k, final checkpoint_5000k
+[V16 supervisor 2026-12-04 20:31:35] B_3cm -> 5,000,000 block complete (exit 0)
+[V16 supervisor 2026-12-04 20:31:35] B_3cm: block to 5,000,000 done -> STOP (gain -0.012 < 0.005); best checkpoint_2000k, final checkpoint_5000k
+[V16 supervisor 2026-12-04 20:32:05] A_5cm -> 5,000,000 block complete (exit 0)
+[V16 supervisor 2026-12-04 20:32:05] A_5cm: block to 5,000,000 done; best DEV score 0.687 vs 0.681 before (gain +0.006) -> EXTEND to 10,000,000
+[V16 supervisor 2026-12-04 20:32:05] launch A_5cm -> 10,000,000 steps (pid 70288)
+[V16 supervisor 2026-12-04 21:30:30] A_5cm -> 10,000,000 block complete (exit 0)
+[V16 supervisor 2026-12-04 21:30:30] A_5cm: block to 10,000,000 done -> STOP (gain +0.001 < 0.005); best checkpoint_5500k, final checkpoint_10000k
+[V16 supervisor 2026-12-04 21:30:30] training queue finished; flagged: none
+[V16 supervisor 2026-12-04 21:30:30] STAGE held-out final + videos + gallery
+[V16 supervisor 2026-12-04 21:46:17] STAGE finished

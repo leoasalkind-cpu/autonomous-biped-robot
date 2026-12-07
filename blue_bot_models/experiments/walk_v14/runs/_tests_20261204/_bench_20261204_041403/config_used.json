@@ -1,0 +1,226 @@
+{
+ "_doc": "BlueBot Walk V14 (SIMULATION ONLY, local MuJoCo). Two lanes trained in parallel from two V13 walkers. Each lane keeps its V13 objective (the V13 shared base + that objective's changes, exactly as its parent trained) and adds the V14 terms below. BALANCE IS PRIMARY in both lanes (pitch terms, extra balance-stop penalty, training pitch disturbances, balance-first checkpoint selection). Robot matched to the 2026-12-04 hardware: 1.76 kg with both covers, the existing 50 Hz controller, the Pi floor profile 15 s ramping to 0.025 m/s at 0.010 m/s^2, the existing stop rules (tilt 15 deg, rotation 3 rad/s, heading 20 deg, fall, 3 BW break). Geometry, joint / actuator limits, the servo model and the zero sim-only swing lift are unchanged.",
+ "v13_config": "experiments/walk_v13/runs/v13_20261203/config_used.json",
+ "lanes": {
+  "A_straight": {
+   "parent_stem": "experiments/walk_v13/runs/v13_20261203/CL_straight/checkpoints/checkpoint_4000k",
+   "zip_sha256": "e5bf6d770b7505978b36c56533d5872923efe883871a948ff58bdc1e0406b3ed",
+   "label": "V13 CL straight 4000k",
+   "objective": "straight",
+   "physical": "2026-12-04: 0.889 m in 15 s at 0.025 m/s WITH light fingertip support against forward tipping; peak forward pitch +14.8 deg at 9.42 s (Pi log ppo_floor_v13_cl_str_4000k_20261204_025305). Training and evaluation are unassisted.",
+   "v14": {
+    "clear_ref": {
+     "w": 0.3,
+     "metric": "toe",
+     "_doc": "paid at each landing that resolves as a clean forward step: w x T / N_exp x min(1, h_toe / ref_foot), ref_foot = the unchanged CL clearance walker's median toe peak of THAT foot on completed forward steps (results/calibration.json reference_clearance, matched episodes); the weaker foot gets (1 + weak.w) x that payment (w 0.6 -> 0.3 after preflight: at 0.6 this payment (~490 per episode) outweighed the rest of the objective; balance stays primary)"
+    }
+   }
+  },
+  "B_clearance": {
+   "parent_stem": "experiments/walk_v13/runs/v13_20261203/CL_clearance/checkpoints/checkpoint_3500k",
+   "zip_sha256": "c218db63c7f07fe94315362b876dc9f16997e0c9dfa05dfffe54affacbec2644",
+   "label": "V13 CL clearance 3500k",
+   "objective": "clearance",
+   "physical": "2026-12-04: completed a 15 s floor trial (Pi log ppo_floor_v13_cl_clr_3500k_20261204_031150, stop 'test complete'); travel not recorded.",
+   "v14": {
+    "weak_clear": {
+     "w": 0.5,
+     "_doc": "extra payment at each clean forward-step landing of the currently WEAKER foot: w x T / N_exp x min(1, h_toe / H) (H = the current curriculum target)"
+    },
+    "impact": {
+     "w": 0.1,
+     "free_bw": 1.6,
+     "full_bw": 2.6,
+     "_doc": "per load-bearing alternating touchdown: w x T / N_exp x ramp(peak load, free..full body weights)"
+    },
+    "still": {
+     "w": 0.3,
+     "frac": 0.5,
+     "_doc": "per tick after 1 s: w x (1 - min(1, stride torso progress / (frac x the parent's calibrated steady speed))) - a high kick that stalls or drags cannot win"
+    },
+    "curriculum": {
+     "milestones_mm": [
+      30,
+      35,
+      40,
+      45,
+      50,
+      60,
+      70,
+      75
+     ],
+     "criterion_hit_rate": 0.8,
+     "direct_75_from_steps": 24000000,
+     "monitor_every": 1000000,
+     "min_completed_steps_per_foot": 30,
+     "compare_episode": {
+      "seed_block": "CHECK",
+      "seed_offset": 7,
+      "placement": "v7_cad",
+      "grip": "normal"
+     },
+     "_doc": "2026-12-04 update: the clearance target H (R11 height credit, V13 bonus threshold, weaker-foot graded payment) advances through the milestones when BOTH feet clear H on >= 80 % of their completed forward steps (landed, load-bearing, forward) on the DEV nominal monitor AND the checkpoint is eligible; the last 6M steps (from 24M) are a direct 75 mm attempt even if a stage plateaus. Before each change of H the best walker of that stage (stage score: balance-first, objective at H) is copied to milestones/<H>mm/ with its exact step and metrics, and a side-view replay (floor ruler + target-height line) is rendered on the fixed comparison episode. Every checkpoint is kept and labelled with its training target and its measured reliable clearance (highest 5 mm mark both feet clear on >= 80 % of completed steps)."
+    }
+   }
+  }
+ },
+ "reference_walker": {
+  "lane": "B_clearance",
+  "_doc": "the UNCHANGED CL clearance 3500k walker is Lane A's clearance reference: per-foot median toe peak on completed forward steps, measured in preflight on the REF seeds with exactly the lane conditions (1.76 kg, both placements, low + normal grips, 15 s profile, no disturbance)"
+ },
+ "robot": {
+  "mass_kg": 1.76,
+  "covers": "both",
+  "train_heavy_kg": [
+   1.71,
+   1.81
+  ],
+  "train_heavy_scale": [
+   0.98,
+   1.02
+  ],
+  "placements": [
+   "v7_shell",
+   "v7_cad"
+  ],
+  "_doc": "1.76 kg measured 2026-12-04 with both covers (was 1.806 kg). Training mass U(1.71, 1.81) x scale (the V8 model's +-50 g band, re-centred); evaluation fixed 1.76 kg in both cover mass placements."
+ },
+ "episode": {
+  "v": 0.025,
+  "accel": 0.01,
+  "walk_ticks": 750,
+  "p_pi": 1.0,
+  "_doc": "every training and evaluation episode = the Pi floor profile: settled crouch, gait phase 0, 0 -> 0.025 m/s at 0.010 m/s^2, 15 s of walking (750 ticks at 50 Hz), then the Pi return to crouch"
+ },
+ "balance": {
+  "pitch_free_from": "calibration",
+  "pitch_free_min_deg": 4.0,
+  "pitch_free_max_deg": 8.0,
+  "pitch_full_extra_deg": 7.0,
+  "w_pitch": 0.4,
+  "sustain_s": 0.3,
+  "w_sustain": 0.3,
+  "rate_gate_deg": 8.0,
+  "rate_free_dps": 15.0,
+  "rate_full_dps": 80.0,
+  "w_rate": 0.4,
+  "bal_stop_extra": -50.0,
+  "_doc": "per tick (simulation truth, never a policy input): forward pitch p = nose-down torso pitch (deg, absolute, from gravity); free = the parent's own natural lean (p75 of p over its nominal calibration episodes, clipped to [min, max]) - a small natural lean costs nothing; cost w_pitch x min(1, ((p - free) / full_extra)^2) + w_sustain while p has stayed above free for more than sustain_s + w_rate x min(1, ((forward pitch rate - rate_free) / (rate_full - rate_free))^2) once p > rate_gate (continued forward rotation as the 15 deg tilt limit approaches). BALANCE STOP (tilt, rotation, fall, break during walking): bal_stop_extra ON TOP of the existing stop penalty and remaining-time charge. Heading stops are not balance stops."
+ },
+ "push": {
+  "train": {
+   "p_episode": 0.6,
+   "n_max": 2,
+   "t_window_s": [
+    3.0,
+    13.5
+   ],
+   "mag_rad_s": [
+    0.3,
+    1.4
+   ],
+   "p_forward": 0.7
+  },
+  "_doc": "PITCH DISTURBANCE = an instantaneous change of the torso's angular velocity about the walking direction's lateral axis (+ = nose down / forward); every other state is untouched. Training: with p_episode, 1..n_max kicks at uniform times in the window, magnitude uniform, forward with p_forward else backward. Evaluation (robustness set, matched and repeatable): kicks at fixed GAIT PHASES (first crossing after 6.0 s) and fixed magnitudes M1 < M2 chosen in preflight from the parents' own failure rates (results/push_probe.json)."
+ },
+ "train": {
+  "budget_steps": 30000000,
+  "chunk_steps": 5000000,
+  "lanes": 2,
+  "monitor_every": 2000000,
+  "monitor_seeds": 10,
+  "n_envs": 8,
+  "workers": 3,
+  "seed": 14,
+  "ppo": {
+   "lr": 3e-05,
+   "clip": 0.1,
+   "kl": 0.01,
+   "epochs": 10,
+   "rollout": 4096,
+   "batch": 512,
+   "gamma": 0.99,
+   "lambda": 0.95,
+   "kl_stop": 0.04
+  },
+  "_doc": "same PPO settings and handoff as V13 (actor + critic + log-std from the parent; fresh Adam; fresh reward normaliser; critic warm-up; norm_obs False = the parent's own fixed in-env observation scaling). Resumable checkpoint (weights + Adam + reward normaliser + step counter) at every monitor and chunk end."
+ },
+ "handoff": {
+  "reset_optimizer": true,
+  "fresh_reward_normaliser": true,
+  "critic_warmup": 102400
+ },
+ "select": {
+  "min_travel_frac": 0.8,
+  "max_moving_completion_drop": 0.05,
+  "max_slip_ratio": 1.3,
+  "slip_allow_mmps": 3.0,
+  "A_max_xt_increase_m": 0.01,
+  "A_max_head_increase_deg": 1.5,
+  "B_max_drag_increase": 0.05,
+  "w_balance": 0.45,
+  "w_moving": 0.2,
+  "w_objective": 0.35,
+  "balance_robust_weight": 0.6,
+  "_doc": "DEV seeds only. ELIGIBLE vs the parent on the same episodes: nominal travel >= 0.8 x parent, nominal moving completion >= parent - 0.05, slip <= 1.3 x parent + 3 mm/s; Lane A also mean |cross-track| <= parent + 10 mm and mean |heading| <= parent + 1.5 deg; Lane B also swing-toe drag share <= parent + 0.05. SCORE = 0.45 x balance_q + 0.20 x moving completion (nominal + robust) + 0.35 x objective_q; balance_q = 1 - (0.4 x nominal + 0.6 x robust balance-failure rate). A moving completion = 15 s without any stop AND travel >= 0.5 x the commanded distance, so standing still or shuffling cannot win."
+ },
+ "eval": {
+  "seeds": {
+   "DEV": 17100000,
+   "REF": 17200000,
+   "PROBE": 17300000,
+   "SNAP": 17400000,
+   "FINAL": 17600000,
+   "CHECK": 17050000
+  },
+  "grips": {
+   "low": [
+    0.4,
+    0.5
+   ],
+   "normal": [
+    0.725,
+    1.2
+   ]
+  },
+  "rank_grips": [
+   "low",
+   "normal"
+  ],
+  "robust_phases": [
+   0.0,
+   0.25,
+   0.5,
+   0.75
+  ],
+  "robust_t_min_s": 6.0,
+  "monitor_robust": {
+   "grip": "normal",
+   "placement": "v7_cad",
+   "conditions": "M1 forward at the 4 phases"
+  },
+  "final": {
+   "nominal_seeds": 30,
+   "robust_seeds": 15
+  },
+  "snapshot": {
+   "nominal_seeds": 15,
+   "robust_seeds": 8
+  },
+  "_doc": "V14 seed blocks are disjoint from every earlier block. DEV = monitors + best-checkpoint choice; SNAP = morning snapshot; FINAL = held-out final comparison (never used for a choice); REF = calibration + reference clearance; PROBE = disturbance-size probe; CHECK = parity. Every attempted episode counts, early stops included.",
+  "clear_marks_mm": [
+   20,
+   25,
+   30,
+   35,
+   40,
+   45,
+   50,
+   55,
+   60,
+   65,
+   70,
+   75
+  ]
+ }
+}

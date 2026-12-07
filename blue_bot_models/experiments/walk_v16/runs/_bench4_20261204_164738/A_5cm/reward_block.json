@@ -1,0 +1,461 @@
+{
+ "_doc": "BlueBot Walk V10 - the ONE editable config. Frozen into runs/config_used.json at first launch. Units m, s, deg, BW. Shares sum to 1. The V10 reward = V9-D's reward structure (same shares, startup, hardware factor, terminal) with: (1) stricter straightness on stride-averaged cross-track displacement and lateral velocity (yaw logged separately, kept only as a small heading term), (2) the step credit's placement part = forward GAP at touchdown + reach ahead of the foot's own hip (V9's swing travel still logged), (3) step reward paid on the WEAKER of each alternating left-right pair, (4) V9-C's swing-path factor on.",
+ "episode": {
+  "v": 0.025,
+  "accel": 0.01,
+  "walk_ticks": 750,
+  "p_pi": 1.0,
+  "kick_p": 0.5,
+  "settle_s": [
+   0.5,
+   1.5
+  ],
+  "eval_settle_s": 2.0,
+  "_doc": "TRAINING + DEV monitor episodes = the 10 s Pi profile V9/V10 were trained on (both parents); SELECT (shared-A choice) and the held-out FINAL use the 20 s physical-trial profile (0 -> 0.025 m/s at 0.010 m/s^2, then the Pi return to crouch); the final also repeats the 10 s profile. Mass 1.806 kg (EVAL_KG, both cover placements)."
+ },
+ "shares": {
+  "steps": 0.3131578947368421,
+  "progress": 0.26842105263157895,
+  "grip": 0.13421052631578947,
+  "straight": 0.13421052631578947,
+  "startup": 0.15
+ },
+ "steps": {
+  "_doc": "credit = place * (w_clear g_clear + w_air g_air + w_load g_load) * g_prog * g_slip * g_path * g_head.  place = w_gap g_gap + w_hip g_hip. g_gap = smooth capped credit 1 - (1 - clip(gap_adj / gap_target, 0, 1))^2 (gap_adj = min(gap - 2 * backward motion of the other foot during the swing, own swing travel): dragging the trailing foot back or a short own swing does not enlarge it). g_hip = same smooth form of (landing sole center ahead of its own hip along the body's forward direction) / hip_target, hip_target = max(hip_min_m, hip_frac * gap_target). g_head = 1 - clip((|heading error| - head_free) / head_span, 0, 1) (no gap credit for rotating sideways). Each touchdown is scored once; the paid step reward for touchdown i = k_step * min(credit_i, credit_{i-1}) when i alternates with i-1 (weaker side of the left-right pair), else 0; summed paid credit capped at N_exp.",
+  "gap_target_m": 0.016,
+  "w_gap": 0.6,
+  "w_hip": 0.4,
+  "hip_frac": 0.5,
+  "hip_min_m": 0.004,
+  "clear_target_m": 0.006,
+  "air_target_s": 0.08,
+  "fwd_target_m": 0.016,
+  "w_clear": 0.4,
+  "w_air": 0.3,
+  "w_load": 0.3,
+  "swing_bw": 0.05,
+  "land_bw": 0.15,
+  "sustain_ticks": 2,
+  "min_air_s": 0.02,
+  "accept_s": 0.2,
+  "accept_bw": 0.5,
+  "ramp_floor": 0.4,
+  "prog_frac": 0.5,
+  "prog_min_m": 0.001,
+  "opp_slip_free_m": 0.002,
+  "opp_slip_span_m": 0.006,
+  "head_free_deg": 10.0,
+  "head_span_deg": 15.0,
+  "path": {
+   "on": true,
+   "lat_allow_m": 0.006,
+   "lat_scale_m": 0.01,
+   "w_lat": 1.0,
+   "rev_hyst_m": 0.002,
+   "w_rev": 0.5,
+   "hip_filter_cycles": 1.0
+  }
+ },
+ "progress": {
+  "_doc": "per tick q = clip(torso advance along the commanded line over the last stride / commanded advance over that stride, 0, 1): credit for sustained motion at the requested pace, nothing extra for overspeed. Lunges: startup lunge guard + walking stops.",
+  "window_cycles": 1.0,
+  "min_m": 0.001,
+  "ahead_free_m": null,
+  "ahead_scale_m": 0.03
+ },
+ "grip": {
+  "planted_bw": 0.25,
+  "slip_scale_mps": 0.04,
+  "grace_s": 0.04,
+  "scrape_mm": 1.0,
+  "scrape_v_mps": 0.03,
+  "w_scrape": 0.5
+ },
+ "straight": {
+  "_doc": "per tick q = 1 - min(1, c(stride-averaged cross-track y; xt_free, xt_scale) + c(stride-averaged lateral velocity; lv_free, lv_scale) + w_head c(heading error; head_free, head_scale)). Stride averaging (window = one gait cycle) removes the natural left-right weight transfer. The line is the commanded starting line (no distance allowance, unlike V9). Yaw rate is logged, not penalized.",
+  "window_cycles": 1.0,
+  "xt_free_m": 0.005,
+  "xt_scale_m": 0.02,
+  "lv_free_mps": 0.002,
+  "lv_scale_mps": 0.006,
+  "w_head": 0.5,
+  "head_free_deg": 3.0,
+  "head_scale_deg": 12.0,
+  "yaw_tau_s": 1.0,
+  "yaw_free_dps": 1.0,
+  "yaw_scale_dps": 4.0,
+  "lat_free_m": 0.01,
+  "lat_per_m": 0.0,
+  "lat_scale_m": 0.03
+ },
+ "startup": {
+  "w_transfer": 0.4,
+  "w_second": 0.4,
+  "w_pitch": 0.2,
+  "pitch_free_deg": 3.0,
+  "pitch_span_deg": 5.0,
+  "lunge_m": 0.02,
+  "window_s": 4.0
+ },
+ "terminal": {
+  "stop_penalty": -50.0,
+  "ret_ok": 1.0,
+  "ret_fail": -1.0
+ },
+ "hardware": {
+  "pen_keys": [
+   "impact",
+   "servo_overload",
+   "servo_load",
+   "joint_limits",
+   "leg_collision",
+   "backdrive"
+  ],
+  "w_v04": 1.0,
+  "w_e_smooth": 0.02
+ },
+ "friction": {
+  "_doc": "effective sole-floor mu (MuJoCo max() combination of equally scaled geoms = the draw). 'original' = V9's mixture: bands low [0.40,0.50], medium [0.50,0.725], normal [0.725,1.20] in strict rotation (width 0.80). 'expanded' (width 1.60, 0.20-1.80): per training episode, a strict 10-slot rotation of components: 6 x original (itself rotating its 3 bands), 3 x U(0.20, 0.40), 1 x U(1.20, 1.80) -> exactly 60 / 30 / 10 %. Draws come from an RNG keyed on (worker seed, episode count, rank) only, so arms B-E see the identical friction sequence.",
+  "original": {
+   "bands": [
+    [
+     0.4,
+     0.5
+    ],
+    [
+     0.5,
+     0.725
+    ],
+    [
+     0.725,
+     1.2
+    ]
+   ]
+  },
+  "expanded": {
+   "slots": [
+    "orig",
+    "orig",
+    "vlow",
+    "orig",
+    "orig",
+    "vlow",
+    "orig",
+    "high",
+    "orig",
+    "vlow"
+   ],
+   "vlow": [
+    0.2,
+    0.4
+   ],
+   "high": [
+    1.2,
+    1.8
+   ]
+  },
+  "eval_grips": {
+   "vlow": [
+    0.2,
+    0.4
+   ],
+   "low": [
+    0.4,
+    0.5
+   ],
+   "normal": [
+    0.725,
+    1.2
+   ],
+   "high": [
+    1.2,
+    1.8
+   ]
+  },
+  "rank_grips": [
+   "low",
+   "normal"
+  ]
+ },
+ "arms": {
+  "A": {
+   "label": "V10-A gap 16 mm, original mu",
+   "friction": "original",
+   "set": {
+    "steps.gap_target_m": 0.016
+   }
+  },
+  "B": {
+   "label": "V10-B gap 16 mm, expanded mu",
+   "friction": "expanded",
+   "set": {
+    "steps.gap_target_m": 0.016
+   }
+  },
+  "C": {
+   "label": "V10-C gap 32 mm, expanded mu",
+   "friction": "expanded",
+   "set": {
+    "steps.gap_target_m": 0.032
+   }
+  },
+  "D": {
+   "label": "V10-D gap 64 mm (stretch), expanded mu",
+   "friction": "expanded",
+   "set": {
+    "steps.gap_target_m": 0.064
+   }
+  },
+  "E": {
+   "label": "V10-E gap 128 mm (stretch), expanded mu",
+   "friction": "expanded",
+   "set": {
+    "steps.gap_target_m": 0.128
+   }
+  }
+ },
+ "train": {
+  "steps_per_branch": 7000000,
+  "monitor_every": 500000,
+  "monitor_seeds": 10,
+  "n_envs": 8,
+  "workers": 9,
+  "seed": 0,
+  "ppo": {
+   "lr": 3e-05,
+   "clip": 0.1,
+   "kl": 0.01,
+   "epochs": 10,
+   "rollout": 4096,
+   "batch": 512,
+   "gamma": 0.99,
+   "lambda": 0.95,
+   "critic_warmup": 102400,
+   "kl_stop": 0.04
+  }
+ },
+ "select": {
+  "_doc": "per arm on DEV seeds (low + normal grips): the monitored checkpoint (0k = V9-D) with the highest mean score10 whose walking-stop rate <= V9-D's + max_stop_increase in each of those grips.",
+  "max_stop_increase": 0.05
+ },
+ "final": {
+  "seeds": 40,
+  "parents": [
+   "V9D",
+   "V8C"
+  ]
+ },
+ "arm": "A",
+ "friction_kind": "original",
+ "v11": {
+  "branch": "CL_straight",
+  "stage": "V13",
+  "terms": [
+   "clearance",
+   "straight",
+   "width"
+  ],
+  "clear_target_m": 0.025,
+  "clearance": {
+   "_doc": "Per EXPECTED swing (gait clock; one per leg per cycle; missed lift-offs count): h = peak over the scheduled mid-swing (u in [u_lo, u_hi]) of the LOWEST sole point (toe or heel) above the local floor. height credit q = min(1, h / (H * ramp(t))) (no bonus above H). LANDING GATE g, settled when that foot's next touchdown is scored (R10 touchdown record): g = 1 for an alternating load-bearing (>= min_load_bw) touchdown landing ahead of the other foot AND of its own hip with torso progress dx >= progress_frac x commanded progress since the previous touchdown (or the command moved < progress_min_m); g = landed_partial for any other load-bearing touchdown; g = 0 if the foot does not land before its next expected swing begins. Penalty = w * T / N_exp * (1 - q * g) once per expected swing, so full credit needs the height AND a clean forward step. STANCE FOOT ON THE FLOOR: while the other foot is in its scheduled mid-swing, the stance foot's lowest sole point above the floor costs stance.w per tick x min(1, ((z - free) / (full - free))^2). Toe contact (< toe_contact_mm) per swing window, first touch after the peak (kick-then-drag) and stance lift are logged per foot.",
+   "w": 0.4,
+   "u_lo": 0.15,
+   "u_hi": 0.85,
+   "toe_contact_mm": 1.0,
+   "gate": {
+    "landed_partial": 0.5,
+    "progress_frac": 0.5,
+    "progress_min_m": 0.002,
+    "min_load_bw": 0.5
+   },
+   "stance": {
+    "w": 0.1,
+    "free_mm": 3.0,
+    "full_mm": 10.0
+   }
+  },
+  "straight_b": {
+   "_doc": "Straightness objective (B1 and C): per-tick penalty = T-normalised  w_lat * min(1, c(|stride-mean cross-track|; xt_free, xt_scale) + c(|stride lateral velocity|; lv_free, lv_scale)) + w_head * c(|stride-mean heading error|; head_free, head_scale). Cross-track and heading are measured from the STARTING line / heading (the torso progress term of R10 already projects onto the starting heading). Stride = one gait cycle (0.51 s) moving average, so normal left-right weight transfer is free. c(x; f, s) = min(1, (max(0, x - f) / s)^2).",
+   "w_lat": 0.5,
+   "w_head": 0.3,
+   "xt_free_m": 0.003,
+   "xt_scale_m": 0.02,
+   "lv_free_mps": 0.002,
+   "lv_scale_mps": 0.006,
+   "head_free_deg": 1.5,
+   "head_scale_deg": 8.0
+  },
+  "width": {
+   "_doc": "STRONGER LEG ALIGNMENT (AL, AC). Same definitions as V11 (calibrated neutral = the settled crouch of each episode; foot 0 = physical left; frontal angle positive = foot outward), tighter bands and higher weights, PLUS a through-stance term: on every DOUBLE-SUPPORT tick (both feet load-bearing >= ds_min_load_bw and both soles < ds_max_z_mm) the leg-lean deviations d_L, d_R (outward +) are split into COMMON mode (d_L + d_R) / 2 (both legs inward = V-legs / collapse, both outward = splay) and DIFFERENTIAL mode (d_L - d_R) / 2 (= the torso shifting over one foot: normal side-to-side weight transfer). Only the common mode is charged: cm.w per tick x min(1, ((|cm| - free) / (full - free))^2), T-normalised. Touchdown lean (per leg) and width as V11 with the bands below.",
+   "w": 0.4,
+   "lo_frac": 0.85,
+   "hi_frac": 1.12,
+   "lo_full_frac": 0.6,
+   "hi_full_frac": 1.35,
+   "lean": {
+    "w": 0.3,
+    "free_deg": 4.0,
+    "full_deg": 12.0
+   },
+   "cm": {
+    "w": 0.5,
+    "free_deg": 3.0,
+    "full_deg": 10.0,
+    "ds_min_load_bw": 0.2,
+    "ds_max_z_mm": 3.0
+   }
+  },
+  "terminal": {
+   "stop_penalty": -50.0,
+   "ret_ok": 1.0,
+   "ret_fail": -1.0,
+   "charge_remaining_on_stop": true
+  }
+ },
+ "v12": {
+  "arm": "AL",
+  "ff_m": 0.0,
+  "ff_gain": 1.0
+ },
+ "v13": {
+  "objective": "straight",
+  "parent": "CL",
+  "marks_mm": [
+   20,
+   25,
+   30,
+   35,
+   40
+  ],
+  "calib": {
+   "v_ss": 0.06583208986195985,
+   "v_ss_0p025": 0.06583208986195985,
+   "travel_m": 0.8273102507883227,
+   "gap_median_m": 0.012311734923087818,
+   "pitch_p50_deg": 4.652,
+   "pitch_p75_deg": 6.44225,
+   "pitch_p95_deg": 8.05405,
+   "pitch_max_deg": 11.256215579838766,
+   "pitch_free_deg": 6.44225,
+   "n": 32,
+   "swing_dur_med_s": 0.2,
+   "toe_med_completed_mm_L": 20.09411197284078,
+   "toe_med_completed_mm_R": 18.461991487404138
+  },
+  "reference": {
+   "source": "AL 14000k successful strides (alternating, load-bearing, clean forward steps) on REF episodes",
+   "width_ratio_median": 0.8921959596343452,
+   "width_ratio_p10_p90": [
+    0.8320265243095963,
+    0.9538278774515108
+   ],
+   "dm_absmean_deg": 1.631676709801786,
+   "cm_lean_absmean_deg": 1.7147604894883046,
+   "lean_absdev_deg": 3.821884423201549,
+   "n_strides": 2830
+  },
+  "straight13": {
+   "w_abs": 0.2,
+   "abs_free_m": 0.01,
+   "abs_scale_m": 0.04,
+   "w_still": 0.3,
+   "still_frac": 0.5,
+   "_doc": "per tick: w_abs x c(|cross-track from the starting line|) (not stride-averaged) + w_still x (1 - min(1, stride torso progress / (still_frac x the parent's measured stride progress))): drifting sideways or standing still both cost"
+  }
+ },
+ "v14": {
+  "lane": "A_5cm",
+  "balance": {
+   "pitch_free_from": "calibration",
+   "pitch_free_min_deg": 4.0,
+   "pitch_free_max_deg": 8.0,
+   "pitch_full_extra_deg": 7.0,
+   "w_pitch": 0.25,
+   "sustain_s": 0.3,
+   "w_sustain": 0.15,
+   "rate_gate_deg": 8.0,
+   "rate_free_dps": 15.0,
+   "rate_full_dps": 80.0,
+   "w_rate": 0.4,
+   "bal_stop_extra": -50.0,
+   "_doc": "per tick (simulation truth, never a policy input): forward pitch p = nose-down torso pitch (deg, absolute, from gravity); free = the parent's own natural lean (p75 of p over its nominal calibration episodes, clipped to [min, max]) - a small natural lean costs nothing; cost w_pitch x min(1, ((p - free) / full_extra)^2) + w_sustain while p has stayed above free for more than sustain_s + w_rate x min(1, ((forward pitch rate - rate_free) / (rate_full - rate_free))^2) once p > rate_gate (continued forward rotation as the 15 deg tilt limit approaches). BALANCE STOP (tilt, rotation, fall, break during walking): bal_stop_extra ON TOP of the existing stop penalty and remaining-time charge. Heading stops are not balance stops.",
+   "_doc_v16": "V14 balance terms with softer lean costs (w_pitch 0.4 -> 0.25, w_sustain 0.3 -> 0.15) so a natural forward lean is not over-paid; free lean = each parent's own p75 pitch (calibrated in preflight); the rotation term near the tilt limit and the -50 balance-stop extra are unchanged.",
+   "pitch_free_deg": 6.44225,
+   "pitch_full_deg": 13.44225
+  },
+  "push": {
+   "p_episode": 0.6,
+   "n_max": 2,
+   "t_window_s": [
+    3.0,
+    13.5
+   ],
+   "mag_rad_s": [
+    0.275,
+    1.25
+   ],
+   "p_forward": 0.7
+  },
+  "lane_cfg": {
+   "clear_ref": {
+    "w": 0.0
+   },
+   "weak_clear": {
+    "w": 0.0
+   },
+   "impact": {
+    "w": 0.0,
+    "free_bw": 1.6,
+    "full_bw": 2.6
+   },
+   "still": {
+    "w": 0.0,
+    "frac": 0.5
+   }
+  }
+ },
+ "v16": {
+  "lane": "A_5cm",
+  "parent": "A",
+  "objective": "straight",
+  "target_m": 0.05,
+  "lift": {
+   "metric": "ANKLE LIFT (primary). Point = the ankle joint centre (MuJoCo joint anchor of left_ankle / right_ankle). A swing = the foot's contact-tracker airborne interval (lift-off when its load drops below 0.02 body weight, touchdown when it rises above 0.10 BW; shorter than 0.06 s = a flicker, not a swing). Liftoff reference = the ankle's height above the local floor at the last loaded tick before lift-off. lift(t) = (ankle z(t) - floor z under the ankle at t) - liftoff reference. Swing mean = average of lift(t) over every airborne 20 ms tick; swing peak = its maximum. Per foot: the average of the swing means (and of the peaks) over COMPLETED swings, left and right separately. Local floor = the world floor geometry under the point (the simulated ground is one flat plane; the code evaluates it generally).",
+   "completed": "a swing that (1) lasts >= 0.06 s, (2) lands, (3) accepts weight (that foot >= 0.5 BW within 0.2 s of touchdown), (4) moves forward (ankle >= 5 mm along the walking direction and lands ahead of the other ankle), (5) alternates with the previous swing, and (6) leads into continued walking (the other foot's next swing lands, or the 15 s walk completes).",
+   "meets_target": "a completed swing whose mean ankle lift >= the lane target",
+   "min_air_s": 0.06,
+   "accept_bw": 0.5,
+   "accept_window_s": 0.2,
+   "forward_min_m": 0.005,
+   "scrape_min_lift_m": 0.005,
+   "impact_window_s": 0.1,
+   "reward": {
+    "w_target": 0.2,
+    "w_weak": 0.1,
+    "w_pair": 0.1,
+    "w_incomplete": 0.3,
+    "w_scrape": 0.1,
+    "w_impact": 0.1,
+    "impact_free_bw": 1.6,
+    "impact_full_bw": 2.6,
+    "w_dur": 0.2,
+    "dur_free_x": 1.3,
+    "dur_full_x": 2.0,
+    "w_slip": 0.2,
+    "slip_free_mmps": 10.0,
+    "slip_full_mmps": 60.0,
+    "w_recover": 1.0,
+    "recover_s": 2.0,
+    "recover_margin_deg": 1.0,
+    "w_still": 0.3,
+    "still_frac": 0.5,
+    "weak_window": 6,
+    "_doc": "kT = T / expected swings (the V11-V14 per-swing normaliser). Paid when a swing is RESOLVED (after the other foot's next swing lands, so the walk continued): completed -> kT x [w_target x min(1, mean/H) + w_weak x min(1, mean/H) if this foot is currently the lower one (mean of its last 6 completed swings)]; PAIR (successive completed left/right swings) -> kT x w_pair x min(1, lower mean / H): only the LOWER swing earns it, so the gap closes only by bringing the low foot up (no symmetry credit when the higher foot drops; the gap is tracked, never paid); a swing that does not complete (no landing, no weight acceptance, not forward, repeated foot, walk stopped) -> - kT x w_incomplete. Costs: toe scrape (contact while airborne after the ankle rose 5 mm) kT x w_scrape; landing impact kT x w_impact x ramp(peak load in 0.1 s, 1.6..2.6 BW); swing duration kT x w_dur x c2(duration, 1.3x..2.0x the parent's median swing) - lingering on one foot to inflate the average scores poorly; stance-foot slip per tick w_slip x c2(loaded stance sole speed, 10..60 mm/s) while the other foot is airborne; keep moving (clearance parent; the straight parent keeps its V13 standing-still cost) w_still x (1 - stride progress / (0.5 x parent steady speed x ramp)). RECOVERY: each TRAINING forward kick followed by 2 s without a stop and the torso back within 1 deg of the parent's natural lean pays kT x w_recover (external kicks only: a self-made tip cannot farm it)."
+   }
+  },
+  "swing_dur_med_s": 0.2,
+  "v_ss": 0.06583208986195985,
+  "pitch_free_deg": 6.44225,
+  "clear_H_m": null
+ }
+}

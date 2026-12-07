@@ -1,0 +1,80 @@
+{
+ "_doc": "BlueBot Walk V9 - the ONE editable config (weights, thresholds, branches, budget). Read by every v9/*.py; frozen into each run dir at launch (config_used.json) so a resumed run keeps its settings. Units: m, s, deg, BW (body weight). Shares must sum to 1 per branch (checked).",
+
+ "episode": {
+  "_doc": "Primary = the actual Pi floor profile: settled crouch (2 s static hold), gait phase 0, 0 -> 0.025 m/s at 0.010 m/s^2, 10 s walking (500 ticks, ~219 mm commanded), then the Pi return to crouch. Training uses only this profile (p_pi 1.0). kick_p: V06's symmetric random torso spin at the start (pitch +-12 deg/s, roll +-8 deg/s) kept for robustness in TRAINING only; every evaluation starts with no kick (no external push).",
+  "v": 0.025, "accel": 0.010, "walk_ticks": 500, "p_pi": 1.0, "kick_p": 0.5, "settle_s": [0.5, 1.5], "eval_settle_s": 2.0
+ },
+
+ "shares": {"steps": 0.35, "progress": 0.30, "grip": 0.15, "straight": 0.15, "startup": 0.05},
+
+ "steps": {
+  "_doc": "Each touchdown is scored once (after its weight-acceptance window). credit = g_fwd * (w_clear g_clear + w_air g_air + w_load g_load) * g_prog * g_slip * g_path, each g in [0, 1] and saturating at its target (exaggeration earns nothing). A touchdown by the same foot as the previous touchdown (not alternating) earns 0. Reward per touchdown = share_steps * T / n_expected * credit; the episode's summed credit is capped at n_expected (= cadence 2 / reference period * walking time).",
+  "clear_target_m": 0.003, "air_target_s": 0.040, "fwd_target_m": 0.008,
+  "w_clear": 0.4, "w_air": 0.3, "w_load": 0.3,
+  "swing_bw": 0.05, "land_bw": 0.15, "min_air_s": 0.02, "accept_s": 0.20, "accept_bw": 0.5,
+  "ramp_floor": 0.4,
+  "_ramp_doc": "partial credit for shorter productive steps during the ramp: the forward target is fwd_target * max(ramp_floor, v_cmd(t) / v_final)",
+  "prog_frac": 0.5, "prog_min_m": 0.001,
+  "_prog_doc": "g_prog = clip(torso advance since the previous touchdown / max(prog_frac * commanded advance over the same interval, prog_min), 0, 1)",
+  "opp_slip_free_m": 0.002, "opp_slip_span_m": 0.006,
+  "path": {"on": false, "lat_allow_m": 0.006, "lat_scale_m": 0.010, "w_lat": 1.0, "rev_hyst_m": 0.002, "w_rev": 0.5, "hip_filter_cycles": 1.0,
+           "_doc": "C / E only: swing foot tracked relative to the hips (hip midpoint low-passed over one gait cycle, so ordinary pelvis sway is not a loop) in a frame aligned with the torso heading at lift-off. Lateral excursion = max |deviation from the lift-off -> touchdown chord|; reversals = fore-aft direction changes larger than rev_hyst. g_path = 1 - min(1, w_lat max(0, lat - lat_allow) / lat_scale + w_rev reversals). Stance phase is never scored."}
+ },
+
+ "progress": {
+  "_doc": "per tick: q = clip(torso advance along the START heading over the last gait cycle / max(commanded advance over that cycle, min_m), 0, 1) * ahead_factor. Capped at the commanded pace (walking faster earns nothing extra). Sideways motion and rocking advance nothing. ahead_factor = 1 - min(1, (max(0, x - x_cmd - ahead_free) / ahead_scale)^2) is OFF (ahead_free_m null): in simulation V8-C walks ~2.7x the 0.025 m/s command (685 mm in 10 s vs 219 mm), so an ahead penalty would zero this share for most of the episode and train the gait to slow down, while the real robot barely moves. Lunges are handled by the startup lunge guard and the walking stops.",
+  "window_cycles": 1.0, "min_m": 0.001, "ahead_free_m": null, "ahead_scale_m": 0.030
+ },
+
+ "grip": {
+  "_doc": "per tick: q = 1 - min(1, sum over loaded feet (load >= planted_bw, not within grace_s of touchdown = ordinary foot roll) of min(1, (contact-point speed / slip_scale)^2) + w_scrape * number of scraping toes (sole < scrape_mm, load < planted_bw, horizontal speed > scrape_v))",
+  "planted_bw": 0.25, "slip_scale_mps": 0.040, "grace_s": 0.04, "scrape_mm": 1.0, "scrape_v_mps": 0.03, "w_scrape": 0.5
+ },
+
+ "straight": {
+  "_doc": "per tick: q = 1 - min(1, c_yaw + c_head + c_lat); c = min(1, (max(0, |value| - free) / scale)^2); yaw rate low-passed with time constant yaw_tau_s (sustained yaw, not the gait's oscillation). Physical V8-C parquet runs hit the 20 deg heading stop near 6 s (~3.3 deg/s).",
+  "yaw_tau_s": 1.0, "yaw_free_dps": 1.0, "yaw_scale_dps": 4.0, "head_free_deg": 3.0, "head_scale_deg": 12.0, "lat_free_m": 0.010, "lat_per_m": 0.05, "lat_scale_m": 0.030,
+  "_lat_doc": "lateral drift allowance = lat_free + lat_per_m * forward travel (about 3 deg of drift angle), so a longer walk is not penalized for the same straightness"
+ },
+
+ "startup": {
+  "_doc": "one-time credits (sum <= 1) * share_startup * T: first touchdown accepts weight and moves forward (w_transfer, = g_load * g_fwd of that touchdown); the following OPPOSITE-foot touchdown (w_second * its step credit); forward pitch kept under control while that foot swings (w_pitch * g_fwd * g_prog of that touchdown * (1 - clip((max pitch change - pitch_free) / pitch_span, 0, 1)); no credit for a controlled march in place). Lunge guard: if the torso has moved more than lunge_m ahead of the mean of both feet (relative to the start) before the event, that event earns 0. Events after window_s earn 0.",
+  "w_transfer": 0.4, "w_second": 0.4, "w_pitch": 0.2, "pitch_free_deg": 3.0, "pitch_span_deg": 5.0, "lunge_m": 0.020, "window_s": 4.0
+ },
+
+ "terminal": {
+  "_doc": "Walking stop (fall, tilt 15 deg, rotation 3 rad/s, heading 20 deg, 3 BW break - the env's / Pi's limits, unchanged): stop_penalty, and the episode ends (all remaining non-negative tick rewards are forfeited). Return to crouch (after a completed walk only) is scored SEPARATELY and small: ret_ok / ret_fail.",
+  "stop_penalty": -50.0, "ret_ok": 1.0, "ret_fail": -1.0
+ },
+
+ "hardware": {
+  "_doc": "Inherited hardware-protection penalties kept as a multiplicative factor on the tick reward (exp(-sum)), exactly the exponents the parent used: impact, servo overload/load, joint limits, leg collision, backdrive, plus V04's hard-landing touchdown cost and an effort term on the learner's correction. Every other inherited term (imitation, contact match, tracking, Goal V2 progress / success, V06-A2 startup costs, V8 R8) is NOT in the V9 reward; all are still computed and logged per episode (reward audit).",
+  "pen_keys": ["impact", "servo_overload", "servo_load", "joint_limits", "leg_collision", "backdrive"], "w_v04": 1.0, "w_e_smooth": 0.02
+ },
+
+ "branches": {
+  "A": {"label": "V9-A control", "doc": "shared reward, original full-credit targets 3 mm / 40 ms / 8 mm"},
+  "B": {"label": "V9-B doubled targets", "doc": "A with clearance 6 mm, unloaded 80 ms, forward swing travel 16 mm (only these three)",
+        "set": {"steps.clear_target_m": 0.006, "steps.air_target_s": 0.080, "steps.fwd_target_m": 0.016}},
+  "C": {"label": "V9-C swing path", "doc": "B + swing-path term (lateral excursion, fore-aft reversals) inside the clean-step credit",
+        "set": {"steps.clear_target_m": 0.006, "steps.air_target_s": 0.080, "steps.fwd_target_m": 0.016, "steps.path.on": true}},
+  "D": {"label": "V9-D own startup", "doc": "B + startup share 0.05 -> 0.15 (other shares scaled by 0.85 / 0.95 so the total stays 1)",
+        "set": {"steps.clear_target_m": 0.006, "steps.air_target_s": 0.080, "steps.fwd_target_m": 0.016, "shares.startup": 0.15}},
+  "E": {"label": "V9-E combined", "doc": "B + C's swing-path term + D's startup weighting (same individual settings)",
+        "set": {"steps.clear_target_m": 0.006, "steps.air_target_s": 0.080, "steps.fwd_target_m": 0.016, "steps.path.on": true, "shares.startup": 0.15}}
+ },
+
+ "train": {
+  "steps_per_branch": 7000000, "hours_target_total": 8.0, "hours_training": 7.0, "rate_assumed": 1400,
+  "monitor_every": 500000, "monitor_seeds": 12, "n_envs": 8, "workers": 9, "seed": 0,
+  "ppo": {"lr": 3e-5, "clip": 0.1, "kl": 0.01, "epochs": 10, "rollout": 4096, "batch": 512, "gamma": 0.99, "lambda": 0.95, "critic_warmup": 102400, "kl_stop": 0.04}
+ },
+
+ "friction": {"_doc": "V8-C's randomized distribution for every branch: one band per training episode in strict rotation, mu uniform in the band. Evaluation grips: low / medium / normal = the same three bands, mu drawn per seed (identical for every policy).",
+              "bands": {"low": [0.40, 0.50], "medium": [0.50, 0.725], "normal": [0.725, 1.20]}},
+
+ "select": {"_doc": "per branch, on DEV seeds: the monitored checkpoint (0k = V8-C itself) with the highest mean walk_score9 over the three grips whose walking-stop rate is <= V8-C's + max_stop_increase in every grip. Return to crouch is NOT a criterion.", "max_stop_increase": 0.05},
+
+ "final": {"seeds": 48, "video_seeds": 2}
+}

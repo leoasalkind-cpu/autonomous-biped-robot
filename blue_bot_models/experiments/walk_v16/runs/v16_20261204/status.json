@@ -1,0 +1,140 @@
+{
+ "updated": "2026-12-04 21:46:17",
+ "supervisor_pid": 63805,
+ "stage": "finished",
+ "lanes_parallel": 3,
+ "total_steps": 30000000,
+ "cleared_steps": 30000000,
+ "running": {},
+ "runs": {
+  "B_4cm": {
+   "steps": 5000000,
+   "cleared_to": 5000000,
+   "done": true,
+   "running": false,
+   "flagged": false,
+   "best": "checkpoint_500k",
+   "last_monitor": "checkpoint_5000k",
+   "last_lift_cm_L_R": [
+    1.07,
+    1.09
+   ],
+   "last_score": 0.6349867576542563,
+   "last_verdict": "NOT_ELIGIBLE"
+  },
+  "B_5cm": {
+   "steps": 5000000,
+   "cleared_to": 5000000,
+   "done": true,
+   "running": false,
+   "flagged": false,
+   "best": "checkpoint_3000k",
+   "last_monitor": "checkpoint_5000k",
+   "last_lift_cm_L_R": [
+    0.98,
+    0.97
+   ],
+   "last_score": 0.6413659083453177,
+   "last_verdict": "NOT_ELIGIBLE"
+  },
+  "A_4cm": {
+   "steps": 5000000,
+   "cleared_to": 5000000,
+   "done": true,
+   "running": false,
+   "flagged": false,
+   "best": "checkpoint_3000k",
+   "last_monitor": "checkpoint_5000k",
+   "last_lift_cm_L_R": [
+    0.92,
+    0.99
+   ],
+   "last_score": 0.6881563498151471,
+   "last_verdict": "ELIGIBLE"
+  },
+  "A_5cm": {
+   "steps": 10000000,
+   "cleared_to": 10000000,
+   "done": true,
+   "running": false,
+   "flagged": false,
+   "best": "checkpoint_5500k",
+   "last_monitor": "checkpoint_10000k",
+   "last_lift_cm_L_R": [
+    0.85,
+    0.91
+   ],
+   "last_score": 0.6671088907235545,
+   "last_verdict": "ELIGIBLE"
+  },
+  "B_3cm": {
+   "steps": 5000000,
+   "cleared_to": 5000000,
+   "done": true,
+   "running": false,
+   "flagged": false,
+   "best": "checkpoint_2000k",
+   "last_monitor": "checkpoint_5000k",
+   "last_lift_cm_L_R": [
+    1.05,
+    1.02
+   ],
+   "last_score": 0.6844293311621562,
+   "last_verdict": "NOT_ELIGIBLE"
+  }
+ },
+ "flagged": {},
+ "repairs_used": 0,
+ "events_tail": [
+  {
+   "t": "19:06:58",
+   "msg": "A_4cm -> 5,000,000 block complete (exit 0)"
+  },
+  {
+   "t": "19:06:58",
+   "msg": "A_4cm: block to 5,000,000 done -> STOP (gain -0.002 < 0.005); best checkpoint_3000k, final checkpoint_5000k"
+  },
+  {
+   "t": "20:31:35",
+   "msg": "B_3cm -> 5,000,000 block complete (exit 0)"
+  },
+  {
+   "t": "20:31:35",
+   "msg": "B_3cm: block to 5,000,000 done -> STOP (gain -0.012 < 0.005); best checkpoint_2000k, final checkpoint_5000k"
+  },
+  {
+   "t": "20:32:05",
+   "msg": "A_5cm -> 5,000,000 block complete (exit 0)"
+  },
+  {
+   "t": "20:32:05",
+   "msg": "A_5cm: block to 5,000,000 done; best DEV score 0.687 vs 0.681 before (gain +0.006) -> EXTEND to 10,000,000"
+  },
+  {
+   "t": "20:32:05",
+   "msg": "launch A_5cm -> 10,000,000 steps (pid 70288)"
+  },
+  {
+   "t": "21:30:30",
+   "msg": "A_5cm -> 10,000,000 block complete (exit 0)"
+  },
+  {
+   "t": "21:30:30",
+   "msg": "A_5cm: block to 10,000,000 done -> STOP (gain +0.001 < 0.005); best checkpoint_5500k, final checkpoint_10000k"
+  },
+  {
+   "t": "21:30:30",
+   "msg": "training queue finished; flagged: none"
+  },
+  {
+   "t": "21:30:30",
+   "stage": "held-out final + videos + gallery"
+  },
+  {
+   "t": "21:46:17",
+   "stage": "finished"
+  }
+ ],
+ "aggregate_steps_per_s": 1691.4089093850005,
+ "eta_cleared_work": "21:46"
+}

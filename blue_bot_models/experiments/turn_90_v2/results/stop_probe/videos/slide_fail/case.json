@@ -1,0 +1,72 @@
+{
+ "name": "slide_fail",
+ "group_size": 26,
+ "group_median": 4.343122159280099,
+ "cell": "rand",
+ "seed": 700001606,
+ "angle_deg": -90.0,
+ "outcome_s0": "hold_fail",
+ "outcome_c91": "success",
+ "watch_t": 9.339999999999868,
+ "first_joint": {
+  "index": 5,
+  "name": "right_hip_pitch",
+  "target_diff_deg": 1.7039769550866524,
+  "track_err_s0_deg": -6.970472018092873,
+  "track_err_c91_deg": -5.337218488688846
+ },
+ "baseline": {
+  "heading_at_brake_deg": 89.1664533909567,
+  "heading_at_touchdown_deg": 91.81285010563822,
+  "heading_at_hold_deg": 92.52436296255836,
+  "turned_brake_to_hold_deg": 3.3579095716016525,
+  "slide_from_touchdown_mm": 7.6135691577463875,
+  "hold_foot_slide_mm": 4.406393471883773,
+  "t_brake": 7.539999999999907,
+  "t_touchdown": 9.119999999999873,
+  "t_hold": 10.579999999999842
+ },
+ "variant": {
+  "heading_at_brake_deg": 89.1664533909567,
+  "heading_at_touchdown_deg": 92.11451453398483,
+  "heading_at_hold_deg": 92.93606772537447,
+  "turned_brake_to_hold_deg": 3.769614334417767,
+  "slide_from_touchdown_mm": 4.292131132077265,
+  "hold_foot_slide_mm": 0.3982123272296163,
+  "t_brake": 7.539999999999907,
+  "t_touchdown": 8.559999999999885,
+  "t_hold": 10.17999999999985
+ },
+ "roles": {
+  "s0 (blue)": "ref_in1.0_fade",
+  "c91 (orange)": "in0.6_fade"
+ },
+ "marks": {
+  "s0": {
+   "t_brake": 7.539999999999907,
+   "t_touchdown": 9.119999999999873,
+   "t_hold": 10.579999999999842,
+   "t_hold_end": 15.579999999999842,
+   "t_stop": null,
+   "stop_reason": null
+  },
+  "c91": {
+   "t_brake": 7.539999999999907,
+   "t_touchdown": 8.559999999999885,
+   "t_hold": 10.17999999999985,
+   "t_hold_end": 15.17999999999985,
+   "t_stop": null,
+   "stop_reason": null
+  }
+ },
+ "videos": [
+  "slide_fail_motion.mp4",
+  "slide_fail_joints.mp4"
+ ],
+ "csv": [
+  "slide_fail_s0_trace.csv",
+  "slide_fail_c91_trace.csv"
+ ],
+ "frames_per_video": 1304,
+ "conventions": "PHYSICAL side in deploy order (index 0-3 = physical left leg, 4-7 = physical right; the MJCF chain named left_* is the\nphysical right leg), servo frame (true angle minus the per-servo zero offset). Foot 0 / 1 = the plant's foot order (load_l / load_r)."
+}

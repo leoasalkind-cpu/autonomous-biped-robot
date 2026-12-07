@@ -1,0 +1,174 @@
+[
+ {
+  "name": "gain_left",
+  "pattern": "gain: heading_miss:undershoot decided in slowing (braking -> touchdown)",
+  "pattern_size": 4,
+  "cell": "rand",
+  "seed": 702001004,
+  "angle_deg": 90.0,
+  "outcome_s0": "heading_miss",
+  "outcome_c91": "success",
+  "watch_t": 7.479999999999908,
+  "first_brake_t": 7.4599999999999085,
+  "heading_diff_at_brake_deg": -3.7535645538612954,
+  "heading_diff_at_watch_deg": -3.211527280156858,
+  "first_joint": {
+   "index": 2,
+   "name": "left_knee",
+   "target_diff_deg": 1.0696269480574945,
+   "track_err_s0_deg": 0.12809214917370607,
+   "track_err_c91_deg": 0.7099576769829935
+  },
+  "t_body_sep": 1.3000000000000012,
+  "joint_order": "body motion first",
+  "s0": {
+   "heading_err_deg": -3.7065453607549017,
+   "err_at_brake_deg": -2.197782462686206,
+   "rate_at_brake_dps": 12.662176887661012,
+   "turned_brake_to_touchdown_deg": -1.681735172051404,
+   "turned_touchdown_to_hold_deg": 0.1729722739827082,
+   "t_brake": 7.4599999999999085,
+   "t_touchdown": 9.019999999999875,
+   "t_hold": 10.499999999999844
+  },
+  "c91": {
+   "heading_err_deg": -2.83045859944869,
+   "err_at_brake_deg": -2.4608645510709266,
+   "rate_at_brake_dps": 10.17531178230863,
+   "turned_brake_to_touchdown_deg": -0.17269355222167349,
+   "turned_touchdown_to_hold_deg": -0.19690049615608984,
+   "t_brake": 7.779999999999902,
+   "t_touchdown": 9.29999999999987,
+   "t_hold": 10.819999999999837
+  }
+ },
+ {
+  "name": "gain_right",
+  "pattern": "gain: heading_miss:undershoot decided in slowing (braking -> touchdown)",
+  "pattern_size": 5,
+  "cell": "grip_high",
+  "seed": 702003022,
+  "angle_deg": -90.0,
+  "outcome_s0": "heading_miss",
+  "outcome_c91": "success",
+  "watch_t": 7.619999999999905,
+  "first_brake_t": 7.579999999999906,
+  "heading_diff_at_brake_deg": -15.74681733149184,
+  "heading_diff_at_watch_deg": -15.234572123715793,
+  "first_joint": {
+   "index": 3,
+   "name": "left_ankle",
+   "target_diff_deg": 1.0578032995410809,
+   "track_err_s0_deg": -0.49873957052034357,
+   "track_err_c91_deg": -0.8869198124690623
+  },
+  "t_body_sep": 2.5600000000000023,
+  "joint_order": "body motion first",
+  "s0": {
+   "heading_err_deg": -6.945304410280258,
+   "err_at_brake_deg": -1.891532572546467,
+   "rate_at_brake_dps": 13.330267473661984,
+   "turned_brake_to_touchdown_deg": -4.4380728309581485,
+   "turned_touchdown_to_hold_deg": -0.6156990067756425,
+   "t_brake": 7.579999999999906,
+   "t_touchdown": 9.059999999999874,
+   "t_hold": 10.65999999999984
+  },
+  "c91": {
+   "heading_err_deg": -2.480456598547434,
+   "err_at_brake_deg": -1.7636883064583913,
+   "rate_at_brake_dps": 4.454382561750086,
+   "turned_brake_to_touchdown_deg": -0.27433937029627486,
+   "turned_touchdown_to_hold_deg": -0.44242892179276794,
+   "t_brake": 9.039999999999875,
+   "t_touchdown": 10.439999999999845,
+   "t_hold": 12.139999999999809
+  }
+ },
+ {
+  "name": "loss_left",
+  "pattern": "loss: heading_miss:undershoot decided in slowing (braking -> touchdown)",
+  "pattern_size": 6,
+  "cell": "grip_low",
+  "seed": 702002011,
+  "angle_deg": 90.0,
+  "outcome_s0": "success",
+  "outcome_c91": "heading_miss",
+  "watch_t": 6.979999999999917,
+  "first_brake_t": 6.879999999999919,
+  "heading_diff_at_brake_deg": -3.7324507843885613,
+  "heading_diff_at_watch_deg": -2.5500881803607456,
+  "first_joint": {
+   "index": 7,
+   "name": "right_ankle",
+   "target_diff_deg": 1.0416428082276832,
+   "track_err_s0_deg": -2.501761390850869,
+   "track_err_c91_deg": -2.0171628101863543
+  },
+  "t_body_sep": 1.220000000000001,
+  "joint_order": "joint moved with a similar target (lag / load)",
+  "s0": {
+   "heading_err_deg": -2.5671276296311305,
+   "err_at_brake_deg": 0.5225722910723647,
+   "rate_at_brake_dps": -0.9309319564969176,
+   "turned_brake_to_touchdown_deg": -3.2184844984767693,
+   "turned_touchdown_to_hold_deg": 0.12878457777327412,
+   "t_brake": 6.879999999999919,
+   "t_touchdown": 8.219999999999892,
+   "t_hold": 9.919999999999856
+  },
+  "c91": {
+   "heading_err_deg": -5.229183340508129,
+   "err_at_brake_deg": 1.2874510725381896,
+   "rate_at_brake_dps": 14.899773894868082,
+   "turned_brake_to_touchdown_deg": -6.077666732292599,
+   "turned_touchdown_to_hold_deg": -0.43896768075371995,
+   "t_brake": 7.419999999999909,
+   "t_touchdown": 9.219999999999871,
+   "t_hold": 10.459999999999845
+  }
+ },
+ {
+  "name": "loss_right",
+  "pattern": "loss: heading_miss:overshoot decided in slowing (braking -> touchdown)",
+  "pattern_size": 6,
+  "cell": "nominal",
+  "seed": 702000004,
+  "angle_deg": -90.0,
+  "outcome_s0": "success",
+  "outcome_c91": "heading_miss",
+  "watch_t": 7.779999999999902,
+  "first_brake_t": 7.7399999999999025,
+  "heading_diff_at_brake_deg": 2.773788829883557,
+  "heading_diff_at_watch_deg": 3.349757130917837,
+  "first_joint": {
+   "index": 5,
+   "name": "right_hip_pitch",
+   "target_diff_deg": 1.0168208048598504,
+   "track_err_s0_deg": -2.0580272743060286,
+   "track_err_c91_deg": -2.8909542424397126
+  },
+  "t_body_sep": 0.6000000000000005,
+  "joint_order": "joint moved with a similar target (lag / load)",
+  "s0": {
+   "heading_err_deg": 1.1933171446206359,
+   "err_at_brake_deg": 0.07596318103050237,
+   "rate_at_brake_dps": 22.382002961131988,
+   "turned_brake_to_touchdown_deg": 0.9286064335933162,
+   "turned_touchdown_to_hold_deg": 0.18874752999681732,
+   "t_brake": 7.759999999999902,
+   "t_touchdown": 9.29999999999987,
+   "t_hold": 10.799999999999837
+  },
+  "c91": {
+   "heading_err_deg": 4.259545809327264,
+   "err_at_brake_deg": 1.2731293287404242,
+   "rate_at_brake_dps": 24.998717972536106,
+   "turned_brake_to_touchdown_deg": 2.9316737967181155,
+   "turned_touchdown_to_hold_deg": 0.054742683868724384,
+   "t_brake": 7.7399999999999025,
+   "t_touchdown": 9.23999999999987,
+   "t_hold": 10.779999999999838
+  }
+ }
+]

@@ -1,0 +1,40 @@
+  [confirm] 96/960, 58 s
+  [confirm] 192/960, 114 s
+  [confirm] 288/960, 162 s
+  [confirm] 384/960, 214 s
+  [confirm] 480/960, 261 s
+  [confirm] 576/960, 307 s
+  [confirm] 672/960, 353 s
+  [confirm] 768/960, 388 s
+  [confirm] 864/960, 428 s
+  [confirm] 960/960, 462 s
+errors 0 wall 462
+{
+ "replication": {
+  "R1_success": true,
+  "R2_stops": true,
+  "R3_geometry": true,
+  "R4_direction": true,
+  "R5_regression_15_45": true,
+  "R5_detail": {
+   "45.0": true,
+   "15.0": true
+  },
+  "verdict": "REPLICATED"
+ },
+ "braking_change": {
+  "S1_fewer_pivots": false,
+  "S2_scan_ready_sooner": false,
+  "G1_success": true,
+  "G2_endpoint": true,
+  "G3_clearance": true,
+  "G4_stops": true,
+  "G5_direction": true,
+  "G6_regression_15_45": true,
+  "G6_detail": {
+   "45.0": true,
+   "15.0": true
+  },
+  "verdict": "KEEP_BOTH"
+ }
+}

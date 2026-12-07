@@ -1,0 +1,54 @@
+{
+ "title": "Early turning at +-90 deg, 30 cm arc: 8 cm heading lead vs odometry overestimate. Decision rule, frozen before any episode (calibration or comparison) is run",
+ "frozen_at": "2026-11-28, before t91/lead_odo_probe.py was first executed; sha256 stored in calibration.json and summary.json",
+ "reference": "c91_0k weights + turn_90_v2 C90 arc controller at 0.30 m (braking on sensed heading reaching target - 2 deg, odometry gate min_frac 0.5 and backstop d_cmd + 0.15 m, 5 deg steer overdrive, 1.0 s step in place, fade) + multi-step correction (wait 1.0 s, trigger 0.5 s outside +-3 deg, P90 pivot to within 1 deg) = R30 of results/radius_probe",
+ "versions": {
+  "BASE": "the reference exactly: heading plan h_plan = sign x min(|A|, (s + lead_m) / R), lead_m 0.08 m, s = the Pi's odometry (stop_and_stand_v1: odo_gain x integral of the commanded speed)",
+  "LEAD": "BASE with lead_m 0.03 m. Chosen from the earlier lookahead probes (turn_compare_v1 results/dev_lookahead_probe_45deg.json): the fixed 30 mm lead was the only variant passing all three tests at 45 deg, and the radius-scaled R x 6 deg (31 mm at 30 cm) behaved the same; no new lead screening is done here",
+  "CAL": "BASE with s replaced, IN THE HEADING PLAN ONLY, by the calibrated estimate s_cal = max(0, a x s + b). Braking (its odometry gate and backstop), the policy's odometry feature, the speed command and every safety limit keep the raw odometry. a, b are fitted on a separate calibration block and frozen in calibration.json before the comparison",
+  "BOTH": "LEAD and CAL together (lead_m 0.03 m + s_cal)"
+ },
+ "pi_signals_only": "s is the Pi's own odometry; s_cal is a fixed linear function of it; lead_m is a constant. No simulator truth enters the controller",
+ "unchanged": "c91_0k weights, walking speed and command ramp, braking rule, step in place, fade, settle, wait, trigger, correction, protective limits (tilt 15 deg, rotation 3 rad/s, heading 20 deg, fall, impact), joint / training limits",
+ "calibration": {
+  "seeds": "fresh T91_DEV offset 880, 20 per physics cell (6 cells), turn_left(90) and turn_right(90), BASE only",
+  "target": "actual distance walked = path length of the gait-cycle-smoothed torso path (26 ticks = 0.52 s, centred) from the command",
+  "model": "s_act = a x s + b, ordinary least squares over every 5th tick while walking (from the command to braking start, or to a protective stop if earlier), both directions and all cells pooled; then frozen. s_cal = max(0, a x s + b)",
+  "check": "the same fit is reported per direction and on the comparison block (out of sample) for information; it is never refitted"
+ },
+ "comparison": {
+  "seeds": "fresh T91_DEV offset 900, 40 per physics cell (6 cells), turn_left(90) and turn_right(90), identical for all four versions",
+  "counting": "every standable attempt counts, early stops included; left and right reported separately and pooled"
+ },
+ "definitions": {
+  "frame": "start frame, right turns mirrored for pooled path statistics, equal-scale axes",
+  "path_error": "RMS of (smoothed torso distance from the intended circle's centre - R) from the command to braking start (as results/radius_probe)",
+  "arc_coverage_at_braking": "angle of the smoothed torso position about the intended centre at braking start / 90 deg",
+  "first_sustained_departure": "first time the smoothed path is > 20 mm from the intended circle and stays > 20 mm for >= 0.5 s (or until braking)",
+  "commanded_heading": "the walker's heading target relative to the start: h_plan + learned steering offset (+ 5 deg overdrive while walking with the plan at the target)",
+  "odometry_bias": "(s - s_act) at the first sustained departure and at braking, in mm and as a fraction of s_act",
+  "plan_excess": "h_plan minus the heading the intended arc prescribes for the distance actually walked (s_act / R), split exactly into a lead part (lead_m / R) and an odometry part ((s_plan - s_act) / R), while the plan is below the target cap",
+  "endpoint_error": "torso at HOLD_HOME vs (R sin 90, R (1 - cos 90)) = (300, 300) mm, turns reaching HOLD_HOME"
+ },
+ "rule_each_change_X_vs_BASE_paired": {
+  "G_geometry": "over matched turns where both reached braking: median paired reduction in path error >= 5 mm AND median paired increase in arc coverage at braking >= 0.05, AND median endpoint error <= BASE's + 10 mm",
+  "R1_success": "paired net successes (X - BASE) >= -max(2, 0.02 x scored attempts) AND not (BASE better with one-sided sign test p <= 0.05)",
+  "R2_stops": "X protective stops <= BASE stops + max(2, 0.02 x scored attempts)",
+  "R3_direction": "neither direction's successes lower than BASE's by more than 5 % of that direction's scored attempts",
+  "ADOPT_X": "G and R1 and R2 and R3",
+  "choice": "if several changes pass, the one with most successes; ties within max(2, 0.02 x scored) go to the change with fewer parts (LEAD or CAL before BOTH), then lower median path error. If none passes: KEEP_BASELINE"
+ },
+ "rule_which_explanation": {
+  "M1_odometry_overestimates": "on the BASE comparison runs, median odometry bias at the first sustained departure >= +10 % AND >= +10 mm, in both directions",
+  "I_lead": "LEAD alone: median paired increase in arc coverage at braking >= 0.05",
+  "I_odometry": "CAL alone: median paired increase in arc coverage at braking >= 0.05, AND M1 holds",
+  "verdict": "BOTH_CAUSES if I_lead and I_odometry; LEAD_CAUSE if only I_lead; ODOMETRY_CAUSE if only I_odometry; NEITHER if neither (the early turn then comes from elsewhere: the walker's yaw response, the overdrive or heading braking). The plan-excess split (lead part vs odometry part at the departure) is reported alongside as the measured mechanism",
+  "note": "an explanation is about the early turn (geometry); whether to ADOPT a change is decided by rule_each_change_X_vs_BASE_paired, which also requires reliability"
+ },
+ "videos": {
+  "pair": "BASE vs the adopted change; if none is adopted, BASE vs BOTH",
+  "representative": "among matched turns where neither version stopped and both have a sustained departure: the turn whose (BASE path error, X path error, BASE coverage at braking, X coverage at braking) is closest to the medians, each scaled by its interquartile range; ties -> lowest seed",
+  "failure": "among matched turns where BASE succeeded and X did not: X's most common failure category (protective stop by phase and reason, heading miss, or hold failure); within it the turn whose failure time is closest to the category median; ties -> lowest seed. If there is no such turn, any turn X failed, same procedure"
+ },
+ "integrity": "before the comparison: BASE reproduces radius_probe R30 outcomes and final errors exactly on already-booked offset-840 seeds, and CAL with a = 1, b = 0 reproduces BASE exactly"
+}

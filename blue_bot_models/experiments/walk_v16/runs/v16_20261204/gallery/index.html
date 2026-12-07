@@ -1,0 +1,263 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>V16 Ankle Lift</title>
+<style>:root{--bg:#fbfbfa;--fg:#1d1d1b;--mut:#6b6b66;--line:#dcdcd6;--hi:#e8f3ea;--warn:#9a4a00}@media (prefers-color-scheme:dark){:root{--bg:#181817;--fg:#ececea;--mut:#a3a39d;--line:#3a3a37;--hi:#1f3324;--warn:#f0a050}}body{background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,sans-serif;max-width:1400px;margin:auto;padding:16px}table{border-collapse:collapse;width:100%;font-size:12px;margin:8px 0}td,th{border-top:1px solid var(--line);padding:3px 5px;text-align:right;vertical-align:top;white-space:nowrap}td:first-child,th:first-child{text-align:left;white-space:normal}.mut{color:var(--mut)}.hi{background:var(--hi)}.warn{color:var(--warn)}video{width:100%;max-width:820px;display:block;margin:6px 0}section{margin:24px 0}.scroll{overflow-x:auto}</style></head><body>
+<h1>V16 mean ankle lift: 4 cm vs 5 cm</h1><p class=mut>Run v16_20261204 | built 2026-12-04 21:46 | SIMULATION ONLY | 1.76 kg, both covers, 50 Hz controller, 15 s Pi profile to 0.025 m/s, current actuator limits and stop rules, zero simulation-only lift | fresh held-out FINAL seeds (never used for any choice) | every attempted episode counts.</p>
+<p><b>Primary metric.</b> ANKLE LIFT (primary). Point = the ankle joint centre (MuJoCo joint anchor of left_ankle / right_ankle). A swing = the foot&#x27;s contact-tracker airborne interval (lift-off when its load drops below 0.02 body weight, touchdown when it rises above 0.10 BW; shorter than 0.06 s = a flicker, not a swing). Liftoff reference = the ankle&#x27;s height above the local floor at the last loaded tick before lift-off. lift(t) = (ankle z(t) - floor z under the ankle at t) - liftoff reference. Swing mean = average of lift(t) over every airborne 20 ms tick; swing peak = its maximum. Per foot: the average of the swing means (and of the peaks) over COMPLETED swings, left and right separately. Local floor = the world floor geometry under the point (the simulated ground is one flat plane; the code evaluates it generally). <b>Completed swing:</b> a swing that (1) lasts &gt;= 0.06 s, (2) lands, (3) accepts weight (that foot &gt;= 0.5 BW within 0.2 s of touchdown), (4) moves forward (ankle &gt;= 5 mm along the walking direction and lands ahead of the other ankle), (5) alternates with the previous swing, and (6) leads into continued walking (the other foot&#x27;s next swing lands, or the 15 s walk completes).</p>
+<section><h2>Does the 5 cm walker step consistently higher than the 4 cm walker, and what does it cost?</h2>
+<p><b>Family B (from V14 Lane B clearance checkpoint_13000k): NO - not measurably higher.</b> On the same 96 unsupported held-out walks the 5 cm walker's lower foot averaged 0.95 cm of ankle lift vs 1.00 cm for the 4 cm walker (difference -0.04 cm, 95% CI -0.06 to -0.03; higher in 29% of the walks). Per foot L/R: 1.09/1.11 cm vs 1.14/1.15 cm; swings meeting 4 cm 0%/0% vs 0%/0%; meeting 5 cm 0%/0% vs 0%/0%. Under matched pitch kicks: 0.96 vs 0.95 cm.</p><p><b>What the extra centimetre costs:</b> balance failures (falls + tilt / rotation stops) unsupported 6/96 vs 5/96 (5 cm vs 4 cm, difference 95% CI -3.1 to +6.2 points), with pitch kicks 71/240 vs 63/240 (CI -2.5 to +9.2); forward travel in 15 s 1.447 vs 1.371 m (difference +0.075 m, CI +0.016 to +0.139).</p>
+<p><b>Family A (from V14 Lane A straight checkpoint_5000k): NO - not measurably higher.</b> On the same 94 unsupported held-out walks the 5 cm walker's lower foot averaged 0.81 cm of ankle lift vs 0.89 cm for the 4 cm walker (difference -0.08 cm, 95% CI -0.09 to -0.07; higher in 12% of the walks). Per foot L/R: 0.91/0.94 cm vs 1.00/0.99 cm; swings meeting 4 cm 0%/0% vs 0%/0%; meeting 5 cm 0%/0% vs 0%/0%. Under matched pitch kicks: 0.84 vs 0.88 cm.</p><p><b>What the extra centimetre costs:</b> balance failures (falls + tilt / rotation stops) unsupported 2/96 vs 2/96 (5 cm vs 4 cm, difference 95% CI -4.2 to +4.2 points), with pitch kicks 58/240 vs 51/240 (CI -1.3 to +7.1); forward travel in 15 s 1.008 vs 0.974 m (difference +0.034 m, CI -0.007 to +0.068).</p>
+<p class=warn><b>Feasibility (preflight, before training):</b> with the existing joint limits and action authority (+-0.25 rad residual around the reference) the highest possible swing-mean ankle lift is 3.5 cm left / 3.9 cm right (static kinematic ceiling: torso level, no servo lag, no balance), with an instantaneous maximum of 3.8 / 4.1 cm. The 5 cm target (and the 4 cm target) is therefore above what these limits allow; the best value achieved is reported in the table. A scripted lift on top of the parents under the real timing reached 1.33 cm (lower foot).</p>
+</section>
+<section><h2>Comparison (held-out; per foot = completed swings only)</h2><p class=mut>Mean ankle lift = average over completed swings of each swing's mean lift above its lift-off reference (primary); typical peak = average of the per-swing peaks; meeting target = share of completed swings whose mean >= the walker's target (parents: shown at 3 / 4 / 5 cm); L-R = paired successive left and right completed swings (signed mean, + = left higher | mean absolute); falls = fell / 3 BW break; protective stops = every protective stop (tilt, rotation, heading, fall); drift = mean |cross-track| / final |cross-track| (mm) and mean |heading error| (deg).</p><div class=scroll><table><tr><th>walker</th><th>set</th><th>episodes</th><th>target cm</th><th>mean ankle lift L / R cm</th><th>typical peak L / R cm</th><th>meeting target L / R</th><th>L-R signed / abs cm</th><th>toe clearance peak L / R mm</th><th>completed swings</th><th>scrapes</th><th>swing s L / R</th><th>falls</th><th>protective stops</th><th>distance m</th><th>drift mm (mean / final), heading deg</th></tr>
+<tr><td>V14 Lane A straight checkpoint_5000k (unchanged parent)</td><td>unsupported</td><td>96</td><td>-</td><td><b>0.96 / 0.98</b></td><td>1.46 / 1.51</td><td>3 cm 0%/0% | 4 cm 0%/0% | 5 cm 0%/0%</td><td>-0.02 / 0.27</td><td>18.6 / 18.5</td><td>93% (5041)</td><td>166</td><td>0.206 / 0.205</td><td>0 (0.0%)</td><td>2 (2%)</td><td>0.963</td><td>51 / 100, 3.2</td></tr>
+<tr><td>V14 Lane A straight checkpoint_5000k (unchanged parent)</td><td>pitch kicks</td><td>240</td><td>-</td><td><b>1.03 / 0.97</b></td><td>1.55 / 1.46</td><td>3 cm 0%/0% | 4 cm 0%/0% | 5 cm 0%/0%</td><td>0.05 / 0.27</td><td>20.0 / 18.6</td><td>92% (10471)</td><td>251</td><td>0.208 / 0.199</td><td>0 (0.0%)</td><td>75 (31%)</td><td>0.846</td><td>33 / 63, 3.9</td></tr>
+<tr class=hi><td>A_4cm: target 4 cm, DEV-best checkpoint_3000k (3,000,000 steps)</td><td>unsupported</td><td>96</td><td>4</td><td><b>1.00 / 0.99</b></td><td>1.54 / 1.53</td><td>0% / 0%</td><td>0.01 / 0.28</td><td>19.4 / 19.0</td><td>91% (4942)</td><td>141</td><td>0.208 / 0.206</td><td>0 (0.0%)</td><td>2 (2%)</td><td>0.974</td><td>47 / 94, 3.2</td></tr>
+<tr class=hi><td>A_4cm: target 4 cm, DEV-best checkpoint_3000k (3,000,000 steps)</td><td>pitch kicks</td><td>240</td><td>4</td><td><b>1.02 / 0.96</b></td><td>1.56 / 1.47</td><td>0% / 0%</td><td>0.04 / 0.27</td><td>20.1 / 19.2</td><td>92% (10743)</td><td>238</td><td>0.207 / 0.199</td><td>0 (0.0%)</td><td>67 (28%)</td><td>0.885</td><td>33 / 61, 3.7</td></tr>
+<tr><td>A_4cm: target 4 cm, final checkpoint_5000k (5,000,000 steps)</td><td>unsupported</td><td>96</td><td>4</td><td><b>1.00 / 1.01</b></td><td>1.53 / 1.55</td><td>0% / 0%</td><td>-0.00 / 0.32</td><td>18.7 / 18.5</td><td>89% (4815)</td><td>209</td><td>0.210 / 0.209</td><td>1 (1.0%)</td><td>4 (4%)</td><td>0.978</td><td>52 / 107, 3.6</td></tr>
+<tr><td>A_4cm: target 4 cm, final checkpoint_5000k (5,000,000 steps)</td><td>pitch kicks</td><td>240</td><td>4</td><td><b>1.01 / 0.95</b></td><td>1.54 / 1.44</td><td>0% / 0%</td><td>0.05 / 0.27</td><td>19.3 / 18.4</td><td>92% (10708)</td><td>450</td><td>0.208 / 0.201</td><td>0 (0.0%)</td><td>60 (25%)</td><td>0.899</td><td>31 / 52, 3.8</td></tr>
+<tr class=hi><td>A_5cm: target 5 cm, DEV-best checkpoint_5500k (5,500,000 steps)</td><td>unsupported</td><td>96</td><td>5</td><td><b>0.91 / 0.94</b></td><td>1.42 / 1.47</td><td>0% / 0%</td><td>-0.02 / 0.30</td><td>17.4 / 17.4</td><td>91% (4895)</td><td>131</td><td>0.204 / 0.203</td><td>0 (0.0%)</td><td>2 (2%)</td><td>1.008</td><td>47 / 99, 3.4</td></tr>
+<tr class=hi><td>A_5cm: target 5 cm, DEV-best checkpoint_5500k (5,500,000 steps)</td><td>pitch kicks</td><td>240</td><td>5</td><td><b>0.95 / 0.91</b></td><td>1.47 / 1.40</td><td>0% / 0%</td><td>0.03 / 0.27</td><td>18.6 / 17.3</td><td>94% (10888)</td><td>369</td><td>0.204 / 0.196</td><td>0 (0.0%)</td><td>70 (29%)</td><td>0.904</td><td>32 / 54, 3.3</td></tr>
+<tr><td>A_5cm: target 5 cm, final checkpoint_10000k (10,000,000 steps)</td><td>unsupported</td><td>96</td><td>5</td><td><b>0.92 / 0.93</b></td><td>1.46 / 1.49</td><td>0% / 0%</td><td>-0.01 / 0.29</td><td>17.8 / 17.6</td><td>89% (4891)</td><td>153</td><td>0.202 / 0.200</td><td>0 (0.0%)</td><td>0 (0%)</td><td>0.937</td><td>48 / 97, 3.4</td></tr>
+<tr><td>A_5cm: target 5 cm, final checkpoint_10000k (10,000,000 steps)</td><td>pitch kicks</td><td>240</td><td>5</td><td><b>0.94 / 0.88</b></td><td>1.47 / 1.39</td><td>0% / 0%</td><td>0.04 / 0.26</td><td>18.1 / 17.2</td><td>92% (10471)</td><td>289</td><td>0.201 / 0.194</td><td>0 (0.0%)</td><td>71 (30%)</td><td>0.799</td><td>34 / 58, 3.3</td></tr>
+<tr><td>V14 Lane B clearance checkpoint_13000k (30 mm milestone) (unchanged parent)</td><td>unsupported</td><td>96</td><td>-</td><td><b>1.13 / 1.16</b></td><td>1.70 / 1.76</td><td>3 cm 0%/0% | 4 cm 0%/0% | 5 cm 0%/0%</td><td>-0.02 / 0.33</td><td>30.9 / 30.9</td><td>91% (4667)</td><td>94</td><td>0.208 / 0.208</td><td>0 (0.0%)</td><td>15 (16%)</td><td>1.339</td><td>65 / 135, 4.9</td></tr>
+<tr><td>V14 Lane B clearance checkpoint_13000k (30 mm milestone) (unchanged parent)</td><td>pitch kicks</td><td>240</td><td>-</td><td><b>1.18 / 1.16</b></td><td>1.75 / 1.72</td><td>3 cm 0%/0% | 4 cm 0%/0% | 5 cm 0%/0%</td><td>0.01 / 0.33</td><td>32.5 / 31.6</td><td>93% (9659)</td><td>213</td><td>0.205 / 0.199</td><td>0 (0.0%)</td><td>85 (35%)</td><td>1.211</td><td>38 / 74, 4.8</td></tr>
+<tr class=hi><td>B_3cm: target 3 cm, DEV-best checkpoint_2000k (2,000,000 steps)</td><td>unsupported</td><td>96</td><td>3</td><td><b>1.11 / 1.17</b></td><td>1.67 / 1.76</td><td>0% / 0%</td><td>-0.05 / 0.37</td><td>30.8 / 31.6</td><td>88% (4646)</td><td>88</td><td>0.208 / 0.211</td><td>1 (1.0%)</td><td>7 (7%)</td><td>1.441</td><td>69 / 138, 5.2</td></tr>
+<tr class=hi><td>B_3cm: target 3 cm, DEV-best checkpoint_2000k (2,000,000 steps)</td><td>pitch kicks</td><td>240</td><td>3</td><td><b>1.13 / 1.12</b></td><td>1.68 / 1.67</td><td>0% / 0%</td><td>-0.01 / 0.29</td><td>32.5 / 31.7</td><td>89% (8566)</td><td>136</td><td>0.205 / 0.202</td><td>0 (0.0%)</td><td>110 (46%)</td><td>1.141</td><td>41 / 80, 5.3</td></tr>
+<tr><td>B_3cm: target 3 cm, final checkpoint_5000k (5,000,000 steps)</td><td>unsupported</td><td>96</td><td>3</td><td><b>1.04 / 1.06</b></td><td>1.58 / 1.61</td><td>0% / 0%</td><td>-0.00 / 0.34</td><td>28.6 / 29.0</td><td>90% (4863)</td><td>34</td><td>0.211 / 0.214</td><td>0 (0.0%)</td><td>7 (7%)</td><td>1.450</td><td>64 / 128, 4.6</td></tr>
+<tr><td>B_3cm: target 3 cm, final checkpoint_5000k (5,000,000 steps)</td><td>pitch kicks</td><td>240</td><td>3</td><td><b>1.09 / 1.03</b></td><td>1.61 / 1.54</td><td>0% / 0%</td><td>0.04 / 0.27</td><td>30.7 / 29.0</td><td>91% (10007)</td><td>78</td><td>0.209 / 0.204</td><td>0 (0.0%)</td><td>79 (33%)</td><td>1.279</td><td>49 / 96, 4.8</td></tr>
+<tr class=hi><td>B_4cm: target 4 cm, DEV-best checkpoint_500k (500,000 steps)</td><td>unsupported</td><td>96</td><td>4</td><td><b>1.14 / 1.15</b></td><td>1.71 / 1.75</td><td>0% / 0%</td><td>-0.01 / 0.34</td><td>30.9 / 30.8</td><td>90% (4724)</td><td>80</td><td>0.208 / 0.208</td><td>0 (0.0%)</td><td>10 (10%)</td><td>1.371</td><td>70 / 143, 4.9</td></tr>
+<tr class=hi><td>B_4cm: target 4 cm, DEV-best checkpoint_500k (500,000 steps)</td><td>pitch kicks</td><td>240</td><td>4</td><td><b>1.15 / 1.14</b></td><td>1.71 / 1.68</td><td>0% / 0%</td><td>-0.02 / 0.33</td><td>32.0 / 31.2</td><td>92% (9337)</td><td>252</td><td>0.204 / 0.198</td><td>0 (0.0%)</td><td>92 (38%)</td><td>1.183</td><td>37 / 71, 5.0</td></tr>
+<tr><td>B_4cm: target 4 cm, final checkpoint_5000k (5,000,000 steps)</td><td>unsupported</td><td>96</td><td>4</td><td><b>1.02 / 1.07</b></td><td>1.52 / 1.62</td><td>0% / 0%</td><td>-0.06 / 0.33</td><td>30.0 / 30.6</td><td>89% (4507)</td><td>111</td><td>0.205 / 0.208</td><td>0 (0.0%)</td><td>15 (16%)</td><td>1.403</td><td>77 / 164, 5.3</td></tr>
+<tr><td>B_4cm: target 4 cm, final checkpoint_5000k (5,000,000 steps)</td><td>pitch kicks</td><td>240</td><td>4</td><td><b>1.10 / 1.08</b></td><td>1.64 / 1.62</td><td>0% / 0%</td><td>0.02 / 0.29</td><td>32.6 / 31.0</td><td>93% (10190)</td><td>214</td><td>0.206 / 0.201</td><td>0 (0.0%)</td><td>83 (35%)</td><td>1.330</td><td>46 / 98, 5.3</td></tr>
+<tr class=hi><td>B_5cm: target 5 cm, DEV-best checkpoint_3000k (3,000,000 steps)</td><td>unsupported</td><td>96</td><td>5</td><td><b>1.09 / 1.11</b></td><td>1.64 / 1.67</td><td>0% / 0%</td><td>-0.02 / 0.33</td><td>30.1 / 30.2</td><td>89% (4710)</td><td>61</td><td>0.208 / 0.209</td><td>0 (0.0%)</td><td>8 (8%)</td><td>1.447</td><td>68 / 142, 5.1</td></tr>
+<tr class=hi><td>B_5cm: target 5 cm, DEV-best checkpoint_3000k (3,000,000 steps)</td><td>pitch kicks</td><td>240</td><td>5</td><td><b>1.16 / 1.09</b></td><td>1.70 / 1.62</td><td>0% / 0%</td><td>0.04 / 0.29</td><td>32.0 / 31.0</td><td>88% (9774)</td><td>43</td><td>0.205 / 0.203</td><td>0 (0.0%)</td><td>79 (33%)</td><td>1.315</td><td>42 / 86, 5.6</td></tr>
+<tr><td>B_5cm: target 5 cm, final checkpoint_5000k (5,000,000 steps)</td><td>unsupported</td><td>96</td><td>5</td><td><b>0.97 / 0.99</b></td><td>1.48 / 1.50</td><td>0% / 0%</td><td>-0.02 / 0.34</td><td>29.8 / 30.4</td><td>90% (4829)</td><td>49</td><td>0.207 / 0.206</td><td>0 (0.0%)</td><td>8 (8%)</td><td>1.435</td><td>75 / 153, 5.0</td></tr>
+<tr><td>B_5cm: target 5 cm, final checkpoint_5000k (5,000,000 steps)</td><td>pitch kicks</td><td>240</td><td>5</td><td><b>1.06 / 1.01</b></td><td>1.57 / 1.50</td><td>0% / 0%</td><td>0.04 / 0.27</td><td>32.4 / 31.3</td><td>91% (9629)</td><td>81</td><td>0.205 / 0.201</td><td>0 (0.0%)</td><td>92 (38%)</td><td>1.263</td><td>54 / 110, 4.8</td></tr>
+</table></div>
+<h3>Each walker vs its own unchanged parent (paired, same episodes)</h3><div class=scroll><table><tr><th>walker</th><th>balance failures all</th><th>unsupported</th><th>pitch kicks</th><th>falls all</th><th>distance (unsupported) child vs parent m</th><th>lower-foot lift child vs parent cm</th></tr>
+<tr><td>A_4cm: target 4 cm, DEV-best checkpoint_3000k (3,000,000 steps)</td><td>53/336 vs 63/336</td><td>2/96 vs 2/96</td><td>51/240 vs 61/240</td><td>0/336 vs 0/336</td><td>0.974 vs 0.963</td><td>0.89 vs 0.88</td></tr>
+<tr><td>A_4cm: target 4 cm, final checkpoint_5000k (5,000,000 steps)</td><td>37/336 vs 63/336</td><td>3/96 vs 2/96</td><td>34/240 vs 61/240</td><td>1/336 vs 0/336</td><td>0.978 vs 0.963</td><td>0.87 vs 0.88</td></tr>
+<tr><td>A_5cm: target 5 cm, DEV-best checkpoint_5500k (5,500,000 steps)</td><td>60/336 vs 63/336</td><td>2/96 vs 2/96</td><td>58/240 vs 61/240</td><td>0/336 vs 0/336</td><td>1.008 vs 0.963</td><td>0.81 vs 0.88</td></tr>
+<tr><td>A_5cm: target 5 cm, final checkpoint_10000k (10,000,000 steps)</td><td>68/336 vs 63/336</td><td>0/96 vs 2/96</td><td>68/240 vs 61/240</td><td>0/336 vs 0/336</td><td>0.937 vs 0.963</td><td>0.81 vs 0.88</td></tr>
+<tr><td>B_3cm: target 3 cm, DEV-best checkpoint_2000k (2,000,000 steps)</td><td>104/336 vs 62/336</td><td>7/96 vs 6/96</td><td>97/240 vs 56/240</td><td>1/336 vs 0/336</td><td>1.441 vs 1.339</td><td>0.95 vs 1.01</td></tr>
+<tr><td>B_3cm: target 3 cm, final checkpoint_5000k (5,000,000 steps)</td><td>75/336 vs 62/336</td><td>5/96 vs 6/96</td><td>70/240 vs 56/240</td><td>0/336 vs 0/336</td><td>1.450 vs 1.339</td><td>0.89 vs 1.01</td></tr>
+<tr><td>B_4cm: target 4 cm, DEV-best checkpoint_500k (500,000 steps)</td><td>68/336 vs 62/336</td><td>5/96 vs 6/96</td><td>63/240 vs 56/240</td><td>0/336 vs 0/336</td><td>1.371 vs 1.339</td><td>1.00 vs 1.01</td></tr>
+<tr><td>B_4cm: target 4 cm, final checkpoint_5000k (5,000,000 steps)</td><td>89/336 vs 62/336</td><td>8/96 vs 6/96</td><td>81/240 vs 56/240</td><td>0/336 vs 0/336</td><td>1.403 vs 1.339</td><td>0.90 vs 1.02</td></tr>
+<tr><td>B_5cm: target 5 cm, DEV-best checkpoint_3000k (3,000,000 steps)</td><td>77/336 vs 62/336</td><td>6/96 vs 6/96</td><td>71/240 vs 56/240</td><td>0/336 vs 0/336</td><td>1.447 vs 1.339</td><td>0.95 vs 1.01</td></tr>
+<tr><td>B_5cm: target 5 cm, final checkpoint_5000k (5,000,000 steps)</td><td>87/336 vs 62/336</td><td>5/96 vs 6/96</td><td>82/240 vs 56/240</td><td>0/336 vs 0/336</td><td>1.435 vs 1.339</td><td>0.84 vs 1.01</td></tr>
+</table></div></section>
+<section><h2>What is measured: one annotated swing</h2>
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 820 320' width='100%' style='max-width:820px;font:11px system-ui'>
+<text x='56' y='16' fill='currentColor'>B_5cm: target 5 cm, DEV-best checkpoint_3000k (3,000,000 steps): left foot swing at t = 13.40 s (typical: its mean is the median of this walk&#x27;s completed swings)</text>
+<line x1='56' x2='804' y1='267.3' y2='267.3' stroke='currentColor' stroke-opacity='0.10'/><text x='50' y='271.3' text-anchor='end' fill='currentColor' fill-opacity='0.7'>0.0</text>
+<line x1='56' x2='804' y1='246.1' y2='246.1' stroke='currentColor' stroke-opacity='0.10'/><text x='50' y='250.1' text-anchor='end' fill='currentColor' fill-opacity='0.7'>0.5</text>
+<line x1='56' x2='804' y1='224.9' y2='224.9' stroke='currentColor' stroke-opacity='0.10'/><text x='50' y='228.9' text-anchor='end' fill='currentColor' fill-opacity='0.7'>1.0</text>
+<line x1='56' x2='804' y1='203.7' y2='203.7' stroke='currentColor' stroke-opacity='0.10'/><text x='50' y='207.7' text-anchor='end' fill='currentColor' fill-opacity='0.7'>1.5</text>
+<line x1='56' x2='804' y1='182.5' y2='182.5' stroke='currentColor' stroke-opacity='0.10'/><text x='50' y='186.5' text-anchor='end' fill='currentColor' fill-opacity='0.7'>2.0</text>
+<line x1='56' x2='804' y1='161.4' y2='161.4' stroke='currentColor' stroke-opacity='0.10'/><text x='50' y='165.4' text-anchor='end' fill='currentColor' fill-opacity='0.7'>2.5</text>
+<line x1='56' x2='804' y1='140.2' y2='140.2' stroke='currentColor' stroke-opacity='0.10'/><text x='50' y='144.2' text-anchor='end' fill='currentColor' fill-opacity='0.7'>3.0</text>
+<line x1='56' x2='804' y1='119.0' y2='119.0' stroke='currentColor' stroke-opacity='0.10'/><text x='50' y='123.0' text-anchor='end' fill='currentColor' fill-opacity='0.7'>3.5</text>
+<line x1='56' x2='804' y1='97.8' y2='97.8' stroke='currentColor' stroke-opacity='0.10'/><text x='50' y='101.8' text-anchor='end' fill='currentColor' fill-opacity='0.7'>4.0</text>
+<line x1='56' x2='804' y1='76.6' y2='76.6' stroke='currentColor' stroke-opacity='0.10'/><text x='50' y='80.6' text-anchor='end' fill='currentColor' fill-opacity='0.7'>4.5</text>
+<line x1='56' x2='804' y1='55.4' y2='55.4' stroke='currentColor' stroke-opacity='0.10'/><text x='50' y='59.4' text-anchor='end' fill='currentColor' fill-opacity='0.7'>5.0</text>
+<line x1='56' x2='804' y1='34.2' y2='34.2' stroke='currentColor' stroke-opacity='0.10'/><text x='50' y='38.2' text-anchor='end' fill='currentColor' fill-opacity='0.7'>5.5</text>
+<text x='56.0' y='294' text-anchor='middle' fill='currentColor' fill-opacity='0.7'>0</text>
+<text x='253.9' y='294' text-anchor='middle' fill='currentColor' fill-opacity='0.7'>50</text>
+<text x='451.8' y='294' text-anchor='middle' fill='currentColor' fill-opacity='0.7'>100</text>
+<text x='649.7' y='294' text-anchor='middle' fill='currentColor' fill-opacity='0.7'>150</text>
+<text x='430.0' y='314' text-anchor='middle' fill='currentColor'>time since lift-off (ms); touchdown at 200 ms</text><text x='14' y='155.0' transform='rotate(-90 14 155.0)' text-anchor='middle' fill='currentColor'>ankle lift above lift-off (cm)</text>
+<line x1='56' x2='804' y1='267.3' y2='267.3' stroke='currentColor' stroke-width='1.5'/><text x='800' y='281.3' text-anchor='end' fill='currentColor'>lift-off reference: ankle 25.2 mm above the floor at the last loaded tick</text>
+<line x1='56' x2='804' y1='55.4' y2='55.4' stroke='#e03131' stroke-dasharray='6 4'/><text x='800' y='50.4' text-anchor='end' fill='#e03131'>target 5 cm (swing mean)</text>
+<line x1='56.0' x2='768.3809523809523' y1='215.1' y2='215.1' stroke='#2a6fdb' stroke-dasharray='3 3' stroke-width='2'/><text x='772.4' y='219.1' fill='#2a6fdb'>mean 1.23 cm (scored)</text>
+<polyline points='56.0,267.3 56.0,253.7 135.2,235.2 214.3,215.8 293.5,202.5 372.6,195.2 451.8,192.7 530.9,195.7 610.1,202.6 689.2,217.2 768.4,240.3' fill='none' stroke='#2a6fdb' stroke-width='2.2'/>
+<circle cx='56.0' cy='253.7' r='2.6' fill='#2a6fdb'/>
+<circle cx='135.2' cy='235.2' r='2.6' fill='#2a6fdb'/>
+<circle cx='214.3' cy='215.8' r='2.6' fill='#2a6fdb'/>
+<circle cx='293.5' cy='202.5' r='2.6' fill='#2a6fdb'/>
+<circle cx='372.6' cy='195.2' r='2.6' fill='#2a6fdb'/>
+<circle cx='451.8' cy='192.7' r='2.6' fill='#2a6fdb'/>
+<circle cx='530.9' cy='195.7' r='2.6' fill='#2a6fdb'/>
+<circle cx='610.1' cy='202.6' r='2.6' fill='#2a6fdb'/>
+<circle cx='689.2' cy='217.2' r='2.6' fill='#2a6fdb'/>
+<circle cx='768.4' cy='240.3' r='2.6' fill='#2a6fdb'/>
+<circle cx='451.8' cy='192.7' r='5' fill='none' stroke='#d9480f' stroke-width='2'/><text x='459.8' y='186.7' fill='#d9480f'>peak 1.76 cm</text>
+<text x='56' y='24' fill='currentColor' fill-opacity='0.7'>dots = the 20 ms ticks averaged for the swing mean (10 airborne ticks); toe clearance peak 27.1 mm</text>
+</svg>
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 820 320' width='100%' style='max-width:820px;font:11px system-ui'>
+<text x='56' y='16' fill='currentColor'>V14 Lane B clearance checkpoint_13000k (30 mm milestone) (unchanged parent): left foot swing at t = 10.84 s (typical: its mean is the median of this walk&#x27;s completed swings)</text>
+<line x1='56' x2='804' y1='254.2' y2='254.2' stroke='currentColor' stroke-opacity='0.10'/><text x='50' y='258.2' text-anchor='end' fill='currentColor' fill-opacity='0.7'>0.0</text>
+<line x1='56' x2='804' y1='211.2' y2='211.2' stroke='currentColor' stroke-opacity='0.10'/><text x='50' y='215.2' text-anchor='end' fill='currentColor' fill-opacity='0.7'>0.5</text>
+<line x1='56' x2='804' y1='168.1' y2='168.1' stroke='currentColor' stroke-opacity='0.10'/><text x='50' y='172.1' text-anchor='end' fill='currentColor' fill-opacity='0.7'>1.0</text>
+<line x1='56' x2='804' y1='125.1' y2='125.1' stroke='currentColor' stroke-opacity='0.10'/><text x='50' y='129.1' text-anchor='end' fill='currentColor' fill-opacity='0.7'>1.5</text>
+<line x1='56' x2='804' y1='82.1' y2='82.1' stroke='currentColor' stroke-opacity='0.10'/><text x='50' y='86.1' text-anchor='end' fill='currentColor' fill-opacity='0.7'>2.0</text>
+<line x1='56' x2='804' y1='39.0' y2='39.0' stroke='currentColor' stroke-opacity='0.10'/><text x='50' y='43.0' text-anchor='end' fill='currentColor' fill-opacity='0.7'>2.5</text>
+<text x='56.0' y='294' text-anchor='middle' fill='currentColor' fill-opacity='0.7'>0</text>
+<text x='234.1' y='294' text-anchor='middle' fill='currentColor' fill-opacity='0.7'>50</text>
+<text x='412.2' y='294' text-anchor='middle' fill='currentColor' fill-opacity='0.7'>100</text>
+<text x='590.3' y='294' text-anchor='middle' fill='currentColor' fill-opacity='0.7'>150</text>
+<text x='768.4' y='294' text-anchor='middle' fill='currentColor' fill-opacity='0.7'>200</text>
+<text x='430.0' y='314' text-anchor='middle' fill='currentColor'>time since lift-off (ms); touchdown at 220 ms</text><text x='14' y='155.0' transform='rotate(-90 14 155.0)' text-anchor='middle' fill='currentColor'>ankle lift above lift-off (cm)</text>
+<line x1='56' x2='804' y1='254.2' y2='254.2' stroke='currentColor' stroke-width='1.5'/><text x='800' y='268.2' text-anchor='end' fill='currentColor'>lift-off reference: ankle 27.7 mm above the floor at the last loaded tick</text>
+<line x1='56.0' x2='768.3809523809523' y1='135.3' y2='135.3' stroke='#2a6fdb' stroke-dasharray='3 3' stroke-width='2'/><text x='772.4' y='139.3' fill='#2a6fdb'>mean 1.38 cm (scored)</text>
+<polyline points='56.0,254.2 56.0,208.9 127.2,165.2 198.5,128.8 269.7,103.7 341.0,87.7 412.2,81.6 483.4,84.3 554.7,98.2 625.9,126.4 697.1,173.3 768.4,230.2' fill='none' stroke='#2a6fdb' stroke-width='2.2'/>
+<circle cx='56.0' cy='208.9' r='2.6' fill='#2a6fdb'/>
+<circle cx='127.2' cy='165.2' r='2.6' fill='#2a6fdb'/>
+<circle cx='198.5' cy='128.8' r='2.6' fill='#2a6fdb'/>
+<circle cx='269.7' cy='103.7' r='2.6' fill='#2a6fdb'/>
+<circle cx='341.0' cy='87.7' r='2.6' fill='#2a6fdb'/>
+<circle cx='412.2' cy='81.6' r='2.6' fill='#2a6fdb'/>
+<circle cx='483.4' cy='84.3' r='2.6' fill='#2a6fdb'/>
+<circle cx='554.7' cy='98.2' r='2.6' fill='#2a6fdb'/>
+<circle cx='625.9' cy='126.4' r='2.6' fill='#2a6fdb'/>
+<circle cx='697.1' cy='173.3' r='2.6' fill='#2a6fdb'/>
+<circle cx='768.4' cy='230.2' r='2.6' fill='#2a6fdb'/>
+<circle cx='412.2' cy='81.6' r='5' fill='none' stroke='#d9480f' stroke-width='2'/><text x='420.2' y='75.6' fill='#d9480f'>peak 2.00 cm</text>
+<text x='56' y='24' fill='currentColor' fill-opacity='0.7'>dots = the 20 ms ticks averaged for the swing mean (11 airborne ticks); toe clearance peak 30.4 mm</text>
+</svg>
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 820 320' width='100%' style='max-width:820px;font:11px system-ui'>
+<text x='56' y='16' fill='currentColor'>A_5cm: target 5 cm, DEV-best checkpoint_5500k (5,500,000 steps): right foot swing at t = 10.50 s (typical: its mean is the median of this walk&#x27;s completed swings)</text>
+<line x1='56' x2='804' y1='267.3' y2='267.3' stroke='currentColor' stroke-opacity='0.10'/><text x='50' y='271.3' text-anchor='end' fill='currentColor' fill-opacity='0.7'>0.0</text>
+<line x1='56' x2='804' y1='246.1' y2='246.1' stroke='currentColor' stroke-opacity='0.10'/><text x='50' y='250.1' text-anchor='end' fill='currentColor' fill-opacity='0.7'>0.5</text>
+<line x1='56' x2='804' y1='224.9' y2='224.9' stroke='currentColor' stroke-opacity='0.10'/><text x='50' y='228.9' text-anchor='end' fill='currentColor' fill-opacity='0.7'>1.0</text>
+<line x1='56' x2='804' y1='203.7' y2='203.7' stroke='currentColor' stroke-opacity='0.10'/><text x='50' y='207.7' text-anchor='end' fill='currentColor' fill-opacity='0.7'>1.5</text>
+<line x1='56' x2='804' y1='182.5' y2='182.5' stroke='currentColor' stroke-opacity='0.10'/><text x='50' y='186.5' text-anchor='end' fill='currentColor' fill-opacity='0.7'>2.0</text>
+<line x1='56' x2='804' y1='161.4' y2='161.4' stroke='currentColor' stroke-opacity='0.10'/><text x='50' y='165.4' text-anchor='end' fill='currentColor' fill-opacity='0.7'>2.5</text>
+<line x1='56' x2='804' y1='140.2' y2='140.2' stroke='currentColor' stroke-opacity='0.10'/><text x='50' y='144.2' text-anchor='end' fill='currentColor' fill-opacity='0.7'>3.0</text>
+<line x1='56' x2='804' y1='119.0' y2='119.0' stroke='currentColor' stroke-opacity='0.10'/><text x='50' y='123.0' text-anchor='end' fill='currentColor' fill-opacity='0.7'>3.5</text>
+<line x1='56' x2='804' y1='97.8' y2='97.8' stroke='currentColor' stroke-opacity='0.10'/><text x='50' y='101.8' text-anchor='end' fill='currentColor' fill-opacity='0.7'>4.0</text>
+<line x1='56' x2='804' y1='76.6' y2='76.6' stroke='currentColor' stroke-opacity='0.10'/><text x='50' y='80.6' text-anchor='end' fill='currentColor' fill-opacity='0.7'>4.5</text>
+<line x1='56' x2='804' y1='55.4' y2='55.4' stroke='currentColor' stroke-opacity='0.10'/><text x='50' y='59.4' text-anchor='end' fill='currentColor' fill-opacity='0.7'>5.0</text>
+<line x1='56' x2='804' y1='34.2' y2='34.2' stroke='currentColor' stroke-opacity='0.10'/><text x='50' y='38.2' text-anchor='end' fill='currentColor' fill-opacity='0.7'>5.5</text>
+<text x='56.0' y='294' text-anchor='middle' fill='currentColor' fill-opacity='0.7'>0</text>
+<text x='234.1' y='294' text-anchor='middle' fill='currentColor' fill-opacity='0.7'>50</text>
+<text x='412.2' y='294' text-anchor='middle' fill='currentColor' fill-opacity='0.7'>100</text>
+<text x='590.3' y='294' text-anchor='middle' fill='currentColor' fill-opacity='0.7'>150</text>
+<text x='768.4' y='294' text-anchor='middle' fill='currentColor' fill-opacity='0.7'>200</text>
+<text x='430.0' y='314' text-anchor='middle' fill='currentColor'>time since lift-off (ms); touchdown at 220 ms</text><text x='14' y='155.0' transform='rotate(-90 14 155.0)' text-anchor='middle' fill='currentColor'>ankle lift above lift-off (cm)</text>
+<line x1='56' x2='804' y1='267.3' y2='267.3' stroke='currentColor' stroke-width='1.5'/><text x='800' y='281.3' text-anchor='end' fill='currentColor'>lift-off reference: ankle 23.5 mm above the floor at the last loaded tick</text>
+<line x1='56' x2='804' y1='55.4' y2='55.4' stroke='#e03131' stroke-dasharray='6 4'/><text x='800' y='50.4' text-anchor='end' fill='#e03131'>target 5 cm (swing mean)</text>
+<line x1='56.0' x2='768.3809523809523' y1='222.3' y2='222.3' stroke='#2a6fdb' stroke-dasharray='3 3' stroke-width='2'/><text x='772.4' y='226.3' fill='#2a6fdb'>mean 1.06 cm (scored)</text>
+<polyline points='56.0,267.3 56.0,257.2 127.2,240.0 198.5,223.0 269.7,209.0 341.0,198.2 412.2,196.8 483.4,201.5 554.7,209.6 625.9,221.3 697.1,235.3 768.4,253.5' fill='none' stroke='#2a6fdb' stroke-width='2.2'/>
+<circle cx='56.0' cy='257.2' r='2.6' fill='#2a6fdb'/>
+<circle cx='127.2' cy='240.0' r='2.6' fill='#2a6fdb'/>
+<circle cx='198.5' cy='223.0' r='2.6' fill='#2a6fdb'/>
+<circle cx='269.7' cy='209.0' r='2.6' fill='#2a6fdb'/>
+<circle cx='341.0' cy='198.2' r='2.6' fill='#2a6fdb'/>
+<circle cx='412.2' cy='196.8' r='2.6' fill='#2a6fdb'/>
+<circle cx='483.4' cy='201.5' r='2.6' fill='#2a6fdb'/>
+<circle cx='554.7' cy='209.6' r='2.6' fill='#2a6fdb'/>
+<circle cx='625.9' cy='221.3' r='2.6' fill='#2a6fdb'/>
+<circle cx='697.1' cy='235.3' r='2.6' fill='#2a6fdb'/>
+<circle cx='768.4' cy='253.5' r='2.6' fill='#2a6fdb'/>
+<circle cx='412.2' cy='196.8' r='5' fill='none' stroke='#d9480f' stroke-width='2'/><text x='420.2' y='190.8' fill='#d9480f'>peak 1.66 cm</text>
+<text x='56' y='24' fill='currentColor' fill-opacity='0.7'>dots = the 20 ms ticks averaged for the swing mean (11 airborne ticks); toe clearance peak 20.9 mm</text>
+</svg>
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 820 320' width='100%' style='max-width:820px;font:11px system-ui'>
+<text x='56' y='16' fill='currentColor'>V14 Lane A straight checkpoint_5000k (unchanged parent): left foot swing at t = 10.80 s (typical: its mean is the median of this walk&#x27;s completed swings)</text>
+<line x1='56' x2='804' y1='250.3' y2='250.3' stroke='currentColor' stroke-opacity='0.10'/><text x='50' y='254.3' text-anchor='end' fill='currentColor' fill-opacity='0.7'>0.0</text>
+<line x1='56' x2='804' y1='200.9' y2='200.9' stroke='currentColor' stroke-opacity='0.10'/><text x='50' y='204.9' text-anchor='end' fill='currentColor' fill-opacity='0.7'>0.5</text>
+<line x1='56' x2='804' y1='151.4' y2='151.4' stroke='currentColor' stroke-opacity='0.10'/><text x='50' y='155.4' text-anchor='end' fill='currentColor' fill-opacity='0.7'>1.0</text>
+<line x1='56' x2='804' y1='101.9' y2='101.9' stroke='currentColor' stroke-opacity='0.10'/><text x='50' y='105.9' text-anchor='end' fill='currentColor' fill-opacity='0.7'>1.5</text>
+<line x1='56' x2='804' y1='52.5' y2='52.5' stroke='currentColor' stroke-opacity='0.10'/><text x='50' y='56.5' text-anchor='end' fill='currentColor' fill-opacity='0.7'>2.0</text>
+<text x='56.0' y='294' text-anchor='middle' fill='currentColor' fill-opacity='0.7'>0</text>
+<text x='253.9' y='294' text-anchor='middle' fill='currentColor' fill-opacity='0.7'>50</text>
+<text x='451.8' y='294' text-anchor='middle' fill='currentColor' fill-opacity='0.7'>100</text>
+<text x='649.7' y='294' text-anchor='middle' fill='currentColor' fill-opacity='0.7'>150</text>
+<text x='430.0' y='314' text-anchor='middle' fill='currentColor'>time since lift-off (ms); touchdown at 200 ms</text><text x='14' y='155.0' transform='rotate(-90 14 155.0)' text-anchor='middle' fill='currentColor'>ankle lift above lift-off (cm)</text>
+<line x1='56' x2='804' y1='250.3' y2='250.3' stroke='currentColor' stroke-width='1.5'/><text x='800' y='264.3' text-anchor='end' fill='currentColor'>lift-off reference: ankle 27.1 mm above the floor at the last loaded tick</text>
+<line x1='56.0' x2='768.3809523809523' y1='141.4' y2='141.4' stroke='#2a6fdb' stroke-dasharray='3 3' stroke-width='2'/><text x='772.4' y='145.4' fill='#2a6fdb'>mean 1.10 cm (scored)</text>
+<polyline points='56.0,250.3 56.0,192.1 135.2,139.1 214.3,104.4 293.5,89.9 372.6,89.4 451.8,101.1 530.9,121.8 610.1,151.3 689.2,187.9 768.4,236.6' fill='none' stroke='#2a6fdb' stroke-width='2.2'/>
+<circle cx='56.0' cy='192.1' r='2.6' fill='#2a6fdb'/>
+<circle cx='135.2' cy='139.1' r='2.6' fill='#2a6fdb'/>
+<circle cx='214.3' cy='104.4' r='2.6' fill='#2a6fdb'/>
+<circle cx='293.5' cy='89.9' r='2.6' fill='#2a6fdb'/>
+<circle cx='372.6' cy='89.4' r='2.6' fill='#2a6fdb'/>
+<circle cx='451.8' cy='101.1' r='2.6' fill='#2a6fdb'/>
+<circle cx='530.9' cy='121.8' r='2.6' fill='#2a6fdb'/>
+<circle cx='610.1' cy='151.3' r='2.6' fill='#2a6fdb'/>
+<circle cx='689.2' cy='187.9' r='2.6' fill='#2a6fdb'/>
+<circle cx='768.4' cy='236.6' r='2.6' fill='#2a6fdb'/>
+<circle cx='372.6' cy='89.4' r='5' fill='none' stroke='#d9480f' stroke-width='2'/><text x='380.6' y='83.4' fill='#d9480f'>peak 1.63 cm</text>
+<text x='56' y='24' fill='currentColor' fill-opacity='0.7'>dots = the 20 ms ticks averaged for the swing mean (10 airborne ticks); toe clearance peak 21.6 mm</text>
+</svg>
+</section>
+<section><h2>Videos (same episode for every walker; synchronised side | front, real time)</h2><p class=mut>Yellow dot = left ankle centre, magenta dot = right ankle centre (drawn on top of the image at the ankle joint centre's projected position, so the foot never hides it); the text shows each ankle's live lift above its lift-off reference in cm while that foot is airborne.</p>
+<h3>Family B (from V14 Lane B clearance checkpoint_13000k): Typical walk (unsupported)</h3><p class=mut>rows top to bottom: parent B 13M | B 3 cm best | B 4 cm best | B 5 cm best</p><video controls muted src='videos/typical_B/walk_1x.mp4'></video>
+<h3>Family B (from V14 Lane B clearance checkpoint_13000k): Difficult recovery (pitch kick back_M1_ph0.50)</h3><p class=mut>rows top to bottom: parent B 13M | B 3 cm best | B 4 cm best | B 5 cm best</p><video controls muted src='videos/recovery_B/walk_1x.mp4'></video>
+<h3>Family A (from V14 Lane A straight checkpoint_5000k): Typical walk (unsupported)</h3><p class=mut>rows top to bottom: parent A 5M | A 4 cm best | A 5 cm best</p><video controls muted src='videos/typical_A/walk_1x.mp4'></video>
+<h3>Family A (from V14 Lane A straight checkpoint_5000k): Difficult recovery (pitch kick fwd_M2_ph0.00)</h3><p class=mut>rows top to bottom: parent A 5M | A 4 cm best | A 5 cm best</p><video controls muted src='videos/recovery_A/walk_1x.mp4'></video>
+</section>
+<section><h2>Training progression and budget</h2>
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 820 354' width='100%' style='max-width:820px;font:11px system-ui'>
+<text x='52' y='16' fill='currentColor'>Family B (from V14 Lane B clearance checkpoint_13000k): progression on DEV episodes</text>
+<line x1='52' x2='808' y1='262.0' y2='262.0' stroke='currentColor' stroke-opacity='0.12'/><text x='46' y='266.0' text-anchor='end' fill='currentColor' fill-opacity='0.7'>0.0</text>
+<text x='52.0' y='276' text-anchor='middle' fill='currentColor' fill-opacity='0.7'>0.0</text>
+<line x1='52' x2='808' y1='214.8' y2='214.8' stroke='currentColor' stroke-opacity='0.12'/><text x='46' y='218.8' text-anchor='end' fill='currentColor' fill-opacity='0.7'>1.0</text>
+<text x='203.2' y='276' text-anchor='middle' fill='currentColor' fill-opacity='0.7'>1.0</text>
+<line x1='52' x2='808' y1='167.6' y2='167.6' stroke='currentColor' stroke-opacity='0.12'/><text x='46' y='171.6' text-anchor='end' fill='currentColor' fill-opacity='0.7'>2.1</text>
+<text x='354.4' y='276' text-anchor='middle' fill='currentColor' fill-opacity='0.7'>2.0</text>
+<line x1='52' x2='808' y1='120.4' y2='120.4' stroke='currentColor' stroke-opacity='0.12'/><text x='46' y='124.4' text-anchor='end' fill='currentColor' fill-opacity='0.7'>3.1</text>
+<text x='505.6' y='276' text-anchor='middle' fill='currentColor' fill-opacity='0.7'>3.0</text>
+<line x1='52' x2='808' y1='73.2' y2='73.2' stroke='currentColor' stroke-opacity='0.12'/><text x='46' y='77.2' text-anchor='end' fill='currentColor' fill-opacity='0.7'>4.2</text>
+<text x='656.8' y='276' text-anchor='middle' fill='currentColor' fill-opacity='0.7'>4.0</text>
+<line x1='52' x2='808' y1='26.0' y2='26.0' stroke='currentColor' stroke-opacity='0.12'/><text x='46' y='30.0' text-anchor='end' fill='currentColor' fill-opacity='0.7'>5.2</text>
+<text x='808.0' y='276' text-anchor='middle' fill='currentColor' fill-opacity='0.7'>5.0</text>
+<text x='430.0' y='294' text-anchor='middle' fill='currentColor'>training steps (millions)</text><text x='12' y='144.0' transform='rotate(-90 12 144.0)' text-anchor='middle' fill='currentColor'>mean ankle lift, lower foot (cm)</text>
+<polyline points='52.0,211.7 127.6,212.9 203.2,213.5 278.8,214.8 354.4,214.5 430.0,214.1 505.6,214.3 581.2,215.3 656.8,213.0 732.4,213.2 808.0,213.2' fill='none' stroke='#2a6fdb' stroke-width='2'/>
+<rect x='52' y='304' width='14' height='3' fill='#2a6fdb'/><text x='72' y='309' fill='currentColor'>B_4cm (target 4 cm): lower foot&#x27;s mean ankle lift, DEV monitor</text>
+<polyline points='52.0,211.7 127.6,212.5 203.2,212.3 278.8,213.8 354.4,213.3 430.0,213.3 505.6,214.6 581.2,214.9 656.8,215.8 732.4,216.5 808.0,218.1' fill='none' stroke='#d9480f' stroke-width='2'/>
+<rect x='52' y='322' width='14' height='3' fill='#d9480f'/><text x='72' y='327' fill='currentColor'>B_5cm (target 5 cm): lower foot&#x27;s mean ankle lift, DEV monitor</text>
+<polyline points='52.0,211.7 127.6,211.5 203.2,208.6 278.8,211.0 354.4,213.2 430.0,212.9 505.6,213.9 581.2,212.7 656.8,212.3 732.4,213.3 808.0,215.7' fill='none' stroke='#2b8a3e' stroke-width='2'/>
+<rect x='52' y='340' width='14' height='3' fill='#2b8a3e'/><text x='72' y='345' fill='currentColor'>B_3cm (target 3 cm): lower foot&#x27;s mean ankle lift, DEV monitor</text>
+</svg>
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 820 336' width='100%' style='max-width:820px;font:11px system-ui'>
+<text x='52' y='16' fill='currentColor'>Family A (from V14 Lane A straight checkpoint_5000k): progression on DEV episodes</text>
+<line x1='52' x2='808' y1='262.0' y2='262.0' stroke='currentColor' stroke-opacity='0.12'/><text x='46' y='266.0' text-anchor='end' fill='currentColor' fill-opacity='0.7'>0.0</text>
+<text x='52.0' y='276' text-anchor='middle' fill='currentColor' fill-opacity='0.7'>0.0</text>
+<line x1='52' x2='808' y1='214.8' y2='214.8' stroke='currentColor' stroke-opacity='0.12'/><text x='46' y='218.8' text-anchor='end' fill='currentColor' fill-opacity='0.7'>1.0</text>
+<text x='203.2' y='276' text-anchor='middle' fill='currentColor' fill-opacity='0.7'>2.0</text>
+<line x1='52' x2='808' y1='167.6' y2='167.6' stroke='currentColor' stroke-opacity='0.12'/><text x='46' y='171.6' text-anchor='end' fill='currentColor' fill-opacity='0.7'>2.1</text>
+<text x='354.4' y='276' text-anchor='middle' fill='currentColor' fill-opacity='0.7'>4.0</text>
+<line x1='52' x2='808' y1='120.4' y2='120.4' stroke='currentColor' stroke-opacity='0.12'/><text x='46' y='124.4' text-anchor='end' fill='currentColor' fill-opacity='0.7'>3.1</text>
+<text x='505.6' y='276' text-anchor='middle' fill='currentColor' fill-opacity='0.7'>6.0</text>
+<line x1='52' x2='808' y1='73.2' y2='73.2' stroke='currentColor' stroke-opacity='0.12'/><text x='46' y='77.2' text-anchor='end' fill='currentColor' fill-opacity='0.7'>4.2</text>
+<text x='656.8' y='276' text-anchor='middle' fill='currentColor' fill-opacity='0.7'>8.0</text>
+<line x1='52' x2='808' y1='26.0' y2='26.0' stroke='currentColor' stroke-opacity='0.12'/><text x='46' y='30.0' text-anchor='end' fill='currentColor' fill-opacity='0.7'>5.2</text>
+<text x='808.0' y='276' text-anchor='middle' fill='currentColor' fill-opacity='0.7'>10.0</text>
+<text x='430.0' y='294' text-anchor='middle' fill='currentColor'>training steps (millions)</text><text x='12' y='144.0' transform='rotate(-90 12 144.0)' text-anchor='middle' fill='currentColor'>mean ankle lift, lower foot (cm)</text>
+<polyline points='52.0,220.9 89.8,223.9 127.6,223.6 165.4,225.0 203.2,224.0 241.0,225.1 278.8,219.9 316.6,219.4 354.4,220.4 392.2,221.4 430.0,220.4' fill='none' stroke='#2a6fdb' stroke-width='2'/>
+<rect x='52' y='304' width='14' height='3' fill='#2a6fdb'/><text x='72' y='309' fill='currentColor'>A_4cm (target 4 cm): lower foot&#x27;s mean ankle lift, DEV monitor</text>
+<polyline points='52.0,220.9 89.8,221.6 127.6,223.5 165.4,223.1 203.2,221.9 241.0,223.3 278.8,223.8 316.6,221.8 354.4,222.7 392.2,224.7 430.0,223.8 467.8,224.4 505.6,225.0 543.4,225.3 581.2,225.2 619.0,227.5 656.8,226.3 694.6,224.4 732.4,223.6 770.2,222.8 808.0,223.3' fill='none' stroke='#d9480f' stroke-width='2'/>
+<rect x='52' y='322' width='14' height='3' fill='#d9480f'/><text x='72' y='327' fill='currentColor'>A_5cm (target 5 cm): lower foot&#x27;s mean ankle lift, DEV monitor</text>
+</svg>
+<div class=scroll><table><tr><th>lane</th><th>steps</th><th>DEV-best</th><th>final</th><th>block decisions</th><th>why it stopped</th></tr>
+<tr><td>B_4cm</td><td>5,000,000</td><td>checkpoint_500k</td><td>checkpoint_5000k</td><td>5M: stop (gain -0.003)</td><td>gain -0.003 &lt; 0.005</td></tr>
+<tr><td>B_5cm</td><td>5,000,000</td><td>checkpoint_3000k</td><td>checkpoint_5000k</td><td>5M: stop (gain -0.004)</td><td>gain -0.004 &lt; 0.005</td></tr>
+<tr><td>A_4cm</td><td>5,000,000</td><td>checkpoint_3000k</td><td>checkpoint_5000k</td><td>5M: stop (gain -0.002)</td><td>gain -0.002 &lt; 0.005</td></tr>
+<tr><td>A_5cm</td><td>10,000,000</td><td>checkpoint_5500k</td><td>checkpoint_10000k</td><td>5M: extend (gain +0.006); 10M: stop (gain +0.001)</td><td>gain +0.001 &lt; 0.005</td></tr>
+<tr><td>B_3cm</td><td>5,000,000</td><td>checkpoint_2000k</td><td>checkpoint_5000k</td><td>5M: stop (gain -0.012)</td><td>gain -0.012 &lt; 0.005</td></tr>
+</table></div></section>
+<section><h2>The 3 cm comparison: unchanged parents with this definition (REF seeds)</h2><div class=scroll><table><tr><th>parent</th><th>mean ankle lift L / R cm</th><th>typical peak L / R cm</th><th>toe clearance peak L / R mm</th><th>completed share</th></tr>
+<tr><td>V14 Lane B clearance checkpoint_13000k (30 mm milestone)</td><td>1.12 / 1.13</td><td>1.69 / 1.73</td><td>28.0 / 28.5</td><td>91%</td></tr>
+<tr><td>V14 Lane A straight checkpoint_5000k</td><td>0.94 / 0.96</td><td>1.42 / 1.47</td><td>18.8 / 18.5</td><td>92%</td></tr>
+</table></div><p class=mut>a parent &#x27;averages about 3 cm&#x27; if BOTH feet&#x27;s mean ankle lift on completed swings is within 2.7-3.3 cm (REF seeds, nominal): {&quot;B&quot;: false, &quot;A&quot;: false} -> matched 3 cm reference TRAINED (B_3cm). The earlier V13 / V14 figures were toe clearance (peak of the lowest toe point), not ankle lift.</p>
+<h3>Feasibility details</h3><div class=scroll><table><tr><th>probe (parent, scripted lift L, lead)</th><th>episodes</th><th>stops</th><th>mean ankle lift L / R cm</th><th>lower foot cm</th><th>completed</th><th>meets 5 cm L / R</th></tr>
+<tr><td>A|0.000|0.00</td><td>3</td><td>-</td><td>0.97 / 0.92</td><td>0.92</td><td>100%</td><td>0% / 0%</td></tr>
+<tr><td>A|0.020|0.00</td><td>3</td><td>broke, broke, tilt</td><td>0.86 / 0.87</td><td>0.86</td><td>70%</td><td>0% / 0%</td></tr>
+<tr><td>A|0.020|0.08</td><td>3</td><td>broke, tilt</td><td>1.33 / 1.42</td><td>1.33</td><td>84%</td><td>0% / 0%</td></tr>
+<tr><td>A|0.040|0.00</td><td>3</td><td>broke, broke, tilt</td><td>0.97 / 1.06</td><td>0.97</td><td>75%</td><td>0% / 0%</td></tr>
+<tr><td>A|0.040|0.08</td><td>3</td><td>broke, broke, tilt</td><td>1.19 / 1.36</td><td>1.19</td><td>78%</td><td>0% / 0%</td></tr>
+<tr><td>A|0.060|0.00</td><td>3</td><td>broke, broke, tilt</td><td>1.09 / 0.88</td><td>0.88</td><td>65%</td><td>0% / 0%</td></tr>
+<tr><td>A|0.060|0.08</td><td>3</td><td>gyro, tilt</td><td>1.22 / 1.50</td><td>1.22</td><td>76%</td><td>0% / 0%</td></tr>
+<tr><td>A|0.080|0.00</td><td>3</td><td>broke, broke, tilt</td><td>1.17 / 1.07</td><td>1.07</td><td>64%</td><td>0% / 0%</td></tr>
+<tr><td>A|0.080|0.08</td><td>3</td><td>broke, tilt</td><td>1.21 / 1.49</td><td>1.21</td><td>74%</td><td>0% / 0%</td></tr>
+<tr><td>B|0.000|0.00</td><td>3</td><td>-</td><td>1.15 / 1.10</td><td>1.10</td><td>100%</td><td>0% / 0%</td></tr>
+<tr><td>B|0.020|0.00</td><td>3</td><td>broke, broke, broke</td><td>1.15 / 1.13</td><td>1.13</td><td>71%</td><td>0% / 0%</td></tr>
+<tr><td>B|0.020|0.08</td><td>3</td><td>-</td><td>1.26 / 1.29</td><td>1.26</td><td>100%</td><td>0% / 0%</td></tr>
+<tr><td>B|0.040|0.00</td><td>3</td><td>broke, broke, broke</td><td>1.13 / 1.16</td><td>1.13</td><td>80%</td><td>0% / 0%</td></tr>
+<tr><td>B|0.040|0.08</td><td>3</td><td>broke</td><td>1.31 / 1.29</td><td>1.29</td><td>99%</td><td>0% / 0%</td></tr>
+<tr><td>B|0.060|0.00</td><td>3</td><td>broke, broke, broke</td><td>1.02 / 0.88</td><td>0.88</td><td>77%</td><td>0% / 0%</td></tr>
+<tr><td>B|0.060|0.08</td><td>3</td><td>broke</td><td>1.29 / 1.28</td><td>1.28</td><td>99%</td><td>0% / 0%</td></tr>
+<tr><td>B|0.080|0.00</td><td>3</td><td>broke, broke, broke</td><td>1.04 / 0.87</td><td>0.87</td><td>77%</td><td>0% / 0%</td></tr>
+<tr><td>B|0.080|0.08</td><td>3</td><td>broke</td><td>1.29 / 1.28</td><td>1.28</td><td>99%</td><td>0% / 0%</td></tr>
+</table></div><p class=mut>The dynamic probe is a crude open-loop synergy on top of each walker (not an optimised policy): it shows what the existing timing, servo model and action limits can deliver, not a ceiling for training. The static value is a ceiling for any swing mean under the existing joint limits. static kinematic UPPER bound inside the action authority (torso level; no timing, no servo lag, no balance). The swing mean of a real swing starts and ends at 0 at lift-off / touchdown and is limited further by servo speed and the 70-90 ms response.</p>
+<p class=mut>Open: <code>open /Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v16/runs/v16_20261204/gallery/index.html</code></p></body></html>

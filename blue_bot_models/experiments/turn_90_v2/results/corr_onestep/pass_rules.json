@@ -1,0 +1,25 @@
+{
+ "title": "One-step corrective pivot vs multi-step vs wait only: pass rules, frozen before any episode is run",
+ "frozen_at": "2026-11-28 (written before t91/corr_onestep.py compare was first run; sha256 recorded in results/corr_onestep/compare.json)",
+ "versions": {
+  "wait": "c91_0k arc, settle, wait 1.0 s, HOLD_HOME; never pivots",
+  "multi": "same wait and trigger; the turn_90_v1 P90 pivot (p90_0k) steps until |remaining| <= 1 deg (the version reported in results/corr_probe)",
+  "one": "same wait and trigger; the same P90 pivot with max_steps = 1: one pivot, its normal foot-return step cycle and quiet, then settle and HOLD_HOME; no second pivot whatever error remains"
+ },
+ "trigger_and_wait": {"wait_s": 1.0, "trig_s": 0.5, "avg_s": 0.1, "band_deg": 3.0, "cap_deg": 12.0, "identical_in_all_versions": true},
+ "seeds": "T91_DEV offset 400 (fresh): 40 per physics cell at +-90 deg, 20 per cell at +-45 and +-15 deg, every version on the same (cell, seed, direction)",
+ "primary_90": {
+  "R1_benefit": "one vs wait, paired at +-90: gained - lost >= 1 and one-sided sign (McNemar) test p <= 0.05",
+  "R2_not_worse_than_multi": "one successes at +-90 >= multi successes - 0.02 x scored attempts",
+  "R3_safety": "one: protective stops after the trigger at +-90 <= max(1, 0.03 x triggered attempts) AND <= multi's count",
+  "R4_time": "one: median paired added time (one - wait, triggered attempts that reach the end of the 5 s hold in both) <= multi's; and one's +-90 p95 time to the end of the 5 s hold <= multi's",
+  "R5_landing": "one: +-90 median slide from final touchdown <= wait median + 1.0 mm",
+  "enable_90_only_if": "R1, R2, R3, R4 and R5 all pass"
+ },
+ "secondary_45_15_each_angle_separately": {
+  "S1_tilt_stops_removed": "one: protective stops after the trigger <= 1 at that angle",
+  "S2_no_regression": "one successes >= wait successes - 0.05 x scored attempts at that angle",
+  "role": "reported only; does not gate the 90-deg-only recommendation"
+ },
+ "counting": "every scored (standable) attempt counts, stops included; a stop 'before the trigger' = an untriggered attempt or t_stop < t_trigger; 'after' = triggered and t_stop >= t_trigger"
+}

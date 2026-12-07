@@ -1,0 +1,243 @@
+{
+ "name": "helps",
+ "cell": "grip_low",
+ "seed": 700002324,
+ "angle_deg": -90.0,
+ "pool_gains": 19,
+ "pool_backstop_to_heading": 14,
+ "median_scan_ready_s": 18.78999999999977,
+ "outcomes": {
+  "BOTH": "hold_fail",
+  "BOTH_X": "success"
+ },
+ "brake_reasons": {
+  "BOTH": "backstop",
+  "BOTH_X": "heading"
+ },
+ "first_sustained_departure": {
+  "t_s": 9.099999999999874,
+  "by": "BOTH starts braking first",
+  "per_version": {
+   "BOTH": 1.8600000000000017,
+   "BOTH_X": 1.8600000000000017
+  }
+ },
+ "versions": {
+  "BOTH": {
+   "outcome": "hold_fail",
+   "stop_phase": null,
+   "final_true_err_deg": 2.2563892272165162,
+   "n_pivots": 2,
+   "t_brake": 9.099999999999874,
+   "t_touchdown": 18.039999999999683,
+   "t_trigger": 13.139999999999787,
+   "t_hold": 19.759999999999646,
+   "t_hold_end": 24.759999999999646,
+   "t_stop": null,
+   "path": {
+    "R_m": 0.3,
+    "dev_rms_mm": 24.168504808033482,
+    "dev_mean_mm": 21.16833915112534,
+    "dev_min_mm": -9.198323432856926,
+    "dev_max_mm": 41.426553560902136,
+    "reached_braking": true,
+    "dev_at_25pct_mm": 37.422928708549904,
+    "dev_at_50pct_mm": 16.869586992015464,
+    "dev_at_75pct_mm": 14.379317971469852,
+    "onset": {
+     "t_s": 1.8600000000000017,
+     "progress": 0.09495343017671658,
+     "sign": "outside",
+     "heading_deg": 10.022818683323024
+    },
+    "fit": {
+     "R_fit_mm": 225.0570345089609,
+     "center_mm": [
+      55.972543112637304,
+      207.7604296313188
+     ],
+     "resid_rms_mm": 6.680185155651281,
+     "swept_deg": 96.83912365076952,
+     "meaningful": false,
+     "first_half": {
+      "R_fit_mm": 206.00872971619373,
+      "center_mm": [
+       73.21666345445,
+       188.39350604494786
+      ],
+      "resid_rms_mm": 1.9697859911432534,
+      "swept_deg": 43.12863240135431
+     },
+     "second_half": {
+      "R_fit_mm": 227.92396557767063,
+      "center_mm": [
+       57.04907781807177,
+       218.23613709442904
+      ],
+      "resid_rms_mm": 7.886042965855376,
+      "swept_deg": 56.50153628505568
+     }
+    },
+    "marks": {
+     "brake": {
+      "t_s": 9.099999999999874,
+      "xy_mm": [
+       296.2098102647514,
+       196.9089192526557
+      ],
+      "heading_err_deg": -8.590544452565268,
+      "dev_mm": 13.636768614165351,
+      "progress": 0.7867818504699774
+     },
+     "touchdown": {
+      "t_s": 18.039999999999683,
+      "xy_mm": [
+       327.37416632045637,
+       230.98150736207086
+      ],
+      "heading_err_deg": 1.457547515487903,
+      "dev_mm": 34.57046656874196,
+      "progress": 0.8677220412332567
+     },
+     "trigger": {
+      "t_s": 13.139999999999787,
+      "xy_mm": [
+       314.2346852479337,
+       232.04525663167465
+      ],
+      "heading_err_deg": -2.3294817659006384,
+      "dev_mm": 21.498498533232603,
+      "progress": 0.864415800656277
+     },
+     "hold": {
+      "t_s": 19.759999999999646,
+      "xy_mm": [
+       328.8727779158603,
+       230.80900542493222
+      ],
+      "heading_err_deg": 2.2563892272165162,
+      "dev_mm": 36.072459128060395,
+      "progress": 0.8679879181463025
+     }
+    },
+    "heading_frac_at_brake": 0.9045495060826081,
+    "endpoint_err_mm": 74.2981957321045,
+    "end_mm": [
+     328.2167576070244,
+     231.26837351558927
+    ],
+    "floor_w_mm": 396.28449004550464,
+    "floor_d_mm": 350.2150112015211,
+    "floor_area_cm2": 1387.8477712027548
+   }
+  },
+  "BOTH_X": {
+   "outcome": "success",
+   "stop_phase": null,
+   "final_true_err_deg": 1.0106016358819545,
+   "n_pivots": 0,
+   "t_brake": 9.819999999999858,
+   "t_touchdown": 11.419999999999824,
+   "t_trigger": null,
+   "t_hold": 13.859999999999772,
+   "t_hold_end": 18.859999999999772,
+   "t_stop": null,
+   "path": {
+    "R_m": 0.3,
+    "dev_rms_mm": 23.581771160151213,
+    "dev_mean_mm": 20.652785162653124,
+    "dev_min_mm": -9.198323432856926,
+    "dev_max_mm": 41.426553560902136,
+    "reached_braking": true,
+    "dev_at_25pct_mm": 37.422928708549904,
+    "dev_at_50pct_mm": 16.869586992015464,
+    "dev_at_75pct_mm": 14.379317971469852,
+    "onset": {
+     "t_s": 1.8600000000000017,
+     "progress": 0.09495343017671658,
+     "sign": "outside",
+     "heading_deg": 10.022818683323024
+    },
+    "fit": {
+     "R_fit_mm": 248.40630797429762,
+     "center_mm": [
+      44.41747949377155,
+      230.3730632089137
+     ],
+     "resid_rms_mm": 7.455784973315121,
+     "swept_deg": 97.81990071798474,
+     "meaningful": false,
+     "first_half": {
+      "R_fit_mm": 176.12299280406526,
+      "center_mm": [
+       75.16607588741579,
+       157.8502093844501
+      ],
+      "resid_rms_mm": 2.3651961473778904,
+      "swept_deg": 56.49937624609342
+     },
+     "second_half": {
+      "R_fit_mm": 351.0966697805314,
+      "center_mm": [
+       -42.987448390826046,
+       296.39642518029535
+      ],
+      "resid_rms_mm": 5.541928285577095,
+      "swept_deg": 41.16392708013529
+     }
+    },
+    "marks": {
+     "brake": {
+      "t_s": 9.819999999999858,
+      "xy_mm": [
+       306.25885208257864,
+       239.36273316306878
+      ],
+      "heading_err_deg": 0.2836377583746952,
+      "dev_mm": 12.204040025736996,
+      "progress": 0.8755627942684577
+     },
+     "touchdown": {
+      "t_s": 11.419999999999824,
+      "xy_mm": [
+       307.0941352164022,
+       270.8818538559941
+      ],
+      "heading_err_deg": 0.9690336169862235,
+      "dev_mm": 8.4715129783845,
+      "progress": 0.9398167197717405
+     },
+     "trigger": null,
+     "hold": {
+      "t_s": 13.859999999999772,
+      "xy_mm": [
+       310.661009244955,
+       272.39568732252957
+      ],
+      "heading_err_deg": 1.0106016358819545,
+      "dev_mm": 11.885012053304001,
+      "progress": 0.9435802429901099
+     }
+    },
+    "heading_frac_at_brake": 1.0031515306486076,
+    "endpoint_err_mm": 29.57182606726308,
+    "end_mm": [
+     310.6620695921573,
+     272.41715806947263
+    ],
+    "floor_w_mm": 391.352006585346,
+    "floor_d_mm": 385.0703639827436,
+    "floor_area_cm2": 1506.9805962119624
+   }
+  }
+ },
+ "videos": [
+  "helps_motion.mp4",
+  "helps_joints.mp4"
+ ],
+ "csv": [
+  "helps_BOTH_trace.csv",
+  "helps_BOTH_X_trace.csv"
+ ],
+ "conventions": "PHYSICAL side in deploy order (index 0-3 = physical left leg, 4-7 = physical right; the MJCF chain named left_* is the\nphysical right leg), servo frame (true angle minus the per-servo zero offset). Foot 0 / 1 = the plant's foot order (load_l / load_r)."
+}

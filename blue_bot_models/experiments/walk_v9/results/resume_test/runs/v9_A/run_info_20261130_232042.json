@@ -1,0 +1,45 @@
+{
+ "experiment": "BlueBot Walk V9",
+ "branch": "A",
+ "label": "V9-A control",
+ "init": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v8/runs/v8_C/checkpoints/checkpoint_8500k.zip",
+ "init_sha256": "499964af49d870234aa88dcf5d57a7ffdec3f62d2d91e3b4b43ccaae22dc2bf0",
+ "resumed": false,
+ "ppo": {
+  "learning_rate": 3e-05,
+  "clip_range": 0.1,
+  "target_kl": 0.01,
+  "n_epochs": 10,
+  "n_steps": 512,
+  "batch_size": 512,
+  "gamma": 0.99,
+  "gae_lambda": 0.95,
+  "ent_coef": 0.0,
+  "vf_coef": 0.5,
+  "max_grad_norm": 1.0
+ },
+ "critic_warmup": 8192,
+ "branch_diff_vs_A": [],
+ "shares": {
+  "steps": 0.35,
+  "progress": 0.3,
+  "grip": 0.15,
+  "straight": 0.15,
+  "startup": 0.05
+ },
+ "simulation_only": true,
+ "argv": [
+  "experiments/walk_v9/v9/v9_train.py",
+  "--branch",
+  "A",
+  "--run-dir",
+  "experiments/walk_v9/results/resume_test/runs/v9_A",
+  "--max-steps",
+  "45000",
+  "--config",
+  "experiments/walk_v9/results/resume_test/runs/config_used.json"
+ ],
+ "pid": 82437,
+ "started": "20261130_232042",
+ "config": "experiments/walk_v9/results/resume_test/runs/config_used.json"
+}

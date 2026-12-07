@@ -1,0 +1,114 @@
+{
+ "name": "helped_90",
+ "cell": "grip_high",
+ "seed": 700003806,
+ "angle_deg": -90.0,
+ "outcomes": {
+  "wait": "heading_miss",
+  "multi": "success",
+  "one": "heading_miss"
+ },
+ "watch_t": 13.139999999999787,
+ "versions": {
+  "wait": {
+   "outcome": "heading_miss",
+   "stop_reason": null,
+   "n_pivots": 0,
+   "pivot_starts_s": [],
+   "correction_touchdowns_s": [],
+   "t_trigger": null,
+   "t_hold": 13.139999999999787,
+   "t_hold_end": 18.139999999999787,
+   "t_stop": null,
+   "final_true_err_deg": -4.515425620364695,
+   "final_est_err_deg": -5.5893721211648,
+   "request_deg": null,
+   "err_sensed_at_decision": -5.453437919706837,
+   "outside_band": true,
+   "pivot_max_steps": null
+  },
+  "multi": {
+   "outcome": "success",
+   "stop_reason": null,
+   "n_pivots": 6,
+   "pivot_starts_s": [
+    13.159999999999787,
+    15.719999999999732,
+    18.499999999999673,
+    21.199999999999616,
+    23.75999999999956,
+    26.319999999999506
+   ],
+   "correction_touchdowns_s": [
+    14.739999999999753,
+    15.059999999999746,
+    15.279999999999742,
+    15.39999999999974,
+    17.3199999999997,
+    17.619999999999692,
+    17.839999999999687,
+    17.959999999999685,
+    20.03999999999964,
+    20.07999999999964,
+    20.11999999999964,
+    20.399999999999633,
+    20.59999999999963,
+    20.699999999999626,
+    22.779999999999582,
+    23.119999999999575,
+    23.33999999999957,
+    23.479999999999567,
+    25.379999999999526,
+    25.67999999999952,
+    25.859999999999516,
+    28.239999999999466,
+    28.45999999999946,
+    28.55999999999946
+   ],
+   "t_trigger": 13.139999999999787,
+   "t_hold": 30.35999999999942,
+   "t_hold_end": 35.35999999999942,
+   "t_stop": null,
+   "final_true_err_deg": 0.13743920270630383,
+   "final_est_err_deg": -1.066968554357274,
+   "request_deg": 5.453437919706837,
+   "err_sensed_at_decision": -5.453437919706837,
+   "outside_band": true,
+   "pivot_max_steps": 40
+  },
+  "one": {
+   "outcome": "heading_miss",
+   "stop_reason": null,
+   "n_pivots": 1,
+   "pivot_starts_s": [
+    13.159999999999787
+   ],
+   "correction_touchdowns_s": [
+    14.739999999999753,
+    15.059999999999746,
+    15.279999999999742,
+    15.39999999999974
+   ],
+   "t_trigger": 13.139999999999787,
+   "t_hold": 17.1999999999997,
+   "t_hold_end": 22.1999999999997,
+   "t_stop": null,
+   "final_true_err_deg": -3.723106581913129,
+   "final_est_err_deg": -4.693662524495878,
+   "request_deg": 5.453437919706837,
+   "err_sensed_at_decision": -5.453437919706837,
+   "outside_band": true,
+   "pivot_max_steps": 1
+  }
+ },
+ "videos": [
+  "helped_90_motion.mp4",
+  "helped_90_joints.mp4"
+ ],
+ "csv": [
+  "helped_90_wait_trace.csv",
+  "helped_90_multi_trace.csv",
+  "helped_90_one_trace.csv"
+ ],
+ "conventions": "PHYSICAL side in deploy order (index 0-3 = physical left leg, 4-7 = physical right; the MJCF chain named left_* is the\nphysical right leg), servo frame (true angle minus the per-servo zero offset). Foot 0 / 1 = the plant's foot order (load_l / load_r)."
+}

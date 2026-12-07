@@ -1,0 +1,22 @@
+<h2>Shortlist for tonight (pick 2 or 3)</h2>
+<div class=sl>
+<p class=note>Numbers are means over 120 fresh SHORTLIST episodes (seed block 15,800,000: 30 seeds &times; 2 placements &times; low + normal grip, 20 s), compared on identical episodes with the parent (0.077 m/s, 0 stops, weaker-foot clearance 13.6 mm, slip 17.8 mm/s, leg lean |dev| 5.5&deg;, common-mode lean 4.3&deg;).
+<b>No V12 checkpoint uses the sim-only swing lift</b> (0 mm throughout), so none of these needs a Pi controller change. None reaches 20 mm reliably: the best weaker-foot 20 mm hit rate is 0.03.</p>
+<ol>
+<li><p><b>CL checkpoint_4000k: the safe all-rounder.</b> <code>experiments/walk_v12/runs/v12_c1_20261202/CL/checkpoints/checkpoint_4000k</code> (zip sha256 2f9ab338&hellip;).
+0.079 m/s, <b>0 of 120 stops</b>, weaker-foot clearance 14.9 mm (+1.4), leg lean 4.8&deg; (&minus;0.8), common-mode lean 3.4&deg; (&minus;0.8), toe-contact share 0.088, slip 20.2 mm/s (+2.3). Best score12, and the only checkpoint above the parent with a 95% interval that excludes zero. In the held-out FINAL it had 0.02 stops and 1.578 m travel, the highest of any policy.
+<br><i>Next run should:</i> straighten the legs without losing what it has. Continue it under the AL alignment weights, and add a startup-stability guard, because every alignment-heavy checkpoint tilts over within about 1 s of starting. Also cut stance slip, which is +2&ndash;3 mm/s in every V12 arm.</p></li>
+<li><p><b>AL checkpoint_7000k: the most lean improvement for the least cost.</b> <code>experiments/walk_v12/runs/v12_c1_20261202/AL/checkpoints/checkpoint_7000k</code>.
+Leg lean 3.8&deg; (&minus;1.7), common-mode lean 2.3&deg; (&minus;2.0), stance width 0.85&times; standing width (parent 0.70), clearance 14.5 mm (+0.9). Costs: 0.070 m/s (&minus;9%), 4 of 120 stops (all tilt within about 1 s of starting), toe-contact share 0.149 and kick-then-drag 0.46.
+The later AL checkpoints (13000k DEV-best and 14000k) straighten the legs no further (3.5&ndash;3.6&deg;) but stop more (7%) and drag the toes more (0.20&ndash;0.24).
+<br><i>Next run should:</i> fix the startup tilt and the toe contact and drag while holding the lean. Add a stronger penalty on the startup phase, a toe-contact and kick-drag term, and a speed floor near the parent's.</p></li>
+<li><p><b>(Optional) CL checkpoint_14000k: highest clearance.</b> <code>experiments/walk_v12/runs/v12_c1_20261202/CL/checkpoints/checkpoint_14000k</code>.
+Weaker-foot clearance 15.2 mm (+1.6, the best), 0.078 m/s, lean 4.5&deg;, common-mode 2.9&deg;. Costs: 3 of 120 stops (one mid-walk tilt at 9.6 s), toe-contact share 0.148, kick-drag 0.46. It has not been held-out tested.
+<br><i>Next run should:</i> push clearance toward 20 mm with a smaller 17&ndash;18 mm intermediate milestone. The 20 mm stage never graduated, and the weaker-foot hit rate stayed at 0.02&ndash;0.05. Penalise toe contact so the extra height doesn't come with a kick-then-drag. Any 25 mm stage would need the 10 mm sim-only lift, and checkpoints trained with it would need the lift built and validated on the Pi.</p></li>
+</ol>
+<p class=note><b>Not recommended:</b> AC (2000k: 7 of 120 stops on fresh seeds, though only 0.02 in FINAL; 7000k/14000k: 7&ndash;11% stops and &minus;9 to &minus;14% speed), and AL 13000k/14000k (see above).
+The DEV monitors (20 episodes, 10 s) missed most of these stop rates. Use more monitor seeds next time.</p>
+<p class=note><b>Overnight budget, measured on this Mac mini:</b> V12 ran 3 lanes concurrently at 697&ndash;702 steps/s per lane, including monitors, which is about 2.5M steps per hour per lane; 14.0M took 5.55&ndash;5.58 h. The final with videos took about 6 min.
+Training time per lane: 10M &asymp; 4.0 h, 12M &asymp; 4.8 h, 14M &asymp; 5.6 h, 18M &asymp; 7.2 h. Two lanes are probably no slower per lane, but that hasn't been measured.
+Every arm's DEV-best came early (2&ndash;4M) or plateaued after about 7M, so 10&ndash;12M per lane (about 4&ndash;5 h plus the final) is plenty.</p>
+</div>

@@ -1,0 +1,262 @@
+{
+ "block": "T91_DEV",
+ "uses": [
+  {
+   "what": "P90 settle-signal calibration",
+   "offset": 0,
+   "n_per_cell": 6,
+   "items": [
+    "P90 current"
+   ],
+   "angles_deg": [
+    90
+   ],
+   "time": "2026-11-28T14:57:05"
+  },
+  {
+   "what": "P90 settle-signal calibration",
+   "offset": 0,
+   "n_per_cell": 6,
+   "items": [
+    "P90 current"
+   ],
+   "angles_deg": [
+    90
+   ],
+   "time": "2026-11-28T14:58:11"
+  },
+  {
+   "what": "P90 settle probe",
+   "offset": 100,
+   "n_per_cell": 20,
+   "items": [
+    "current",
+    "long_settle",
+    "pi_settle"
+   ],
+   "angles_deg": [
+    90,
+    45,
+    15
+   ],
+   "time": "2026-11-28T14:59:02"
+  },
+  {
+   "what": "C90 sensing diagnostic",
+   "offset": 200,
+   "n_per_cell": 20,
+   "items": [
+    "C90 current (IMU)",
+    "C90 current (true heading, sim-only)"
+   ],
+   "angles_deg": [
+    90,
+    45,
+    15
+   ],
+   "time": "2026-11-28T15:08:20"
+  },
+  {
+   "what": "C90 rate-aware braking screen",
+   "offset": 300,
+   "n_per_cell": 10,
+   "items": [
+    "current",
+    "tau0.2_m1_hdg",
+    "tau0.3_m0.5_hdg",
+    "tau0.2_m1_gyro",
+    "tau0.3_m0.5_gyro",
+    "tau0.15_m2_gyro"
+   ],
+   "angles_deg": [
+    90,
+    45,
+    15
+   ],
+   "time": "2026-11-28T15:10:50"
+  },
+  {
+   "what": "preflight step-zero equivalence",
+   "offset": 950,
+   "n_per_cell": 2,
+   "items": [
+    "P90 current",
+    "C90 current"
+   ],
+   "angles_deg": [
+    90,
+    45,
+    15
+   ],
+   "time": "2026-11-28T15:31:05"
+  },
+  {
+   "what": "preflight step-zero equivalence",
+   "offset": 950,
+   "n_per_cell": 2,
+   "items": [
+    "P90 current",
+    "C90 current"
+   ],
+   "angles_deg": [
+    90,
+    45,
+    15
+   ],
+   "time": "2026-11-28T15:32:18"
+  },
+  {
+   "what": "stop-phase probe screen",
+   "offset": 500,
+   "n_per_cell": 20,
+   "items": [
+    "ref_in1.0_fade",
+    "in0.6_fade",
+    "in0.3_fade",
+    "in0_fade_after_stop",
+    "in0_fade_during_brake",
+    "in1.0_nofade",
+    "in0.6_nofade",
+    "in0.3_nofade",
+    "in0_nofade_after_stop",
+    "in0_nofade_during_brake"
+   ],
+   "angles_deg": [
+    90,
+    45,
+    15
+   ],
+   "time": "2026-11-28T18:24:23"
+  },
+  {
+   "what": "stop-phase probe confirmation",
+   "offset": 600,
+   "n_per_cell": 30,
+   "items": [
+    "ref_in1.0_fade",
+    "in0.6_fade"
+   ],
+   "angles_deg": [
+    90,
+    45,
+    15
+   ],
+   "time": "2026-11-28T18:35:04"
+  },
+  {
+   "what": "corrective pivot: requested vs achieved",
+   "offset": 700,
+   "n_per_cell": 10,
+   "items": [
+    "force +-2/4/6"
+   ],
+   "angles_deg": [
+    90
+   ],
+   "time": "2026-11-28T18:54:40"
+  },
+  {
+   "what": "corrective pivot: baseline / wait / wait + pivot",
+   "offset": 800,
+   "n_per_cell": 20,
+   "items": [
+    "baseline",
+    "wait",
+    "pivot"
+   ],
+   "angles_deg": [
+    90,
+    45,
+    15
+   ],
+   "time": "2026-11-28T18:57:51"
+  },
+  {
+   "what": "one-step corrective pivot: wait / multi / one",
+   "offset": 400,
+   "n_per_cell": 40,
+   "items": [
+    "wait",
+    "multi",
+    "one"
+   ],
+   "angles_deg": [
+    90,
+    45,
+    15
+   ],
+   "time": "2026-11-28T20:15:43"
+  },
+  {
+   "what": "radius probe: R30 / R20 / B2_20 (+ multi correction)",
+   "offset": 840,
+   "n_per_cell": 40,
+   "items": [
+    "R30",
+    "R20",
+    "B2_20"
+   ],
+   "angles_deg": [
+    90
+   ],
+   "time": "2026-11-28T20:38:02"
+  },
+  {
+   "what": "lead/odometry probe: odometry calibration fit (BASE only)",
+   "offset": 880,
+   "n_per_cell": 20,
+   "items": [
+    "BASE"
+   ],
+   "angles_deg": [
+    90
+   ],
+   "time": "2026-11-28T23:21:25"
+  },
+  {
+   "what": "lead/odometry probe: BASE / LEAD / CAL / BOTH (+ multi correction)",
+   "offset": 900,
+   "n_per_cell": 40,
+   "items": [
+    "BASE",
+    "LEAD",
+    "CAL",
+    "BOTH"
+   ],
+   "angles_deg": [
+    90
+   ],
+   "time": "2026-11-28T23:22:32"
+  },
+  {
+   "what": "brake confirm: backstop screen (BOTH / extra_m 0.25 / 0.35)",
+   "offset": 220,
+   "n_per_cell": 20,
+   "items": [
+    "BOTH",
+    "BOTH_E25",
+    "BOTH_E35"
+   ],
+   "angles_deg": [
+    90
+   ],
+   "time": "2026-11-29T00:00:47"
+  },
+  {
+   "what": "brake confirm: BASE / BOTH / BOTH_X (extra_m 0.25)",
+   "offset": 310,
+   "n_per_cell": 40,
+   "items": [
+    "BASE",
+    "BOTH",
+    "BOTH_X"
+   ],
+   "angles_deg": [
+    90,
+    45,
+    15
+   ],
+   "time": "2026-11-29T00:03:13"
+  }
+ ]
+}

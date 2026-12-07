@@ -1,0 +1,4576 @@
+{
+ "policies": {
+  "PARENT_A_straight": {
+   "meta": {
+    "zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v13/runs/v13_20261203/CL_straight/checkpoints/checkpoint_4000k.zip",
+    "lane": "A_straight",
+    "kind": "parent",
+    "label": "V13 CL straight 4000k (unchanged parent)",
+    "steps": 0,
+    "checkpoint": "parent"
+   },
+   "nominal": {
+    "n": 60,
+    "fall": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.06017393047793289
+     ]
+    },
+    "balance_fail": {
+     "k": 4,
+     "rate": 0.06666666666666667,
+     "ci95": [
+      0.02622827414319792,
+      0.15925579893767722
+     ]
+    },
+    "balance_stop": {
+     "k": 4,
+     "rate": 0.06666666666666667,
+     "ci95": [
+      0.02622827414319792,
+      0.15925579893767722
+     ]
+    },
+    "heading_stop": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.06017393047793289
+     ]
+    },
+    "completed15": {
+     "k": 56,
+     "rate": 0.9333333333333333,
+     "ci95": [
+      0.8407442010623228,
+      0.973771725856802
+     ]
+    },
+    "moving_completion": {
+     "k": 56,
+     "rate": 0.9333333333333333,
+     "ci95": [
+      0.8407442010623228,
+      0.973771725856802
+     ]
+    },
+    "stops_by_reason": {
+     "tilt": 4
+    },
+    "travel_m": 1.0396576558748878,
+    "v_avg": 0.07258350270014287,
+    "pitch_max_deg": 8.820497656846726,
+    "pitch_mean_deg": 6.229332811174929,
+    "pitch_above_free_s": 12.011666666666493,
+    "toe_med_completed_mm_L": 18.826034123517207,
+    "toe_med_completed_mm_R": 18.46832590320178,
+    "weak_toe_completed_mm": 17.81543767656566,
+    "toe_med_mm_L": 18.693633471536167,
+    "toe_med_mm_R": 18.475417145486794,
+    "weak_toe40": 0.0,
+    "abs_xt_mean_m": 0.060389886572254935,
+    "xt_final_abs_m": 0.11967121452976591,
+    "head_absmean_deg": 3.0388761757746177,
+    "slip_rate": 21.504510658093242,
+    "slip_mmps": 21.531624692629187,
+    "drag_share": 0.5568342151675485,
+    "impact_p90_bw": 1.7615947142401212,
+    "gap_weak_mm": 14.53333544938485,
+    "v_ss": 0.0767318317940098,
+    "hit_rate": {
+     "20": {
+      "L": 0.32275862068965516,
+      "R": 0.3259016393442623
+     },
+     "25": {
+      "L": 0.06689655172413793,
+      "R": 0.06032786885245902
+     },
+     "30": {
+      "L": 0.0020689655172413794,
+      "R": 0.0
+     },
+     "35": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "40": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "45": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "50": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "55": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "60": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "65": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "70": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "75": {
+      "L": 0.0,
+      "R": 0.0
+     }
+    },
+    "n_done": {
+     "L": 1450,
+     "R": 1525
+    },
+    "reliable_mm": 0,
+    "stop_list": [
+     {
+      "seed": 17400012,
+      "placement": "v7_shell",
+      "grip": "low",
+      "cond": "none",
+      "stop": "tilt",
+      "t": 2.640000000000002
+     },
+     {
+      "seed": 17400012,
+      "placement": "v7_cad",
+      "grip": "low",
+      "cond": "none",
+      "stop": "tilt",
+      "t": 2.620000000000002
+     },
+     {
+      "seed": 17400012,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "none",
+      "stop": "tilt",
+      "t": 8.279999999999912
+     },
+     {
+      "seed": 17400012,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "none",
+      "stop": "tilt",
+      "t": 8.279999999999912
+     }
+    ]
+   },
+   "robust": {
+    "n": 160,
+    "fall": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.023447036650032713
+     ]
+    },
+    "balance_fail": {
+     "k": 44,
+     "rate": 0.275,
+     "ci95": [
+      0.2117001888931188,
+      0.3488509775993959
+     ]
+    },
+    "balance_stop": {
+     "k": 44,
+     "rate": 0.275,
+     "ci95": [
+      0.2117001888931188,
+      0.3488509775993959
+     ]
+    },
+    "heading_stop": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.023447036650032713
+     ]
+    },
+    "completed15": {
+     "k": 116,
+     "rate": 0.725,
+     "ci95": [
+      0.651149022400604,
+      0.7882998111068811
+     ]
+    },
+    "moving_completion": {
+     "k": 116,
+     "rate": 0.725,
+     "ci95": [
+      0.651149022400604,
+      0.7882998111068811
+     ]
+    },
+    "stops_by_reason": {
+     "tilt": 44
+    },
+    "travel_m": 0.8962837305351993,
+    "v_avg": 0.07047632751011901,
+    "pitch_max_deg": 12.174679460329946,
+    "pitch_mean_deg": 6.227955594402113,
+    "pitch_above_free_s": 10.485999999999866,
+    "toe_med_completed_mm_L": 18.111574757430976,
+    "toe_med_completed_mm_R": 18.197512573334773,
+    "weak_toe_completed_mm": 17.541989443116535,
+    "toe_med_mm_L": 18.111562575491824,
+    "toe_med_mm_R": 18.17928172000784,
+    "weak_toe40": 0.0,
+    "abs_xt_mean_m": 0.037580814098785595,
+    "xt_final_abs_m": 0.06282046626634052,
+    "head_absmean_deg": 2.421429339689364,
+    "slip_rate": 16.793519569130424,
+    "slip_mmps": 16.809520155530514,
+    "drag_share": 0.4623919252044252,
+    "impact_p90_bw": 1.720401198513446,
+    "gap_weak_mm": 16.30906010731325,
+    "v_ss": 0.07603317981040054,
+    "hit_rate": {
+     "20": {
+      "L": 0.31313131313131315,
+      "R": 0.29035906135142775
+     },
+     "25": {
+      "L": 0.020202020202020204,
+      "R": 0.05258693808312129
+     },
+     "30": {
+      "L": 0.0008417508417508417,
+      "R": 0.0005654509471303364
+     },
+     "35": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "40": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "45": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "50": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "55": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "60": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "65": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "70": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "75": {
+      "L": 0.0,
+      "R": 0.0
+     }
+    },
+    "n_done": {
+     "L": 3564,
+     "R": 3537
+    },
+    "reliable_mm": 0,
+    "stop_list": [
+     {
+      "seed": 17400004,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M1_ph0.50",
+      "stop": "tilt",
+      "t": 6.619999999999947
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M1_ph0.50",
+      "stop": "tilt",
+      "t": 6.619999999999947
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.299999999999954
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.299999999999954
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.279999999999954
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.279999999999954
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.319999999999953
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.299999999999954
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.2599999999999545
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.2599999999999545
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.279999999999954
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.279999999999954
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.439999999999951
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.45999999999995
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.3999999999999515
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.3999999999999515
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.47999999999995
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.47999999999995
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.379999999999952
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.379999999999952
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.419999999999951
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.419999999999951
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.5399999999999485
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.559999999999948
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.499999999999949
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.519999999999949
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.5399999999999485
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.5399999999999485
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.499999999999949
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.499999999999949
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.5399999999999485
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.5399999999999485
+     },
+     {
+      "seed": 17400007,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.559999999999948
+     },
+     {
+      "seed": 17400007,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.559999999999948
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.179999999999956
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.199999999999956
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.139999999999957
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.139999999999957
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.279999999999954
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.279999999999954
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.1199999999999575
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.1199999999999575
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.139999999999957
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.139999999999957
+     }
+    ]
+   },
+   "all": {
+    "n": 220,
+    "fall": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.017162136081943655
+     ]
+    },
+    "balance_fail": {
+     "k": 48,
+     "rate": 0.21818181818181817,
+     "ci95": [
+      0.1686963771179995,
+      0.27734046321909595
+     ]
+    },
+    "balance_stop": {
+     "k": 48,
+     "rate": 0.21818181818181817,
+     "ci95": [
+      0.1686963771179995,
+      0.27734046321909595
+     ]
+    },
+    "heading_stop": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.017162136081943655
+     ]
+    },
+    "completed15": {
+     "k": 172,
+     "rate": 0.7818181818181819,
+     "ci95": [
+      0.722659536780904,
+      0.8313036228820004
+     ]
+    },
+    "moving_completion": {
+     "k": 172,
+     "rate": 0.7818181818181819,
+     "ci95": [
+      0.722659536780904,
+      0.8313036228820004
+     ]
+    },
+    "stops_by_reason": {
+     "tilt": 48
+    },
+    "travel_m": 0.9353857101732962,
+    "v_avg": 0.07105101165285278,
+    "pitch_max_deg": 11.259902604834526,
+    "pitch_mean_deg": 6.228331198976518,
+    "pitch_above_free_s": 10.902090909090763,
+    "toe_med_completed_mm_L": 18.30642731181813,
+    "toe_med_completed_mm_R": 18.27137075420759,
+    "weak_toe_completed_mm": 17.61656623405721,
+    "toe_med_mm_L": 18.27030918350392,
+    "toe_med_mm_R": 18.260045926956643,
+    "weak_toe40": 0.0,
+    "abs_xt_mean_m": 0.0438014702279136,
+    "xt_final_abs_m": 0.07832521579272927,
+    "head_absmean_deg": 2.589823931348978,
+    "slip_rate": 18.078335320665737,
+    "slip_mmps": 18.097366847466517,
+    "drag_share": 0.4881489133761861,
+    "impact_p90_bw": 1.7316357937116302,
+    "gap_weak_mm": 15.82477156424187,
+    "v_ss": 0.07621905969594797,
+    "hit_rate": {
+     "20": {
+      "L": 0.3159154367770243,
+      "R": 0.3010667720268668
+     },
+     "25": {
+      "L": 0.033705624252094134,
+      "R": 0.05491900434610826
+     },
+     "30": {
+      "L": 0.0011966493817311527,
+      "R": 0.0003951007506914263
+     },
+     "35": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "40": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "45": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "50": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "55": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "60": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "65": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "70": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "75": {
+      "L": 0.0,
+      "R": 0.0
+     }
+    },
+    "n_done": {
+     "L": 5014,
+     "R": 5062
+    },
+    "reliable_mm": 0,
+    "stop_list": [
+     {
+      "seed": 17400012,
+      "placement": "v7_shell",
+      "grip": "low",
+      "cond": "none",
+      "stop": "tilt",
+      "t": 2.640000000000002
+     },
+     {
+      "seed": 17400012,
+      "placement": "v7_cad",
+      "grip": "low",
+      "cond": "none",
+      "stop": "tilt",
+      "t": 2.620000000000002
+     },
+     {
+      "seed": 17400012,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "none",
+      "stop": "tilt",
+      "t": 8.279999999999912
+     },
+     {
+      "seed": 17400012,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "none",
+      "stop": "tilt",
+      "t": 8.279999999999912
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M1_ph0.50",
+      "stop": "tilt",
+      "t": 6.619999999999947
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M1_ph0.50",
+      "stop": "tilt",
+      "t": 6.619999999999947
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.299999999999954
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.299999999999954
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.279999999999954
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.279999999999954
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.319999999999953
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.299999999999954
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.2599999999999545
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.2599999999999545
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.279999999999954
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.279999999999954
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.439999999999951
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.45999999999995
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.3999999999999515
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.3999999999999515
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.47999999999995
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.47999999999995
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.379999999999952
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.379999999999952
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.419999999999951
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.419999999999951
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.5399999999999485
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.559999999999948
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.499999999999949
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.519999999999949
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.5399999999999485
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.5399999999999485
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.499999999999949
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.499999999999949
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.5399999999999485
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.5399999999999485
+     },
+     {
+      "seed": 17400007,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.559999999999948
+     },
+     {
+      "seed": 17400007,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.559999999999948
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.179999999999956
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.199999999999956
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.139999999999957
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.139999999999957
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.279999999999954
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.279999999999954
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.1199999999999575
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.1199999999999575
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.139999999999957
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.139999999999957
+     }
+    ]
+   }
+  },
+  "BEST_A_straight": {
+   "meta": {
+    "zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v14/runs/v14_20261204/A_straight/checkpoints/checkpoint_5000k.zip",
+    "lane": "A_straight",
+    "kind": "best",
+    "checkpoint": "checkpoint_5000k",
+    "steps": 5000000,
+    "label": "A_straight DEV-best checkpoint_5000k (5,000,000 steps)"
+   },
+   "nominal": {
+    "n": 60,
+    "fall": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.06017393047793289
+     ]
+    },
+    "balance_fail": {
+     "k": 2,
+     "rate": 0.03333333333333333,
+     "ci95": [
+      0.009189126490150246,
+      0.11363987528925378
+     ]
+    },
+    "balance_stop": {
+     "k": 2,
+     "rate": 0.03333333333333333,
+     "ci95": [
+      0.009189126490150246,
+      0.11363987528925378
+     ]
+    },
+    "heading_stop": {
+     "k": 1,
+     "rate": 0.016666666666666666,
+     "ci95": [
+      0.002948083860873682,
+      0.08855338226779477
+     ]
+    },
+    "completed15": {
+     "k": 57,
+     "rate": 0.95,
+     "ci95": [
+      0.8629926537490016,
+      0.9828508088208587
+     ]
+    },
+    "moving_completion": {
+     "k": 57,
+     "rate": 0.95,
+     "ci95": [
+      0.8629926537490016,
+      0.9828508088208587
+     ]
+    },
+    "stops_by_reason": {
+     "tilt": 2,
+     "heading": 1
+    },
+    "travel_m": 0.9628894931596758,
+    "v_avg": 0.06607030584186026,
+    "pitch_max_deg": 8.026578446114167,
+    "pitch_mean_deg": 5.172916506501876,
+    "pitch_above_free_s": 10.044666666666528,
+    "toe_med_completed_mm_L": 18.842135276467676,
+    "toe_med_completed_mm_R": 19.05027416108943,
+    "weak_toe_completed_mm": 17.98549440412358,
+    "toe_med_mm_L": 18.824112541553006,
+    "toe_med_mm_R": 18.963064696274955,
+    "weak_toe40": 0.0,
+    "abs_xt_mean_m": 0.05741202920340137,
+    "xt_final_abs_m": 0.11826997177973124,
+    "head_absmean_deg": 3.04025663215027,
+    "slip_rate": 20.58059757673442,
+    "slip_mmps": 20.60617396578014,
+    "drag_share": 0.6851786183346468,
+    "impact_p90_bw": 1.7860037147877343,
+    "gap_weak_mm": 12.80512937852542,
+    "v_ss": 0.06919819474555093,
+    "hit_rate": {
+     "20": {
+      "L": 0.3263086335825969,
+      "R": 0.4020956123117223
+     },
+     "25": {
+      "L": 0.061182868796736914,
+      "R": 0.08185985592665357
+     },
+     "30": {
+      "L": 0.0013596193065941536,
+      "R": 0.0
+     },
+     "35": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "40": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "45": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "50": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "55": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "60": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "65": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "70": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "75": {
+      "L": 0.0,
+      "R": 0.0
+     }
+    },
+    "n_done": {
+     "L": 1471,
+     "R": 1527
+    },
+    "reliable_mm": 0,
+    "stop_list": [
+     {
+      "seed": 17400012,
+      "placement": "v7_shell",
+      "grip": "low",
+      "cond": "none",
+      "stop": "tilt",
+      "t": 2.640000000000002
+     },
+     {
+      "seed": 17400012,
+      "placement": "v7_cad",
+      "grip": "low",
+      "cond": "none",
+      "stop": "tilt",
+      "t": 2.640000000000002
+     },
+     {
+      "seed": 17400013,
+      "placement": "v7_cad",
+      "grip": "low",
+      "cond": "none",
+      "stop": "heading",
+      "t": 12.999999999999812
+     }
+    ]
+   },
+   "robust": {
+    "n": 160,
+    "fall": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.023447036650032713
+     ]
+    },
+    "balance_fail": {
+     "k": 29,
+     "rate": 0.18125,
+     "ci95": [
+      0.1292648458999903,
+      0.2481826399644055
+     ]
+    },
+    "balance_stop": {
+     "k": 29,
+     "rate": 0.18125,
+     "ci95": [
+      0.1292648458999903,
+      0.2481826399644055
+     ]
+    },
+    "heading_stop": {
+     "k": 1,
+     "rate": 0.00625,
+     "ci95": [
+      0.00110410335439148,
+      0.03454984533751582
+     ]
+    },
+    "completed15": {
+     "k": 130,
+     "rate": 0.8125,
+     "ci95": [
+      0.7449590373864503,
+      0.8653865647072791
+     ]
+    },
+    "moving_completion": {
+     "k": 130,
+     "rate": 0.8125,
+     "ci95": [
+      0.7449590373864503,
+      0.8653865647072791
+     ]
+    },
+    "stops_by_reason": {
+     "tilt": 29,
+     "heading": 1
+    },
+    "travel_m": 0.8903647347131391,
+    "v_avg": 0.06598824117175076,
+    "pitch_max_deg": 11.031161878538166,
+    "pitch_mean_deg": 5.143376572150331,
+    "pitch_above_free_s": 8.678124999999895,
+    "toe_med_completed_mm_L": 18.946130420468307,
+    "toe_med_completed_mm_R": 19.130790708821912,
+    "weak_toe_completed_mm": 18.291336910559732,
+    "toe_med_mm_L": 18.94897384832414,
+    "toe_med_mm_R": 19.058753440379327,
+    "weak_toe40": 0.0,
+    "abs_xt_mean_m": 0.03139739480178183,
+    "xt_final_abs_m": 0.06031126211580996,
+    "head_absmean_deg": 2.6712349903841384,
+    "slip_rate": 15.994893250012955,
+    "slip_mmps": 16.012175511434815,
+    "drag_share": 0.5410191197691198,
+    "impact_p90_bw": 1.7979910391586345,
+    "gap_weak_mm": 14.658280126026355,
+    "v_ss": 0.06963560997030864,
+    "hit_rate": {
+     "20": {
+      "L": 0.4067752100840336,
+      "R": 0.41515069237035024
+     },
+     "25": {
+      "L": 0.029936974789915968,
+      "R": 0.09231604670105892
+     },
+     "30": {
+      "L": 0.0002626050420168067,
+      "R": 0.004615802335052946
+     },
+     "35": {
+      "L": 0.0,
+      "R": 0.00027151778441487917
+     },
+     "40": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "45": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "50": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "55": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "60": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "65": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "70": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "75": {
+      "L": 0.0,
+      "R": 0.0
+     }
+    },
+    "n_done": {
+     "L": 3808,
+     "R": 3683
+    },
+    "reliable_mm": 0,
+    "stop_list": [
+     {
+      "seed": 17400001,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.359999999999952
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.359999999999952
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.319999999999953
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.319999999999953
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.47999999999995
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.47999999999995
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.279999999999954
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.279999999999954
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.279999999999954
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.279999999999954
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.45999999999995
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.45999999999995
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.499999999999949
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.499999999999949
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.419999999999951
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.419999999999951
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.5399999999999485
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.5399999999999485
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.519999999999949
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.519999999999949
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.519999999999949
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.519999999999949
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.579999999999948
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.579999999999948
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.139999999999957
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.139999999999957
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.139999999999957
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.159999999999957
+     },
+     {
+      "seed": 17400007,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "back_M1_ph0.50",
+      "stop": "heading",
+      "t": 6.93999999999994
+     },
+     {
+      "seed": 17400007,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "back_M1_ph0.50",
+      "stop": "tilt",
+      "t": 7.319999999999932
+     }
+    ]
+   },
+   "all": {
+    "n": 220,
+    "fall": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.017162136081943655
+     ]
+    },
+    "balance_fail": {
+     "k": 31,
+     "rate": 0.1409090909090909,
+     "ci95": [
+      0.10107707459457876,
+      0.19306664131881712
+     ]
+    },
+    "balance_stop": {
+     "k": 31,
+     "rate": 0.1409090909090909,
+     "ci95": [
+      0.10107707459457876,
+      0.19306664131881712
+     ]
+    },
+    "heading_stop": {
+     "k": 2,
+     "rate": 0.00909090909090909,
+     "ci95": [
+      0.00249655343526377,
+      0.03253536199064455
+     ]
+    },
+    "completed15": {
+     "k": 187,
+     "rate": 0.85,
+     "ci95": [
+      0.7968312616635213,
+      0.8911552430791182
+     ]
+    },
+    "moving_completion": {
+     "k": 187,
+     "rate": 0.85,
+     "ci95": [
+      0.7968312616635213,
+      0.8911552430791182
+     ]
+    },
+    "stops_by_reason": {
+     "tilt": 31,
+     "heading": 2
+    },
+    "travel_m": 0.9101442142894672,
+    "v_avg": 0.06601062244541697,
+    "pitch_max_deg": 10.211730033331621,
+    "pitch_mean_deg": 5.151432917882571,
+    "pitch_above_free_s": 9.050818181818066,
+    "toe_med_completed_mm_L": 18.917768108468138,
+    "toe_med_completed_mm_R": 19.108831650349423,
+    "weak_toe_completed_mm": 18.20792531789533,
+    "toe_med_mm_L": 18.914920764659293,
+    "toe_med_mm_R": 19.032656510169044,
+    "weak_toe40": 0.0,
+    "abs_xt_mean_m": 0.03849229509313261,
+    "xt_final_abs_m": 0.07611818293324303,
+    "head_absmean_deg": 2.7718772563203555,
+    "slip_rate": 17.245539884573358,
+    "slip_mmps": 17.265084180801722,
+    "drag_share": 0.580335346650627,
+    "impact_p90_bw": 1.7947217688756616,
+    "gap_weak_mm": 14.15287537670792,
+    "v_ss": 0.06951923344262081,
+    "hit_rate": {
+     "20": {
+      "L": 0.3843530971774957,
+      "R": 0.41132437619961615
+     },
+     "25": {
+      "L": 0.03864368251562796,
+      "R": 0.0892514395393474
+     },
+     "30": {
+      "L": 0.0005682894487592347,
+      "R": 0.0032629558541266796
+     },
+     "35": {
+      "L": 0.0,
+      "R": 0.00019193857965451057
+     },
+     "40": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "45": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "50": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "55": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "60": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "65": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "70": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "75": {
+      "L": 0.0,
+      "R": 0.0
+     }
+    },
+    "n_done": {
+     "L": 5279,
+     "R": 5210
+    },
+    "reliable_mm": 0,
+    "stop_list": [
+     {
+      "seed": 17400012,
+      "placement": "v7_shell",
+      "grip": "low",
+      "cond": "none",
+      "stop": "tilt",
+      "t": 2.640000000000002
+     },
+     {
+      "seed": 17400012,
+      "placement": "v7_cad",
+      "grip": "low",
+      "cond": "none",
+      "stop": "tilt",
+      "t": 2.640000000000002
+     },
+     {
+      "seed": 17400013,
+      "placement": "v7_cad",
+      "grip": "low",
+      "cond": "none",
+      "stop": "heading",
+      "t": 12.999999999999812
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.359999999999952
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.359999999999952
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.319999999999953
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.319999999999953
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.47999999999995
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.47999999999995
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.279999999999954
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.279999999999954
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.279999999999954
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.279999999999954
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.45999999999995
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.45999999999995
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.499999999999949
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.499999999999949
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.419999999999951
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.419999999999951
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.5399999999999485
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.5399999999999485
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.519999999999949
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.519999999999949
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.519999999999949
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.519999999999949
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.579999999999948
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.579999999999948
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.139999999999957
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.139999999999957
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.139999999999957
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.159999999999957
+     },
+     {
+      "seed": 17400007,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "back_M1_ph0.50",
+      "stop": "heading",
+      "t": 6.93999999999994
+     },
+     {
+      "seed": 17400007,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "back_M1_ph0.50",
+      "stop": "tilt",
+      "t": 7.319999999999932
+     }
+    ]
+   }
+  },
+  "PARENT_B_clearance": {
+   "meta": {
+    "zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v13/runs/v13_20261203/CL_clearance/checkpoints/checkpoint_3500k.zip",
+    "lane": "B_clearance",
+    "kind": "parent",
+    "label": "V13 CL clearance 3500k (unchanged parent)",
+    "steps": 0,
+    "checkpoint": "parent"
+   },
+   "nominal": {
+    "n": 60,
+    "fall": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.06017393047793289
+     ]
+    },
+    "balance_fail": {
+     "k": 1,
+     "rate": 0.016666666666666666,
+     "ci95": [
+      0.002948083860873682,
+      0.08855338226779477
+     ]
+    },
+    "balance_stop": {
+     "k": 1,
+     "rate": 0.016666666666666666,
+     "ci95": [
+      0.002948083860873682,
+      0.08855338226779477
+     ]
+    },
+    "heading_stop": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.06017393047793289
+     ]
+    },
+    "completed15": {
+     "k": 59,
+     "rate": 0.9833333333333333,
+     "ci95": [
+      0.9114466177322051,
+      0.9970519161391262
+     ]
+    },
+    "moving_completion": {
+     "k": 59,
+     "rate": 0.9833333333333333,
+     "ci95": [
+      0.9114466177322051,
+      0.9970519161391262
+     ]
+    },
+    "stops_by_reason": {
+     "tilt": 1
+    },
+    "travel_m": 1.2957280285955122,
+    "v_avg": 0.08757564983699692,
+    "pitch_max_deg": 8.221880364541873,
+    "pitch_mean_deg": 5.454322257061878,
+    "pitch_above_free_s": 10.215999999999855,
+    "toe_med_completed_mm_L": 24.89297077284025,
+    "toe_med_completed_mm_R": 24.230677856909214,
+    "weak_toe_completed_mm": 23.41634992764191,
+    "toe_med_mm_L": 24.914148284952873,
+    "toe_med_mm_R": 24.23174360734174,
+    "weak_toe40": 0.0,
+    "abs_xt_mean_m": 0.06786129604641873,
+    "xt_final_abs_m": 0.14115906584740975,
+    "head_absmean_deg": 3.400422319530599,
+    "slip_rate": 21.533129173735308,
+    "slip_mmps": 21.561553375088547,
+    "drag_share": 0.06967984934086628,
+    "impact_p90_bw": 1.7112889403680307,
+    "gap_weak_mm": 17.66364332707811,
+    "v_ss": 0.092111072790852,
+    "hit_rate": {
+     "20": {
+      "L": 0.9432258064516129,
+      "R": 0.8935768261964736
+     },
+     "25": {
+      "L": 0.4890322580645161,
+      "R": 0.4376574307304786
+     },
+     "30": {
+      "L": 0.08774193548387096,
+      "R": 0.0982367758186398
+     },
+     "35": {
+      "L": 0.004516129032258065,
+      "R": 0.0
+     },
+     "40": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "45": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "50": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "55": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "60": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "65": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "70": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "75": {
+      "L": 0.0,
+      "R": 0.0
+     }
+    },
+    "n_done": {
+     "L": 1550,
+     "R": 1588
+    },
+    "reliable_mm": 20,
+    "stop_list": [
+     {
+      "seed": 17400012,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "none",
+      "stop": "tilt",
+      "t": 1.1200000000000006
+     }
+    ]
+   },
+   "robust": {
+    "n": 160,
+    "fall": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.023447036650032713
+     ]
+    },
+    "balance_fail": {
+     "k": 43,
+     "rate": 0.26875,
+     "ci95": [
+      0.20607446423090833,
+      0.3422697902197317
+     ]
+    },
+    "balance_stop": {
+     "k": 43,
+     "rate": 0.26875,
+     "ci95": [
+      0.20607446423090833,
+      0.3422697902197317
+     ]
+    },
+    "heading_stop": {
+     "k": 1,
+     "rate": 0.00625,
+     "ci95": [
+      0.00110410335439148,
+      0.03454984533751582
+     ]
+    },
+    "completed15": {
+     "k": 116,
+     "rate": 0.725,
+     "ci95": [
+      0.651149022400604,
+      0.7882998111068811
+     ]
+    },
+    "moving_completion": {
+     "k": 116,
+     "rate": 0.725,
+     "ci95": [
+      0.651149022400604,
+      0.7882998111068811
+     ]
+    },
+    "stops_by_reason": {
+     "tilt": 42,
+     "heading": 1,
+     "gyro": 1
+    },
+    "travel_m": 1.1096779162379462,
+    "v_avg": 0.08730573280786773,
+    "pitch_max_deg": 11.765390647837421,
+    "pitch_mean_deg": 5.463144634248645,
+    "pitch_above_free_s": 7.883374999999907,
+    "toe_med_completed_mm_L": 25.629040532438996,
+    "toe_med_completed_mm_R": 25.032801352464546,
+    "weak_toe_completed_mm": 24.146573512026436,
+    "toe_med_mm_L": 25.612100140819877,
+    "toe_med_mm_R": 25.017926772842987,
+    "weak_toe40": 0.0,
+    "abs_xt_mean_m": 0.03626539099763755,
+    "xt_final_abs_m": 0.06249369584210176,
+    "head_absmean_deg": 3.2574124258257555,
+    "slip_rate": 17.444910389907044,
+    "slip_mmps": 17.46160641837556,
+    "drag_share": 0.02064153439153439,
+    "impact_p90_bw": 1.6525672789542925,
+    "gap_weak_mm": 19.103349832519555,
+    "v_ss": 0.0931364811159393,
+    "hit_rate": {
+     "20": {
+      "L": 0.9495821727019499,
+      "R": 0.9191238416175231
+     },
+     "25": {
+      "L": 0.5685236768802229,
+      "R": 0.4785172704296546
+     },
+     "30": {
+      "L": 0.10445682451253482,
+      "R": 0.11373209772535804
+     },
+     "35": {
+      "L": 0.0005571030640668524,
+      "R": 0.0036506599269868017
+     },
+     "40": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "45": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "50": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "55": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "60": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "65": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "70": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "75": {
+      "L": 0.0,
+      "R": 0.0
+     }
+    },
+    "n_done": {
+     "L": 3590,
+     "R": 3561
+    },
+    "reliable_mm": 20,
+    "stop_list": [
+     {
+      "seed": 17400004,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M1_ph0.75",
+      "stop": "tilt",
+      "t": 6.299999999999954
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M1_ph0.75",
+      "stop": "tilt",
+      "t": 6.299999999999954
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.319999999999953
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.339999999999953
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.279999999999954
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.279999999999954
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.2599999999999545
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.2599999999999545
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.279999999999954
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.299999999999954
+     },
+     {
+      "seed": 17400000,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "heading",
+      "t": 8.739999999999903
+     },
+     {
+      "seed": 17400000,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "gyro",
+      "t": 8.659999999999904
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.47999999999995
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.45999999999995
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.419999999999951
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.419999999999951
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.559999999999948
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.559999999999948
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.3999999999999515
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.3999999999999515
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.419999999999951
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.419999999999951
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.579999999999948
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.559999999999948
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.5399999999999485
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.5399999999999485
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.559999999999948
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.499999999999949
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.579999999999948
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.499999999999949
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.559999999999948
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.559999999999948
+     },
+     {
+      "seed": 17400000,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.279999999999954
+     },
+     {
+      "seed": 17400000,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.2599999999999545
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.179999999999956
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.199999999999956
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.159999999999957
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.159999999999957
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.279999999999954
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.279999999999954
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.1199999999999575
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.1199999999999575
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.159999999999957
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.159999999999957
+     }
+    ]
+   },
+   "all": {
+    "n": 220,
+    "fall": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.017162136081943655
+     ]
+    },
+    "balance_fail": {
+     "k": 44,
+     "rate": 0.2,
+     "ci95": [
+      0.152494578536365,
+      0.2578027031128012
+     ]
+    },
+    "balance_stop": {
+     "k": 44,
+     "rate": 0.2,
+     "ci95": [
+      0.152494578536365,
+      0.2578027031128012
+     ]
+    },
+    "heading_stop": {
+     "k": 1,
+     "rate": 0.004545454545454545,
+     "ci95": [
+      0.0008028148215663295,
+      0.02529421093235966
+     ]
+    },
+    "completed15": {
+     "k": 175,
+     "rate": 0.7954545454545454,
+     "ci95": [
+      0.7372980941130586,
+      0.8434697345657928
+     ]
+    },
+    "moving_completion": {
+     "k": 175,
+     "rate": 0.7954545454545454,
+     "ci95": [
+      0.7372980941130586,
+      0.8434697345657928
+     ]
+    },
+    "stops_by_reason": {
+     "tilt": 43,
+     "heading": 1,
+     "gyro": 1
+    },
+    "travel_m": 1.1604188559718278,
+    "v_avg": 0.08737934654308478,
+    "pitch_max_deg": 10.79897875239318,
+    "pitch_mean_deg": 5.460738531379527,
+    "pitch_above_free_s": 8.51954545454535,
+    "toe_med_completed_mm_L": 25.42829423436661,
+    "toe_med_completed_mm_R": 24.814040399131272,
+    "weak_toe_completed_mm": 23.947421625376112,
+    "toe_med_mm_L": 25.421749634674335,
+    "toe_med_mm_R": 24.803513182251738,
+    "weak_toe40": 0.0,
+    "abs_xt_mean_m": 0.04488245601094151,
+    "xt_final_abs_m": 0.08394788766173121,
+    "head_absmean_deg": 3.296415124108895,
+    "slip_rate": 18.559879149132932,
+    "slip_mmps": 18.579773770206376,
+    "drag_share": 0.03385276992582928,
+    "impact_p90_bw": 1.6685822775216754,
+    "gap_weak_mm": 18.710702603762794,
+    "v_ss": 0.09286022955803906,
+    "hit_rate": {
+     "20": {
+      "L": 0.9476653696498054,
+      "R": 0.9112449019227035
+     },
+     "25": {
+      "L": 0.5445525291828793,
+      "R": 0.46591571178869684
+     },
+     "30": {
+      "L": 0.09941634241245136,
+      "R": 0.10895319479510585
+     },
+     "35": {
+      "L": 0.0017509727626459145,
+      "R": 0.0025247620897261604
+     },
+     "40": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "45": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "50": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "55": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "60": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "65": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "70": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "75": {
+      "L": 0.0,
+      "R": 0.0
+     }
+    },
+    "n_done": {
+     "L": 5140,
+     "R": 5149
+    },
+    "reliable_mm": 20,
+    "stop_list": [
+     {
+      "seed": 17400012,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "none",
+      "stop": "tilt",
+      "t": 1.1200000000000006
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M1_ph0.75",
+      "stop": "tilt",
+      "t": 6.299999999999954
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M1_ph0.75",
+      "stop": "tilt",
+      "t": 6.299999999999954
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.319999999999953
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.339999999999953
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.279999999999954
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.279999999999954
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.2599999999999545
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.2599999999999545
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.279999999999954
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.299999999999954
+     },
+     {
+      "seed": 17400000,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "heading",
+      "t": 8.739999999999903
+     },
+     {
+      "seed": 17400000,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "gyro",
+      "t": 8.659999999999904
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.47999999999995
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.45999999999995
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.419999999999951
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.419999999999951
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.559999999999948
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.559999999999948
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.3999999999999515
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.3999999999999515
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.419999999999951
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.419999999999951
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.579999999999948
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.559999999999948
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.5399999999999485
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.5399999999999485
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.559999999999948
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.499999999999949
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.579999999999948
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.499999999999949
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.559999999999948
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.559999999999948
+     },
+     {
+      "seed": 17400000,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.279999999999954
+     },
+     {
+      "seed": 17400000,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.2599999999999545
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.179999999999956
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.199999999999956
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.159999999999957
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.159999999999957
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.279999999999954
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.279999999999954
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.1199999999999575
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.1199999999999575
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.159999999999957
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.159999999999957
+     }
+    ]
+   }
+  },
+  "BEST_B_clearance": {
+   "meta": {
+    "zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v14/runs/v14_20261204/B_clearance/checkpoints/checkpoint_2000k.zip",
+    "lane": "B_clearance",
+    "kind": "best",
+    "checkpoint": "checkpoint_2000k",
+    "steps": 2000000,
+    "label": "B_clearance DEV-best checkpoint_2000k (2,000,000 steps)"
+   },
+   "nominal": {
+    "n": 60,
+    "fall": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.06017393047793289
+     ]
+    },
+    "balance_fail": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.06017393047793289
+     ]
+    },
+    "balance_stop": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.06017393047793289
+     ]
+    },
+    "heading_stop": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.06017393047793289
+     ]
+    },
+    "completed15": {
+     "k": 60,
+     "rate": 1.0,
+     "ci95": [
+      0.9398260695220669,
+      0.9999999999999999
+     ]
+    },
+    "moving_completion": {
+     "k": 60,
+     "rate": 1.0,
+     "ci95": [
+      0.9398260695220669,
+      0.9999999999999999
+     ]
+    },
+    "stops_by_reason": {},
+    "travel_m": 1.2898221094397073,
+    "v_avg": 0.086102944555389,
+    "pitch_max_deg": 7.144336866343019,
+    "pitch_mean_deg": 4.4290628120322255,
+    "pitch_above_free_s": 8.577333333333216,
+    "toe_med_completed_mm_L": 27.80028408254874,
+    "toe_med_completed_mm_R": 27.34736507489414,
+    "weak_toe_completed_mm": 26.69284669504821,
+    "toe_med_mm_L": 27.895620091766286,
+    "toe_med_mm_R": 27.3505255028625,
+    "weak_toe40": 0.0,
+    "abs_xt_mean_m": 0.06863805194502698,
+    "xt_final_abs_m": 0.1436589706559495,
+    "head_absmean_deg": 3.9097515802632885,
+    "slip_rate": 21.728014010428396,
+    "slip_mmps": 21.757023374928632,
+    "drag_share": 0.07962962962962963,
+    "impact_p90_bw": 1.7442488748101455,
+    "gap_weak_mm": 17.050421234288354,
+    "v_ss": 0.08916159700590091,
+    "hit_rate": {
+     "20": {
+      "L": 0.9819238218205294,
+      "R": 0.9659442724458205
+     },
+     "25": {
+      "L": 0.7830858618463525,
+      "R": 0.7238390092879257
+     },
+     "30": {
+      "L": 0.2182052937378954,
+      "R": 0.24024767801857586
+     },
+     "35": {
+      "L": 0.029696578437701744,
+      "R": 0.017956656346749224
+     },
+     "40": {
+      "L": 0.0012911555842479018,
+      "R": 0.0
+     },
+     "45": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "50": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "55": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "60": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "65": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "70": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "75": {
+      "L": 0.0,
+      "R": 0.0
+     }
+    },
+    "n_done": {
+     "L": 1549,
+     "R": 1615
+    },
+    "reliable_mm": 20,
+    "stop_list": []
+   },
+   "robust": {
+    "n": 160,
+    "fall": {
+     "k": 2,
+     "rate": 0.0125,
+     "ci95": [
+      0.0034345991561011736,
+      0.04442626157768072
+     ]
+    },
+    "balance_fail": {
+     "k": 40,
+     "rate": 0.25,
+     "ci95": [
+      0.1892984089436348,
+      0.32242510938138147
+     ]
+    },
+    "balance_stop": {
+     "k": 38,
+     "rate": 0.2375,
+     "ci95": [
+      0.17820262075345614,
+      0.30910707348781097
+     ]
+    },
+    "heading_stop": {
+     "k": 4,
+     "rate": 0.025,
+     "ci95": [
+      0.009763834597428894,
+      0.06251085022010217
+     ]
+    },
+    "completed15": {
+     "k": 116,
+     "rate": 0.725,
+     "ci95": [
+      0.651149022400604,
+      0.7882998111068811
+     ]
+    },
+    "moving_completion": {
+     "k": 116,
+     "rate": 0.725,
+     "ci95": [
+      0.651149022400604,
+      0.7882998111068811
+     ]
+    },
+    "stops_by_reason": {
+     "tilt": 38,
+     "heading": 4,
+     "broke": 2
+    },
+    "travel_m": 1.1101016448032017,
+    "v_avg": 0.08715794767891909,
+    "pitch_max_deg": 10.743920914248658,
+    "pitch_mean_deg": 4.399179564338253,
+    "pitch_above_free_s": 6.36362499999993,
+    "toe_med_completed_mm_L": 28.260081549388666,
+    "toe_med_completed_mm_R": 27.627375204176484,
+    "weak_toe_completed_mm": 26.963502272631825,
+    "toe_med_mm_L": 28.23748427396371,
+    "toe_med_mm_R": 27.62701446972642,
+    "weak_toe40": 0.0,
+    "abs_xt_mean_m": 0.03791739870219859,
+    "xt_final_abs_m": 0.07125037189611563,
+    "head_absmean_deg": 3.612788256047021,
+    "slip_rate": 17.345358345310615,
+    "slip_mmps": 17.362122809361004,
+    "drag_share": 0.025276575276575276,
+    "impact_p90_bw": 1.7029423869397697,
+    "gap_weak_mm": 18.888439631328588,
+    "v_ss": 0.09103155223452106,
+    "hit_rate": {
+     "20": {
+      "L": 0.9816360601001669,
+      "R": 0.9805194805194806
+     },
+     "25": {
+      "L": 0.8258208124652198,
+      "R": 0.7583286278938453
+     },
+     "30": {
+      "L": 0.27657206455203115,
+      "R": 0.2611518915866742
+     },
+     "35": {
+      "L": 0.023094045631608235,
+      "R": 0.024280067758328628
+     },
+     "40": {
+      "L": 0.0002782415136338342,
+      "R": 0.0016939582156973462
+     },
+     "45": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "50": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "55": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "60": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "65": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "70": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "75": {
+      "L": 0.0,
+      "R": 0.0
+     }
+    },
+    "n_done": {
+     "L": 3594,
+     "R": 3542
+    },
+    "reliable_mm": 20,
+    "stop_list": [
+     {
+      "seed": 17400002,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.299999999999954
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.299999999999954
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.299999999999954
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.279999999999954
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.299999999999954
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.299999999999954
+     },
+     {
+      "seed": 17400007,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "heading",
+      "t": 6.839999999999942
+     },
+     {
+      "seed": 17400007,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "heading",
+      "t": 6.839999999999942
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.519999999999949
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.519999999999949
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.5399999999999485
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.519999999999949
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.579999999999948
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.579999999999948
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.419999999999951
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.419999999999951
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.439999999999951
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.439999999999951
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.579999999999948
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.579999999999948
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.559999999999948
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.559999999999948
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.519999999999949
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.519999999999949
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.579999999999948
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.579999999999948
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.179999999999956
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.179999999999956
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.319999999999953
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.319999999999953
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.139999999999957
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.139999999999957
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.179999999999956
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.179999999999956
+     },
+     {
+      "seed": 17400007,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 7.3399999999999315
+     },
+     {
+      "seed": 17400007,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 7.359999999999931
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "back_M1_ph0.00",
+      "stop": "broke",
+      "t": 6.45999999999995
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "back_M1_ph0.00",
+      "stop": "broke",
+      "t": 6.45999999999995
+     },
+     {
+      "seed": 17400006,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "back_M1_ph0.00",
+      "stop": "heading",
+      "t": 6.579999999999948
+     },
+     {
+      "seed": 17400006,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "back_M1_ph0.00",
+      "stop": "heading",
+      "t": 6.579999999999948
+     },
+     {
+      "seed": 17400007,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "back_M1_ph0.00",
+      "stop": "tilt",
+      "t": 7.359999999999931
+     },
+     {
+      "seed": 17400007,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "back_M1_ph0.00",
+      "stop": "tilt",
+      "t": 7.299999999999932
+     },
+     {
+      "seed": 17400006,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "back_M1_ph0.50",
+      "stop": "tilt",
+      "t": 7.179999999999935
+     },
+     {
+      "seed": 17400006,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "back_M1_ph0.50",
+      "stop": "tilt",
+      "t": 7.119999999999936
+     }
+    ]
+   },
+   "all": {
+    "n": 220,
+    "fall": {
+     "k": 2,
+     "rate": 0.00909090909090909,
+     "ci95": [
+      0.00249655343526377,
+      0.03253536199064455
+     ]
+    },
+    "balance_fail": {
+     "k": 40,
+     "rate": 0.18181818181818182,
+     "ci95": [
+      0.13645697584697528,
+      0.23810074711426157
+     ]
+    },
+    "balance_stop": {
+     "k": 38,
+     "rate": 0.17272727272727273,
+     "ci95": [
+      0.12850534319158358,
+      0.2281826004256886
+     ]
+    },
+    "heading_stop": {
+     "k": 4,
+     "rate": 0.01818181818181818,
+     "ci95": [
+      0.007092586915565129,
+      0.04580910785430784
+     ]
+    },
+    "completed15": {
+     "k": 176,
+     "rate": 0.8,
+     "ci95": [
+      0.7421972968871988,
+      0.8475054214636351
+     ]
+    },
+    "moving_completion": {
+     "k": 176,
+     "rate": 0.8,
+     "ci95": [
+      0.7421972968871988,
+      0.8475054214636351
+     ]
+    },
+    "stops_by_reason": {
+     "tilt": 38,
+     "heading": 4,
+     "broke": 2
+    },
+    "travel_m": 1.1591163169767942,
+    "v_avg": 0.08687021955431996,
+    "pitch_max_deg": 9.762216173910756,
+    "pitch_mean_deg": 4.407329540982063,
+    "pitch_above_free_s": 6.9673636363635545,
+    "toe_med_completed_mm_L": 28.1346822402505,
+    "toe_med_completed_mm_R": 27.551008805281302,
+    "weak_toe_completed_mm": 26.889687115109023,
+    "toe_med_mm_L": 28.14424858790987,
+    "toe_med_mm_R": 27.55160838785444,
+    "weak_toe40": 0.0,
+    "abs_xt_mean_m": 0.046295758677515425,
+    "xt_final_abs_m": 0.0909981715578885,
+    "head_absmean_deg": 3.6937782535605495,
+    "slip_rate": 18.540628072160917,
+    "slip_mmps": 18.560732054515814,
+    "drag_share": 0.04010013555468101,
+    "impact_p90_bw": 1.7142077927225996,
+    "gap_weak_mm": 18.387161886681252,
+    "v_ss": 0.0905215644448974,
+    "hit_rate": {
+     "20": {
+      "L": 0.9817227299241688,
+      "R": 0.9759550126042272
+     },
+     "25": {
+      "L": 0.8129496402877698,
+      "R": 0.7475276323443862
+     },
+     "30": {
+      "L": 0.2589928057553957,
+      "R": 0.25460539073104516
+     },
+     "35": {
+      "L": 0.02508263659342796,
+      "R": 0.022299786697692458
+     },
+     "40": {
+      "L": 0.00058331713007972,
+      "R": 0.0011634671320535194
+     },
+     "45": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "50": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "55": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "60": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "65": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "70": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "75": {
+      "L": 0.0,
+      "R": 0.0
+     }
+    },
+    "n_done": {
+     "L": 5143,
+     "R": 5157
+    },
+    "reliable_mm": 20,
+    "stop_list": [
+     {
+      "seed": 17400002,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.299999999999954
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.299999999999954
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.299999999999954
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.279999999999954
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.299999999999954
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "tilt",
+      "t": 6.299999999999954
+     },
+     {
+      "seed": 17400007,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "heading",
+      "t": 6.839999999999942
+     },
+     {
+      "seed": 17400007,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.00",
+      "stop": "heading",
+      "t": 6.839999999999942
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.519999999999949
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.519999999999949
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.5399999999999485
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.519999999999949
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.579999999999948
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.579999999999948
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.419999999999951
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.419999999999951
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.439999999999951
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.25",
+      "stop": "tilt",
+      "t": 6.439999999999951
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.579999999999948
+     },
+     {
+      "seed": 17400001,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.579999999999948
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.559999999999948
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.559999999999948
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.519999999999949
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.519999999999949
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.579999999999948
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.50",
+      "stop": "tilt",
+      "t": 6.579999999999948
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.179999999999956
+     },
+     {
+      "seed": 17400002,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.179999999999956
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.319999999999953
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.319999999999953
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.139999999999957
+     },
+     {
+      "seed": 17400004,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.139999999999957
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.179999999999956
+     },
+     {
+      "seed": 17400005,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 6.179999999999956
+     },
+     {
+      "seed": 17400007,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 7.3399999999999315
+     },
+     {
+      "seed": 17400007,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "fwd_M2_ph0.75",
+      "stop": "tilt",
+      "t": 7.359999999999931
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "back_M1_ph0.00",
+      "stop": "broke",
+      "t": 6.45999999999995
+     },
+     {
+      "seed": 17400003,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "back_M1_ph0.00",
+      "stop": "broke",
+      "t": 6.45999999999995
+     },
+     {
+      "seed": 17400006,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "back_M1_ph0.00",
+      "stop": "heading",
+      "t": 6.579999999999948
+     },
+     {
+      "seed": 17400006,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "back_M1_ph0.00",
+      "stop": "heading",
+      "t": 6.579999999999948
+     },
+     {
+      "seed": 17400007,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "back_M1_ph0.00",
+      "stop": "tilt",
+      "t": 7.359999999999931
+     },
+     {
+      "seed": 17400007,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "back_M1_ph0.00",
+      "stop": "tilt",
+      "t": 7.299999999999932
+     },
+     {
+      "seed": 17400006,
+      "placement": "v7_shell",
+      "grip": "normal",
+      "cond": "back_M1_ph0.50",
+      "stop": "tilt",
+      "t": 7.179999999999935
+     },
+     {
+      "seed": 17400006,
+      "placement": "v7_cad",
+      "grip": "normal",
+      "cond": "back_M1_ph0.50",
+      "stop": "tilt",
+      "t": 7.119999999999936
+     }
+    ]
+   }
+  }
+ },
+ "paired": {
+  "BEST_A_straight": {
+   "balance_fail_nominal": {
+    "n": 60,
+    "child_k": 2,
+    "parent_k": 4,
+    "child_rate": 0.03333333333333333,
+    "parent_rate": 0.06666666666666667,
+    "diff_ci95": [
+     -0.08333333333333334,
+     0.0
+    ],
+    "relative_reduction": 0.5,
+    "relative_reduction_ci95": [
+     0.0,
+     1.0
+    ],
+    "verdict": "point estimate >= 50% but NOT established (lower bound 0%; 4 parent events in 60 episodes)"
+   },
+   "balance_fail_robust": {
+    "n": 160,
+    "child_k": 29,
+    "parent_k": 44,
+    "child_rate": 0.18125,
+    "parent_rate": 0.275,
+    "diff_ci95": [
+     -0.14375,
+     -0.04999999999999999
+    ],
+    "relative_reduction": 0.34090909090909094,
+    "relative_reduction_ci95": [
+     0.19044401544401554,
+     0.49056603773584906
+    ],
+    "verdict": "no halving (point estimate 34%)"
+   },
+   "balance_fail_all": {
+    "n": 220,
+    "child_k": 31,
+    "parent_k": 48,
+    "child_rate": 0.1409090909090909,
+    "parent_rate": 0.21818181818181817,
+    "diff_ci95": [
+     -0.11818181818181817,
+     -0.04090909090909092
+    ],
+    "relative_reduction": 0.35416666666666663,
+    "relative_reduction_ci95": [
+     0.20833333333333326,
+     0.5
+    ],
+    "verdict": "no halving (point estimate 35%)"
+   },
+   "fall_nominal": {
+    "n": 60,
+    "child_k": 0,
+    "parent_k": 0,
+    "child_rate": 0.0,
+    "parent_rate": 0.0,
+    "diff_ci95": [
+     0.0,
+     0.0
+    ],
+    "relative_reduction": null,
+    "verdict": "parent had 0 fall events in 60 episodes: a reduction cannot be measured on this set"
+   },
+   "fall_robust": {
+    "n": 160,
+    "child_k": 0,
+    "parent_k": 0,
+    "child_rate": 0.0,
+    "parent_rate": 0.0,
+    "diff_ci95": [
+     0.0,
+     0.0
+    ],
+    "relative_reduction": null,
+    "verdict": "parent had 0 fall events in 160 episodes: a reduction cannot be measured on this set"
+   },
+   "fall_all": {
+    "n": 220,
+    "child_k": 0,
+    "parent_k": 0,
+    "child_rate": 0.0,
+    "parent_rate": 0.0,
+    "diff_ci95": [
+     0.0,
+     0.0
+    ],
+    "relative_reduction": null,
+    "verdict": "parent had 0 fall events in 220 episodes: a reduction cannot be measured on this set"
+   },
+   "moving_completion_all": {
+    "n": 220,
+    "child_k": 187,
+    "parent_k": 172,
+    "child_rate": 0.85,
+    "parent_rate": 0.7818181818181819,
+    "diff_ci95": [
+     0.031818181818181746,
+     0.10909090909090913
+    ],
+    "relative_reduction": -0.08720930232558133,
+    "relative_reduction_ci95": [
+     -0.1463453472114338,
+     -0.037634408602150504
+    ],
+    "verdict": "no halving (point estimate -9%)"
+   }
+  },
+  "BEST_B_clearance": {
+   "balance_fail_nominal": {
+    "n": 60,
+    "child_k": 0,
+    "parent_k": 1,
+    "child_rate": 0.0,
+    "parent_rate": 0.016666666666666666,
+    "diff_ci95": [
+     -0.05,
+     0.0
+    ],
+    "relative_reduction": 1.0,
+    "relative_reduction_ci95": [
+     1.0,
+     1.0
+    ],
+    "verdict": "halving ESTABLISHED (lower 95% bound of the relative reduction >= 50%)"
+   },
+   "balance_fail_robust": {
+    "n": 160,
+    "child_k": 40,
+    "parent_k": 43,
+    "child_rate": 0.25,
+    "parent_rate": 0.26875,
+    "diff_ci95": [
+     -0.07499999999999998,
+     0.03140625000000059
+    ],
+    "relative_reduction": 0.06976744186046513,
+    "relative_reduction_ci95": [
+     -0.14634146341463428,
+     0.2500000000000001
+    ],
+    "verdict": "no halving (point estimate 7%)"
+   },
+   "balance_fail_all": {
+    "n": 220,
+    "child_k": 40,
+    "parent_k": 44,
+    "child_rate": 0.18181818181818182,
+    "parent_rate": 0.2,
+    "diff_ci95": [
+     -0.059090909090909055,
+     0.022727272727272735
+    ],
+    "relative_reduction": 0.09090909090909094,
+    "relative_reduction_ci95": [
+     -0.12903225806451624,
+     0.26530612244897955
+    ],
+    "verdict": "no halving (point estimate 9%)"
+   },
+   "fall_nominal": {
+    "n": 60,
+    "child_k": 0,
+    "parent_k": 0,
+    "child_rate": 0.0,
+    "parent_rate": 0.0,
+    "diff_ci95": [
+     0.0,
+     0.0
+    ],
+    "relative_reduction": null,
+    "verdict": "parent had 0 fall events in 60 episodes: a reduction cannot be measured on this set"
+   },
+   "fall_robust": {
+    "n": 160,
+    "child_k": 2,
+    "parent_k": 0,
+    "child_rate": 0.0125,
+    "parent_rate": 0.0,
+    "diff_ci95": [
+     0.0,
+     0.03125
+    ],
+    "relative_reduction": null,
+    "verdict": "parent had 0 fall events in 160 episodes: a reduction cannot be measured on this set"
+   },
+   "fall_all": {
+    "n": 220,
+    "child_k": 2,
+    "parent_k": 0,
+    "child_rate": 0.00909090909090909,
+    "parent_rate": 0.0,
+    "diff_ci95": [
+     0.0,
+     0.022727272727272728
+    ],
+    "relative_reduction": null,
+    "verdict": "parent had 0 fall events in 220 episodes: a reduction cannot be measured on this set"
+   },
+   "moving_completion_all": {
+    "n": 220,
+    "child_k": 176,
+    "parent_k": 175,
+    "child_rate": 0.8,
+    "parent_rate": 0.7954545454545454,
+    "diff_ci95": [
+     -0.040909090909090895,
+     0.04999999999999993
+    ],
+    "relative_reduction": -0.005714285714285783,
+    "relative_reduction_ci95": [
+     -0.06285714285714294,
+     0.05027932960893855
+    ],
+    "verdict": "no halving (point estimate -1%)"
+   }
+  }
+ },
+ "B_highest_reliable": {
+  "policy": "BEST_B_clearance",
+  "reliable_mm": 20
+ },
+ "B_best_overall": {
+  "policy": "BEST_B_clearance",
+  "score": 0.7467812042908359,
+  "scores": {
+   "PARENT_B_clearance": 0.7234749400243425,
+   "BEST_B_clearance": 0.7467812042908359
+  }
+ }
+}

@@ -1,0 +1,182 @@
+{
+ "attempts": {
+  "A_straight@5000000": 1
+ },
+ "flagged": {},
+ "repairs": [],
+ "events": [
+  {
+   "t": "04:11:50",
+   "msg": "supervisor pid 19210 (caffeinate pid 19215); deadline 2026-12-05 04:11"
+  },
+  {
+   "t": "04:12:04",
+   "msg": "supervisor pid 19235 (caffeinate pid 19239); deadline 2026-12-05 04:11"
+  },
+  {
+   "t": "04:12:10",
+   "msg": "pre-run integrity (V12 and earlier): [V13 integrity] 7246 protected files: missing 0, changed 0 -> ALL MATCH | V13 parent checkpoints unchanged"
+  },
+  {
+   "t": "04:12:10",
+   "stage": "preflight"
+  },
+  {
+   "t": "04:14:03",
+   "stage": "benchmark (2 lanes in parallel, no monitor, ~4 min)"
+  },
+  {
+   "t": "04:15:59",
+   "msg": "budget 30,000,000 steps per lane (chunks of 5,000,000); benchmark ['897', '904'] steps/s per lane; planning 808; training ETA 10.3 h (~2026-12-04 14:35)"
+  },
+  {
+   "t": "04:15:59",
+   "msg": "frozen into the run: config, calibration (parents, reference clearance, disturbance sizes), servo delay check, preflight, budget"
+  },
+  {
+   "t": "04:15:59",
+   "stage": "training"
+  },
+  {
+   "t": "04:15:59",
+   "msg": "launch A_straight -> 5,000,000 steps (pid 19420)"
+  },
+  {
+   "t": "04:16:19",
+   "msg": "launch B_clearance -> 5,000,000 steps (pid 19488)"
+  },
+  {
+   "t": "04:44:31",
+   "msg": "FAILURE A_straight -> 5,000,000 (stalled: no log output for 25 min (killed)); attempt 1; traceback + log tail -> experiments/walk_v14/runs/v14_20261204/failures/A_straight_5000k_attempt1.txt"
+  },
+  {
+   "t": "04:44:31",
+   "msg": "A_straight: one local retry from its latest valid checkpoint"
+  },
+  {
+   "t": "04:44:31",
+   "msg": "launch A_straight -> 5,000,000 steps (pid 20389)"
+  },
+  {
+   "t": "05:42:54",
+   "msg": "B_clearance -> 5,000,000 complete (exit 0)"
+  },
+  {
+   "t": "05:42:54",
+   "msg": "launch B_clearance -> 10,000,000 steps (pid 21853)"
+  },
+  {
+   "t": "06:06:56",
+   "msg": "A_straight -> 5,000,000 complete (exit 0)"
+  },
+  {
+   "t": "06:06:56",
+   "msg": "launch A_straight -> 10,000,000 steps (pid 22303)"
+  },
+  {
+   "t": "07:09:00",
+   "msg": "B_clearance -> 10,000,000 complete (exit 0)"
+  },
+  {
+   "t": "07:09:00",
+   "msg": "launch B_clearance -> 15,000,000 steps (pid 23437)"
+  },
+  {
+   "t": "07:31:11",
+   "msg": "A_straight -> 10,000,000 complete (exit 0)"
+  },
+  {
+   "t": "07:31:11",
+   "msg": "launch A_straight -> 15,000,000 steps (pid 23856)"
+  },
+  {
+   "t": "08:00:03",
+   "msg": "morning snapshot started (pid 24412; log experiments/walk_v14/runs/v14_20261204/logs/snapshot.log)"
+  },
+  {
+   "t": "08:07:44",
+   "msg": "morning snapshot built: experiments/walk_v14/runs/v14_20261204/snapshot"
+  },
+  {
+   "t": "08:36:46",
+   "msg": "B_clearance -> 15,000,000 complete (exit 0)"
+  },
+  {
+   "t": "08:36:46",
+   "msg": "launch B_clearance -> 20,000,000 steps (pid 25144)"
+  },
+  {
+   "t": "08:59:37",
+   "msg": "A_straight -> 15,000,000 complete (exit 0)"
+  },
+  {
+   "t": "08:59:37",
+   "msg": "launch A_straight -> 20,000,000 steps (pid 25581)"
+  },
+  {
+   "t": "10:01:11",
+   "msg": "B_clearance -> 20,000,000 complete (exit 0)"
+  },
+  {
+   "t": "10:01:11",
+   "msg": "launch B_clearance -> 25,000,000 steps (pid 26681)"
+  },
+  {
+   "t": "10:24:53",
+   "msg": "A_straight -> 20,000,000 complete (exit 0)"
+  },
+  {
+   "t": "10:24:53",
+   "msg": "launch A_straight -> 25,000,000 steps (pid 27133)"
+  },
+  {
+   "t": "11:26:37",
+   "msg": "B_clearance -> 25,000,000 complete (exit 0)"
+  },
+  {
+   "t": "11:26:37",
+   "msg": "launch B_clearance -> 30,000,000 steps (pid 28199)"
+  },
+  {
+   "t": "11:50:59",
+   "msg": "A_straight -> 25,000,000 complete (exit 0)"
+  },
+  {
+   "t": "11:50:59",
+   "msg": "launch A_straight -> 30,000,000 steps (pid 28673)"
+  },
+  {
+   "t": "12:53:13",
+   "msg": "B_clearance -> 30,000,000 complete (exit 0)"
+  },
+  {
+   "t": "13:11:34",
+   "msg": "A_straight -> 30,000,000 complete (exit 0)"
+  },
+  {
+   "t": "13:11:34",
+   "msg": "training queue finished; flagged: none"
+  },
+  {
+   "t": "13:11:34",
+   "stage": "held-out final + videos + gallery"
+  },
+  {
+   "t": "13:32:51",
+   "stage": "finished"
+  }
+ ],
+ "stage": "finished",
+ "started": "2026-12-04T04:11:50",
+ "snapshot_at": 1796389200.0,
+ "deadline": 1796461910.181879,
+ "train_t0": 1796375759.917695,
+ "train_steps0": 0,
+ "pids": {
+  "A_straight": 28673,
+  "B_clearance": 28199
+ },
+ "snapshot_dir": "experiments/walk_v14/runs/v14_20261204/snapshot",
+ "snapshot_done": true,
+ "integrity_after": "V13 parent checkpoints unchanged"
+}

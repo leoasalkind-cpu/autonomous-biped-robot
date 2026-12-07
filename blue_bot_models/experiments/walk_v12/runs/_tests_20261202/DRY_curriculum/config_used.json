@@ -1,0 +1,284 @@
+{
+ "_doc": "BlueBot Walk V12 (SIMULATION ONLY). Parent = V11 V9B-C1 checkpoint_1500k (frozen). Frozen comparators: V11 V9B-C2 checkpoint_2000k (wider stance, slightly higher clearance) and V9-B 6500k (deployed). Physical left / right throughout (foot 0 = physical LEFT). Three trainable arms from the SAME parent with the SAME handoff, seed, friction, profile, mass and budget: AL (stronger leg alignment, clearance objective unchanged at the parent's 25 mm), CL (clearance curriculum 20 -> 25 -> 35 -> 50 mm, V11 alignment unchanged), AC (both).",
+ "episode": {
+  "v": 0.025,
+  "accel": 0.01,
+  "walk_ticks": 500,
+  "p_pi": 1.0,
+  "kick_p": 0.5,
+  "settle_s": [
+   0.5,
+   1.5
+  ],
+  "eval_settle_s": 2.0,
+  "_doc": "TRAINING + DEV monitor episodes = the 10 s Pi profile V9/V10 were trained on (both parents); SELECT (shared-A choice) and the held-out FINAL use the 20 s physical-trial profile (0 -> 0.025 m/s at 0.010 m/s^2, then the Pi return to crouch); the final also repeats the 10 s profile. Mass 1.806 kg (EVAL_KG, both cover placements)."
+ },
+ "shared": {
+  "steps.gap_target_m": 0.016,
+  "friction_kind": "original",
+  "_doc": "R10 settings (config10 arm A values). TRAINING FRICTION (common to both parents and all twelve candidates): V9's 'original' bands - low 0.40-0.50, mid 0.50-0.725, normal 0.725-1.20 - in strict rotation over episodes (1/3 each, uniform inside a band). Evaluation: low 0.40-0.50 and normal 0.725-1.20 (paired seeds, identical episodes for every policy)."
+ },
+ "clearance": {
+  "_doc": "Per EXPECTED swing (gait clock; one per leg per cycle; missed lift-offs count): h = peak over the scheduled mid-swing (u in [u_lo, u_hi]) of the LOWEST sole point (toe or heel) above the local floor. height credit q = min(1, h / (H * ramp(t))) (no bonus above H). LANDING GATE g, settled when that foot's next touchdown is scored (R10 touchdown record): g = 1 for an alternating load-bearing (>= min_load_bw) touchdown landing ahead of the other foot AND of its own hip with torso progress dx >= progress_frac x commanded progress since the previous touchdown (or the command moved < progress_min_m); g = landed_partial for any other load-bearing touchdown; g = 0 if the foot does not land before its next expected swing begins. Penalty = w * T / N_exp * (1 - q * g) once per expected swing, so full credit needs the height AND a clean forward step. STANCE FOOT ON THE FLOOR: while the other foot is in its scheduled mid-swing, the stance foot's lowest sole point above the floor costs stance.w per tick x min(1, ((z - free) / (full - free))^2). Toe contact (< toe_contact_mm) per swing window, first touch after the peak (kick-then-drag) and stance lift are logged per foot.",
+  "w": 0.4,
+  "u_lo": 0.15,
+  "u_hi": 0.85,
+  "toe_contact_mm": 1.0,
+  "gate": {
+   "landed_partial": 0.5,
+   "progress_frac": 0.5,
+   "progress_min_m": 0.002,
+   "min_load_bw": 0.5
+  },
+  "stance": {
+   "w": 0.1,
+   "free_mm": 3.0,
+   "full_mm": 10.0
+  }
+ },
+ "straight_b": {
+  "_doc": "Straightness objective (B1 and C): per-tick penalty = T-normalised  w_lat * min(1, c(|stride-mean cross-track|; xt_free, xt_scale) + c(|stride lateral velocity|; lv_free, lv_scale)) + w_head * c(|stride-mean heading error|; head_free, head_scale). Cross-track and heading are measured from the STARTING line / heading (the torso progress term of R10 already projects onto the starting heading). Stride = one gait cycle (0.51 s) moving average, so normal left-right weight transfer is free. c(x; f, s) = min(1, (max(0, x - f) / s)^2).",
+  "w_lat": 0.2,
+  "w_head": 0.1,
+  "xt_free_m": 0.005,
+  "xt_scale_m": 0.02,
+  "lv_free_mps": 0.002,
+  "lv_scale_mps": 0.006,
+  "head_free_deg": 2.0,
+  "head_scale_deg": 8.0
+ },
+ "terminal": {
+  "stop_penalty": -50.0,
+  "ret_ok": 1.0,
+  "ret_fail": -1.0,
+  "charge_remaining_on_stop": true
+ },
+ "handoff": {
+  "_doc": "IDENTICAL for every handoff (parent -> A25/A50, selected A -> B1/B2, selected B1 -> C1, selected B2 -> C2): load actor, critic and learned log-std from the selected checkpoint; FRESH Adam optimizer state; constant learning rate (ppo.lr, no schedule) restarted; fresh reward normaliser; critic warm-up with the actor frozen for critic_warmup steps (the reward formula changes at every handoff); the step counter restarts at 0; the same training seed for both branches of a stage. A RESUME inside a branch restores everything saved with the checkpoint (weights, Adam state, reward normaliser, step counter) and does not repeat the warm-up.",
+  "reset_optimizer": true,
+  "fresh_reward_normaliser": true,
+  "critic_warmup": 102400
+ },
+ "train": {
+  "monitor_every": 500000,
+  "monitor_seeds": 10,
+  "n_envs": 8,
+  "workers": 3,
+  "seed": 0,
+  "ppo": {
+   "lr": 3e-05,
+   "clip": 0.1,
+   "kl": 0.01,
+   "epochs": 10,
+   "rollout": 4096,
+   "batch": 512,
+   "gamma": 0.99,
+   "lambda": 0.95,
+   "kl_stop": 0.04
+  }
+ },
+ "select": {
+  "_doc": "best checkpoint per arm: highest mean score12 over the low and normal DEV grips among ELIGIBLE monitored checkpoints (stops <= parent + max_stop_increase per grip, travel >= min_travel_frac x parent). score12 = score11's weights with clear_q on the COMMON 25 mm basis (gated) and align_q12 (V12 bands incl. the through-stance common-mode lean) so every arm is ranked on the same scale; checkpoint_0k = the parent.",
+  "max_stop_increase": 0.05,
+  "min_travel_frac": 0.8,
+  "A_rule": {
+   "_doc": "ONE shared A per parent, chosen automatically on SELECT seeds (disjoint from DEV and FINAL) x 2 mass placements x low / normal grips, 20 s profile, identical episodes, COMMON absolute 25 mm basis for both arms. Candidates: the frozen parent (= A at 0k) and the top_per_branch ELIGIBLE checkpoints of A25 and of A50 by their DEV score. GATES vs the parent on the same episodes: stops <= parent + max_stop_increase in each grip; travel >= min_travel_frac x parent; stance-foot slip <= parent x max_slip_ratio + slip_allow_mmps; bilateral clean forward steps >= parent - max_bilateral_drop; peak forward pitch <= parent + max_pitch_increase_deg. A_score = 0.35 clear_q25 (weaker foot, gated credit at 25 mm) + 0.25 (1 - min(1, weaker-foot swing toe-contact share / toe_full)) + 0.25 bilateral + 0.15 prog_q. Highest A_score among candidates passing every gate (the parent always passes). TIE (|difference| < tie): less weaker-foot toe contact, then the higher clear_q25, then the earlier step count, then A25 before A50. Frozen before training; no physical step is required, so the overnight sequence continues to B.",
+   "top_per_branch": 2,
+   "max_stop_increase": 0.03,
+   "min_travel_frac": 0.9,
+   "max_slip_ratio": 1.25,
+   "slip_allow_mmps": 2.0,
+   "max_bilateral_drop": 0.05,
+   "max_pitch_increase_deg": 2.0,
+   "toe_full": 0.3,
+   "w": {
+    "clear25": 0.35,
+    "toe": 0.25,
+    "bilateral": 0.25,
+    "prog": 0.15
+   },
+   "tie": 0.01
+  }
+ },
+ "score11": {
+  "_doc": "common scorecard (evaluation only, never a training reward): 0.25 prog_q + 0.20 clear_q + 0.15 straight_q + 0.10 align_q + 0.15 bilateral + 0.15 grip_q - 1.0 stopped. prog_q = clip(travel along the starting line / commanded distance, 0, 1); clear_q = WEAKER foot's mean over expected swings of min(1, h / H) x landing gate; straight_q = V10's (peak and final cross-track over 100 mm, max heading over 20 deg); align_q = 1 - mean touchdown (width cost + lean cost) / 2; bilateral = weaker-foot share of alternating load-bearing touchdowns that land ahead of the other foot and of the own hip; grip_q = V10's (loaded-foot slip, swing-toe scraping) minus stance-lift share.",
+  "w": {
+   "prog": 0.25,
+   "clear": 0.2,
+   "straight": 0.15,
+   "width": 0.1,
+   "bilateral": 0.15,
+   "grip": 0.15
+  }
+ },
+ "width_v11": {
+  "_doc": "LEG ALIGNMENT (B2 and C), scored once per alternating load-bearing touchdown, in the robot's own lateral frame: (1) stance width = |(landing sole - other sole) . body lateral|; W0 = the same on the settled crouch of that episode (calibrated neutral); free band [lo_frac, hi_frac] x W0, quadratic to full cost at lo_full / hi_full; penalty w * T / N_exp * c. (2) frontal-plane leg lean = angle of the hip-to-sole line from vertical in the frontal plane (positive = foot outward), RELATIVE to the same leg's angle on the settled crouch (calibrated neutral); free within +-lean.free_deg (the roll needed to unload a foot), quadratic to full cost at +-lean.full_deg, inward AND outward; penalty lean.w * T / N_exp * c. Torso roll between touchdowns is never charged, so side-to-side weight transfer is free.",
+  "w": 0.2,
+  "lo_frac": 0.75,
+  "hi_frac": 1.15,
+  "lo_full_frac": 0.5,
+  "hi_full_frac": 1.4,
+  "lean": {
+   "w": 0.1,
+   "free_deg": 5.0,
+   "full_deg": 15.0
+  }
+ },
+ "width_v12": {
+  "_doc": "STRONGER LEG ALIGNMENT (AL, AC). Same definitions as V11 (calibrated neutral = the settled crouch of each episode; foot 0 = physical left; frontal angle positive = foot outward), tighter bands and higher weights, PLUS a through-stance term: on every DOUBLE-SUPPORT tick (both feet load-bearing >= ds_min_load_bw and both soles < ds_max_z_mm) the leg-lean deviations d_L, d_R (outward +) are split into COMMON mode (d_L + d_R) / 2 (both legs inward = V-legs / collapse, both outward = splay) and DIFFERENTIAL mode (d_L - d_R) / 2 (= the torso shifting over one foot: normal side-to-side weight transfer). Only the common mode is charged: cm.w per tick x min(1, ((|cm| - free) / (full - free))^2), T-normalised. Touchdown lean (per leg) and width as V11 with the bands below.",
+  "w": 0.4,
+  "lo_frac": 0.85,
+  "hi_frac": 1.12,
+  "lo_full_frac": 0.6,
+  "hi_full_frac": 1.35,
+  "lean": {
+   "w": 0.3,
+   "free_deg": 4.0,
+   "full_deg": 12.0
+  },
+  "cm": {
+   "w": 0.5,
+   "free_deg": 3.0,
+   "full_deg": 10.0,
+   "ds_min_load_bw": 0.2,
+   "ds_max_z_mm": 3.0
+  }
+ },
+ "curriculum": {
+  "_doc": "CL / AC: the clearance target H advances through the milestones only when the GRADUATION criteria pass on the DEV monitor (10 s Pi profile, 10 seeds x 2 mass placements, low AND normal grips, every grip separately). Milestones above the demonstrated feasible ceiling (results/feasibility.json, frozen before training) are not trained: the arm stays at the highest feasible milestone. A milestone that needs the simulation-only swing lift (ff_mm > 0) ramps the lift in linearly over ff_ramp_steps after entering the stage; graduation is not checked during the ramp. AL keeps H = 25 mm (the parent's objective).",
+  "milestones_m": [
+   0.02,
+   0.025,
+   0.035,
+   0.05
+  ],
+  "al_target_m": 0.025,
+  "ff_ramp_steps": 400000,
+  "graduate": {
+   "weak_hitH_min": 0.7,
+   "weak_fwd_landing_min": 0.8,
+   "weak_toe_share_max": 0.1,
+   "slip_ratio_max": 1.2,
+   "slip_allow_mmps": 3.0,
+   "stop_increase_max": 0.05,
+   "_doc": "per grip (low and normal both required): weaker foot's share of established swings (t >= 1 s) whose lowest sole point peaks >= H; weaker foot's share of expected swings whose next touchdown is an alternating load-bearing (>= 0.5 BW) landing ahead of the other foot and of its own hip with torso progress (gate 'forward step'); worse foot's swing toe-contact share (< 1 mm); loaded-foot slip <= parent x slip_ratio_max + slip_allow; stops <= parent + stop_increase_max."
+  }
+ },
+ "swing_ff": {
+  "_doc": "SIMULATION-ONLY bounded swing lift (a CONTROLLER DIFFERENCE: needs hardware validation before any Pi use). Added to the SERVO TARGET only (after the policy's residual, before the existing joint-limit clip): for the leg in its scheduled swing (gait clock u in [0, 1]) the reference's own 2-link IK lowers the ankle point by ff_m x lift_profile(u) (the reference's smooth swing profile: 0 at lift-off and touchdown) x the reference's startup ramp x the stage ramp g (0 -> 1); the ankle keeps the sole parallel. The policy observation keeps the NOMINAL reference (inputs unchanged), so with ff_m = 0 or g = 0 the controller is the parent's exactly. Joint and actuator limits, servo speed / latency / backlash models are unchanged.",
+  "grid_mm": [
+   0,
+   5,
+   10,
+   15,
+   20,
+   25,
+   30,
+   35
+  ],
+  "max_mm": 35
+ },
+ "feasibility": {
+  "seeds": 6,
+  "kin_margin_mm": 1.0,
+  "max_stop_increase": 0.25,
+  "min_bilateral": 0.8,
+  "min_weak_med_frac": 0.6,
+  "_doc": "a milestone H is FEASIBLE with swing lift L if (a) kinematically: the lowest sole point at the reference mid-swing reaches >= H + margin with reference + L + the policy's composite authority (+-0.25 rad per joint) inside the joint limits, for BOTH feet; and (b) dynamically, the UNTRAINED parent with lift L (FEAS seeds x 2 placements x low / normal grip, 10 s): stops <= parent + max_stop_increase, weaker-foot alternating loaded forward landings (bilateral) >= min_bilateral, and the weaker foot's median swing peak >= min_weak_med_frac x H. ff_mm(H) = the smallest such L; the curriculum ceiling = the highest feasible milestone. THRESHOLD NOTE: kin_margin_mm (2 -> 1) and max_stop_increase (0.15 -> 0.25) were set on 2026-12-02 after a first probe showed the UNTRAINED parent fights an instantly applied lift (its learned correction pulls the foot back toward its own pattern); training ramps the lift in over ff_ramp_steps, so the untrained bound is a screen for survivability, not the trained outcome. Both values are frozen before any training."
+ },
+ "arms": {
+  "AL": {
+   "label": "V12-AL stronger leg alignment (clearance 25 mm unchanged)",
+   "terms": [
+    "clearance",
+    "straight",
+    "width"
+   ],
+   "align": "v12",
+   "curriculum": false
+  },
+  "CL": {
+   "label": "V12-CL clearance curriculum 20 -> 25 -> 35 -> 50 mm (V11 alignment)",
+   "terms": [
+    "clearance",
+    "straight",
+    "width"
+   ],
+   "align": "v11",
+   "curriculum": true
+  },
+  "AC": {
+   "label": "V12-AC stronger alignment + clearance curriculum",
+   "terms": [
+    "clearance",
+    "straight",
+    "width"
+   ],
+   "align": "v12",
+   "curriculum": true
+  }
+ },
+ "budgets": {
+  "_doc": "steps per arm (equal); results/budget.json (measured, 3 arms in parallel) overrides",
+  "steps": 6000000
+ },
+ "eval": {
+  "grips": {
+   "low": [
+    0.4,
+    0.5
+   ],
+   "normal": [
+    0.725,
+    1.2
+   ]
+  },
+  "rank_grips": [
+   "low",
+   "normal"
+  ],
+  "common_clear_m": 0.025,
+  "seeds": {
+   "DEV": 15100000,
+   "FINAL": 15600000,
+   "CHECK": 15050000,
+   "FEAS": 15020000
+  },
+  "final_seeds": 30,
+  "select_seeds": 20,
+  "final_seconds": [
+   20
+  ],
+  "select_seconds": 20,
+  "_doc": "V12 seed blocks (disjoint from every V11 block): DEV = monitors / graduation (10 s); FINAL = held-out 20 s comparison (never used for a choice); CHECK = parity; FEAS = feasibility."
+ },
+ "score12": {
+  "_doc": "evaluation only: 0.25 prog_q + 0.20 clear_q(25 mm, weaker foot, gated) + 0.15 straight_q + 0.10 align_q12 + 0.15 bilateral + 0.15 grip_q - 1.0 stopped",
+  "w": {
+   "prog": 0.25,
+   "clear": 0.2,
+   "straight": 0.15,
+   "width": 0.1,
+   "bilateral": 0.15,
+   "grip": 0.15
+  }
+ },
+ "parent": {
+  "tag": "v11_v9b_c1_1500k",
+  "stem": "experiments/walk_v11/runs/p_v9b_6500k/C1/checkpoints/checkpoint_1500k",
+  "zip_sha256": "21bf43b045c22690943d0fb55df1392bc2cdcda003340526151f1e0223d1dcf4",
+  "label": "V11 V9B-C1 1500k"
+ },
+ "controls": {
+  "C2": {
+   "stem": "experiments/walk_v11/runs/p_v9b_6500k/C2/checkpoints/checkpoint_2000k",
+   "zip_sha256": "a47d69407021983cf108da3d77405db3c71eaeb01ce59e8863af17b328e40bdc",
+   "label": "V11 V9B-C2 2000k (frozen comparator)"
+  },
+  "V9B": {
+   "stem": "experiments/walk_v9/runs/v9_B/checkpoints/checkpoint_6500k",
+   "zip_sha256": "54c07e91ea3b632649640f604ef5199542bddf1fc2fe7a0ad839840ef613b420",
+   "label": "V9-B 6500k (deployed)"
+  }
+ }
+}

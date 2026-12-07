@@ -1,0 +1,161 @@
+
+===== 2026-12-04 04:15:59 supervisor launch A_straight -> 5000000 =====
+[V14 A_straight] fork parity vs parent: {"weights_max_abs_diff": 0.0, "same_tensors": true, "ticks": 300, "max_action_diff": 0.0, "ok": true}
+[V14 A_straight] 2026-12-04 04:16:04 parent V13 CL straight 4000k | HANDOFF from parent | steps 0 -> 5,000,000 (budget 30,000,000)
+[critic warm-up] actor frozen until 102,400 steps
+[V14 A_straight checkpoint_0k 04:17:08] ELIGIBLE | target None mm reliable 0 mm | score 0.876 (balance_q 0.940 moving 0.95 obj 0.751) | nominal: bal-fail 0/40 falls 0 travel 1.156 pitch max 8.8 toe L/R 20/19 |xt| 49mm | robust: bal-fail 4/40 (parent 4/40)
+[critic warm-up] done at 102,400 steps
+/opt/anaconda3/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+
+===== 2026-12-04 04:44:31 supervisor launch A_straight -> 5000000 =====
+[V14 A_straight] fork parity vs parent: {"weights_max_abs_diff": 0.0, "same_tensors": true, "ticks": 300, "max_action_diff": 0.0, "ok": true}
+[V14 A_straight] 2026-12-04 04:44:36 parent V13 CL straight 4000k | HANDOFF from parent | steps 0 -> 5,000,000 (budget 30,000,000)
+[critic warm-up] actor frozen until 102,400 steps
+[V14 A_straight checkpoint_0k 04:44:36] ELIGIBLE | target None mm reliable 0 mm | score 0.876 (balance_q 0.940 moving 0.95 obj 0.751) | nominal: bal-fail 0/40 falls 0 travel 1.156 pitch max 8.8 toe L/R 20/19 |xt| 49mm | robust: bal-fail 4/40 (parent 4/40)
+[critic warm-up] done at 102,400 steps
+[heartbeat 05:04:23] A_straight training progressing: episodes_train.csv grew to 746,606 bytes (step 1172744)
+[heartbeat 05:09:23] A_straight training progressing: episodes_train.csv grew to 835,993 bytes (step 1503104)
+[heartbeat 05:14:23] A_straight training progressing: episodes_train.csv grew to 917,007 bytes (step 1800768)
+[V14 A_straight checkpoint_2000k 05:17:47] ELIGIBLE | target None mm reliable 0 mm | score 0.883 (balance_q 0.985 moving 0.91 obj 0.735) | nominal: bal-fail 0/40 falls 0 travel 1.135 pitch max 8.1 toe L/R 18/18 |xt| 43mm | robust: bal-fail 1/40 (parent 4/40)
+[heartbeat 05:19:23] A_straight training progressing: episodes_train.csv grew to 996,845 bytes (step 2087728)
+[heartbeat 05:24:23] A_straight training progressing: episodes_train.csv grew to 1,086,268 bytes (step 2404880)
+[heartbeat 05:29:23] A_straight training progressing: episodes_train.csv grew to 1,167,094 bytes (step 2702224)
+[heartbeat 05:34:23] A_straight training progressing: episodes_train.csv grew to 1,256,118 bytes (step 3033528)
+[heartbeat 05:39:23] A_straight training progressing: episodes_train.csv grew to 1,345,228 bytes (step 3360600)
+[heartbeat 05:44:23] A_straight training progressing: episodes_train.csv grew to 1,426,343 bytes (step 3657584)
+[heartbeat 05:49:23] A_straight training progressing: episodes_train.csv grew to 1,515,468 bytes (step 3988616)
+[V14 A_straight checkpoint_4000k 05:50:05] ELIGIBLE | target None mm reliable 0 mm | score 0.821 (balance_q 0.890 moving 0.90 obj 0.687) | nominal: bal-fail 2/40 falls 0 travel 0.939 pitch max 8.4 toe L/R 18/17 |xt| 48mm | robust: bal-fail 6/40 (parent 4/40)
+[heartbeat 05:54:23] A_straight training progressing: episodes_train.csv grew to 1,583,502 bytes (step 4240560)
+[heartbeat 05:59:23] A_straight training progressing: episodes_train.csv grew to 1,672,793 bytes (step 4562648)
+[heartbeat 06:04:23] A_straight training progressing: episodes_train.csv grew to 1,762,135 bytes (step 4883984)
+[V14 A_straight checkpoint_5000k 06:06:53] ELIGIBLE | target None mm reliable 0 mm | score 0.899 (balance_q 0.985 moving 0.99 obj 0.738) | nominal: bal-fail 0/40 falls 0 travel 1.013 pitch max 8.0 toe L/R 20/19 |xt| 46mm | robust: bal-fail 1/40 (parent 4/40)
+[V14 A_straight] STOPPING (chunk): chunk 5000k reached
+[V14 A_straight] 5,000,000 steps, 1.37 h this session, 1012 steps/s
+
+===== 2026-12-04 06:06:56 supervisor launch A_straight -> 10000000 =====
+[V14 A_straight] 2026-12-04 06:07:00 parent V13 CL straight 4000k | RESUME from checkpoint_5000k | steps 5,000,000 -> 10,000,000 (budget 30,000,000)
+[heartbeat 06:09:23] A_straight training progressing: episodes_train.csv grew to 1,826,023 bytes (step 5121544)
+[heartbeat 06:14:23] A_straight training progressing: episodes_train.csv grew to 1,915,140 bytes (step 5455320)
+[heartbeat 06:19:23] A_straight training progressing: episodes_train.csv grew to 1,996,204 bytes (step 5757064)
+[V14 A_straight checkpoint_6000k 06:24:01] NOT_ELIGIBLE | target None mm reliable 0 mm | score 0.839 (balance_q 0.905 moving 0.90 obj 0.719) | nominal: bal-fail 2/40 falls 0 travel 0.992 pitch max 7.5 toe L/R 19/18 |xt| 49mm | robust: bal-fail 5/40 (parent 4/40) | nominal moving completion 0.93 < parent 1.00 - 0.05
+[heartbeat 06:24:23] A_straight training progressing: episodes_train.csv grew to 2,061,111 bytes (step 5999248)
+[heartbeat 06:29:23] A_straight training progressing: episodes_train.csv grew to 2,141,973 bytes (step 6298600)
+[heartbeat 06:34:23] A_straight training progressing: episodes_train.csv grew to 2,230,915 bytes (step 6624304)
+[heartbeat 06:39:23] A_straight training progressing: episodes_train.csv grew to 2,303,752 bytes (step 6901760)
+[heartbeat 06:44:23] A_straight training progressing: episodes_train.csv grew to 2,384,922 bytes (step 7209936)
+[heartbeat 06:49:23] A_straight training progressing: episodes_train.csv grew to 2,466,204 bytes (step 7509688)
+[heartbeat 06:54:23] A_straight training progressing: episodes_train.csv grew to 2,555,241 bytes (step 7828288)
+[V14 A_straight checkpoint_8000k 06:57:41] ELIGIBLE | target None mm reliable 0 mm | score 0.842 (balance_q 0.905 moving 0.91 obj 0.722) | nominal: bal-fail 2/40 falls 0 travel 0.975 pitch max 7.4 toe L/R 20/19 |xt| 52mm | robust: bal-fail 5/40 (parent 4/40)
+[heartbeat 06:59:23] A_straight training progressing: episodes_train.csv grew to 2,628,231 bytes (step 8088904)
+[heartbeat 07:04:23] A_straight training progressing: episodes_train.csv grew to 2,709,300 bytes (step 8385488)
+[heartbeat 07:09:23] A_straight training progressing: episodes_train.csv grew to 2,798,682 bytes (step 8702528)
+[heartbeat 07:14:23] A_straight training progressing: episodes_train.csv grew to 2,879,611 bytes (step 8998040)
+[heartbeat 07:19:23] A_straight training progressing: episodes_train.csv grew to 2,960,393 bytes (step 9305272)
+[heartbeat 07:24:23] A_straight training progressing: episodes_train.csv grew to 3,049,586 bytes (step 9622016)
+[heartbeat 07:29:23] A_straight training progressing: episodes_train.csv grew to 3,130,504 bytes (step 9909688)
+[V14 A_straight checkpoint_10000k 07:31:03] NOT_ELIGIBLE | target None mm reliable 0 mm | score 0.867 (balance_q 0.965 moving 0.90 obj 0.721) | nominal: bal-fail 2/40 falls 0 travel 0.986 pitch max 7.2 toe L/R 20/20 |xt| 56mm | robust: bal-fail 1/40 (parent 4/40) | nominal moving completion 0.93 < parent 1.00 - 0.05
+[V14 A_straight] STOPPING (chunk): chunk 10000k reached
+[V14 A_straight] 10,000,000 steps, 1.40 h this session, 991 steps/s
+
+===== 2026-12-04 07:31:11 supervisor launch A_straight -> 15000000 =====
+[V14 A_straight] 2026-12-04 07:31:16 parent V13 CL straight 4000k | RESUME from checkpoint_10000k | steps 10,000,000 -> 15,000,000 (budget 30,000,000)
+[heartbeat 07:34:23] A_straight training progressing: episodes_train.csv grew to 3,205,164 bytes (step 10177976)
+[heartbeat 07:39:23] A_straight training progressing: episodes_train.csv grew to 3,286,517 bytes (step 10473688)
+[heartbeat 07:44:23] A_straight training progressing: episodes_train.csv grew to 3,375,759 bytes (step 10794928)
+[heartbeat 07:49:23] A_straight training progressing: episodes_train.csv grew to 3,456,693 bytes (step 11096888)
+[heartbeat 07:54:23] A_straight training progressing: episodes_train.csv grew to 3,537,783 bytes (step 11387304)
+[heartbeat 07:59:23] A_straight training progressing: episodes_train.csv grew to 3,619,018 bytes (step 11685912)
+[heartbeat 08:04:23] A_straight training progressing: episodes_train.csv grew to 3,675,851 bytes (step 11892232)
+[V14 A_straight checkpoint_12000k 08:07:58] ELIGIBLE | target None mm reliable 0 mm | score 0.850 (balance_q 0.920 moving 0.93 obj 0.716) | nominal: bal-fail 2/40 falls 0 travel 1.016 pitch max 7.2 toe L/R 19/19 |xt| 55mm | robust: bal-fail 4/40 (parent 4/40)
+[heartbeat 08:09:23] A_straight training progressing: episodes_train.csv grew to 3,720,933 bytes (step 12062848)
+[heartbeat 08:14:24] A_straight training progressing: episodes_train.csv grew to 3,802,127 bytes (step 12354800)
+[heartbeat 08:19:24] A_straight training progressing: episodes_train.csv grew to 3,891,488 bytes (step 12676080)
+[heartbeat 08:24:24] A_straight training progressing: episodes_train.csv grew to 3,972,611 bytes (step 12969136)
+[heartbeat 08:29:24] A_straight training progressing: episodes_train.csv grew to 4,053,637 bytes (step 13257312)
+[heartbeat 08:34:24] A_straight training progressing: episodes_train.csv grew to 4,134,880 bytes (step 13546224)
+[heartbeat 08:39:24] A_straight training progressing: episodes_train.csv grew to 4,216,440 bytes (step 13843000)
+[V14 A_straight checkpoint_14000k 08:42:23] NOT_ELIGIBLE | target None mm reliable 0 mm | score 0.880 (balance_q 0.985 moving 0.99 obj 0.682) | nominal: bal-fail 0/40 falls 0 travel 0.920 pitch max 7.1 toe L/R 19/19 |xt| 58mm | robust: bal-fail 1/40 (parent 4/40) | travel 0.920 < 0.8 x parent 1.156
+[heartbeat 08:44:24] A_straight training progressing: episodes_train.csv grew to 4,283,150 bytes (step 14092896)
+[heartbeat 08:49:24] A_straight training progressing: episodes_train.csv grew to 4,364,288 bytes (step 14400552)
+[heartbeat 08:54:24] A_straight training progressing: episodes_train.csv grew to 4,445,545 bytes (step 14701312)
+[heartbeat 08:59:24] A_straight training progressing: episodes_train.csv grew to 4,525,563 bytes (step 14999880)
+[V14 A_straight checkpoint_15000k 08:59:33] NOT_ELIGIBLE | target None mm reliable 0 mm | score 0.870 (balance_q 0.970 moving 0.97 obj 0.681) | nominal: bal-fail 0/40 falls 0 travel 0.890 pitch max 7.1 toe L/R 18/18 |xt| 52mm | robust: bal-fail 2/40 (parent 4/40) | travel 0.890 < 0.8 x parent 1.156
+[V14 A_straight] STOPPING (chunk): chunk 15000k reached
+[V14 A_straight] 15,000,000 steps, 1.47 h this session, 944 steps/s
+
+===== 2026-12-04 08:59:37 supervisor launch A_straight -> 20000000 =====
+[V14 A_straight] 2026-12-04 08:59:42 parent V13 CL straight 4000k | RESUME from checkpoint_15000k | steps 15,000,000 -> 20,000,000 (budget 30,000,000)
+[heartbeat 09:04:24] A_straight training progressing: episodes_train.csv grew to 4,598,611 bytes (step 15264744)
+[heartbeat 09:09:24] A_straight training progressing: episodes_train.csv grew to 4,688,032 bytes (step 15598632)
+[heartbeat 09:14:24] A_straight training progressing: episodes_train.csv grew to 4,769,338 bytes (step 15903352)
+[V14 A_straight checkpoint_16000k 09:16:27] NOT_ELIGIBLE | target None mm reliable 0 mm | score 0.859 (balance_q 0.970 moving 0.97 obj 0.651) | nominal: bal-fail 0/40 falls 0 travel 0.902 pitch max 7.1 toe L/R 18/18 |xt| 65mm | robust: bal-fail 2/40 (parent 4/40) | travel 0.902 < 0.8 x parent 1.156; |cross-track| 65 mm > parent 49 + 10
+[heartbeat 09:19:24] A_straight training progressing: episodes_train.csv grew to 4,834,770 bytes (step 16153872)
+[heartbeat 09:24:24] A_straight training progressing: episodes_train.csv grew to 4,915,773 bytes (step 16446376)
+[heartbeat 09:29:24] A_straight training progressing: episodes_train.csv grew to 5,005,278 bytes (step 16762120)
+[heartbeat 09:34:24] A_straight training progressing: episodes_train.csv grew to 5,086,572 bytes (step 17055640)
+[heartbeat 09:39:24] A_straight training progressing: episodes_train.csv grew to 5,167,802 bytes (step 17347688)
+[heartbeat 09:44:24] A_straight training progressing: episodes_train.csv grew to 5,249,128 bytes (step 17646064)
+[heartbeat 09:49:24] A_straight training progressing: episodes_train.csv grew to 5,338,372 bytes (step 17971632)
+[V14 A_straight checkpoint_18000k 09:50:31] NOT_ELIGIBLE | target None mm reliable 0 mm | score 0.883 (balance_q 1.000 moving 1.00 obj 0.664) | nominal: bal-fail 0/40 falls 0 travel 0.942 pitch max 7.1 toe L/R 19/19 |xt| 68mm | robust: bal-fail 0/40 (parent 4/40) | |cross-track| 68 mm > parent 49 + 10
+[heartbeat 09:54:24] A_straight training progressing: episodes_train.csv grew to 5,412,018 bytes (step 18229376)
+[heartbeat 09:59:24] A_straight training progressing: episodes_train.csv grew to 5,493,119 bytes (step 18514320)
+[heartbeat 10:04:24] A_straight training progressing: episodes_train.csv grew to 5,574,339 bytes (step 18812408)
+[heartbeat 10:09:24] A_straight training progressing: episodes_train.csv grew to 5,655,331 bytes (step 19108472)
+[heartbeat 10:14:24] A_straight training progressing: episodes_train.csv grew to 5,736,320 bytes (step 19415672)
+[heartbeat 10:19:24] A_straight training progressing: episodes_train.csv grew to 5,817,380 bytes (step 19699680)
+[heartbeat 10:24:24] A_straight training progressing: episodes_train.csv grew to 5,899,320 bytes (step 19998440)
+[V14 A_straight checkpoint_20000k 10:24:41] NOT_ELIGIBLE | target None mm reliable 0 mm | score 0.881 (balance_q 0.985 moving 0.99 obj 0.688) | nominal: bal-fail 0/40 falls 0 travel 0.984 pitch max 7.7 toe L/R 19/19 |xt| 62mm | robust: bal-fail 1/40 (parent 4/40) | |cross-track| 62 mm > parent 49 + 10
+[V14 A_straight] STOPPING (chunk): chunk 20000k reached
+[V14 A_straight] 20,000,000 steps, 1.42 h this session, 980 steps/s
+
+===== 2026-12-04 10:24:53 supervisor launch A_straight -> 25000000 =====
+[V14 A_straight] 2026-12-04 10:24:57 parent V13 CL straight 4000k | RESUME from checkpoint_20000k | steps 20,000,000 -> 25,000,000 (budget 30,000,000)
+[heartbeat 10:29:24] A_straight training progressing: episodes_train.csv grew to 5,964,482 bytes (step 20246952)
+[heartbeat 10:34:24] A_straight training progressing: episodes_train.csv grew to 6,053,985 bytes (step 20585552)
+[heartbeat 10:39:24] A_straight training progressing: episodes_train.csv grew to 6,135,087 bytes (step 20892976)
+[heartbeat 10:44:24] A_straight training progressing: episodes_train.csv grew to 6,216,220 bytes (step 21195344)
+[heartbeat 10:49:24] A_straight training progressing: episodes_train.csv grew to 6,289,200 bytes (step 21468232)
+[heartbeat 10:54:24] A_straight training progressing: episodes_train.csv grew to 6,370,378 bytes (step 21767528)
+[V14 A_straight checkpoint_22000k 10:58:36] NOT_ELIGIBLE | target None mm reliable 0 mm | score 0.884 (balance_q 0.985 moving 0.99 obj 0.695) | nominal: bal-fail 0/40 falls 0 travel 0.988 pitch max 7.6 toe L/R 20/20 |xt| 64mm | robust: bal-fail 1/40 (parent 4/40) | |cross-track| 64 mm > parent 49 + 10
+[heartbeat 10:59:24] A_straight training progressing: episodes_train.csv grew to 6,442,232 bytes (step 22030416)
+[heartbeat 11:04:24] A_straight training progressing: episodes_train.csv grew to 6,523,216 bytes (step 22326320)
+[heartbeat 11:09:24] A_straight training progressing: episodes_train.csv grew to 6,604,540 bytes (step 22629216)
+[heartbeat 11:14:24] A_straight training progressing: episodes_train.csv grew to 6,685,708 bytes (step 22930560)
+[heartbeat 11:19:24] A_straight training progressing: episodes_train.csv grew to 6,758,768 bytes (step 23207896)
+[heartbeat 11:24:24] A_straight training progressing: episodes_train.csv grew to 6,839,925 bytes (step 23503752)
+[heartbeat 11:29:24] A_straight training progressing: episodes_train.csv grew to 6,921,121 bytes (step 23798976)
+[V14 A_straight checkpoint_24000k 11:33:11] NOT_ELIGIBLE | target None mm reliable 0 mm | score 0.900 (balance_q 1.000 moving 1.00 obj 0.714) | nominal: bal-fail 0/40 falls 0 travel 0.981 pitch max 7.2 toe L/R 21/21 |xt| 63mm | robust: bal-fail 0/40 (parent 4/40) | |cross-track| 63 mm > parent 49 + 10
+[heartbeat 11:34:24] A_straight training progressing: episodes_train.csv grew to 6,990,288 bytes (step 24057344)
+[heartbeat 11:39:24] A_straight training progressing: episodes_train.csv grew to 7,071,284 bytes (step 24358368)
+[heartbeat 11:44:24] A_straight training progressing: episodes_train.csv grew to 7,152,498 bytes (step 24647128)
+[heartbeat 11:49:24] A_straight training progressing: episodes_train.csv grew to 7,233,563 bytes (step 24941984)
+[V14 A_straight checkpoint_25000k 11:50:48] NOT_ELIGIBLE | target None mm reliable 0 mm | score 0.885 (balance_q 0.990 moving 0.99 obj 0.692) | nominal: bal-fail 1/40 falls 0 travel 0.995 pitch max 7.1 toe L/R 20/20 |xt| 65mm | robust: bal-fail 0/40 (parent 4/40) | |cross-track| 65 mm > parent 49 + 10
+[V14 A_straight] STOPPING (chunk): chunk 25000k reached
+[V14 A_straight] 25,000,000 steps, 1.43 h this session, 971 steps/s
+
+===== 2026-12-04 11:50:59 supervisor launch A_straight -> 30000000 =====
+[V14 A_straight] 2026-12-04 11:51:03 parent V13 CL straight 4000k | RESUME from checkpoint_25000k | steps 25,000,000 -> 30,000,000 (budget 30,000,000)
+[heartbeat 11:54:24] A_straight training progressing: episodes_train.csv grew to 7,298,621 bytes (step 25183320)
+[heartbeat 11:59:24] A_straight training progressing: episodes_train.csv grew to 7,387,737 bytes (step 25496200)
+[heartbeat 12:04:24] A_straight training progressing: episodes_train.csv grew to 7,476,979 bytes (step 25827112)
+[V14 A_straight checkpoint_26000k 12:07:51] NOT_ELIGIBLE | target None mm reliable 0 mm | score 0.884 (balance_q 0.985 moving 0.99 obj 0.694) | nominal: bal-fail 0/40 falls 0 travel 1.008 pitch max 7.2 toe L/R 20/20 |xt| 64mm | robust: bal-fail 1/40 (parent 4/40) | |cross-track| 64 mm > parent 49 + 10
+[heartbeat 12:09:24] A_straight training progressing: episodes_train.csv grew to 7,546,434 bytes (step 26085416)
+[heartbeat 12:14:24] A_straight training progressing: episodes_train.csv grew to 7,627,748 bytes (step 26381360)
+[heartbeat 12:19:24] A_straight training progressing: episodes_train.csv grew to 7,716,888 bytes (step 26701672)
+[heartbeat 12:24:24] A_straight training progressing: episodes_train.csv grew to 7,797,589 bytes (step 26995440)
+[heartbeat 12:29:24] A_straight training progressing: episodes_train.csv grew to 7,878,522 bytes (step 27283816)
+[heartbeat 12:34:24] A_straight training progressing: episodes_train.csv grew to 7,959,367 bytes (step 27579976)
+[heartbeat 12:39:24] A_straight training progressing: episodes_train.csv grew to 8,048,252 bytes (step 27896400)
+[V14 A_straight checkpoint_28000k 12:41:44] NOT_ELIGIBLE | target None mm reliable 0 mm | score 0.869 (balance_q 0.970 moving 0.97 obj 0.679) | nominal: bal-fail 0/40 falls 0 travel 0.921 pitch max 6.8 toe L/R 19/19 |xt| 67mm | robust: bal-fail 2/40 (parent 4/40) | travel 0.921 < 0.8 x parent 1.156; |cross-track| 67 mm > parent 49 + 10
+[heartbeat 12:44:24] A_straight training progressing: episodes_train.csv grew to 8,115,562 bytes (step 28144528)
+[heartbeat 12:49:24] A_straight training progressing: episodes_train.csv grew to 8,196,688 bytes (step 28431696)
+[heartbeat 12:54:24] A_straight training progressing: episodes_train.csv grew to 8,286,052 bytes (step 28733936)
+[heartbeat 12:59:24] A_straight training progressing: episodes_train.csv grew to 8,383,368 bytes (step 29094912)
+[heartbeat 13:04:24] A_straight training progressing: episodes_train.csv grew to 8,480,747 bytes (step 29436776)
+[heartbeat 13:09:24] A_straight training progressing: episodes_train.csv grew to 8,602,609 bytes (step 29861264)
+[V14 A_straight checkpoint_30000k 13:11:24] NOT_ELIGIBLE | target None mm reliable 0 mm | score 0.836 (balance_q 0.930 moving 0.94 obj 0.658) | nominal: bal-fail 1/40 falls 0 travel 0.905 pitch max 6.5 toe L/R 18/18 |xt| 64mm | robust: bal-fail 4/40 (parent 4/40) | travel 0.905 < 0.8 x parent 1.156; |cross-track| 64 mm > parent 49 + 10
+[V14 A_straight] STOPPING (budget): budget 30000k reached
+[V14 A_straight] 30,000,000 steps, 1.34 h this session, 1037 steps/s
+[V14 A_straight] DONE {"lane": "A_straight", "stopped": "budget 30000k reached", "stop_kind": "budget", "steps": 30000000, "budget": 30000000, "best": {"checkpoint": "checkpoint_5000k", "score": 0.8991982935439375, "steps": 5000000}, "final": "checkpoint_30000k", "finished": "2026-12-04T13:11:25"}
+[heartbeat 13:14:24] A_straight training progressing: episodes_train.csv grew to 8,642,955 bytes (step 29999664)

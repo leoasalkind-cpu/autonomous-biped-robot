@@ -1,0 +1,316 @@
+{
+ "built": "2026-12-04T04:12:10",
+ "seed_block": 17200000,
+ "conditions": "1.76 kg, v7_shell + v7_cad, low + normal grips, 15 s profile, no disturbance",
+ "lanes": {
+  "A_straight": {
+   "v_ss": 0.07619588332377605,
+   "v_ss_0p025": 0.07619588332377605,
+   "travel_m": 1.021469817304779,
+   "gap_median_m": 0.015000260343197677,
+   "pitch_p50_deg": 5.902,
+   "pitch_p75_deg": 7.33575,
+   "pitch_p95_deg": 10.409849999999997,
+   "pitch_max_deg": 13.717100376075226,
+   "n": 40,
+   "counts": {
+    "n": 40,
+    "fall": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.08762453925039232
+     ]
+    },
+    "balance_fail": {
+     "k": 2,
+     "rate": 0.05,
+     "ci95": [
+      0.013820377146101098,
+      0.165041708179252
+     ]
+    },
+    "balance_stop": {
+     "k": 2,
+     "rate": 0.05,
+     "ci95": [
+      0.013820377146101098,
+      0.165041708179252
+     ]
+    },
+    "heading_stop": {
+     "k": 1,
+     "rate": 0.025,
+     "ci95": [
+      0.0044267174077949195,
+      0.1288165948800778
+     ]
+    },
+    "completed15": {
+     "k": 37,
+     "rate": 0.925,
+     "ci95": [
+      0.8013546984090248,
+      0.9741644432281419
+     ]
+    },
+    "moving_completion": {
+     "k": 37,
+     "rate": 0.925,
+     "ci95": [
+      0.8013546984090248,
+      0.9741644432281419
+     ]
+    },
+    "stops_by_reason": {
+     "tilt": 1,
+     "heading": 1,
+     "gyro": 1
+    }
+   },
+   "toe_med_completed_mm_L": 20.08370964527687,
+   "toe_med_completed_mm_R": 17.808476973434434
+  },
+  "B_clearance": {
+   "v_ss": 0.08996469563689605,
+   "v_ss_0p025": 0.08996469563689605,
+   "travel_m": 1.1016455059044241,
+   "gap_median_m": 0.018268355172338376,
+   "pitch_p50_deg": 4.515,
+   "pitch_p75_deg": 6.344,
+   "pitch_p95_deg": 9.248099999999999,
+   "pitch_max_deg": 13.815354430575754,
+   "n": 40,
+   "counts": {
+    "n": 40,
+    "fall": {
+     "k": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.08762453925039232
+     ]
+    },
+    "balance_fail": {
+     "k": 4,
+     "rate": 0.1,
+     "ci95": [
+      0.03957888759557486,
+      0.23052074380473897
+     ]
+    },
+    "balance_stop": {
+     "k": 4,
+     "rate": 0.1,
+     "ci95": [
+      0.03957888759557486,
+      0.23052074380473897
+     ]
+    },
+    "heading_stop": {
+     "k": 2,
+     "rate": 0.05,
+     "ci95": [
+      0.013820377146101098,
+      0.165041708179252
+     ]
+    },
+    "completed15": {
+     "k": 34,
+     "rate": 0.85,
+     "ci95": [
+      0.7092737396097997,
+      0.9293890829149256
+     ]
+    },
+    "moving_completion": {
+     "k": 34,
+     "rate": 0.85,
+     "ci95": [
+      0.7092737396097997,
+      0.9293890829149256
+     ]
+    },
+    "stops_by_reason": {
+     "gyro": 2,
+     "tilt": 2,
+     "heading": 2
+    }
+   },
+   "toe_med_completed_mm_L": 26.467370896886877,
+   "toe_med_completed_mm_R": 23.31437602883623
+  }
+ },
+ "reference_clearance": {
+  "walker": "V13 CL clearance 3500k",
+  "zip_sha256": "c218db63c7f07fe94315362b876dc9f16997e0c9dfa05dfffe54affacbec2644",
+  "episodes": 40,
+  "toe_med_completed_mm_L": 26.467370896886877,
+  "toe_med_completed_mm_R": 23.31437602883623
+ },
+ "push": {
+  "M1": 0.55,
+  "M2": 1.0,
+  "train_mag_rad_s": [
+   0.275,
+   1.25
+  ],
+  "probe_table": {
+   "0.10": {
+    "A_straight": {
+     "n": 16,
+     "balance_fail_rate": 0.0,
+     "kicked": 16
+    },
+    "B_clearance": {
+     "n": 16,
+     "balance_fail_rate": 0.0,
+     "kicked": 16
+    },
+    "pooled": {
+     "n": 32,
+     "balance_fail_rate": 0.0,
+     "kicked": 32
+    }
+   },
+   "0.20": {
+    "A_straight": {
+     "n": 16,
+     "balance_fail_rate": 0.0,
+     "kicked": 16
+    },
+    "B_clearance": {
+     "n": 16,
+     "balance_fail_rate": 0.0,
+     "kicked": 16
+    },
+    "pooled": {
+     "n": 32,
+     "balance_fail_rate": 0.0,
+     "kicked": 32
+    }
+   },
+   "0.30": {
+    "A_straight": {
+     "n": 16,
+     "balance_fail_rate": 0.0,
+     "kicked": 16
+    },
+    "B_clearance": {
+     "n": 16,
+     "balance_fail_rate": 0.0,
+     "kicked": 16
+    },
+    "pooled": {
+     "n": 32,
+     "balance_fail_rate": 0.0,
+     "kicked": 32
+    }
+   },
+   "0.40": {
+    "A_straight": {
+     "n": 16,
+     "balance_fail_rate": 0.0625,
+     "kicked": 16
+    },
+    "B_clearance": {
+     "n": 16,
+     "balance_fail_rate": 0.0625,
+     "kicked": 16
+    },
+    "pooled": {
+     "n": 32,
+     "balance_fail_rate": 0.0625,
+     "kicked": 32
+    }
+   },
+   "0.55": {
+    "A_straight": {
+     "n": 16,
+     "balance_fail_rate": 0.25,
+     "kicked": 16
+    },
+    "B_clearance": {
+     "n": 16,
+     "balance_fail_rate": 0.25,
+     "kicked": 16
+    },
+    "pooled": {
+     "n": 32,
+     "balance_fail_rate": 0.25,
+     "kicked": 32
+    }
+   },
+   "0.70": {
+    "A_straight": {
+     "n": 16,
+     "balance_fail_rate": 0.25,
+     "kicked": 16
+    },
+    "B_clearance": {
+     "n": 16,
+     "balance_fail_rate": 0.25,
+     "kicked": 16
+    },
+    "pooled": {
+     "n": 32,
+     "balance_fail_rate": 0.25,
+     "kicked": 32
+    }
+   },
+   "0.85": {
+    "A_straight": {
+     "n": 16,
+     "balance_fail_rate": 0.3125,
+     "kicked": 16
+    },
+    "B_clearance": {
+     "n": 16,
+     "balance_fail_rate": 0.4375,
+     "kicked": 16
+    },
+    "pooled": {
+     "n": 32,
+     "balance_fail_rate": 0.375,
+     "kicked": 32
+    }
+   },
+   "1.00": {
+    "A_straight": {
+     "n": 16,
+     "balance_fail_rate": 0.625,
+     "kicked": 16
+    },
+    "B_clearance": {
+     "n": 16,
+     "balance_fail_rate": 0.625,
+     "kicked": 16
+    },
+    "pooled": {
+     "n": 32,
+     "balance_fail_rate": 0.625,
+     "kicked": 32
+    }
+   },
+   "1.20": {
+    "A_straight": {
+     "n": 16,
+     "balance_fail_rate": 0.875,
+     "kicked": 16
+    },
+    "B_clearance": {
+     "n": 16,
+     "balance_fail_rate": 0.9375,
+     "kicked": 16
+    },
+    "pooled": {
+     "n": 32,
+     "balance_fail_rate": 0.90625,
+     "kicked": 32
+    }
+   }
+  },
+  "rule": "M1 = smallest forward kick with pooled parent balance-failure >= 15 %; M2 = smallest larger kick >= 50 %; train U(0.5 M1, 1.25 M2)"
+ }
+}

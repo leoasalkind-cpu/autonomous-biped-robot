@@ -1,0 +1,33 @@
+{
+ "arm": "AC",
+ "label": "V12-AC stronger alignment + clearance curriculum",
+ "init": "experiments/walk_v11/runs/p_v9b_6500k/C1/checkpoints/checkpoint_1500k.zip",
+ "init_sha256": "21bf43b045c22690943d0fb55df1392bc2cdcda003340526151f1e0223d1dcf4",
+ "ladder": [
+  {
+   "H_m": 0.02,
+   "ff_m": 0.0
+  }
+ ],
+ "budget_steps": 14000000,
+ "seed": 0,
+ "config_sha256": "e36d0166dc77733fbfd1448ebac3cfb961e48bd74519088138518dcb2f89784c",
+ "feasibility_sha256": "9e83c466795240409585ff524fd4828de8be40e0e0316edcdc75ba05cc235927",
+ "handoff": {
+  "_doc": "IDENTICAL for every handoff (parent -> A25/A50, selected A -> B1/B2, selected B1 -> C1, selected B2 -> C2): load actor, critic and learned log-std from the selected checkpoint; FRESH Adam optimizer state; constant learning rate (ppo.lr, no schedule) restarted; fresh reward normaliser; critic warm-up with the actor frozen for critic_warmup steps (the reward formula changes at every handoff); the step counter restarts at 0; the same training seed for both branches of a stage. A RESUME inside a branch restores everything saved with the checkpoint (weights, Adam state, reward normaliser, step counter) and does not repeat the warm-up.",
+  "reset_optimizer": true,
+  "fresh_reward_normaliser": true,
+  "critic_warmup": 102400
+ },
+ "created": "2026-12-02T12:20:33",
+ "fork_parity": [
+  {
+   "weights_max_abs_diff": 0.0,
+   "same_tensors": true,
+   "ticks": 300,
+   "max_action_diff": 0.0,
+   "ok": true,
+   "at": "20261202_122033"
+  }
+ ]
+}

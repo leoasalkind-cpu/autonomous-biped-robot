@@ -1,0 +1,2688 @@
+{
+ "variants": {
+  "current": {},
+  "tau0.2_m1_hdg": {
+   "brake_tau_s": 0.2,
+   "brake_margin_deg": 1.0
+  },
+  "tau0.3_m0.5_hdg": {
+   "brake_tau_s": 0.3,
+   "brake_margin_deg": 0.5
+  },
+  "tau0.2_m1_gyro": {
+   "brake_tau_s": 0.2,
+   "brake_margin_deg": 1.0,
+   "rate_source": "gyro"
+  },
+  "tau0.3_m0.5_gyro": {
+   "brake_tau_s": 0.3,
+   "brake_margin_deg": 0.5,
+   "rate_source": "gyro"
+  },
+  "tau0.15_m2_gyro": {
+   "brake_tau_s": 0.15,
+   "brake_margin_deg": 2.0,
+   "rate_source": "gyro"
+  }
+ },
+ "dev_offset": 300,
+ "n90_per_cell": 10,
+ "wall_s": 208.88584089279175,
+ "by_variant": {
+  "current": {
+   "90": {
+    "left": {
+     "n": 50,
+     "success": 26,
+     "success_rate": 0.52,
+     "stops": 9,
+     "stop_reasons": {
+      "tilt": 3,
+      "heading": 3,
+      "gyro": 3
+     },
+     "heading_miss": 13,
+     "underturn_miss": 9,
+     "overshoot_miss": 4,
+     "hold_fail": 2,
+     "no_hold": 0,
+     "final_err_median_deg": -0.9909435321704194,
+     "final_err_p05_deg": -4.745895154891983,
+     "final_err_p95_deg": 3.701095092646,
+     "final_abs_err_p95_deg": 5.598111856366245,
+     "turn_s_median": 10.65999999999984,
+     "end_err_mm_p95": 222.10575815844183,
+     "clearance_radius_p95_mm": 537.080240058782,
+     "brake_by_heading": 37,
+     "at_brake": {
+      "t": 7.539999999999906,
+      "true_deg": 88.90441261029031,
+      "sensed_deg": 88.31488936211754,
+      "sensed_minus_true_deg": -0.569227368779039,
+      "rate_true_dps": 16.673678187573827,
+      "rate_true_trailing_dps": 16.77790469863299,
+      "rate_sensed_ctl_dps": 16.266977500060634,
+      "rate_gyro_dps": 43.33192003409481,
+      "sensed_minus_true_abs_p95_deg": 2.7106081540913607
+     },
+     "at_hold": {
+      "t": 10.63999999999984,
+      "true_deg": 89.00905646782958,
+      "sensed_deg": 89.446388613032,
+      "sensed_minus_true_deg": 0.16413243689557078,
+      "rate_true_dps": -0.08106048062761204,
+      "rate_true_trailing_dps": -0.005409535375633521,
+      "rate_sensed_ctl_dps": -0.18085098395458007,
+      "rate_gyro_dps": -0.2577047884637797,
+      "sensed_minus_true_abs_p95_deg": 1.8473129778059416
+     }
+    },
+    "right": {
+     "n": 50,
+     "success": 26,
+     "success_rate": 0.52,
+     "stops": 9,
+     "stop_reasons": {
+      "tilt": 6,
+      "gyro": 3
+     },
+     "heading_miss": 10,
+     "underturn_miss": 8,
+     "overshoot_miss": 2,
+     "hold_fail": 5,
+     "no_hold": 0,
+     "final_err_median_deg": -0.3971837768657025,
+     "final_err_p05_deg": -7.109590051818785,
+     "final_err_p95_deg": 2.4972517472111946,
+     "final_abs_err_p95_deg": 7.109590051818785,
+     "turn_s_median": 10.559999999999842,
+     "end_err_mm_p95": 248.82707419018237,
+     "clearance_radius_p95_mm": 536.7664983341839,
+     "brake_by_heading": 41,
+     "at_brake": {
+      "t": 7.459999999999908,
+      "true_deg": 88.95541750673407,
+      "sensed_deg": 88.60879723277657,
+      "sensed_minus_true_deg": -0.04840955223988885,
+      "rate_true_dps": 16.7248015075731,
+      "rate_true_trailing_dps": 16.66631705383432,
+      "rate_sensed_ctl_dps": 16.421331988721573,
+      "rate_gyro_dps": 44.55634229430081,
+      "sensed_minus_true_abs_p95_deg": 3.1381875707462967
+     },
+     "at_hold": {
+      "t": 10.539999999999843,
+      "true_deg": 89.6028162231343,
+      "sensed_deg": 90.24461902582676,
+      "sensed_minus_true_deg": 0.6696389196945773,
+      "rate_true_dps": -0.014672147729246921,
+      "rate_true_trailing_dps": 0.0005008788818023535,
+      "rate_sensed_ctl_dps": 0.1298014151418173,
+      "rate_gyro_dps": -0.11006397766839279,
+      "sensed_minus_true_abs_p95_deg": 1.9348846049649069
+     }
+    },
+    "both": {
+     "n": 100,
+     "success": 52,
+     "success_rate": 0.52,
+     "stops": 18,
+     "stop_reasons": {
+      "tilt": 9,
+      "heading": 3,
+      "gyro": 6
+     },
+     "heading_miss": 23,
+     "underturn_miss": 17,
+     "overshoot_miss": 6,
+     "hold_fail": 7,
+     "no_hold": 0,
+     "final_err_median_deg": -0.8143887113421897,
+     "final_err_p05_deg": -6.327230815335969,
+     "final_err_p95_deg": 3.255232245682254,
+     "final_abs_err_p95_deg": 6.327230815335969,
+     "turn_s_median": 10.63999999999984,
+     "end_err_mm_p95": 241.30509365093232,
+     "clearance_radius_p95_mm": 537.6772232508314,
+     "brake_by_heading": 78,
+     "at_brake": {
+      "t": 7.479999999999907,
+      "true_deg": 88.92396923815129,
+      "sensed_deg": 88.43270534587126,
+      "sensed_minus_true_deg": -0.4542397439974408,
+      "rate_true_dps": 16.699239847573466,
+      "rate_true_trailing_dps": 16.722110876233657,
+      "rate_sensed_ctl_dps": 16.393973416752416,
+      "rate_gyro_dps": 44.06475947628891,
+      "sensed_minus_true_abs_p95_deg": 3.116808599913551
+     },
+     "at_hold": {
+      "t": 10.619999999999841,
+      "true_deg": 89.18561128865781,
+      "sensed_deg": 89.75747569924428,
+      "sensed_minus_true_deg": 0.4541511869761621,
+      "rate_true_dps": -0.06737576105716037,
+      "rate_true_trailing_dps": -0.0006743120079548073,
+      "rate_sensed_ctl_dps": -0.02703044495793068,
+      "rate_gyro_dps": -0.16953522272719926,
+      "sensed_minus_true_abs_p95_deg": 1.9305060236069589
+     }
+    }
+   },
+   "45": {
+    "left": {
+     "n": 20,
+     "success": 9,
+     "success_rate": 0.45,
+     "stops": 2,
+     "stop_reasons": {
+      "tilt": 1,
+      "heading": 1
+     },
+     "heading_miss": 7,
+     "underturn_miss": 5,
+     "overshoot_miss": 2,
+     "hold_fail": 2,
+     "no_hold": 0,
+     "final_err_median_deg": -0.12078048773269145,
+     "final_err_p05_deg": -7.724253332814079,
+     "final_err_p95_deg": 4.394528491192338,
+     "final_abs_err_p95_deg": 7.724253332814071,
+     "turn_s_median": 7.819999999999901,
+     "end_err_mm_p95": 167.80798600914463,
+     "clearance_radius_p95_mm": null,
+     "brake_by_heading": 17,
+     "at_brake": {
+      "t": 4.759999999999964,
+      "true_deg": 43.699882064498155,
+      "sensed_deg": 43.499248311244784,
+      "sensed_minus_true_deg": -0.3442691054184053,
+      "rate_true_dps": 18.29629267359455,
+      "rate_true_trailing_dps": 17.853478517430823,
+      "rate_sensed_ctl_dps": 18.539462756030954,
+      "rate_gyro_dps": 44.30829615984586,
+      "sensed_minus_true_abs_p95_deg": 2.006443922685137
+     },
+     "at_hold": {
+      "t": 7.7999999999999,
+      "true_deg": 44.87921951226731,
+      "sensed_deg": 45.072395025828484,
+      "sensed_minus_true_deg": 0.33085724942863237,
+      "rate_true_dps": 0.017856437984808172,
+      "rate_true_trailing_dps": -0.006287073773830552,
+      "rate_sensed_ctl_dps": -0.08268967169723819,
+      "rate_gyro_dps": 0.007370533232694151,
+      "sensed_minus_true_abs_p95_deg": 1.0327010708037703
+     }
+    },
+    "right": {
+     "n": 20,
+     "success": 13,
+     "success_rate": 0.65,
+     "stops": 3,
+     "stop_reasons": {
+      "tilt": 1,
+      "gyro": 2
+     },
+     "heading_miss": 4,
+     "underturn_miss": 3,
+     "overshoot_miss": 1,
+     "hold_fail": 0,
+     "no_hold": 0,
+     "final_err_median_deg": -0.05414585168409758,
+     "final_err_p05_deg": -6.882614028361127,
+     "final_err_p95_deg": 3.0815703945441144,
+     "final_abs_err_p95_deg": 6.882614028361125,
+     "turn_s_median": 7.759999999999902,
+     "end_err_mm_p95": 159.1531873984058,
+     "clearance_radius_p95_mm": null,
+     "brake_by_heading": 16,
+     "at_brake": {
+      "t": 4.439999999999971,
+      "true_deg": 43.912422442338,
+      "sensed_deg": 43.27452972682851,
+      "sensed_minus_true_deg": -0.6964539488884185,
+      "rate_true_dps": 12.5075468004376,
+      "rate_true_trailing_dps": 13.091255513020418,
+      "rate_sensed_ctl_dps": 13.316809613255456,
+      "rate_gyro_dps": 25.520772314154076,
+      "sensed_minus_true_abs_p95_deg": 2.7610847060956014
+     },
+     "at_hold": {
+      "t": 7.739999999999902,
+      "true_deg": 44.9458541483159,
+      "sensed_deg": 45.05183520951052,
+      "sensed_minus_true_deg": 0.10598106119461903,
+      "rate_true_dps": 0.004923496550871057,
+      "rate_true_trailing_dps": 0.01978111434325418,
+      "rate_sensed_ctl_dps": 0.1792694762145155,
+      "rate_gyro_dps": -0.0006999475915066733,
+      "sensed_minus_true_abs_p95_deg": 1.157756169859968
+     }
+    },
+    "both": {
+     "n": 40,
+     "success": 22,
+     "success_rate": 0.55,
+     "stops": 5,
+     "stop_reasons": {
+      "tilt": 2,
+      "heading": 1,
+      "gyro": 2
+     },
+     "heading_miss": 11,
+     "underturn_miss": 8,
+     "overshoot_miss": 3,
+     "hold_fail": 2,
+     "no_hold": 0,
+     "final_err_median_deg": -0.05414585168409758,
+     "final_err_p05_deg": -7.092366299150882,
+     "final_err_p95_deg": 4.4358042449565405,
+     "final_abs_err_p95_deg": 7.0923662991508785,
+     "turn_s_median": 7.759999999999902,
+     "end_err_mm_p95": 164.08563212573787,
+     "clearance_radius_p95_mm": null,
+     "brake_by_heading": 33,
+     "at_brake": {
+      "t": 4.6999999999999655,
+      "true_deg": 43.84832644105033,
+      "sensed_deg": 43.47625917487183,
+      "sensed_minus_true_deg": -0.4143174742802884,
+      "rate_true_dps": 14.785570224422342,
+      "rate_true_trailing_dps": 16.296098469595254,
+      "rate_sensed_ctl_dps": 15.41486332543316,
+      "rate_gyro_dps": 39.86425940060732,
+      "sensed_minus_true_abs_p95_deg": 2.2912362178611265
+     },
+     "at_hold": {
+      "t": 7.739999999999902,
+      "true_deg": 44.9458541483159,
+      "sensed_deg": 45.05596035524961,
+      "sensed_minus_true_deg": 0.2067382260942665,
+      "rate_true_dps": 0.011898205953602537,
+      "rate_true_trailing_dps": -0.0025059946434224296,
+      "rate_sensed_ctl_dps": 0.1125238548674005,
+      "rate_gyro_dps": -0.0006999475915066733,
+      "sensed_minus_true_abs_p95_deg": 1.158779556897145
+     }
+    }
+   },
+   "15": {
+    "left": {
+     "n": 20,
+     "success": 13,
+     "success_rate": 0.65,
+     "stops": 2,
+     "stop_reasons": {
+      "tilt": 1,
+      "gyro": 1
+     },
+     "heading_miss": 4,
+     "underturn_miss": 2,
+     "overshoot_miss": 2,
+     "hold_fail": 1,
+     "no_hold": 0,
+     "final_err_median_deg": 0.08826499251849551,
+     "final_err_p05_deg": -4.342606394904577,
+     "final_err_p95_deg": 4.077756093259247,
+     "final_abs_err_p95_deg": 6.292060267251671,
+     "turn_s_median": 4.679999999999966,
+     "end_err_mm_p95": 92.00908886574472,
+     "clearance_radius_p95_mm": null,
+     "brake_by_heading": 20,
+     "at_brake": {
+      "t": 1.7000000000000015,
+      "true_deg": 17.25399059975488,
+      "sensed_deg": 17.402812478680843,
+      "sensed_minus_true_deg": -0.10760878403606888,
+      "rate_true_dps": 1.6876545910462744,
+      "rate_true_trailing_dps": 3.8157072593049373,
+      "rate_sensed_ctl_dps": 3.253515672059379,
+      "rate_gyro_dps": 9.224896483092067,
+      "sensed_minus_true_abs_p95_deg": 0.9149102643113957
+     },
+     "at_hold": {
+      "t": 4.659999999999966,
+      "true_deg": 15.088264992518496,
+      "sensed_deg": 15.086766732609846,
+      "sensed_minus_true_deg": 0.020218485662791608,
+      "rate_true_dps": 0.01954571769130598,
+      "rate_true_trailing_dps": 0.003652689289594591,
+      "rate_sensed_ctl_dps": 0.12141098400404837,
+      "rate_gyro_dps": 0.0035352831630491655,
+      "sensed_minus_true_abs_p95_deg": 0.6040109560308692
+     }
+    },
+    "right": {
+     "n": 20,
+     "success": 9,
+     "success_rate": 0.45,
+     "stops": 4,
+     "stop_reasons": {
+      "tilt": 1,
+      "heading": 2,
+      "gyro": 1
+     },
+     "heading_miss": 7,
+     "underturn_miss": 2,
+     "overshoot_miss": 5,
+     "hold_fail": 0,
+     "no_hold": 0,
+     "final_err_median_deg": 1.552587994929274,
+     "final_err_p05_deg": -4.191419431868176,
+     "final_err_p95_deg": 5.396769806697942,
+     "final_abs_err_p95_deg": 5.396769806697942,
+     "turn_s_median": 4.679999999999966,
+     "end_err_mm_p95": 62.20770793759111,
+     "clearance_radius_p95_mm": null,
+     "brake_by_heading": 16,
+     "at_brake": {
+      "t": 1.7000000000000015,
+      "true_deg": 18.396059258010542,
+      "sensed_deg": 18.2411133273803,
+      "sensed_minus_true_deg": -0.2380930509364365,
+      "rate_true_dps": 0.7278336712005253,
+      "rate_true_trailing_dps": 1.7236917448798854,
+      "rate_sensed_ctl_dps": 2.007336849816326,
+      "rate_gyro_dps": 6.572350208581419,
+      "sensed_minus_true_abs_p95_deg": 0.8343926977401583
+     },
+     "at_hold": {
+      "t": 4.659999999999966,
+      "true_deg": 16.552587994929276,
+      "sensed_deg": 16.72193673967962,
+      "sensed_minus_true_deg": -0.0892222068243651,
+      "rate_true_dps": 0.09801307966201482,
+      "rate_true_trailing_dps": -0.012044709622068897,
+      "rate_sensed_ctl_dps": 0.016550669828170245,
+      "rate_gyro_dps": -0.0009104884621100526,
+      "sensed_minus_true_abs_p95_deg": 0.5968493196208504
+     }
+    },
+    "both": {
+     "n": 40,
+     "success": 22,
+     "success_rate": 0.55,
+     "stops": 6,
+     "stop_reasons": {
+      "tilt": 2,
+      "heading": 2,
+      "gyro": 2
+     },
+     "heading_miss": 11,
+     "underturn_miss": 4,
+     "overshoot_miss": 7,
+     "hold_fail": 1,
+     "no_hold": 0,
+     "final_err_median_deg": 0.8281471857510683,
+     "final_err_p05_deg": -4.2169781487851585,
+     "final_err_p95_deg": 5.549629804999505,
+     "final_abs_err_p95_deg": 6.042324541306311,
+     "turn_s_median": 4.679999999999966,
+     "end_err_mm_p95": 76.95430771358318,
+     "clearance_radius_p95_mm": null,
+     "brake_by_heading": 36,
+     "at_brake": {
+      "t": 1.7000000000000015,
+      "true_deg": 17.589789552133965,
+      "sensed_deg": 17.611160420465364,
+      "sensed_minus_true_deg": -0.12675514081034223,
+      "rate_true_dps": 1.4157027292684485,
+      "rate_true_trailing_dps": 2.0863600851706803,
+      "rate_sensed_ctl_dps": 2.1915476930772035,
+      "rate_gyro_dps": 8.091182854469249,
+      "sensed_minus_true_abs_p95_deg": 0.9123077120448313
+     },
+     "at_hold": {
+      "t": 4.659999999999966,
+      "true_deg": 15.828147185751067,
+      "sensed_deg": 15.693426944527642,
+      "sensed_minus_true_deg": -0.03645816939162483,
+      "rate_true_dps": 0.04878367096309409,
+      "rate_true_trailing_dps": 3.4239314279555866e-05,
+      "rate_sensed_ctl_dps": 0.06901568204083695,
+      "rate_gyro_dps": 0.0035352831630491655,
+      "sensed_minus_true_abs_p95_deg": 0.6094767932673945
+     }
+    }
+   }
+  },
+  "tau0.2_m1_hdg": {
+   "90": {
+    "left": {
+     "n": 50,
+     "success": 22,
+     "success_rate": 0.44,
+     "stops": 9,
+     "stop_reasons": {
+      "tilt": 3,
+      "heading": 3,
+      "gyro": 3
+     },
+     "heading_miss": 16,
+     "underturn_miss": 13,
+     "overshoot_miss": 3,
+     "hold_fail": 3,
+     "no_hold": 0,
+     "final_err_median_deg": -1.8584766575701366,
+     "final_err_p05_deg": -5.640202142956269,
+     "final_err_p95_deg": 3.648345345255308,
+     "final_abs_err_p95_deg": 5.640202142956269,
+     "turn_s_median": 10.559999999999842,
+     "end_err_mm_p95": 223.4836559085502,
+     "clearance_radius_p95_mm": 524.9749311794988,
+     "brake_by_heading": 39,
+     "at_brake": {
+      "t": 7.4199999999999084,
+      "true_deg": 86.85764006644331,
+      "sensed_deg": 86.33438163775855,
+      "sensed_minus_true_deg": -0.6072942853329266,
+      "rate_true_dps": 17.23877079626391,
+      "rate_true_trailing_dps": 16.533010823055324,
+      "rate_sensed_ctl_dps": 15.706015689482356,
+      "rate_gyro_dps": 41.135236884578646,
+      "sensed_minus_true_abs_p95_deg": 2.2944198653858194
+     },
+     "at_hold": {
+      "t": 10.539999999999843,
+      "true_deg": 88.14152334242986,
+      "sensed_deg": 88.61459673686248,
+      "sensed_minus_true_deg": 0.3599558272457273,
+      "rate_true_dps": -0.10733560567161828,
+      "rate_true_trailing_dps": -0.013534539859747575,
+      "rate_sensed_ctl_dps": -0.015830746292219013,
+      "rate_gyro_dps": -0.10179151817276004,
+      "sensed_minus_true_abs_p95_deg": 1.6312981170862457
+     }
+    },
+    "right": {
+     "n": 50,
+     "success": 21,
+     "success_rate": 0.42,
+     "stops": 9,
+     "stop_reasons": {
+      "tilt": 6,
+      "gyro": 3
+     },
+     "heading_miss": 15,
+     "underturn_miss": 14,
+     "overshoot_miss": 1,
+     "hold_fail": 5,
+     "no_hold": 0,
+     "final_err_median_deg": -1.755582474118384,
+     "final_err_p05_deg": -8.093092353478596,
+     "final_err_p95_deg": 1.951983158293885,
+     "final_abs_err_p95_deg": 8.093092353478596,
+     "turn_s_median": 10.459999999999845,
+     "end_err_mm_p95": 255.79316441538862,
+     "clearance_radius_p95_mm": 528.2034010380571,
+     "brake_by_heading": 41,
+     "at_brake": {
+      "t": 7.299999999999911,
+      "true_deg": 86.55580837107013,
+      "sensed_deg": 85.88284987469274,
+      "sensed_minus_true_deg": -0.021475356910713117,
+      "rate_true_dps": 19.780623420435727,
+      "rate_true_trailing_dps": 19.771859371743933,
+      "rate_sensed_ctl_dps": 18.985076841793195,
+      "rate_gyro_dps": 41.964496676112454,
+      "sensed_minus_true_abs_p95_deg": 2.4584496882684164
+     },
+     "at_hold": {
+      "t": 10.439999999999845,
+      "true_deg": 88.24441752588162,
+      "sensed_deg": 88.42433283141504,
+      "sensed_minus_true_deg": 0.539376032502247,
+      "rate_true_dps": -0.023846382068759907,
+      "rate_true_trailing_dps": -0.0037725781289196215,
+      "rate_sensed_ctl_dps": 0.14169347877937283,
+      "rate_gyro_dps": -0.1917158727865726,
+      "sensed_minus_true_abs_p95_deg": 1.800538828442356
+     }
+    },
+    "both": {
+     "n": 100,
+     "success": 43,
+     "success_rate": 0.43,
+     "stops": 18,
+     "stop_reasons": {
+      "tilt": 9,
+      "heading": 3,
+      "gyro": 6
+     },
+     "heading_miss": 31,
+     "underturn_miss": 27,
+     "overshoot_miss": 4,
+     "hold_fail": 8,
+     "no_hold": 0,
+     "final_err_median_deg": -1.8070295658442603,
+     "final_err_p05_deg": -8.075141335538932,
+     "final_err_p95_deg": 2.4821330809438913,
+     "final_abs_err_p95_deg": 8.075141335538934,
+     "turn_s_median": 10.489999999999844,
+     "end_err_mm_p95": 248.09543953725532,
+     "clearance_radius_p95_mm": 525.8320374041107,
+     "brake_by_heading": 80,
+     "at_brake": {
+      "t": 7.399999999999909,
+      "true_deg": 86.76602706728366,
+      "sensed_deg": 86.23291912374485,
+      "sensed_minus_true_deg": -0.25251034786028725,
+      "rate_true_dps": 17.990163518981177,
+      "rate_true_trailing_dps": 18.524942481679123,
+      "rate_sensed_ctl_dps": 17.202080322569543,
+      "rate_gyro_dps": 41.54986678034555,
+      "sensed_minus_true_abs_p95_deg": 2.453301604936708
+     },
+     "at_hold": {
+      "t": 10.469999999999844,
+      "true_deg": 88.19297043415574,
+      "sensed_deg": 88.52042953722972,
+      "sensed_minus_true_deg": 0.39994762995021915,
+      "rate_true_dps": -0.08341333232242706,
+      "rate_true_trailing_dps": -0.007198993545934652,
+      "rate_sensed_ctl_dps": 0.07641286613520885,
+      "rate_gyro_dps": -0.12251525224305714,
+      "sensed_minus_true_abs_p95_deg": 1.7982567043957325
+     }
+    }
+   },
+   "45": {
+    "left": {
+     "n": 20,
+     "success": 11,
+     "success_rate": 0.55,
+     "stops": 2,
+     "stop_reasons": {
+      "tilt": 1,
+      "heading": 1
+     },
+     "heading_miss": 7,
+     "underturn_miss": 6,
+     "overshoot_miss": 1,
+     "hold_fail": 0,
+     "no_hold": 0,
+     "final_err_median_deg": -0.3180820155419859,
+     "final_err_p05_deg": -8.671027094902078,
+     "final_err_p95_deg": 2.70227389066417,
+     "final_abs_err_p95_deg": 8.671027094902072,
+     "turn_s_median": 7.769999999999902,
+     "end_err_mm_p95": 171.9140823563061,
+     "clearance_radius_p95_mm": null,
+     "brake_by_heading": 18,
+     "at_brake": {
+      "t": 4.709999999999965,
+      "true_deg": 42.61178856872613,
+      "sensed_deg": 41.309422453975785,
+      "sensed_minus_true_deg": -1.1996446479939635,
+      "rate_true_dps": 20.922466102446563,
+      "rate_true_trailing_dps": 20.193358452162805,
+      "rate_sensed_ctl_dps": 17.288847177755414,
+      "rate_gyro_dps": 56.98928709587149,
+      "sensed_minus_true_abs_p95_deg": 1.9689113808829444
+     },
+     "at_hold": {
+      "t": 7.749999999999901,
+      "true_deg": 44.68191798445801,
+      "sensed_deg": 44.61016425565393,
+      "sensed_minus_true_deg": 0.14593266458291154,
+      "rate_true_dps": -0.02047012641105841,
+      "rate_true_trailing_dps": 0.005284150657458667,
+      "rate_sensed_ctl_dps": -0.2113652546563039,
+      "rate_gyro_dps": 0.7418228435772223,
+      "sensed_minus_true_abs_p95_deg": 0.86219739088942
+     }
+    },
+    "right": {
+     "n": 20,
+     "success": 13,
+     "success_rate": 0.65,
+     "stops": 3,
+     "stop_reasons": {
+      "tilt": 1,
+      "gyro": 2
+     },
+     "heading_miss": 4,
+     "underturn_miss": 3,
+     "overshoot_miss": 1,
+     "hold_fail": 0,
+     "no_hold": 0,
+     "final_err_median_deg": -0.7711883403323938,
+     "final_err_p05_deg": -8.20035145597941,
+     "final_err_p95_deg": 3.3244351215563395,
+     "final_abs_err_p95_deg": 8.200351455979408,
+     "turn_s_median": 7.4599999999999085,
+     "end_err_mm_p95": 157.28226044049663,
+     "clearance_radius_p95_mm": null,
+     "brake_by_heading": 16,
+     "at_brake": {
+      "t": 4.319999999999974,
+      "true_deg": 42.48826085694313,
+      "sensed_deg": 42.24932375799787,
+      "sensed_minus_true_deg": -0.2254777104594936,
+      "rate_true_dps": 14.35947981440837,
+      "rate_true_trailing_dps": 14.347236023710181,
+      "rate_sensed_ctl_dps": 14.056978528809047,
+      "rate_gyro_dps": 31.604556444879144,
+      "sensed_minus_true_abs_p95_deg": 2.3732502236239013
+     },
+     "at_hold": {
+      "t": 7.439999999999908,
+      "true_deg": 44.228811659667606,
+      "sensed_deg": 44.562974897325645,
+      "sensed_minus_true_deg": -0.08373600002664006,
+      "rate_true_dps": -0.018296099510362707,
+      "rate_true_trailing_dps": -0.012875736325984002,
+      "rate_sensed_ctl_dps": 0.23022919116856286,
+      "rate_gyro_dps": -0.14303971987679495,
+      "sensed_minus_true_abs_p95_deg": 1.1639202944507856
+     }
+    },
+    "both": {
+     "n": 40,
+     "success": 24,
+     "success_rate": 0.6,
+     "stops": 5,
+     "stop_reasons": {
+      "tilt": 2,
+      "heading": 1,
+      "gyro": 2
+     },
+     "heading_miss": 11,
+     "underturn_miss": 9,
+     "overshoot_miss": 2,
+     "hold_fail": 0,
+     "no_hold": 0,
+     "final_err_median_deg": -0.6461235768487796,
+     "final_err_p05_deg": -8.513319961375844,
+     "final_err_p95_deg": 3.1521013033765506,
+     "final_abs_err_p95_deg": 8.51331996137584,
+     "turn_s_median": 7.679999999999904,
+     "end_err_mm_p95": 166.16427783842488,
+     "clearance_radius_p95_mm": null,
+     "brake_by_heading": 34,
+     "at_brake": {
+      "t": 4.399999999999972,
+      "true_deg": 42.48826085694313,
+      "sensed_deg": 41.80176924732631,
+      "sensed_minus_true_deg": -0.5589120626514017,
+      "rate_true_dps": 17.59793536450127,
+      "rate_true_trailing_dps": 16.647206708280294,
+      "rate_sensed_ctl_dps": 15.74028802575049,
+      "rate_gyro_dps": 48.46325939032465,
+      "sensed_minus_true_abs_p95_deg": 2.239345132823009
+     },
+     "at_hold": {
+      "t": 7.659999999999903,
+      "true_deg": 44.35387642315122,
+      "sensed_deg": 44.58152424263718,
+      "sensed_minus_true_deg": 0.11896834119607291,
+      "rate_true_dps": -0.018296099510362707,
+      "rate_true_trailing_dps": -0.004597202642129867,
+      "rate_sensed_ctl_dps": 0.07769771705200533,
+      "rate_gyro_dps": 0.07807092972213824,
+      "sensed_minus_true_abs_p95_deg": 0.9772542234771294
+     }
+    }
+   },
+   "15": {
+    "left": {
+     "n": 20,
+     "success": 12,
+     "success_rate": 0.6,
+     "stops": 2,
+     "stop_reasons": {
+      "tilt": 2
+     },
+     "heading_miss": 5,
+     "underturn_miss": 3,
+     "overshoot_miss": 2,
+     "hold_fail": 1,
+     "no_hold": 0,
+     "final_err_median_deg": 0.08826499251849551,
+     "final_err_p05_deg": -4.342606394904577,
+     "final_err_p95_deg": 4.077756093259247,
+     "final_abs_err_p95_deg": 6.292060267251671,
+     "turn_s_median": 4.679999999999966,
+     "end_err_mm_p95": 92.00908886574472,
+     "clearance_radius_p95_mm": null,
+     "brake_by_heading": 20,
+     "at_brake": {
+      "t": 1.7000000000000015,
+      "true_deg": 17.25399059975488,
+      "sensed_deg": 17.402812478680843,
+      "sensed_minus_true_deg": -0.10760878403606888,
+      "rate_true_dps": 1.8609697697292598,
+      "rate_true_trailing_dps": 5.675723847932303,
+      "rate_sensed_ctl_dps": 5.598073236672614,
+      "rate_gyro_dps": 9.219870052351023,
+      "sensed_minus_true_abs_p95_deg": 0.9149102643113957
+     },
+     "at_hold": {
+      "t": 4.659999999999966,
+      "true_deg": 15.088264992518496,
+      "sensed_deg": 15.086766732609846,
+      "sensed_minus_true_deg": 0.06725347580579388,
+      "rate_true_dps": 0.01954571769130598,
+      "rate_true_trailing_dps": 0.003652689289594591,
+      "rate_sensed_ctl_dps": 0.1987854284881867,
+      "rate_gyro_dps": 0.0035352831630491655,
+      "sensed_minus_true_abs_p95_deg": 0.6040109560308692
+     }
+    },
+    "right": {
+     "n": 20,
+     "success": 9,
+     "success_rate": 0.45,
+     "stops": 4,
+     "stop_reasons": {
+      "tilt": 1,
+      "heading": 2,
+      "gyro": 1
+     },
+     "heading_miss": 7,
+     "underturn_miss": 2,
+     "overshoot_miss": 5,
+     "hold_fail": 0,
+     "no_hold": 0,
+     "final_err_median_deg": 1.552587994929274,
+     "final_err_p05_deg": -4.191419431868176,
+     "final_err_p95_deg": 5.396769806697942,
+     "final_abs_err_p95_deg": 5.396769806697942,
+     "turn_s_median": 4.679999999999966,
+     "end_err_mm_p95": 62.20770793759111,
+     "clearance_radius_p95_mm": null,
+     "brake_by_heading": 16,
+     "at_brake": {
+      "t": 1.7000000000000015,
+      "true_deg": 18.396059258010542,
+      "sensed_deg": 18.2411133273803,
+      "sensed_minus_true_deg": -0.25997433911854095,
+      "rate_true_dps": 0.7278336712005253,
+      "rate_true_trailing_dps": 1.7236917448798854,
+      "rate_sensed_ctl_dps": 2.3531210477475364,
+      "rate_gyro_dps": 6.572350208581419,
+      "sensed_minus_true_abs_p95_deg": 0.8343926977401583
+     },
+     "at_hold": {
+      "t": 4.659999999999966,
+      "true_deg": 16.552587994929276,
+      "sensed_deg": 16.72193673967962,
+      "sensed_minus_true_deg": -0.0892222068243651,
+      "rate_true_dps": 0.09801307966201482,
+      "rate_true_trailing_dps": -0.012044709622068897,
+      "rate_sensed_ctl_dps": -0.0024256612607485087,
+      "rate_gyro_dps": -0.0009104884621100526,
+      "sensed_minus_true_abs_p95_deg": 0.5968493196208504
+     }
+    },
+    "both": {
+     "n": 40,
+     "success": 21,
+     "success_rate": 0.525,
+     "stops": 6,
+     "stop_reasons": {
+      "tilt": 3,
+      "heading": 2,
+      "gyro": 1
+     },
+     "heading_miss": 12,
+     "underturn_miss": 5,
+     "overshoot_miss": 7,
+     "hold_fail": 1,
+     "no_hold": 0,
+     "final_err_median_deg": 0.8281471857510683,
+     "final_err_p05_deg": -4.2169781487851585,
+     "final_err_p95_deg": 5.549629804999505,
+     "final_abs_err_p95_deg": 6.042324541306311,
+     "turn_s_median": 4.679999999999966,
+     "end_err_mm_p95": 76.95430771358318,
+     "clearance_radius_p95_mm": null,
+     "brake_by_heading": 36,
+     "at_brake": {
+      "t": 1.7000000000000015,
+      "true_deg": 17.589789552133965,
+      "sensed_deg": 17.611160420465364,
+      "sensed_minus_true_deg": -0.15034247561680125,
+      "rate_true_dps": 1.5773724755915235,
+      "rate_true_trailing_dps": 2.815677351702488,
+      "rate_sensed_ctl_dps": 3.5812197094629346,
+      "rate_gyro_dps": 7.99362424466585,
+      "sensed_minus_true_abs_p95_deg": 0.9123077120448313
+     },
+     "at_hold": {
+      "t": 4.659999999999966,
+      "true_deg": 15.828147185751067,
+      "sensed_deg": 15.693426944527642,
+      "sensed_minus_true_deg": -0.011043911159113406,
+      "rate_true_dps": 0.04878367096309409,
+      "rate_true_trailing_dps": 3.4239314279555866e-05,
+      "rate_sensed_ctl_dps": 0.08016032709635176,
+      "rate_gyro_dps": 0.0035352831630491655,
+      "sensed_minus_true_abs_p95_deg": 0.6094767932673945
+     }
+    }
+   }
+  },
+  "tau0.3_m0.5_hdg": {
+   "90": {
+    "left": {
+     "n": 50,
+     "success": 21,
+     "success_rate": 0.42,
+     "stops": 9,
+     "stop_reasons": {
+      "tilt": 3,
+      "heading": 3,
+      "gyro": 3
+     },
+     "heading_miss": 18,
+     "underturn_miss": 15,
+     "overshoot_miss": 3,
+     "hold_fail": 2,
+     "no_hold": 0,
+     "final_err_median_deg": -1.6574461789687405,
+     "final_err_p05_deg": -8.680424404284807,
+     "final_err_p95_deg": 3.0972528411397775,
+     "final_abs_err_p95_deg": 8.680424404284807,
+     "turn_s_median": 10.499999999999844,
+     "end_err_mm_p95": 223.4836559085502,
+     "clearance_radius_p95_mm": 524.2058063708404,
+     "brake_by_heading": 39,
+     "at_brake": {
+      "t": 7.399999999999909,
+      "true_deg": 85.53365036852828,
+      "sensed_deg": 85.38902513632584,
+      "sensed_minus_true_deg": -0.4858217246064953,
+      "rate_true_dps": 17.23877079626391,
+      "rate_true_trailing_dps": 16.290109223193213,
+      "rate_sensed_ctl_dps": 15.607964200076188,
+      "rate_gyro_dps": 38.18964788272345,
+      "sensed_minus_true_abs_p95_deg": 2.747432725260083
+     },
+     "at_hold": {
+      "t": 10.479999999999844,
+      "true_deg": 88.34255382103126,
+      "sensed_deg": 88.96391016490382,
+      "sensed_minus_true_deg": 0.37834201476586315,
+      "rate_true_dps": -0.08376412914939861,
+      "rate_true_trailing_dps": -0.0016816446287218555,
+      "rate_sensed_ctl_dps": -0.1371028456513064,
+      "rate_gyro_dps": -0.1075142913669856,
+      "sensed_minus_true_abs_p95_deg": 1.8530819372978442
+     }
+    },
+    "right": {
+     "n": 50,
+     "success": 19,
+     "success_rate": 0.38,
+     "stops": 9,
+     "stop_reasons": {
+      "tilt": 6,
+      "gyro": 3
+     },
+     "heading_miss": 19,
+     "underturn_miss": 18,
+     "overshoot_miss": 1,
+     "hold_fail": 3,
+     "no_hold": 0,
+     "final_err_median_deg": -2.5727940019123565,
+     "final_err_p05_deg": -8.268396747909733,
+     "final_err_p95_deg": 0.6028859479999085,
+     "final_abs_err_p95_deg": 8.268396747909733,
+     "turn_s_median": 10.379999999999846,
+     "end_err_mm_p95": 255.79316441538862,
+     "clearance_radius_p95_mm": 526.3041644687288,
+     "brake_by_heading": 41,
+     "at_brake": {
+      "t": 7.279999999999911,
+      "true_deg": 84.72372093693448,
+      "sensed_deg": 84.42675688681481,
+      "sensed_minus_true_deg": -0.20902312059695305,
+      "rate_true_dps": 20.37361718683722,
+      "rate_true_trailing_dps": 20.067274581343142,
+      "rate_sensed_ctl_dps": 18.376315215192676,
+      "rate_gyro_dps": 40.370897379581,
+      "sensed_minus_true_abs_p95_deg": 3.0089411579075858
+     },
+     "at_hold": {
+      "t": 10.359999999999847,
+      "true_deg": 87.42720599808764,
+      "sensed_deg": 87.62110889840991,
+      "sensed_minus_true_deg": 0.545338071557552,
+      "rate_true_dps": -0.07034973201251798,
+      "rate_true_trailing_dps": -0.0019063201259376876,
+      "rate_sensed_ctl_dps": 0.01743214215789114,
+      "rate_gyro_dps": -0.2529463482812028,
+      "sensed_minus_true_abs_p95_deg": 1.800538828442356
+     }
+    },
+    "both": {
+     "n": 100,
+     "success": 40,
+     "success_rate": 0.4,
+     "stops": 18,
+     "stop_reasons": {
+      "tilt": 9,
+      "heading": 3,
+      "gyro": 6
+     },
+     "heading_miss": 37,
+     "underturn_miss": 33,
+     "overshoot_miss": 4,
+     "hold_fail": 5,
+     "no_hold": 0,
+     "final_err_median_deg": -1.9509846042601495,
+     "final_err_p05_deg": -8.419646485112551,
+     "final_err_p95_deg": 2.192913054112565,
+     "final_abs_err_p95_deg": 8.419646485112553,
+     "turn_s_median": 10.439999999999845,
+     "end_err_mm_p95": 248.09543953725532,
+     "clearance_radius_p95_mm": 525.1351556994222,
+     "brake_by_heading": 80,
+     "at_brake": {
+      "t": 7.34999999999991,
+      "true_deg": 85.22988063263642,
+      "sensed_deg": 84.90546506379702,
+      "sensed_minus_true_deg": -0.31497611527036184,
+      "rate_true_dps": 19.009586405361,
+      "rate_true_trailing_dps": 17.860924113512596,
+      "rate_sensed_ctl_dps": 17.495049113252072,
+      "rate_gyro_dps": 39.50898019409304,
+      "sensed_minus_true_abs_p95_deg": 2.9958657362752112
+     },
+     "at_hold": {
+      "t": 10.419999999999845,
+      "true_deg": 88.04901539573984,
+      "sensed_deg": 88.13337409699064,
+      "sensed_minus_true_deg": 0.47772928896462474,
+      "rate_true_dps": -0.07902846738839368,
+      "rate_true_trailing_dps": -0.0017939823773297715,
+      "rate_sensed_ctl_dps": -0.015225265433100047,
+      "rate_gyro_dps": -0.19624058357834556,
+      "sensed_minus_true_abs_p95_deg": 1.8511749601414877
+     }
+    }
+   },
+   "45": {
+    "left": {
+     "n": 20,
+     "success": 11,
+     "success_rate": 0.55,
+     "stops": 2,
+     "stop_reasons": {
+      "tilt": 1,
+      "heading": 1
+     },
+     "heading_miss": 7,
+     "underturn_miss": 6,
+     "overshoot_miss": 1,
+     "hold_fail": 0,
+     "no_hold": 0,
+     "final_err_median_deg": -0.981184207295744,
+     "final_err_p05_deg": -11.199248873664212,
+     "final_err_p95_deg": 3.031766567328502,
+     "final_abs_err_p95_deg": 11.19924887366421,
+     "turn_s_median": 7.499999999999908,
+     "end_err_mm_p95": 170.1467479042006,
+     "clearance_radius_p95_mm": null,
+     "brake_by_heading": 18,
+     "at_brake": {
+      "t": 4.429999999999971,
+      "true_deg": 40.96057324180593,
+      "sensed_deg": 40.032759650341426,
+      "sensed_minus_true_deg": -1.2655188586704682,
+      "rate_true_dps": 21.682062505580895,
+      "rate_true_trailing_dps": 19.36518748826697,
+      "rate_sensed_ctl_dps": 18.36254146619423,
+      "rate_gyro_dps": 58.71267326309196,
+      "sensed_minus_true_abs_p95_deg": 2.220861305281348
+     },
+     "at_hold": {
+      "t": 7.479999999999907,
+      "true_deg": 44.01881579270426,
+      "sensed_deg": 44.13442337660209,
+      "sensed_minus_true_deg": 0.19477903283048548,
+      "rate_true_dps": -0.03331917974199773,
+      "rate_true_trailing_dps": 0.0039330835290547,
+      "rate_sensed_ctl_dps": -0.026937571107496176,
+      "rate_gyro_dps": 0.7730175068087166,
+      "sensed_minus_true_abs_p95_deg": 1.0036117918433072
+     }
+    },
+    "right": {
+     "n": 20,
+     "success": 12,
+     "success_rate": 0.6,
+     "stops": 3,
+     "stop_reasons": {
+      "tilt": 1,
+      "gyro": 2
+     },
+     "heading_miss": 4,
+     "underturn_miss": 4,
+     "overshoot_miss": 0,
+     "hold_fail": 1,
+     "no_hold": 0,
+     "final_err_median_deg": -1.1201141931601484,
+     "final_err_p05_deg": -8.825557193233532,
+     "final_err_p95_deg": 1.999790362405062,
+     "final_abs_err_p95_deg": 8.825557193233532,
+     "turn_s_median": 7.419999999999909,
+     "end_err_mm_p95": 162.26706673168948,
+     "clearance_radius_p95_mm": null,
+     "brake_by_heading": 17,
+     "at_brake": {
+      "t": 4.259999999999975,
+      "true_deg": 41.65914861228224,
+      "sensed_deg": 40.90345514608013,
+      "sensed_minus_true_deg": -0.585458605112855,
+      "rate_true_dps": 13.711822675458324,
+      "rate_true_trailing_dps": 13.905372065472935,
+      "rate_sensed_ctl_dps": 13.42491065410967,
+      "rate_gyro_dps": 41.40965167943591,
+      "sensed_minus_true_abs_p95_deg": 2.3661991742075186
+     },
+     "at_hold": {
+      "t": 7.399999999999909,
+      "true_deg": 43.87988580683985,
+      "sensed_deg": 44.03490422648143,
+      "sensed_minus_true_deg": 0.03145807065602213,
+      "rate_true_dps": -0.009198525268414824,
+      "rate_true_trailing_dps": -0.004784612551916947,
+      "rate_sensed_ctl_dps": 0.0839945087024121,
+      "rate_gyro_dps": -0.03580257727735488,
+      "sensed_minus_true_abs_p95_deg": 0.9560455984670012
+     }
+    },
+    "both": {
+     "n": 40,
+     "success": 23,
+     "success_rate": 0.575,
+     "stops": 5,
+     "stop_reasons": {
+      "tilt": 2,
+      "heading": 1,
+      "gyro": 2
+     },
+     "heading_miss": 11,
+     "underturn_miss": 10,
+     "overshoot_miss": 1,
+     "hold_fail": 1,
+     "no_hold": 0,
+     "final_err_median_deg": -1.1201141931601484,
+     "final_err_p05_deg": -9.952498691489932,
+     "final_err_p95_deg": 2.4385717751184863,
+     "final_abs_err_p95_deg": 9.952498691489929,
+     "turn_s_median": 7.4599999999999085,
+     "end_err_mm_p95": 165.0833623652246,
+     "clearance_radius_p95_mm": null,
+     "brake_by_heading": 35,
+     "at_brake": {
+      "t": 4.379999999999972,
+      "true_deg": 41.45871599319781,
+      "sensed_deg": 40.54130795964285,
+      "sensed_minus_true_deg": -0.7397328529923257,
+      "rate_true_dps": 17.421832460258646,
+      "rate_true_trailing_dps": 18.653176646680453,
+      "rate_sensed_ctl_dps": 16.295267803052543,
+      "rate_gyro_dps": 51.069693606371736,
+      "sensed_minus_true_abs_p95_deg": 2.302032061692438
+     },
+     "at_hold": {
+      "t": 7.439999999999908,
+      "true_deg": 43.87988580683985,
+      "sensed_deg": 44.03490422648143,
+      "sensed_minus_true_deg": 0.048424617400485204,
+      "rate_true_dps": -0.03199784212394447,
+      "rate_true_trailing_dps": -0.002394617308006458,
+      "rate_sensed_ctl_dps": 0.05073891444098541,
+      "rate_gyro_dps": 0.17456219625629898,
+      "sensed_minus_true_abs_p95_deg": 1.0249457618276498
+     }
+    }
+   },
+   "15": {
+    "left": {
+     "n": 20,
+     "success": 12,
+     "success_rate": 0.6,
+     "stops": 2,
+     "stop_reasons": {
+      "tilt": 2
+     },
+     "heading_miss": 5,
+     "underturn_miss": 3,
+     "overshoot_miss": 2,
+     "hold_fail": 1,
+     "no_hold": 0,
+     "final_err_median_deg": 0.08826499251849551,
+     "final_err_p05_deg": -4.342606394904577,
+     "final_err_p95_deg": 4.077756093259247,
+     "final_abs_err_p95_deg": 6.292060267251671,
+     "turn_s_median": 4.679999999999966,
+     "end_err_mm_p95": 92.00908886574472,
+     "clearance_radius_p95_mm": null,
+     "brake_by_heading": 20,
+     "at_brake": {
+      "t": 1.7000000000000015,
+      "true_deg": 17.25399059975488,
+      "sensed_deg": 17.402812478680843,
+      "sensed_minus_true_deg": -0.10760878403606888,
+      "rate_true_dps": 1.8609697697292598,
+      "rate_true_trailing_dps": 5.675723847932303,
+      "rate_sensed_ctl_dps": 5.598073236672614,
+      "rate_gyro_dps": 9.219870052351023,
+      "sensed_minus_true_abs_p95_deg": 0.9149102643113957
+     },
+     "at_hold": {
+      "t": 4.659999999999966,
+      "true_deg": 15.088264992518496,
+      "sensed_deg": 15.086766732609846,
+      "sensed_minus_true_deg": 0.06725347580579388,
+      "rate_true_dps": 0.01954571769130598,
+      "rate_true_trailing_dps": 0.003652689289594591,
+      "rate_sensed_ctl_dps": 0.1987854284881867,
+      "rate_gyro_dps": 0.0035352831630491655,
+      "sensed_minus_true_abs_p95_deg": 0.6040109560308692
+     }
+    },
+    "right": {
+     "n": 20,
+     "success": 9,
+     "success_rate": 0.45,
+     "stops": 4,
+     "stop_reasons": {
+      "tilt": 1,
+      "heading": 2,
+      "gyro": 1
+     },
+     "heading_miss": 7,
+     "underturn_miss": 2,
+     "overshoot_miss": 5,
+     "hold_fail": 0,
+     "no_hold": 0,
+     "final_err_median_deg": 1.552587994929274,
+     "final_err_p05_deg": -4.191419431868176,
+     "final_err_p95_deg": 5.396769806697942,
+     "final_abs_err_p95_deg": 5.396769806697942,
+     "turn_s_median": 4.679999999999966,
+     "end_err_mm_p95": 62.20770793759111,
+     "clearance_radius_p95_mm": null,
+     "brake_by_heading": 16,
+     "at_brake": {
+      "t": 1.7000000000000015,
+      "true_deg": 18.396059258010542,
+      "sensed_deg": 18.2411133273803,
+      "sensed_minus_true_deg": -0.25997433911854095,
+      "rate_true_dps": 0.7278336712005253,
+      "rate_true_trailing_dps": 1.7236917448798854,
+      "rate_sensed_ctl_dps": 2.3908799751631733,
+      "rate_gyro_dps": 6.572350208581419,
+      "sensed_minus_true_abs_p95_deg": 0.8343926977401583
+     },
+     "at_hold": {
+      "t": 4.659999999999966,
+      "true_deg": 16.552587994929276,
+      "sensed_deg": 16.72193673967962,
+      "sensed_minus_true_deg": -0.0892222068243651,
+      "rate_true_dps": 0.09635068601008268,
+      "rate_true_trailing_dps": -0.012044709622068897,
+      "rate_sensed_ctl_dps": -0.16058138466809307,
+      "rate_gyro_dps": -0.0009104884621100526,
+      "sensed_minus_true_abs_p95_deg": 0.5968493196208504
+     }
+    },
+    "both": {
+     "n": 40,
+     "success": 21,
+     "success_rate": 0.525,
+     "stops": 6,
+     "stop_reasons": {
+      "tilt": 3,
+      "heading": 2,
+      "gyro": 1
+     },
+     "heading_miss": 12,
+     "underturn_miss": 5,
+     "overshoot_miss": 7,
+     "hold_fail": 1,
+     "no_hold": 0,
+     "final_err_median_deg": 0.8281471857510683,
+     "final_err_p05_deg": -4.2169781487851585,
+     "final_err_p95_deg": 5.549629804999505,
+     "final_abs_err_p95_deg": 6.042324541306311,
+     "turn_s_median": 4.679999999999966,
+     "end_err_mm_p95": 76.95430771358318,
+     "clearance_radius_p95_mm": null,
+     "brake_by_heading": 36,
+     "at_brake": {
+      "t": 1.7000000000000015,
+      "true_deg": 17.589789552133965,
+      "sensed_deg": 17.611160420465364,
+      "sensed_minus_true_deg": -0.15034247561680125,
+      "rate_true_dps": 1.5773724755915235,
+      "rate_true_trailing_dps": 2.985205381646475,
+      "rate_sensed_ctl_dps": 3.5812197094629346,
+      "rate_gyro_dps": 7.99362424466585,
+      "sensed_minus_true_abs_p95_deg": 0.9123077120448313
+     },
+     "at_hold": {
+      "t": 4.659999999999966,
+      "true_deg": 15.828147185751067,
+      "sensed_deg": 15.693426944527642,
+      "sensed_minus_true_deg": -0.011043911159113406,
+      "rate_true_dps": 0.04878367096309409,
+      "rate_true_trailing_dps": 3.4239314279555866e-05,
+      "rate_sensed_ctl_dps": 0.08016032709635176,
+      "rate_gyro_dps": 0.0035352831630491655,
+      "sensed_minus_true_abs_p95_deg": 0.6094767932673945
+     }
+    }
+   }
+  },
+  "tau0.2_m1_gyro": {
+   "90": {
+    "left": {
+     "n": 50,
+     "success": 19,
+     "success_rate": 0.38,
+     "stops": 9,
+     "stop_reasons": {
+      "tilt": 3,
+      "heading": 3,
+      "gyro": 3
+     },
+     "heading_miss": 18,
+     "underturn_miss": 15,
+     "overshoot_miss": 3,
+     "hold_fail": 4,
+     "no_hold": 0,
+     "final_err_median_deg": -1.9961328799629285,
+     "final_err_p05_deg": -5.640202142956269,
+     "final_err_p95_deg": 3.648345345255308,
+     "final_abs_err_p95_deg": 5.640202142956269,
+     "turn_s_median": 10.559999999999842,
+     "end_err_mm_p95": 223.4836559085502,
+     "clearance_radius_p95_mm": 525.0023796256157,
+     "brake_by_heading": 39,
+     "at_brake": {
+      "t": 7.4199999999999084,
+      "true_deg": 86.89963191609827,
+      "sensed_deg": 86.38288025693888,
+      "sensed_minus_true_deg": -0.5837898977709273,
+      "rate_true_dps": 16.836934933836655,
+      "rate_true_trailing_dps": 16.62366482687864,
+      "rate_sensed_ctl_dps": 15.866331415262685,
+      "rate_gyro_dps": 39.96160084948396,
+      "sensed_minus_true_abs_p95_deg": 2.2944198653858194
+     },
+     "at_hold": {
+      "t": 10.539999999999843,
+      "true_deg": 88.00386712003707,
+      "sensed_deg": 88.42626233759697,
+      "sensed_minus_true_deg": 0.40084469309357473,
+      "rate_true_dps": -0.10939760786755072,
+      "rate_true_trailing_dps": -0.013534539859747575,
+      "rate_sensed_ctl_dps": 0.01875032950510125,
+      "rate_gyro_dps": -0.038616190944053295,
+      "sensed_minus_true_abs_p95_deg": 1.787484578564559
+     }
+    },
+    "right": {
+     "n": 50,
+     "success": 23,
+     "success_rate": 0.46,
+     "stops": 9,
+     "stop_reasons": {
+      "tilt": 6,
+      "gyro": 3
+     },
+     "heading_miss": 14,
+     "underturn_miss": 13,
+     "overshoot_miss": 1,
+     "hold_fail": 4,
+     "no_hold": 0,
+     "final_err_median_deg": -1.564947216052147,
+     "final_err_p05_deg": -7.817742340365967,
+     "final_err_p95_deg": 2.4966877917859307,
+     "final_abs_err_p95_deg": 7.817742340365967,
+     "turn_s_median": 10.459999999999845,
+     "end_err_mm_p95": 255.79316441538862,
+     "clearance_radius_p95_mm": 528.2034010380571,
+     "brake_by_heading": 41,
+     "at_brake": {
+      "t": 7.33999999999991,
+      "true_deg": 86.56925762512563,
+      "sensed_deg": 86.03409479100588,
+      "sensed_minus_true_deg": -0.11146628493214905,
+      "rate_true_dps": 19.780623420435727,
+      "rate_true_trailing_dps": 19.285729373314226,
+      "rate_sensed_ctl_dps": 18.985076841793195,
+      "rate_gyro_dps": 41.964496676112454,
+      "sensed_minus_true_abs_p95_deg": 2.4584496882684164
+     },
+     "at_hold": {
+      "t": 10.439999999999845,
+      "true_deg": 88.43505278394785,
+      "sensed_deg": 88.80174987655417,
+      "sensed_minus_true_deg": 0.5517566791245088,
+      "rate_true_dps": -0.02579602406843997,
+      "rate_true_trailing_dps": -0.008780922440763094,
+      "rate_sensed_ctl_dps": 0.14169347877937283,
+      "rate_gyro_dps": -0.23183664235404802,
+      "sensed_minus_true_abs_p95_deg": 1.800538828442356
+     }
+    },
+    "both": {
+     "n": 100,
+     "success": 42,
+     "success_rate": 0.42,
+     "stops": 18,
+     "stop_reasons": {
+      "tilt": 9,
+      "heading": 3,
+      "gyro": 6
+     },
+     "heading_miss": 32,
+     "underturn_miss": 28,
+     "overshoot_miss": 4,
+     "hold_fail": 8,
+     "no_hold": 0,
+     "final_err_median_deg": -1.907373597562028,
+     "final_err_p05_deg": -7.768599127672624,
+     "final_err_p95_deg": 2.4972235494399313,
+     "final_abs_err_p95_deg": 7.768599127672626,
+     "turn_s_median": 10.479999999999844,
+     "end_err_mm_p95": 248.09543953725532,
+     "clearance_radius_p95_mm": 525.8320374041107,
+     "brake_by_heading": 80,
+     "at_brake": {
+      "t": 7.399999999999909,
+      "true_deg": 86.79303028880861,
+      "sensed_deg": 86.25309325440577,
+      "sensed_minus_true_deg": -0.23833686463920145,
+      "rate_true_dps": 17.755123783705912,
+      "rate_true_trailing_dps": 17.71916690168527,
+      "rate_sensed_ctl_dps": 17.041192387510172,
+      "rate_gyro_dps": 40.70661886533183,
+      "sensed_minus_true_abs_p95_deg": 2.4579124223550473
+     },
+     "at_hold": {
+      "t": 10.459999999999845,
+      "true_deg": 88.09262640243797,
+      "sensed_deg": 88.49332326483312,
+      "sensed_minus_true_deg": 0.44819930668377594,
+      "rate_true_dps": -0.09253395933392156,
+      "rate_true_trailing_dps": -0.008884687078499438,
+      "rate_sensed_ctl_dps": 0.1081753218285126,
+      "rate_gyro_dps": -0.10548652625955454,
+      "sensed_minus_true_abs_p95_deg": 1.7998861159484663
+     }
+    }
+   },
+   "45": {
+    "left": {
+     "n": 20,
+     "success": 11,
+     "success_rate": 0.55,
+     "stops": 2,
+     "stop_reasons": {
+      "tilt": 1,
+      "heading": 1
+     },
+     "heading_miss": 7,
+     "underturn_miss": 6,
+     "overshoot_miss": 1,
+     "hold_fail": 0,
+     "no_hold": 0,
+     "final_err_median_deg": -0.057782321418375915,
+     "final_err_p05_deg": -8.671027094902078,
+     "final_err_p95_deg": 2.7904569074427332,
+     "final_abs_err_p95_deg": 8.671027094902072,
+     "turn_s_median": 7.759999999999902,
+     "end_err_mm_p95": 171.9140823563061,
+     "clearance_radius_p95_mm": null,
+     "brake_by_heading": 18,
+     "at_brake": {
+      "t": 4.6999999999999655,
+      "true_deg": 42.24961429976581,
+      "sensed_deg": 41.34841273926544,
+      "sensed_minus_true_deg": -1.1935731209509015,
+      "rate_true_dps": 20.697077321397167,
+      "rate_true_trailing_dps": 19.7082827316207,
+      "rate_sensed_ctl_dps": 17.2582254447062,
+      "rate_gyro_dps": 53.452916036601806,
+      "sensed_minus_true_abs_p95_deg": 2.227989822869095
+     },
+     "at_hold": {
+      "t": 7.739999999999902,
+      "true_deg": 44.94221767858163,
+      "sensed_deg": 44.82150323166603,
+      "sensed_minus_true_deg": 0.17026276781756167,
+      "rate_true_dps": 0.0028709711708004085,
+      "rate_true_trailing_dps": 0.005843594031714105,
+      "rate_sensed_ctl_dps": 0.02010179866828829,
+      "rate_gyro_dps": 0.7418228435772223,
+      "sensed_minus_true_abs_p95_deg": 0.9482625310567998
+     }
+    },
+    "right": {
+     "n": 20,
+     "success": 13,
+     "success_rate": 0.65,
+     "stops": 3,
+     "stop_reasons": {
+      "tilt": 1,
+      "gyro": 2
+     },
+     "heading_miss": 4,
+     "underturn_miss": 3,
+     "overshoot_miss": 1,
+     "hold_fail": 0,
+     "no_hold": 0,
+     "final_err_median_deg": -0.9015230388602617,
+     "final_err_p05_deg": -8.825557193233532,
+     "final_err_p95_deg": 3.2449034940395416,
+     "final_abs_err_p95_deg": 8.825557193233532,
+     "turn_s_median": 7.419999999999909,
+     "end_err_mm_p95": 157.28226044049663,
+     "clearance_radius_p95_mm": null,
+     "brake_by_heading": 16,
+     "at_brake": {
+      "t": 4.319999999999974,
+      "true_deg": 42.48826085694313,
+      "sensed_deg": 41.97309601968762,
+      "sensed_minus_true_deg": -0.2582933957207345,
+      "rate_true_dps": 14.35947981440837,
+      "rate_true_trailing_dps": 15.034362456617709,
+      "rate_sensed_ctl_dps": 14.187938762649136,
+      "rate_gyro_dps": 29.286991277770678,
+      "sensed_minus_true_abs_p95_deg": 2.3732502236239013
+     },
+     "at_hold": {
+      "t": 7.399999999999909,
+      "true_deg": 44.09847696113974,
+      "sensed_deg": 44.03490422648143,
+      "sensed_minus_true_deg": 0.10624874740314993,
+      "rate_true_dps": -0.032458489036043044,
+      "rate_true_trailing_dps": -0.012875736325984002,
+      "rate_sensed_ctl_dps": 0.23022919116856286,
+      "rate_gyro_dps": -0.2291049088021726,
+      "sensed_minus_true_abs_p95_deg": 1.1639202944507856
+     }
+    },
+    "both": {
+     "n": 40,
+     "success": 24,
+     "success_rate": 0.6,
+     "stops": 5,
+     "stop_reasons": {
+      "tilt": 2,
+      "heading": 1,
+      "gyro": 2
+     },
+     "heading_miss": 11,
+     "underturn_miss": 9,
+     "overshoot_miss": 2,
+     "hold_fail": 0,
+     "no_hold": 0,
+     "final_err_median_deg": -0.841610984231643,
+     "final_err_p05_deg": -8.912947600146211,
+     "final_err_p95_deg": 3.259154238279787,
+     "final_abs_err_p95_deg": 8.912947600146207,
+     "turn_s_median": 7.479999999999908,
+     "end_err_mm_p95": 166.16427783842488,
+     "clearance_radius_p95_mm": null,
+     "brake_by_heading": 34,
+     "at_brake": {
+      "t": 4.399999999999972,
+      "true_deg": 42.30900228112568,
+      "sensed_deg": 41.49068661602844,
+      "sensed_minus_true_deg": -0.5109279554310646,
+      "rate_true_dps": 17.59793536450127,
+      "rate_true_trailing_dps": 16.647206708280294,
+      "rate_sensed_ctl_dps": 15.74028802575049,
+      "rate_gyro_dps": 48.15180189363566,
+      "sensed_minus_true_abs_p95_deg": 2.3230236491512635
+     },
+     "at_hold": {
+      "t": 7.459999999999908,
+      "true_deg": 44.15838901576836,
+      "sensed_deg": 44.433559405849195,
+      "sensed_minus_true_deg": 0.11896834119607291,
+      "rate_true_dps": -0.001364806268279689,
+      "rate_true_trailing_dps": -0.004597202642129867,
+      "rate_sensed_ctl_dps": 0.21182276148579685,
+      "rate_gyro_dps": 0.06805590664482615,
+      "sensed_minus_true_abs_p95_deg": 1.0817342481400378
+     }
+    }
+   },
+   "15": {
+    "left": {
+     "n": 20,
+     "success": 12,
+     "success_rate": 0.6,
+     "stops": 1,
+     "stop_reasons": {
+      "tilt": 1
+     },
+     "heading_miss": 6,
+     "underturn_miss": 4,
+     "overshoot_miss": 2,
+     "hold_fail": 1,
+     "no_hold": 0,
+     "final_err_median_deg": -0.040362158539755555,
+     "final_err_p05_deg": -5.866030082430562,
+     "final_err_p95_deg": 3.7743533884547458,
+     "final_abs_err_p95_deg": 6.95967607443723,
+     "turn_s_median": 4.679999999999966,
+     "end_err_mm_p95": 90.83157885703456,
+     "clearance_radius_p95_mm": null,
+     "brake_by_heading": 20,
+     "at_brake": {
+      "t": 1.7000000000000015,
+      "true_deg": 17.25399059975488,
+      "sensed_deg": 17.402812478680843,
+      "sensed_minus_true_deg": -0.10760878403606888,
+      "rate_true_dps": 1.8609697697292598,
+      "rate_true_trailing_dps": 5.675723847932303,
+      "rate_sensed_ctl_dps": 5.598073236672614,
+      "rate_gyro_dps": 9.219870052351023,
+      "sensed_minus_true_abs_p95_deg": 0.9149102643113957
+     },
+     "at_hold": {
+      "t": 4.659999999999966,
+      "true_deg": 14.959637841460244,
+      "sensed_deg": 14.928484382734844,
+      "sensed_minus_true_deg": 0.08126619116558587,
+      "rate_true_dps": 0.0015764557687116651,
+      "rate_true_trailing_dps": -0.0012089987885108354,
+      "rate_sensed_ctl_dps": 0.23891296365174317,
+      "rate_gyro_dps": -0.0028841026612994977,
+      "sensed_minus_true_abs_p95_deg": 0.5983045183434397
+     }
+    },
+    "right": {
+     "n": 20,
+     "success": 9,
+     "success_rate": 0.45,
+     "stops": 4,
+     "stop_reasons": {
+      "tilt": 1,
+      "heading": 2,
+      "gyro": 1
+     },
+     "heading_miss": 7,
+     "underturn_miss": 2,
+     "overshoot_miss": 5,
+     "hold_fail": 0,
+     "no_hold": 0,
+     "final_err_median_deg": 1.552587994929274,
+     "final_err_p05_deg": -4.191419431868176,
+     "final_err_p95_deg": 5.396769806697942,
+     "final_abs_err_p95_deg": 5.396769806697942,
+     "turn_s_median": 4.679999999999966,
+     "end_err_mm_p95": 62.20770793759111,
+     "clearance_radius_p95_mm": null,
+     "brake_by_heading": 16,
+     "at_brake": {
+      "t": 1.7000000000000015,
+      "true_deg": 18.396059258010542,
+      "sensed_deg": 18.2411133273803,
+      "sensed_minus_true_deg": -0.25997433911854095,
+      "rate_true_dps": 0.7278336712005253,
+      "rate_true_trailing_dps": 1.7236917448798854,
+      "rate_sensed_ctl_dps": 2.3908799751631733,
+      "rate_gyro_dps": 6.572350208581419,
+      "sensed_minus_true_abs_p95_deg": 0.8343926977401583
+     },
+     "at_hold": {
+      "t": 4.659999999999966,
+      "true_deg": 16.552587994929276,
+      "sensed_deg": 16.72193673967962,
+      "sensed_minus_true_deg": -0.0892222068243651,
+      "rate_true_dps": 0.09635068601008268,
+      "rate_true_trailing_dps": -0.012044709622068897,
+      "rate_sensed_ctl_dps": -0.16058138466809307,
+      "rate_gyro_dps": -0.0009104884621100526,
+      "sensed_minus_true_abs_p95_deg": 0.5968493196208504
+     }
+    },
+    "both": {
+     "n": 40,
+     "success": 21,
+     "success_rate": 0.525,
+     "stops": 5,
+     "stop_reasons": {
+      "tilt": 2,
+      "heading": 2,
+      "gyro": 1
+     },
+     "heading_miss": 13,
+     "underturn_miss": 6,
+     "overshoot_miss": 7,
+     "hold_fail": 1,
+     "no_hold": 0,
+     "final_err_median_deg": 0.7629321598142234,
+     "final_err_p05_deg": -4.799960380008229,
+     "final_err_p95_deg": 5.473199805848721,
+     "final_abs_err_p95_deg": 6.592292478086337,
+     "turn_s_median": 4.679999999999966,
+     "end_err_mm_p95": 86.79043950233363,
+     "clearance_radius_p95_mm": null,
+     "brake_by_heading": 36,
+     "at_brake": {
+      "t": 1.7000000000000015,
+      "true_deg": 17.589789552133965,
+      "sensed_deg": 17.611160420465364,
+      "sensed_minus_true_deg": -0.15034247561680125,
+      "rate_true_dps": 1.5773724755915235,
+      "rate_true_trailing_dps": 2.985205381646475,
+      "rate_sensed_ctl_dps": 3.5812197094629346,
+      "rate_gyro_dps": 7.99362424466585,
+      "sensed_minus_true_abs_p95_deg": 0.9123077120448313
+     },
+     "at_hold": {
+      "t": 4.659999999999966,
+      "true_deg": 15.762932159814223,
+      "sensed_deg": 15.63672551836148,
+      "sensed_minus_true_deg": -0.009284033197808128,
+      "rate_true_dps": 0.04070235146764307,
+      "rate_true_trailing_dps": -0.0012089987885108354,
+      "rate_sensed_ctl_dps": 0.08416407468346652,
+      "rate_gyro_dps": -0.0028841026612994977,
+      "sensed_minus_true_abs_p95_deg": 0.6062503432247068
+     }
+    }
+   }
+  },
+  "tau0.3_m0.5_gyro": {
+   "90": {
+    "left": {
+     "n": 50,
+     "success": 21,
+     "success_rate": 0.42,
+     "stops": 9,
+     "stop_reasons": {
+      "tilt": 3,
+      "heading": 3,
+      "gyro": 3
+     },
+     "heading_miss": 18,
+     "underturn_miss": 15,
+     "overshoot_miss": 3,
+     "hold_fail": 2,
+     "no_hold": 0,
+     "final_err_median_deg": -1.7110620280176647,
+     "final_err_p05_deg": -8.680424404284807,
+     "final_err_p95_deg": 3.0972528411397775,
+     "final_abs_err_p95_deg": 8.680424404284807,
+     "turn_s_median": 10.499999999999844,
+     "end_err_mm_p95": 223.4836559085502,
+     "clearance_radius_p95_mm": 524.7864024863081,
+     "brake_by_heading": 39,
+     "at_brake": {
+      "t": 7.379999999999909,
+      "true_deg": 85.32708049578852,
+      "sensed_deg": 85.24338870412596,
+      "sensed_minus_true_deg": -0.4638882971047451,
+      "rate_true_dps": 15.659437844339593,
+      "rate_true_trailing_dps": 16.40395186140985,
+      "rate_sensed_ctl_dps": 15.706015689482356,
+      "rate_gyro_dps": 34.22553382528546,
+      "sensed_minus_true_abs_p95_deg": 2.747432725260083
+     },
+     "at_hold": {
+      "t": 10.479999999999844,
+      "true_deg": 88.28893797198234,
+      "sensed_deg": 89.05928361795019,
+      "sensed_minus_true_deg": 0.3935439378728489,
+      "rate_true_dps": -0.08306253549545553,
+      "rate_true_trailing_dps": -0.0016816446287218555,
+      "rate_sensed_ctl_dps": 0.1480062516702062,
+      "rate_gyro_dps": -0.08871610448724122,
+      "sensed_minus_true_abs_p95_deg": 1.8530819372978442
+     }
+    },
+    "right": {
+     "n": 50,
+     "success": 21,
+     "success_rate": 0.42,
+     "stops": 9,
+     "stop_reasons": {
+      "tilt": 6,
+      "gyro": 3
+     },
+     "heading_miss": 18,
+     "underturn_miss": 17,
+     "overshoot_miss": 1,
+     "hold_fail": 2,
+     "no_hold": 0,
+     "final_err_median_deg": -2.023342903348322,
+     "final_err_p05_deg": -8.093092353478596,
+     "final_err_p95_deg": 1.967948204282024,
+     "final_abs_err_p95_deg": 8.093092353478596,
+     "turn_s_median": 10.399999999999846,
+     "end_err_mm_p95": 255.79316441538862,
+     "clearance_radius_p95_mm": 526.8110569297621,
+     "brake_by_heading": 41,
+     "at_brake": {
+      "t": 7.299999999999911,
+      "true_deg": 85.1531649041525,
+      "sensed_deg": 84.76869935831499,
+      "sensed_minus_true_deg": -0.24669638624244783,
+      "rate_true_dps": 20.37361718683722,
+      "rate_true_trailing_dps": 19.20634913478943,
+      "rate_sensed_ctl_dps": 17.955108055742652,
+      "rate_gyro_dps": 42.187224350505666,
+      "sensed_minus_true_abs_p95_deg": 2.355488021634244
+     },
+     "at_hold": {
+      "t": 10.379999999999846,
+      "true_deg": 87.97665709665168,
+      "sensed_deg": 88.06657950124054,
+      "sensed_minus_true_deg": 0.545338071557552,
+      "rate_true_dps": -0.04673795538894233,
+      "rate_true_trailing_dps": -0.0006031962824795438,
+      "rate_sensed_ctl_dps": 0.07469120467782318,
+      "rate_gyro_dps": -0.18162840787047366,
+      "sensed_minus_true_abs_p95_deg": 1.800538828442356
+     }
+    },
+    "both": {
+     "n": 100,
+     "success": 42,
+     "success_rate": 0.42,
+     "stops": 18,
+     "stop_reasons": {
+      "tilt": 9,
+      "heading": 3,
+      "gyro": 6
+     },
+     "heading_miss": 36,
+     "underturn_miss": 32,
+     "overshoot_miss": 4,
+     "hold_fail": 4,
+     "no_hold": 0,
+     "final_err_median_deg": -1.7361820081509904,
+     "final_err_p05_deg": -8.410881265390994,
+     "final_err_p95_deg": 2.593653132084993,
+     "final_abs_err_p95_deg": 8.410881265390996,
+     "turn_s_median": 10.439999999999845,
+     "end_err_mm_p95": 248.17699760731384,
+     "clearance_radius_p95_mm": 524.9609477125545,
+     "brake_by_heading": 80,
+     "at_brake": {
+      "t": 7.33999999999991,
+      "true_deg": 85.22820715102796,
+      "sensed_deg": 84.84967779527418,
+      "sensed_minus_true_deg": -0.3108268067644886,
+      "rate_true_dps": 18.75474704991504,
+      "rate_true_trailing_dps": 17.70566882854336,
+      "rate_sensed_ctl_dps": 17.250123074765092,
+      "rate_gyro_dps": 38.35901126790708,
+      "sensed_minus_true_abs_p95_deg": 2.727835490078792
+     },
+     "at_hold": {
+      "t": 10.419999999999845,
+      "true_deg": 88.26381799184901,
+      "sensed_deg": 88.67473806276755,
+      "sensed_minus_true_deg": 0.5102672654702403,
+      "rate_true_dps": -0.06920412553267508,
+      "rate_true_trailing_dps": -0.0007143045171688039,
+      "rate_sensed_ctl_dps": 0.07701062169176864,
+      "rate_gyro_dps": -0.13882750067450084,
+      "sensed_minus_true_abs_p95_deg": 1.8155728988019306
+     }
+    }
+   },
+   "45": {
+    "left": {
+     "n": 20,
+     "success": 12,
+     "success_rate": 0.6,
+     "stops": 2,
+     "stop_reasons": {
+      "tilt": 1,
+      "heading": 1
+     },
+     "heading_miss": 6,
+     "underturn_miss": 6,
+     "overshoot_miss": 0,
+     "hold_fail": 0,
+     "no_hold": 0,
+     "final_err_median_deg": -1.0298216911411515,
+     "final_err_p05_deg": -10.830454774896966,
+     "final_err_p95_deg": 2.067121579685118,
+     "final_abs_err_p95_deg": 10.830454774896964,
+     "turn_s_median": 7.489999999999908,
+     "end_err_mm_p95": 162.51736642635166,
+     "clearance_radius_p95_mm": null,
+     "brake_by_heading": 18,
+     "at_brake": {
+      "t": 4.429999999999971,
+      "true_deg": 40.89035524412337,
+      "sensed_deg": 39.99929438131566,
+      "sensed_minus_true_deg": -0.9045550673607607,
+      "rate_true_dps": 21.209223139543226,
+      "rate_true_trailing_dps": 20.35534011791179,
+      "rate_sensed_ctl_dps": 18.320340931562765,
+      "rate_gyro_dps": 58.38383727072556,
+      "sensed_minus_true_abs_p95_deg": 2.1704760742002036
+     },
+     "at_hold": {
+      "t": 7.469999999999907,
+      "true_deg": 43.97017830885885,
+      "sensed_deg": 43.7205897723273,
+      "sensed_minus_true_deg": 0.34807681465788676,
+      "rate_true_dps": -0.04944061751867531,
+      "rate_true_trailing_dps": 0.008469353652695716,
+      "rate_sensed_ctl_dps": 0.1838588310046681,
+      "rate_gyro_dps": 0.40133437204919736,
+      "sensed_minus_true_abs_p95_deg": 0.9603336666989534
+     }
+    },
+    "right": {
+     "n": 20,
+     "success": 11,
+     "success_rate": 0.55,
+     "stops": 3,
+     "stop_reasons": {
+      "tilt": 1,
+      "gyro": 2
+     },
+     "heading_miss": 6,
+     "underturn_miss": 5,
+     "overshoot_miss": 1,
+     "hold_fail": 0,
+     "no_hold": 0,
+     "final_err_median_deg": -0.9368734593294832,
+     "final_err_p05_deg": -8.825557193233532,
+     "final_err_p95_deg": 3.2449034940395416,
+     "final_abs_err_p95_deg": 8.825557193233532,
+     "turn_s_median": 7.419999999999909,
+     "end_err_mm_p95": 157.28226044049663,
+     "clearance_radius_p95_mm": null,
+     "brake_by_heading": 17,
+     "at_brake": {
+      "t": 4.259999999999975,
+      "true_deg": 41.45871599319781,
+      "sensed_deg": 40.79444371313854,
+      "sensed_minus_true_deg": -0.6176567922742819,
+      "rate_true_dps": 16.69435279125052,
+      "rate_true_trailing_dps": 14.699994908130016,
+      "rate_sensed_ctl_dps": 13.994141597348062,
+      "rate_gyro_dps": 47.66542699077733,
+      "sensed_minus_true_abs_p95_deg": 2.5827768077009097
+     },
+     "at_hold": {
+      "t": 7.399999999999909,
+      "true_deg": 44.06312654067052,
+      "sensed_deg": 44.03490422648143,
+      "sensed_minus_true_deg": -0.00684172357279067,
+      "rate_true_dps": -0.009198525268414824,
+      "rate_true_trailing_dps": -0.004784612551916947,
+      "rate_sensed_ctl_dps": 0.07769771705200533,
+      "rate_gyro_dps": -0.03580257727735488,
+      "sensed_minus_true_abs_p95_deg": 1.1639202944507856
+     }
+    },
+    "both": {
+     "n": 40,
+     "success": 23,
+     "success_rate": 0.575,
+     "stops": 5,
+     "stop_reasons": {
+      "tilt": 2,
+      "heading": 1,
+      "gyro": 2
+     },
+     "heading_miss": 12,
+     "underturn_miss": 11,
+     "overshoot_miss": 1,
+     "hold_fail": 0,
+     "no_hold": 0,
+     "final_err_median_deg": -0.9368734593294832,
+     "final_err_p05_deg": -9.822336068395611,
+     "final_err_p95_deg": 2.3214825011823708,
+     "final_abs_err_p95_deg": 9.822336068395607,
+     "turn_s_median": 7.4599999999999085,
+     "end_err_mm_p95": 159.70681351902405,
+     "clearance_radius_p95_mm": null,
+     "brake_by_heading": 35,
+     "at_brake": {
+      "t": 4.379999999999972,
+      "true_deg": 41.24926173511011,
+      "sensed_deg": 40.66202205522241,
+      "sensed_minus_true_deg": -0.6753749311678021,
+      "rate_true_dps": 17.59609666920493,
+      "rate_true_trailing_dps": 18.781816562812693,
+      "rate_sensed_ctl_dps": 16.103109368205356,
+      "rate_gyro_dps": 51.069693606371736,
+      "sensed_minus_true_abs_p95_deg": 2.392389997217144
+     },
+     "at_hold": {
+      "t": 7.439999999999908,
+      "true_deg": 44.06312654067052,
+      "sensed_deg": 43.74177660139246,
+      "sensed_minus_true_deg": 0.10926029990140051,
+      "rate_true_dps": -0.016048337767402353,
+      "rate_true_trailing_dps": -0.004102430601493209,
+      "rate_sensed_ctl_dps": 0.14804857219306664,
+      "rate_gyro_dps": 0.17456219625629898,
+      "sensed_minus_true_abs_p95_deg": 1.0310148768656358
+     }
+    }
+   },
+   "15": {
+    "left": {
+     "n": 20,
+     "success": 12,
+     "success_rate": 0.6,
+     "stops": 1,
+     "stop_reasons": {
+      "tilt": 1
+     },
+     "heading_miss": 6,
+     "underturn_miss": 4,
+     "overshoot_miss": 2,
+     "hold_fail": 1,
+     "no_hold": 0,
+     "final_err_median_deg": -0.040362158539755555,
+     "final_err_p05_deg": -5.866030082430562,
+     "final_err_p95_deg": 3.7743533884547458,
+     "final_abs_err_p95_deg": 6.95967607443723,
+     "turn_s_median": 4.679999999999966,
+     "end_err_mm_p95": 90.83157885703456,
+     "clearance_radius_p95_mm": null,
+     "brake_by_heading": 20,
+     "at_brake": {
+      "t": 1.7000000000000015,
+      "true_deg": 17.25399059975488,
+      "sensed_deg": 17.402812478680843,
+      "sensed_minus_true_deg": -0.10760878403606888,
+      "rate_true_dps": 1.8609697697292598,
+      "rate_true_trailing_dps": 5.675723847932303,
+      "rate_sensed_ctl_dps": 5.598073236672614,
+      "rate_gyro_dps": 9.219870052351023,
+      "sensed_minus_true_abs_p95_deg": 0.9149102643113957
+     },
+     "at_hold": {
+      "t": 4.659999999999966,
+      "true_deg": 14.959637841460244,
+      "sensed_deg": 14.928484382734844,
+      "sensed_minus_true_deg": 0.08126619116558587,
+      "rate_true_dps": 0.0015764557687116651,
+      "rate_true_trailing_dps": -0.0012089987885108354,
+      "rate_sensed_ctl_dps": 0.23891296365174317,
+      "rate_gyro_dps": -0.0028841026612994977,
+      "sensed_minus_true_abs_p95_deg": 0.5983045183434397
+     }
+    },
+    "right": {
+     "n": 20,
+     "success": 9,
+     "success_rate": 0.45,
+     "stops": 4,
+     "stop_reasons": {
+      "tilt": 1,
+      "heading": 2,
+      "gyro": 1
+     },
+     "heading_miss": 7,
+     "underturn_miss": 2,
+     "overshoot_miss": 5,
+     "hold_fail": 0,
+     "no_hold": 0,
+     "final_err_median_deg": 1.552587994929274,
+     "final_err_p05_deg": -4.191419431868176,
+     "final_err_p95_deg": 5.396769806697942,
+     "final_abs_err_p95_deg": 5.396769806697942,
+     "turn_s_median": 4.679999999999966,
+     "end_err_mm_p95": 62.20770793759111,
+     "clearance_radius_p95_mm": null,
+     "brake_by_heading": 16,
+     "at_brake": {
+      "t": 1.7000000000000015,
+      "true_deg": 18.396059258010542,
+      "sensed_deg": 18.2411133273803,
+      "sensed_minus_true_deg": -0.25997433911854095,
+      "rate_true_dps": 0.7278336712005253,
+      "rate_true_trailing_dps": 1.7236917448798854,
+      "rate_sensed_ctl_dps": 2.473971208838268,
+      "rate_gyro_dps": 6.572350208581419,
+      "sensed_minus_true_abs_p95_deg": 0.8343926977401583
+     },
+     "at_hold": {
+      "t": 4.659999999999966,
+      "true_deg": 16.552587994929276,
+      "sensed_deg": 16.72193673967962,
+      "sensed_minus_true_deg": -0.0892222068243651,
+      "rate_true_dps": 0.09801307966201482,
+      "rate_true_trailing_dps": -0.012044709622068897,
+      "rate_sensed_ctl_dps": 0.03819798770145344,
+      "rate_gyro_dps": -0.0009104884621100526,
+      "sensed_minus_true_abs_p95_deg": 0.5968493196208504
+     }
+    },
+    "both": {
+     "n": 40,
+     "success": 21,
+     "success_rate": 0.525,
+     "stops": 5,
+     "stop_reasons": {
+      "tilt": 2,
+      "heading": 2,
+      "gyro": 1
+     },
+     "heading_miss": 13,
+     "underturn_miss": 6,
+     "overshoot_miss": 7,
+     "hold_fail": 1,
+     "no_hold": 0,
+     "final_err_median_deg": 0.7629321598142234,
+     "final_err_p05_deg": -4.799960380008229,
+     "final_err_p95_deg": 5.473199805848721,
+     "final_abs_err_p95_deg": 6.592292478086337,
+     "turn_s_median": 4.679999999999966,
+     "end_err_mm_p95": 86.79043950233363,
+     "clearance_radius_p95_mm": null,
+     "brake_by_heading": 36,
+     "at_brake": {
+      "t": 1.7000000000000015,
+      "true_deg": 17.589789552133965,
+      "sensed_deg": 17.611160420465364,
+      "sensed_minus_true_deg": -0.15034247561680125,
+      "rate_true_dps": 1.5773724755915235,
+      "rate_true_trailing_dps": 2.985205381646475,
+      "rate_sensed_ctl_dps": 3.647876481094671,
+      "rate_gyro_dps": 7.99362424466585,
+      "sensed_minus_true_abs_p95_deg": 0.9123077120448313
+     },
+     "at_hold": {
+      "t": 4.659999999999966,
+      "true_deg": 15.762932159814223,
+      "sensed_deg": 15.63672551836148,
+      "sensed_minus_true_deg": -0.009284033197808128,
+      "rate_true_dps": 0.04070235146764307,
+      "rate_true_trailing_dps": -0.0012089987885108354,
+      "rate_sensed_ctl_dps": 0.13312759850081637,
+      "rate_gyro_dps": -0.0028841026612994977,
+      "sensed_minus_true_abs_p95_deg": 0.6062503432247068
+     }
+    }
+   }
+  },
+  "tau0.15_m2_gyro": {
+   "90": {
+    "left": {
+     "n": 50,
+     "success": 21,
+     "success_rate": 0.42,
+     "stops": 9,
+     "stop_reasons": {
+      "tilt": 3,
+      "heading": 3,
+      "gyro": 3
+     },
+     "heading_miss": 18,
+     "underturn_miss": 15,
+     "overshoot_miss": 3,
+     "hold_fail": 2,
+     "no_hold": 0,
+     "final_err_median_deg": -1.8584766575701366,
+     "final_err_p05_deg": -5.640202142956269,
+     "final_err_p95_deg": 3.648345345255308,
+     "final_abs_err_p95_deg": 6.353157240721373,
+     "turn_s_median": 10.559999999999842,
+     "end_err_mm_p95": 223.4836559085502,
+     "clearance_radius_p95_mm": 524.7864024863081,
+     "brake_by_heading": 39,
+     "at_brake": {
+      "t": 7.4199999999999084,
+      "true_deg": 86.43241015161937,
+      "sensed_deg": 85.9733402297801,
+      "sensed_minus_true_deg": -0.2638002884963271,
+      "rate_true_dps": 17.182281536036662,
+      "rate_true_trailing_dps": 16.533010823055324,
+      "rate_sensed_ctl_dps": 15.706015689482356,
+      "rate_gyro_dps": 34.88029075190851,
+      "sensed_minus_true_abs_p95_deg": 2.2944198653858194
+     },
+     "at_hold": {
+      "t": 10.539999999999843,
+      "true_deg": 88.14152334242986,
+      "sensed_deg": 88.42626233759697,
+      "sensed_minus_true_deg": 0.3599558272457273,
+      "rate_true_dps": -0.10475556916418989,
+      "rate_true_trailing_dps": -0.013534539859747575,
+      "rate_sensed_ctl_dps": -0.05725002701528822,
+      "rate_gyro_dps": -0.10918153434634906,
+      "sensed_minus_true_abs_p95_deg": 1.6480836516335842
+     }
+    },
+    "right": {
+     "n": 50,
+     "success": 24,
+     "success_rate": 0.48,
+     "stops": 9,
+     "stop_reasons": {
+      "tilt": 6,
+      "gyro": 3
+     },
+     "heading_miss": 13,
+     "underturn_miss": 12,
+     "overshoot_miss": 1,
+     "hold_fail": 4,
+     "no_hold": 0,
+     "final_err_median_deg": -1.4962250227349472,
+     "final_err_p05_deg": -7.817742340365967,
+     "final_err_p95_deg": 1.951983158293885,
+     "final_abs_err_p95_deg": 7.817742340365967,
+     "turn_s_median": 10.459999999999845,
+     "end_err_mm_p95": 255.79316441538862,
+     "clearance_radius_p95_mm": 528.2034010380571,
+     "brake_by_heading": 41,
+     "at_brake": {
+      "t": 7.33999999999991,
+      "true_deg": 86.27114166646362,
+      "sensed_deg": 85.87560215371224,
+      "sensed_minus_true_deg": -0.3578533250326501,
+      "rate_true_dps": 19.780623420435727,
+      "rate_true_trailing_dps": 19.087284062613705,
+      "rate_sensed_ctl_dps": 17.994147903128418,
+      "rate_gyro_dps": 44.749193020867914,
+      "sensed_minus_true_abs_p95_deg": 2.4584496882684164
+     },
+     "at_hold": {
+      "t": 10.439999999999845,
+      "true_deg": 88.50377497726505,
+      "sensed_deg": 88.9804487698354,
+      "sensed_minus_true_deg": 0.5836967084015043,
+      "rate_true_dps": -0.027220995754611267,
+      "rate_true_trailing_dps": -0.008988451716235784,
+      "rate_sensed_ctl_dps": 0.1382587965555173,
+      "rate_gyro_dps": -0.25428074930825895,
+      "sensed_minus_true_abs_p95_deg": 1.800538828442356
+     }
+    },
+    "both": {
+     "n": 100,
+     "success": 45,
+     "success_rate": 0.45,
+     "stops": 18,
+     "stop_reasons": {
+      "tilt": 9,
+      "heading": 3,
+      "gyro": 6
+     },
+     "heading_miss": 31,
+     "underturn_miss": 27,
+     "overshoot_miss": 4,
+     "hold_fail": 6,
+     "no_hold": 0,
+     "final_err_median_deg": -1.6104577693343742,
+     "final_err_p05_deg": -7.768599127672624,
+     "final_err_p95_deg": 2.4821330809438913,
+     "final_abs_err_p95_deg": 7.768599127672626,
+     "turn_s_median": 10.479999999999844,
+     "end_err_mm_p95": 248.17699760731384,
+     "clearance_radius_p95_mm": 525.8320374041107,
+     "brake_by_heading": 80,
+     "at_brake": {
+      "t": 7.379999999999909,
+      "true_deg": 86.35098521824538,
+      "sensed_deg": 85.88715868206287,
+      "sensed_minus_true_deg": -0.28623944079556907,
+      "rate_true_dps": 17.990163518981177,
+      "rate_true_trailing_dps": 17.71916690168527,
+      "rate_sensed_ctl_dps": 17.041192387510172,
+      "rate_gyro_dps": 40.40985657839643,
+      "sensed_minus_true_abs_p95_deg": 2.4579124223550473
+     },
+     "at_hold": {
+      "t": 10.459999999999845,
+      "true_deg": 88.38954223066563,
+      "sensed_deg": 88.88283002072899,
+      "sensed_minus_true_deg": 0.49901362975899133,
+      "rate_true_dps": -0.08030030828273829,
+      "rate_true_trailing_dps": -0.01215307090406853,
+      "rate_sensed_ctl_dps": 0.05457555763224621,
+      "rate_gyro_dps": -0.21272677930453282,
+      "sensed_minus_true_abs_p95_deg": 1.7982567043957325
+     }
+    }
+   },
+   "45": {
+    "left": {
+     "n": 20,
+     "success": 11,
+     "success_rate": 0.55,
+     "stops": 2,
+     "stop_reasons": {
+      "tilt": 1,
+      "heading": 1
+     },
+     "heading_miss": 7,
+     "underturn_miss": 6,
+     "overshoot_miss": 1,
+     "hold_fail": 0,
+     "no_hold": 0,
+     "final_err_median_deg": -0.1962280473838227,
+     "final_err_p05_deg": -8.568656238194482,
+     "final_err_p95_deg": 2.7904569074427332,
+     "final_abs_err_p95_deg": 8.568656238194478,
+     "turn_s_median": 7.759999999999902,
+     "end_err_mm_p95": 170.59525212230196,
+     "clearance_radius_p95_mm": null,
+     "brake_by_heading": 18,
+     "at_brake": {
+      "t": 4.6999999999999655,
+      "true_deg": 42.24961429976581,
+      "sensed_deg": 41.20125259490108,
+      "sensed_minus_true_deg": -1.0711692079565225,
+      "rate_true_dps": 20.697077321397167,
+      "rate_true_trailing_dps": 19.7082827316207,
+      "rate_sensed_ctl_dps": 17.2582254447062,
+      "rate_gyro_dps": 55.83535834592167,
+      "sensed_minus_true_abs_p95_deg": 2.227989822869095
+     },
+     "at_hold": {
+      "t": 7.739999999999902,
+      "true_deg": 44.803771952616174,
+      "sensed_deg": 44.82150323166603,
+      "sensed_minus_true_deg": 0.17026276781756167,
+      "rate_true_dps": 0.0028709711708004085,
+      "rate_true_trailing_dps": 0.005843594031714105,
+      "rate_sensed_ctl_dps": -0.011785295978076843,
+      "rate_gyro_dps": 0.7418228435772223,
+      "sensed_minus_true_abs_p95_deg": 0.8263074066787935
+     }
+    },
+    "right": {
+     "n": 20,
+     "success": 13,
+     "success_rate": 0.65,
+     "stops": 3,
+     "stop_reasons": {
+      "tilt": 1,
+      "gyro": 2
+     },
+     "heading_miss": 4,
+     "underturn_miss": 3,
+     "overshoot_miss": 1,
+     "hold_fail": 0,
+     "no_hold": 0,
+     "final_err_median_deg": -0.7711883403323938,
+     "final_err_p05_deg": -8.825557193233532,
+     "final_err_p95_deg": 3.3244351215563395,
+     "final_abs_err_p95_deg": 8.825557193233532,
+     "turn_s_median": 7.419999999999909,
+     "end_err_mm_p95": 157.28226044049663,
+     "clearance_radius_p95_mm": null,
+     "brake_by_heading": 17,
+     "at_brake": {
+      "t": 4.2799999999999745,
+      "true_deg": 42.017205714763556,
+      "sensed_deg": 41.80591905251854,
+      "sensed_minus_true_deg": -0.23282949182339507,
+      "rate_true_dps": 13.253989812566868,
+      "rate_true_trailing_dps": 15.034362456617709,
+      "rate_sensed_ctl_dps": 14.23576988387664,
+      "rate_gyro_dps": 31.604556444879144,
+      "sensed_minus_true_abs_p95_deg": 2.3732502236239013
+     },
+     "at_hold": {
+      "t": 7.399999999999909,
+      "true_deg": 44.228811659667606,
+      "sensed_deg": 44.562974897325645,
+      "sensed_minus_true_deg": -0.08373600002664006,
+      "rate_true_dps": -0.0005620601469496035,
+      "rate_true_trailing_dps": -0.012875736325984002,
+      "rate_sensed_ctl_dps": 0.23022919116856286,
+      "rate_gyro_dps": -0.13891791528693317,
+      "sensed_minus_true_abs_p95_deg": 1.1639202944507856
+     }
+    },
+    "both": {
+     "n": 40,
+     "success": 24,
+     "success_rate": 0.6,
+     "stops": 5,
+     "stop_reasons": {
+      "tilt": 2,
+      "heading": 1,
+      "gyro": 2
+     },
+     "heading_miss": 11,
+     "underturn_miss": 9,
+     "overshoot_miss": 2,
+     "hold_fail": 0,
+     "no_hold": 0,
+     "final_err_median_deg": -0.6461235768487796,
+     "final_err_p05_deg": -8.912947600146211,
+     "final_err_p95_deg": 3.3284673369336772,
+     "final_abs_err_p95_deg": 8.912947600146207,
+     "turn_s_median": 7.479999999999908,
+     "end_err_mm_p95": 165.07818235159795,
+     "clearance_radius_p95_mm": null,
+     "brake_by_heading": 35,
+     "at_brake": {
+      "t": 4.399999999999972,
+      "true_deg": 42.19022631840594,
+      "sensed_deg": 41.40436137071076,
+      "sensed_minus_true_deg": -0.4753928671722889,
+      "rate_true_dps": 18.049556783722977,
+      "rate_true_trailing_dps": 16.647206708280294,
+      "rate_sensed_ctl_dps": 15.74028802575049,
+      "rate_gyro_dps": 50.77142642646647,
+      "sensed_minus_true_abs_p95_deg": 2.3230236491512635
+     },
+     "at_hold": {
+      "t": 7.459999999999908,
+      "true_deg": 44.35387642315122,
+      "sensed_deg": 44.58152424263718,
+      "sensed_minus_true_deg": 0.11896834119607291,
+      "rate_true_dps": -0.0005620601469496035,
+      "rate_true_trailing_dps": -0.002394617308006458,
+      "rate_sensed_ctl_dps": 0.14804857219306664,
+      "rate_gyro_dps": 0.12719407287242107,
+      "sensed_minus_true_abs_p95_deg": 0.9772542234771294
+     }
+    }
+   },
+   "15": {
+    "left": {
+     "n": 20,
+     "success": 12,
+     "success_rate": 0.6,
+     "stops": 2,
+     "stop_reasons": {
+      "tilt": 1,
+      "gyro": 1
+     },
+     "heading_miss": 5,
+     "underturn_miss": 3,
+     "overshoot_miss": 2,
+     "hold_fail": 1,
+     "no_hold": 0,
+     "final_err_median_deg": 0.08826499251849551,
+     "final_err_p05_deg": -4.342606394904577,
+     "final_err_p95_deg": 4.077756093259247,
+     "final_abs_err_p95_deg": 6.292060267251671,
+     "turn_s_median": 4.679999999999966,
+     "end_err_mm_p95": 92.00908886574472,
+     "clearance_radius_p95_mm": null,
+     "brake_by_heading": 20,
+     "at_brake": {
+      "t": 1.7000000000000015,
+      "true_deg": 17.25399059975488,
+      "sensed_deg": 17.402812478680843,
+      "sensed_minus_true_deg": -0.06148565385739069,
+      "rate_true_dps": 1.6876545910462744,
+      "rate_true_trailing_dps": 5.482668493631837,
+      "rate_sensed_ctl_dps": 4.803690632443125,
+      "rate_gyro_dps": 8.578620145570733,
+      "sensed_minus_true_abs_p95_deg": 0.9149102643113957
+     },
+     "at_hold": {
+      "t": 4.659999999999966,
+      "true_deg": 15.088264992518496,
+      "sensed_deg": 15.086766732609846,
+      "sensed_minus_true_deg": 0.06725347580579388,
+      "rate_true_dps": 0.01954571769130598,
+      "rate_true_trailing_dps": 0.003652689289594591,
+      "rate_sensed_ctl_dps": 0.1987854284881867,
+      "rate_gyro_dps": 0.0035352831630491655,
+      "sensed_minus_true_abs_p95_deg": 0.6040109560308692
+     }
+    },
+    "right": {
+     "n": 20,
+     "success": 9,
+     "success_rate": 0.45,
+     "stops": 4,
+     "stop_reasons": {
+      "tilt": 1,
+      "heading": 2,
+      "gyro": 1
+     },
+     "heading_miss": 7,
+     "underturn_miss": 2,
+     "overshoot_miss": 5,
+     "hold_fail": 0,
+     "no_hold": 0,
+     "final_err_median_deg": 1.552587994929274,
+     "final_err_p05_deg": -4.191419431868176,
+     "final_err_p95_deg": 5.396769806697942,
+     "final_abs_err_p95_deg": 5.396769806697942,
+     "turn_s_median": 4.679999999999966,
+     "end_err_mm_p95": 62.20770793759111,
+     "clearance_radius_p95_mm": null,
+     "brake_by_heading": 16,
+     "at_brake": {
+      "t": 1.7000000000000015,
+      "true_deg": 18.396059258010542,
+      "sensed_deg": 18.2411133273803,
+      "sensed_minus_true_deg": -0.2380930509364365,
+      "rate_true_dps": 0.7278336712005253,
+      "rate_true_trailing_dps": 1.7236917448798854,
+      "rate_sensed_ctl_dps": 2.473971208838268,
+      "rate_gyro_dps": 6.572350208581419,
+      "sensed_minus_true_abs_p95_deg": 0.8343926977401583
+     },
+     "at_hold": {
+      "t": 4.659999999999966,
+      "true_deg": 16.552587994929276,
+      "sensed_deg": 16.72193673967962,
+      "sensed_minus_true_deg": -0.0892222068243651,
+      "rate_true_dps": 0.09801307966201482,
+      "rate_true_trailing_dps": -0.012044709622068897,
+      "rate_sensed_ctl_dps": -0.12664036312579932,
+      "rate_gyro_dps": -0.03350678717550781,
+      "sensed_minus_true_abs_p95_deg": 0.5968493196208504
+     }
+    },
+    "both": {
+     "n": 40,
+     "success": 21,
+     "success_rate": 0.525,
+     "stops": 6,
+     "stop_reasons": {
+      "tilt": 2,
+      "heading": 2,
+      "gyro": 2
+     },
+     "heading_miss": 12,
+     "underturn_miss": 5,
+     "overshoot_miss": 7,
+     "hold_fail": 1,
+     "no_hold": 0,
+     "final_err_median_deg": 0.8281471857510683,
+     "final_err_p05_deg": -4.2169781487851585,
+     "final_err_p95_deg": 5.549629804999505,
+     "final_abs_err_p95_deg": 6.042324541306311,
+     "turn_s_median": 4.679999999999966,
+     "end_err_mm_p95": 76.95430771358318,
+     "clearance_radius_p95_mm": null,
+     "brake_by_heading": 36,
+     "at_brake": {
+      "t": 1.7000000000000015,
+      "true_deg": 17.589789552133965,
+      "sensed_deg": 17.611160420465364,
+      "sensed_minus_true_deg": -0.10760878403606888,
+      "rate_true_dps": 1.4157027292684485,
+      "rate_true_trailing_dps": 2.1966618857561784,
+      "rate_sensed_ctl_dps": 3.5812197094629346,
+      "rate_gyro_dps": 7.867932554935226,
+      "sensed_minus_true_abs_p95_deg": 0.9123077120448313
+     },
+     "at_hold": {
+      "t": 4.659999999999966,
+      "true_deg": 15.828147185751067,
+      "sensed_deg": 15.693426944527642,
+      "sensed_minus_true_deg": -0.011043911159113406,
+      "rate_true_dps": 0.04878367096309409,
+      "rate_true_trailing_dps": 3.4239314279555866e-05,
+      "rate_sensed_ctl_dps": 0.08016032709635176,
+      "rate_gyro_dps": -0.01742304138252831,
+      "sensed_minus_true_abs_p95_deg": 0.6094767932673945
+     }
+    }
+   }
+  }
+ },
+ "paired_vs_current": {
+  "tau0.2_m1_hdg": {
+   "90": {
+    "success->success": 38,
+    "stop->stop": 18,
+    "heading_miss->heading_miss": 17,
+    "success->heading_miss": 11,
+    "heading_miss->success": 4,
+    "success->hold_fail": 3,
+    "hold_fail->heading_miss": 3,
+    "hold_fail->hold_fail": 3,
+    "heading_miss->hold_fail": 2,
+    "hold_fail->success": 1
+   },
+   "45": {
+    "success->success": 21,
+    "heading_miss->heading_miss": 10,
+    "stop->stop": 5,
+    "hold_fail->success": 2,
+    "success->heading_miss": 1,
+    "heading_miss->success": 1
+   },
+   "15": {
+    "success->success": 21,
+    "heading_miss->heading_miss": 11,
+    "stop->stop": 6,
+    "success->heading_miss": 1,
+    "hold_fail->hold_fail": 1
+   }
+  },
+  "tau0.3_m0.5_hdg": {
+   "90": {
+    "success->success": 35,
+    "stop->stop": 18,
+    "heading_miss->heading_miss": 17,
+    "success->heading_miss": 15,
+    "hold_fail->heading_miss": 5,
+    "heading_miss->success": 4,
+    "heading_miss->hold_fail": 2,
+    "success->hold_fail": 2,
+    "hold_fail->hold_fail": 1,
+    "hold_fail->success": 1
+   },
+   "45": {
+    "success->success": 20,
+    "heading_miss->heading_miss": 9,
+    "stop->stop": 5,
+    "success->heading_miss": 2,
+    "hold_fail->success": 2,
+    "heading_miss->success": 1,
+    "heading_miss->hold_fail": 1
+   },
+   "15": {
+    "success->success": 21,
+    "heading_miss->heading_miss": 11,
+    "stop->stop": 6,
+    "success->heading_miss": 1,
+    "hold_fail->hold_fail": 1
+   }
+  },
+  "tau0.2_m1_gyro": {
+   "90": {
+    "success->success": 37,
+    "heading_miss->heading_miss": 18,
+    "stop->stop": 18,
+    "success->heading_miss": 12,
+    "heading_miss->success": 3,
+    "success->hold_fail": 3,
+    "hold_fail->hold_fail": 3,
+    "hold_fail->heading_miss": 2,
+    "heading_miss->hold_fail": 2,
+    "hold_fail->success": 2
+   },
+   "45": {
+    "success->success": 21,
+    "heading_miss->heading_miss": 10,
+    "stop->stop": 5,
+    "hold_fail->success": 2,
+    "success->heading_miss": 1,
+    "heading_miss->success": 1
+   },
+   "15": {
+    "success->success": 21,
+    "heading_miss->heading_miss": 11,
+    "stop->stop": 5,
+    "stop->heading_miss": 1,
+    "success->heading_miss": 1,
+    "hold_fail->hold_fail": 1
+   }
+  },
+  "tau0.3_m0.5_gyro": {
+   "90": {
+    "success->success": 36,
+    "stop->stop": 18,
+    "heading_miss->heading_miss": 17,
+    "success->heading_miss": 14,
+    "hold_fail->heading_miss": 5,
+    "heading_miss->success": 4,
+    "heading_miss->hold_fail": 2,
+    "success->hold_fail": 2,
+    "hold_fail->success": 2
+   },
+   "45": {
+    "success->success": 19,
+    "heading_miss->heading_miss": 9,
+    "stop->stop": 5,
+    "success->heading_miss": 3,
+    "hold_fail->success": 2,
+    "heading_miss->success": 2
+   },
+   "15": {
+    "success->success": 21,
+    "heading_miss->heading_miss": 11,
+    "stop->stop": 5,
+    "stop->heading_miss": 1,
+    "success->heading_miss": 1,
+    "hold_fail->hold_fail": 1
+   }
+  },
+  "tau0.15_m2_gyro": {
+   "90": {
+    "success->success": 38,
+    "stop->stop": 18,
+    "heading_miss->heading_miss": 16,
+    "success->heading_miss": 12,
+    "heading_miss->success": 5,
+    "hold_fail->heading_miss": 3,
+    "hold_fail->hold_fail": 2,
+    "success->hold_fail": 2,
+    "heading_miss->hold_fail": 2,
+    "hold_fail->success": 2
+   },
+   "45": {
+    "success->success": 21,
+    "heading_miss->heading_miss": 10,
+    "stop->stop": 5,
+    "hold_fail->success": 2,
+    "success->heading_miss": 1,
+    "heading_miss->success": 1
+   },
+   "15": {
+    "success->success": 21,
+    "heading_miss->heading_miss": 11,
+    "stop->stop": 6,
+    "success->heading_miss": 1,
+    "hold_fail->hold_fail": 1
+   }
+  }
+ },
+ "chosen": "tau0.15_m2_gyro",
+ "rule": "highest +-90 success among variants whose +-90 stops <= current + 2 and whose 45 / 15 deg success >= current - 3 and stops <= current + 1 (fixed before the screen ran); confirmed on fresh pairs before use"
+}

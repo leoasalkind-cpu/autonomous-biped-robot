@@ -1,0 +1,7 @@
+{
+ "variant": {},
+ "name": "C90 step-0 controller, unchanged",
+ "decision": "keep the turn_90_v1 C90 controller exactly (braking on sensed heading reaching target - 2 deg, no rate term, steer overdrive 5 deg, inplace_s 1.0). Evidence: (1) true heading instead of the IMU model did not raise +-90 success (102 vs 109 of 198, results/c90_sensing.json): sensing error at HOLD_HOME has SD 1.0 deg against a final-error SD 3.4 deg; (2) every rate-aware braking variant lowered +-90 success (40-45 vs 52 of 100, more underturns; results/c90_brake_screen.json), so no braking change was confirmed or adopted; (3) the largest spread is added after braking starts (0.7 +- 3.1 deg) while the learned residual is active, which is what C91 trains.",
+ "screen_chosen_by_rule_but_rejected": "tau0.15_m2_gyro",
+ "screen_rule_gap": "the screen rule ranked variants but did not require beating current; none did"
+}

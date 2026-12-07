@@ -1,0 +1,1690 @@
+{
+ "reproduction": {
+  "per_angle_direction": {
+   "90_left": {
+    "n": 158,
+    "s0": 75,
+    "c91": 74,
+    "saved_s0": 75,
+    "saved_c91": 74,
+    "saved_n": 158
+   },
+   "90_right": {
+    "n": 158,
+    "s0": 77,
+    "c91": 75,
+    "saved_s0": 77,
+    "saved_c91": 75,
+    "saved_n": 158
+   },
+   "45_left": {
+    "n": 50,
+    "s0": 24,
+    "c91": 25,
+    "saved_s0": 24,
+    "saved_c91": 25,
+    "saved_n": 50
+   },
+   "45_right": {
+    "n": 50,
+    "s0": 24,
+    "c91": 28,
+    "saved_s0": 24,
+    "saved_c91": 28,
+    "saved_n": 50
+   },
+   "15_left": {
+    "n": 50,
+    "s0": 25,
+    "c91": 22,
+    "saved_s0": 25,
+    "saved_c91": 22,
+    "saved_n": 50
+   },
+   "15_right": {
+    "n": 50,
+    "s0": 25,
+    "c91": 21,
+    "saved_s0": 25,
+    "saved_c91": 21,
+    "saved_n": 50
+   }
+  },
+  "n90": 316,
+  "gains": 34,
+  "losses": 37,
+  "saved": {
+   "n": 316,
+   "step0_fail_trained_success": 34,
+   "step0_success_trained_fail": 37,
+   "mcnemar_one_sided_p": 0.6823461789561669
+  },
+  "exact": true
+ },
+ "gains": {
+  "n": 34,
+  "by_direction": {
+   "left": 15,
+   "right": 19
+  },
+  "deciding_criterion": {
+   "heading_miss:undershoot": {
+    "left": 7,
+    "right": 8,
+    "total": 15
+   },
+   "heading_miss:overshoot": {
+    "left": 4,
+    "right": 4,
+    "total": 8
+   },
+   "hold_fail:slide": {
+    "left": 2,
+    "right": 3,
+    "total": 5
+   },
+   "stop:heading": {
+    "left": 1,
+    "right": 2,
+    "total": 3
+   },
+   "stop:gyro": {
+    "left": 1,
+    "right": 1,
+    "total": 2
+   },
+   "stop:tilt": {
+    "left": 0,
+    "right": 1,
+    "total": 1
+   }
+  },
+  "deciding_phase": {
+   "slowing (braking -> touchdown)": {
+    "left": 8,
+    "right": 7,
+    "total": 15
+   },
+   "before braking": {
+    "left": 3,
+    "right": 6,
+    "total": 9
+   },
+   "mixed (slide began before hold entry)": {
+    "left": 2,
+    "right": 3,
+    "total": 5
+   },
+   "touchdown -> hold entry": {
+    "left": 2,
+    "right": 2,
+    "total": 4
+   },
+   "mixed": {
+    "left": 0,
+    "right": 1,
+    "total": 1
+   }
+  },
+  "criterion_x_phase": {
+   "heading_miss:undershoot | slowing (braking -> touchdown)": {
+    "left": 4,
+    "right": 5,
+    "total": 9
+   },
+   "heading_miss:overshoot | slowing (braking -> touchdown)": {
+    "left": 4,
+    "right": 2,
+    "total": 6
+   },
+   "hold_fail:slide | mixed (slide began before hold entry)": {
+    "left": 2,
+    "right": 3,
+    "total": 5
+   },
+   "heading_miss:undershoot | before braking": {
+    "left": 1,
+    "right": 2,
+    "total": 3
+   },
+   "stop:heading | before braking": {
+    "left": 1,
+    "right": 2,
+    "total": 3
+   },
+   "heading_miss:overshoot | before braking": {
+    "left": 0,
+    "right": 2,
+    "total": 2
+   },
+   "heading_miss:undershoot | touchdown -> hold entry": {
+    "left": 2,
+    "right": 0,
+    "total": 2
+   },
+   "stop:gyro | touchdown -> hold entry": {
+    "left": 0,
+    "right": 1,
+    "total": 1
+   },
+   "heading_miss:undershoot | mixed": {
+    "left": 0,
+    "right": 1,
+    "total": 1
+   },
+   "stop:gyro | before braking": {
+    "left": 1,
+    "right": 0,
+    "total": 1
+   },
+   "stop:tilt | touchdown -> hold entry": {
+    "left": 0,
+    "right": 1,
+    "total": 1
+   }
+  },
+  "first_body_divergence_phase": {
+   "before braking": {
+    "left": 15,
+    "right": 19,
+    "total": 34
+   }
+  },
+  "first_heading_divergence_phase": {
+   "before braking": {
+    "left": 15,
+    "right": 19,
+    "total": 34
+   }
+  },
+  "joint_order": {
+   "body motion first": {
+    "left": 12,
+    "right": 13,
+    "total": 25
+   },
+   "joint moved with a similar target (lag / load)": {
+    "left": 2,
+    "right": 4,
+    "total": 6
+   },
+   "servo target changed first": {
+    "left": 1,
+    "right": 1,
+    "total": 2
+   },
+   "target and joint within one tick (cannot separate)": {
+    "left": 0,
+    "right": 1,
+    "total": 1
+   }
+  },
+  "first_joint": {
+   "left_hip_pitch": {
+    "left": 6,
+    "right": 3,
+    "total": 9
+   },
+   "right_hip_pitch": {
+    "left": 4,
+    "right": 5,
+    "total": 9
+   },
+   "left_ankle": {
+    "left": 2,
+    "right": 4,
+    "total": 6
+   },
+   "right_ankle": {
+    "left": 0,
+    "right": 4,
+    "total": 4
+   },
+   "left_knee": {
+    "left": 2,
+    "right": 1,
+    "total": 3
+   },
+   "right_knee": {
+    "left": 1,
+    "right": 1,
+    "total": 2
+   },
+   "right_hip_roll": {
+    "left": 0,
+    "right": 1,
+    "total": 1
+   }
+  },
+  "outcome_transition": {
+   "heading_miss -> success": {
+    "left": 11,
+    "right": 12,
+    "total": 23
+   },
+   "stop -> success": {
+    "left": 2,
+    "right": 4,
+    "total": 6
+   },
+   "hold_fail -> success": {
+    "left": 2,
+    "right": 3,
+    "total": 5
+   }
+  }
+ },
+ "losses": {
+  "n": 37,
+  "by_direction": {
+   "left": 16,
+   "right": 21
+  },
+  "deciding_criterion": {
+   "heading_miss:overshoot": {
+    "left": 3,
+    "right": 7,
+    "total": 10
+   },
+   "heading_miss:undershoot": {
+    "left": 8,
+    "right": 2,
+    "total": 10
+   },
+   "hold_fail:slide": {
+    "left": 4,
+    "right": 5,
+    "total": 9
+   },
+   "stop:tilt": {
+    "left": 1,
+    "right": 5,
+    "total": 6
+   },
+   "hold_fail:yaw": {
+    "left": 0,
+    "right": 1,
+    "total": 1
+   },
+   "hold_fail:tilt": {
+    "left": 0,
+    "right": 1,
+    "total": 1
+   }
+  },
+  "deciding_phase": {
+   "slowing (braking -> touchdown)": {
+    "left": 7,
+    "right": 6,
+    "total": 13
+   },
+   "mixed (slide began before hold entry)": {
+    "left": 4,
+    "right": 7,
+    "total": 11
+   },
+   "touchdown -> hold entry": {
+    "left": 3,
+    "right": 4,
+    "total": 7
+   },
+   "before braking": {
+    "left": 2,
+    "right": 4,
+    "total": 6
+   }
+  },
+  "criterion_x_phase": {
+   "hold_fail:slide | mixed (slide began before hold entry)": {
+    "left": 4,
+    "right": 5,
+    "total": 9
+   },
+   "heading_miss:overshoot | slowing (braking -> touchdown)": {
+    "left": 1,
+    "right": 6,
+    "total": 7
+   },
+   "heading_miss:undershoot | slowing (braking -> touchdown)": {
+    "left": 6,
+    "right": 0,
+    "total": 6
+   },
+   "heading_miss:undershoot | touchdown -> hold entry": {
+    "left": 2,
+    "right": 2,
+    "total": 4
+   },
+   "stop:tilt | before braking": {
+    "left": 1,
+    "right": 3,
+    "total": 4
+   },
+   "heading_miss:overshoot | before braking": {
+    "left": 1,
+    "right": 1,
+    "total": 2
+   },
+   "stop:tilt | touchdown -> hold entry": {
+    "left": 0,
+    "right": 2,
+    "total": 2
+   },
+   "heading_miss:overshoot | touchdown -> hold entry": {
+    "left": 1,
+    "right": 0,
+    "total": 1
+   },
+   "hold_fail:yaw | mixed (slide began before hold entry)": {
+    "left": 0,
+    "right": 1,
+    "total": 1
+   },
+   "hold_fail:tilt | mixed (slide began before hold entry)": {
+    "left": 0,
+    "right": 1,
+    "total": 1
+   }
+  },
+  "first_body_divergence_phase": {
+   "before braking": {
+    "left": 16,
+    "right": 21,
+    "total": 37
+   }
+  },
+  "first_heading_divergence_phase": {
+   "before braking": {
+    "left": 16,
+    "right": 21,
+    "total": 37
+   }
+  },
+  "joint_order": {
+   "body motion first": {
+    "left": 7,
+    "right": 12,
+    "total": 19
+   },
+   "joint moved with a similar target (lag / load)": {
+    "left": 8,
+    "right": 7,
+    "total": 15
+   },
+   "servo target changed first": {
+    "left": 1,
+    "right": 2,
+    "total": 3
+   }
+  },
+  "first_joint": {
+   "right_hip_pitch": {
+    "left": 3,
+    "right": 11,
+    "total": 14
+   },
+   "right_ankle": {
+    "left": 6,
+    "right": 1,
+    "total": 7
+   },
+   "left_ankle": {
+    "left": 3,
+    "right": 3,
+    "total": 6
+   },
+   "left_hip_pitch": {
+    "left": 3,
+    "right": 1,
+    "total": 4
+   },
+   "right_knee": {
+    "left": 1,
+    "right": 2,
+    "total": 3
+   },
+   "right_hip_roll": {
+    "left": 0,
+    "right": 1,
+    "total": 1
+   },
+   "left_knee": {
+    "left": 0,
+    "right": 1,
+    "total": 1
+   },
+   "none": {
+    "left": 0,
+    "right": 1,
+    "total": 1
+   }
+  },
+  "outcome_transition": {
+   "success -> heading_miss": {
+    "left": 11,
+    "right": 9,
+    "total": 20
+   },
+   "success -> hold_fail": {
+    "left": 4,
+    "right": 7,
+    "total": 11
+   },
+   "success -> stop": {
+    "left": 1,
+    "right": 5,
+    "total": 6
+   }
+  }
+ },
+ "metrics": {
+  "gains": {
+   "s0": {
+    "err_at_brake_deg": {
+     "median": -0.8485443507090551,
+     "p10": -2.8401553481167126,
+     "p90": 1.2307160469247926,
+     "n": 30
+    },
+    "sensed_err_at_brake_deg": {
+     "median": -1.6261787147412932,
+     "p10": -2.2131110953943276,
+     "p90": -1.1325951356501973,
+     "n": 30
+    },
+    "rate_at_brake_dps": {
+     "median": 13.653046952735016,
+     "p10": 3.0903028307781244,
+     "p90": 34.78360850289176,
+     "n": 30
+    },
+    "turned_brake_to_touchdown_deg": {
+     "median": 0.22555423599136049,
+     "p10": -3.737008441018409,
+     "p90": 3.7604309175363384,
+     "n": 30
+    },
+    "turned_touchdown_to_hold_deg": {
+     "median": -0.3021528632283932,
+     "p10": -1.1203415218510941,
+     "p90": 0.5239282308966666,
+     "n": 28
+    },
+    "turned_brake_to_hold_deg": {
+     "median": -0.16278021900705397,
+     "p10": -4.968517806104816,
+     "p90": 2.688456347469621,
+     "n": 28
+    },
+    "err_at_hold_deg": {
+     "median": -3.1206608161613616,
+     "p10": -5.279436772362382,
+     "p90": 3.7856784028010724,
+     "n": 28
+    },
+    "heading_err_deg": {
+     "median": -3.1206608161613616,
+     "p10": -5.279436772362382,
+     "p90": 3.7856784028010724,
+     "n": 28
+    },
+    "t_brake": {
+     "median": 7.569999999999906,
+     "p10": 7.271999999999912,
+     "p90": 8.933999999999877,
+     "n": 30
+    },
+    "t_touchdown": {
+     "median": 9.019999999999875,
+     "p10": 7.181999999999913,
+     "p90": 10.333999999999847,
+     "n": 34
+    },
+    "t_hold": {
+     "median": 10.809999999999837,
+     "p10": 10.367999999999846,
+     "p90": 12.00799999999981,
+     "n": 28
+    },
+    "slide_from_touchdown_mm": {
+     "median": 4.917569056023012,
+     "p10": 1.266544418154909,
+     "p90": 9.762546794233542,
+     "n": 34
+    },
+    "slide_touchdown_to_hold_mm": {
+     "median": 3.902479507876466,
+     "p10": 1.6531060782214917,
+     "p90": 6.562364230694048,
+     "n": 28
+    },
+    "hold_foot_slide_mm": {
+     "median": NaN,
+     "p10": NaN,
+     "p90": NaN,
+     "n": 34
+    },
+    "torso_drift_from_touchdown_mm": {
+     "median": 12.332625306328897,
+     "p10": 5.36717571431163,
+     "p90": 19.360170726715378,
+     "n": 34
+    },
+    "hold_drift_mm": {
+     "median": NaN,
+     "p10": NaN,
+     "p90": NaN,
+     "n": 34
+    },
+    "stance_width_mm": {
+     "median": 130.4047329757689,
+     "p10": 121.1453310186807,
+     "p90": 150.2286083802301,
+     "n": 34
+    },
+    "t_stop": {
+     "median": 6.509999999999928,
+     "p10": 3.859999999999973,
+     "p90": 8.31999999999989,
+     "n": 6
+    }
+   },
+   "c91": {
+    "err_at_brake_deg": {
+     "median": -0.035057433704167806,
+     "p10": -2.3148948596633785,
+     "p90": 1.8418939724744003,
+     "n": 34
+    },
+    "sensed_err_at_brake_deg": {
+     "median": -1.4256964487527881,
+     "p10": -2.0702495694413856,
+     "p90": -0.3593436488033009,
+     "n": 34
+    },
+    "rate_at_brake_dps": {
+     "median": 15.594962328088886,
+     "p10": 2.2691604624031365,
+     "p90": 31.489069027464623,
+     "n": 34
+    },
+    "turned_brake_to_touchdown_deg": {
+     "median": 0.6514558995994477,
+     "p10": -1.1183746425409637,
+     "p90": 2.4340963495166688,
+     "n": 34
+    },
+    "turned_touchdown_to_hold_deg": {
+     "median": -0.17206376889126318,
+     "p10": -1.4486475574518807,
+     "p90": 0.7646726163611091,
+     "n": 34
+    },
+    "turned_brake_to_hold_deg": {
+     "median": 0.27824999247149407,
+     "p10": -1.8096826929122143,
+     "p90": 2.399911759567122,
+     "n": 34
+    },
+    "err_at_hold_deg": {
+     "median": -0.4211009506850161,
+     "p10": -2.725457999178313,
+     "p90": 2.491921072198421,
+     "n": 34
+    },
+    "heading_err_deg": {
+     "median": -0.4211009506850161,
+     "p10": -2.725457999178313,
+     "p90": 2.491921072198421,
+     "n": 34
+    },
+    "t_brake": {
+     "median": 7.479999999999908,
+     "p10": 7.2859999999999125,
+     "p90": 8.915999999999878,
+     "n": 34
+    },
+    "t_touchdown": {
+     "median": 9.019999999999875,
+     "p10": 8.81999999999988,
+     "p90": 10.365999999999847,
+     "n": 34
+    },
+    "t_hold": {
+     "median": 10.559999999999842,
+     "p10": 10.339999999999847,
+     "p90": 11.967999999999812,
+     "n": 34
+    },
+    "slide_from_touchdown_mm": {
+     "median": 5.925643272117138,
+     "p10": 1.1147234555696823,
+     "p90": 7.429598348294374,
+     "n": 34
+    },
+    "slide_touchdown_to_hold_mm": {
+     "median": 4.626774153696402,
+     "p10": 0.9813474093624841,
+     "p90": 6.587490999721104,
+     "n": 34
+    },
+    "hold_foot_slide_mm": {
+     "median": 0.654367372849287,
+     "p10": 0.14234108643384616,
+     "p90": 2.5170262677183812,
+     "n": 34
+    },
+    "torso_drift_from_touchdown_mm": {
+     "median": 13.258748168944319,
+     "p10": 7.782561844908549,
+     "p90": 19.9261013997363,
+     "n": 34
+    },
+    "hold_drift_mm": {
+     "median": 0.9023527260154414,
+     "p10": 0.4866446176077006,
+     "p90": 1.7346827061187888,
+     "n": 34
+    },
+    "stance_width_mm": {
+     "median": 131.6208726056218,
+     "p10": 120.13472750110284,
+     "p90": 143.03391370255147,
+     "n": 34
+    },
+    "t_stop": null
+   }
+  },
+  "losses": {
+   "s0": {
+    "err_at_brake_deg": {
+     "median": -0.7776608942144065,
+     "p10": -2.697992742341725,
+     "p90": 1.4944228805180784,
+     "n": 37
+    },
+    "sensed_err_at_brake_deg": {
+     "median": -1.7286453105944588,
+     "p10": -2.3364857449577614,
+     "p90": -0.7851496070562519,
+     "n": 37
+    },
+    "rate_at_brake_dps": {
+     "median": 18.721895153376753,
+     "p10": 4.951950294489636,
+     "p90": 32.5999863438249,
+     "n": 37
+    },
+    "turned_brake_to_touchdown_deg": {
+     "median": 0.7990926558055378,
+     "p10": -1.6996189792329233,
+     "p90": 2.336414723765449,
+     "n": 37
+    },
+    "turned_touchdown_to_hold_deg": {
+     "median": -0.03929946639915727,
+     "p10": -0.7699359390154882,
+     "p90": 0.637286588579414,
+     "n": 37
+    },
+    "turned_brake_to_hold_deg": {
+     "median": 0.5198765909994592,
+     "p10": -1.8785527110605016,
+     "p90": 2.69685689187207,
+     "n": 37
+    },
+    "err_at_hold_deg": {
+     "median": -0.13950466053010757,
+     "p10": -2.347103284819127,
+     "p90": 2.682040495906847,
+     "n": 37
+    },
+    "heading_err_deg": {
+     "median": -0.13950466053010757,
+     "p10": -2.347103284819127,
+     "p90": 2.682040495906847,
+     "n": 37
+    },
+    "t_brake": {
+     "median": 7.819999999999901,
+     "p10": 6.963999999999917,
+     "p90": 8.907999999999877,
+     "n": 37
+    },
+    "t_touchdown": {
+     "median": 9.359999999999868,
+     "p10": 8.515999999999886,
+     "p90": 10.491999999999845,
+     "n": 37
+    },
+    "t_hold": {
+     "median": 10.859999999999836,
+     "p10": 10.003999999999854,
+     "p90": 12.03199999999981,
+     "n": 37
+    },
+    "slide_from_touchdown_mm": {
+     "median": 4.422390677882384,
+     "p10": 2.303815101663055,
+     "p90": 7.258771041370439,
+     "n": 37
+    },
+    "slide_touchdown_to_hold_mm": {
+     "median": 3.3637278624556335,
+     "p10": 2.002533383924326,
+     "p90": 5.737138037001757,
+     "n": 37
+    },
+    "hold_foot_slide_mm": {
+     "median": 0.6884298901633189,
+     "p10": 0.10532436104872846,
+     "p90": 2.5698389421228303,
+     "n": 37
+    },
+    "torso_drift_from_touchdown_mm": {
+     "median": 12.583105599898499,
+     "p10": 7.337830022369693,
+     "p90": 19.47636483110098,
+     "n": 37
+    },
+    "hold_drift_mm": {
+     "median": 1.2570101553457365,
+     "p10": 0.5831111467694218,
+     "p90": 1.9910631992275762,
+     "n": 37
+    },
+    "stance_width_mm": {
+     "median": 125.67936771951679,
+     "p10": 118.40229652434573,
+     "p90": 138.59531300004085,
+     "n": 37
+    },
+    "t_stop": null
+   },
+   "c91": {
+    "err_at_brake_deg": {
+     "median": -0.4872522452074435,
+     "p10": -2.613285066079638,
+     "p90": 1.8539140482487342,
+     "n": 33
+    },
+    "sensed_err_at_brake_deg": {
+     "median": -1.6374523384613724,
+     "p10": -2.2625075636699306,
+     "p90": -0.9092621108871071,
+     "n": 33
+    },
+    "rate_at_brake_dps": {
+     "median": 17.110789716691805,
+     "p10": 5.6891489627356835,
+     "p90": 32.57315923488605,
+     "n": 33
+    },
+    "turned_brake_to_touchdown_deg": {
+     "median": 1.4676329953809244,
+     "p10": -4.562360474051704,
+     "p90": 4.263543510349914,
+     "n": 32
+    },
+    "turned_touchdown_to_hold_deg": {
+     "median": -0.12540848463362408,
+     "p10": -1.1103594678633044,
+     "p90": 0.5438569309762329,
+     "n": 31
+    },
+    "turned_brake_to_hold_deg": {
+     "median": 1.3588838714336902,
+     "p10": -4.5891338145301575,
+     "p90": 4.178448330279849,
+     "n": 31
+    },
+    "err_at_hold_deg": {
+     "median": 0.2355582485376857,
+     "p10": -4.787944551696384,
+     "p90": 3.8553086292590137,
+     "n": 31
+    },
+    "heading_err_deg": {
+     "median": 0.2355582485376857,
+     "p10": -4.787944551696384,
+     "p90": 3.8553086292590137,
+     "n": 31
+    },
+    "t_brake": {
+     "median": 7.779999999999902,
+     "p10": 7.347999999999911,
+     "p90": 8.28399999999989,
+     "n": 33
+    },
+    "t_touchdown": {
+     "median": 9.23999999999987,
+     "p10": 7.699999999999903,
+     "p90": 9.851999999999858,
+     "n": 37
+    },
+    "t_hold": {
+     "median": 10.839999999999836,
+     "p10": 10.419999999999845,
+     "p90": 11.439999999999824,
+     "n": 31
+    },
+    "slide_from_touchdown_mm": {
+     "median": 4.8539724059914295,
+     "p10": 1.677158289660993,
+     "p90": 10.213411268873045,
+     "n": 37
+    },
+    "slide_touchdown_to_hold_mm": {
+     "median": 3.75416069586544,
+     "p10": 1.2721466810265631,
+     "p90": 6.871651979754515,
+     "n": 31
+    },
+    "hold_foot_slide_mm": {
+     "median": NaN,
+     "p10": NaN,
+     "p90": NaN,
+     "n": 37
+    },
+    "torso_drift_from_touchdown_mm": {
+     "median": 13.520325858483552,
+     "p10": 7.0683728664727585,
+     "p90": 22.09696141098861,
+     "n": 37
+    },
+    "hold_drift_mm": {
+     "median": NaN,
+     "p10": NaN,
+     "p90": NaN,
+     "n": 37
+    },
+    "stance_width_mm": {
+     "median": 126.15792422109124,
+     "p10": 111.93018056622631,
+     "p90": 138.1872553174489,
+     "n": 37
+    },
+    "t_stop": {
+     "median": 7.5999999999999055,
+     "p10": 7.2299999999999125,
+     "p90": 8.549999999999885,
+     "n": 6
+    }
+   }
+  },
+  "all_90": {
+   "s0": {
+    "err_at_brake_deg": {
+     "median": -0.6620623960999907,
+     "p10": -2.508376218501027,
+     "p90": 1.5670105897450028,
+     "n": 266
+    },
+    "sensed_err_at_brake_deg": {
+     "median": -1.53999003085557,
+     "p10": -2.1868547984315185,
+     "p90": -0.6185571339029323,
+     "n": 266
+    },
+    "rate_at_brake_dps": {
+     "median": 18.044534331013537,
+     "p10": 4.857840023276857,
+     "p90": 33.36573966796988,
+     "n": 266
+    },
+    "turned_brake_to_touchdown_deg": {
+     "median": 0.5492650889796593,
+     "p10": -3.0750481963058007,
+     "p90": 3.2280064113677227,
+     "n": 266
+    },
+    "turned_touchdown_to_hold_deg": {
+     "median": -0.08202706510567026,
+     "p10": -1.092032003420199,
+     "p90": 0.6574385971458113,
+     "n": 260
+    },
+    "turned_brake_to_hold_deg": {
+     "median": 0.448295609773524,
+     "p10": -3.9915245011049985,
+     "p90": 3.3956045664053316,
+     "n": 260
+    },
+    "err_at_hold_deg": {
+     "median": -0.3019233881422494,
+     "p10": -4.915191735033305,
+     "p90": 3.224290453712295,
+     "n": 260
+    },
+    "heading_err_deg": {
+     "median": -0.3019233881422494,
+     "p10": -4.915191735033305,
+     "p90": 3.224290453712295,
+     "n": 260
+    },
+    "t_brake": {
+     "median": 7.519999999999907,
+     "p10": 6.999999999999917,
+     "p90": 8.459999999999887,
+     "n": 266
+    },
+    "t_touchdown": {
+     "median": 9.009999999999875,
+     "p10": 6.339999999999931,
+     "p90": 9.869999999999857,
+     "n": 316
+    },
+    "t_hold": {
+     "median": 10.629999999999841,
+     "p10": 10.113999999999852,
+     "p90": 11.643999999999819,
+     "n": 260
+    },
+    "slide_from_touchdown_mm": {
+     "median": 4.253579778128918,
+     "p10": 1.343676304095239,
+     "p90": 10.136997148298242,
+     "n": 316
+    },
+    "slide_touchdown_to_hold_mm": {
+     "median": 3.38525242328818,
+     "p10": 1.3381174573259307,
+     "p90": 6.657596281101666,
+     "n": 260
+    },
+    "hold_foot_slide_mm": {
+     "median": NaN,
+     "p10": NaN,
+     "p90": NaN,
+     "n": 316
+    },
+    "torso_drift_from_touchdown_mm": {
+     "median": 13.167248177165137,
+     "p10": 6.777111044612755,
+     "p90": 21.250258030433045,
+     "n": 316
+    },
+    "hold_drift_mm": {
+     "median": NaN,
+     "p10": NaN,
+     "p90": NaN,
+     "n": 316
+    },
+    "stance_width_mm": {
+     "median": 128.6981415350358,
+     "p10": 114.79527670438938,
+     "p90": 141.387442231789,
+     "n": 316
+    },
+    "t_stop": {
+     "median": 6.139999999999935,
+     "p10": 1.5600000000000014,
+     "p90": 8.019999999999897,
+     "n": 56
+    }
+   },
+   "c91": {
+    "err_at_brake_deg": {
+     "median": -0.46247861112029653,
+     "p10": -2.5142458065522533,
+     "p90": 1.629356417551982,
+     "n": 266
+    },
+    "sensed_err_at_brake_deg": {
+     "median": -1.517443901448253,
+     "p10": -2.1192834519438435,
+     "p90": -0.5069423879264718,
+     "n": 266
+    },
+    "rate_at_brake_dps": {
+     "median": 17.50793824083687,
+     "p10": 4.2518179833568635,
+     "p90": 31.138213657995852,
+     "n": 266
+    },
+    "turned_brake_to_touchdown_deg": {
+     "median": 0.7066722836971309,
+     "p10": -2.8672249283181714,
+     "p90": 3.5163398780249024,
+     "n": 265
+    },
+    "turned_touchdown_to_hold_deg": {
+     "median": -0.155180498081819,
+     "p10": -1.4613855905355833,
+     "p90": 0.6443619662855768,
+     "n": 258
+    },
+    "turned_brake_to_hold_deg": {
+     "median": 0.4620308358334029,
+     "p10": -3.828007058659952,
+     "p90": 3.549084489513814,
+     "n": 258
+    },
+    "err_at_hold_deg": {
+     "median": -0.18178325997909894,
+     "p10": -4.406981928701634,
+     "p90": 3.380354484680055,
+     "n": 258
+    },
+    "heading_err_deg": {
+     "median": -0.18178325997909894,
+     "p10": -4.406981928701634,
+     "p90": 3.380354484680055,
+     "n": 258
+    },
+    "t_brake": {
+     "median": 7.479999999999908,
+     "p10": 7.279999999999912,
+     "p90": 8.33999999999989,
+     "n": 266
+    },
+    "t_touchdown": {
+     "median": 8.979999999999876,
+     "p10": 6.079999999999936,
+     "p90": 9.829999999999858,
+     "n": 316
+    },
+    "t_hold": {
+     "median": 10.579999999999842,
+     "p10": 10.319999999999848,
+     "p90": 11.445999999999824,
+     "n": 258
+    },
+    "slide_from_touchdown_mm": {
+     "median": 4.480498784925959,
+     "p10": 1.422773225497,
+     "p90": 10.152014217704554,
+     "n": 316
+    },
+    "slide_touchdown_to_hold_mm": {
+     "median": 3.581689391938429,
+     "p10": 1.269590898275396,
+     "p90": 6.675072871545062,
+     "n": 258
+    },
+    "hold_foot_slide_mm": {
+     "median": NaN,
+     "p10": NaN,
+     "p90": NaN,
+     "n": 316
+    },
+    "torso_drift_from_touchdown_mm": {
+     "median": 13.17341710686275,
+     "p10": 6.664817518536536,
+     "p90": 21.868133638431935,
+     "n": 316
+    },
+    "hold_drift_mm": {
+     "median": NaN,
+     "p10": NaN,
+     "p90": NaN,
+     "n": 316
+    },
+    "stance_width_mm": {
+     "median": 128.64072991479577,
+     "p10": 114.10461984816774,
+     "p90": 142.35191484020095,
+     "n": 316
+    },
+    "t_stop": {
+     "median": 5.719999999999944,
+     "p10": 1.7120000000000015,
+     "p90": 8.003999999999897,
+     "n": 58
+    }
+   }
+  },
+  "unchanged_both_success": {
+   "s0": {
+    "err_at_brake_deg": {
+     "median": -0.6682019867499633,
+     "p10": -1.9257616779112907,
+     "p90": 1.5621811241994439,
+     "n": 115
+    },
+    "sensed_err_at_brake_deg": {
+     "median": -1.4477529598867278,
+     "p10": -2.0867975536138372,
+     "p90": -0.526040145649011,
+     "n": 115
+    },
+    "rate_at_brake_dps": {
+     "median": 17.310414068622475,
+     "p10": 6.853417166642989,
+     "p90": 28.30180436445884,
+     "n": 115
+    },
+    "turned_brake_to_touchdown_deg": {
+     "median": 0.6742731152845352,
+     "p10": -1.3475291224415626,
+     "p90": 2.5401478350167768,
+     "n": 115
+    },
+    "turned_touchdown_to_hold_deg": {
+     "median": -0.08406479746065543,
+     "p10": -0.8718200199326163,
+     "p90": 0.3881544152945196,
+     "n": 115
+    },
+    "turned_brake_to_hold_deg": {
+     "median": 0.6902079244195249,
+     "p10": -1.6268764565577243,
+     "p90": 2.2097332283639646,
+     "n": 115
+    },
+    "err_at_hold_deg": {
+     "median": 0.11408349880504431,
+     "p10": -2.209966313717902,
+     "p90": 1.945540337710861,
+     "n": 115
+    },
+    "heading_err_deg": {
+     "median": 0.11408349880504431,
+     "p10": -2.209966313717902,
+     "p90": 1.945540337710861,
+     "n": 115
+    },
+    "t_brake": {
+     "median": 7.519999999999907,
+     "p10": 7.3199999999999115,
+     "p90": 8.187999999999896,
+     "n": 115
+    },
+    "t_touchdown": {
+     "median": 9.079999999999874,
+     "p10": 8.827999999999879,
+     "p90": 9.655999999999864,
+     "n": 115
+    },
+    "t_hold": {
+     "median": 10.559999999999842,
+     "p10": 10.367999999999846,
+     "p90": 11.339999999999826,
+     "n": 115
+    },
+    "slide_from_touchdown_mm": {
+     "median": 3.308333226726376,
+     "p10": 1.1919953686450306,
+     "p90": 6.114760980388198,
+     "n": 115
+    },
+    "slide_touchdown_to_hold_mm": {
+     "median": 2.8370890570503073,
+     "p10": 1.1567530573207312,
+     "p90": 5.076959303975971,
+     "n": 115
+    },
+    "hold_foot_slide_mm": {
+     "median": 0.45385579536157455,
+     "p10": 0.14167661293660508,
+     "p90": 1.2272821556232634,
+     "n": 115
+    },
+    "torso_drift_from_touchdown_mm": {
+     "median": 12.17164025596352,
+     "p10": 8.286512325580153,
+     "p90": 19.15816172465858,
+     "n": 115
+    },
+    "hold_drift_mm": {
+     "median": 0.8027096754460513,
+     "p10": 0.48905407661802014,
+     "p90": 1.5669244551542618,
+     "n": 115
+    },
+    "stance_width_mm": {
+     "median": 130.06541315914092,
+     "p10": 122.5312674992426,
+     "p90": 138.46391674784408,
+     "n": 115
+    },
+    "t_stop": null
+   },
+   "c91": {
+    "err_at_brake_deg": {
+     "median": -0.6518801372571374,
+     "p10": -2.2516812816040668,
+     "p90": 1.1988443383044343,
+     "n": 115
+    },
+    "sensed_err_at_brake_deg": {
+     "median": -1.5519583307690397,
+     "p10": -2.032252758604514,
+     "p90": -0.6257261804496405,
+     "n": 115
+    },
+    "rate_at_brake_dps": {
+     "median": 17.10169931822875,
+     "p10": 5.949683638391779,
+     "p90": 29.869111918645565,
+     "n": 115
+    },
+    "turned_brake_to_touchdown_deg": {
+     "median": 0.8663321542406663,
+     "p10": -1.2720567912793457,
+     "p90": 2.7805613526809796,
+     "n": 115
+    },
+    "turned_touchdown_to_hold_deg": {
+     "median": -0.13921082113431282,
+     "p10": -0.8095727080000756,
+     "p90": 0.36272472626327784,
+     "n": 115
+    },
+    "turned_brake_to_hold_deg": {
+     "median": 0.7775439089736551,
+     "p10": -1.5831545312117812,
+     "p90": 2.563765575352463,
+     "n": 115
+    },
+    "err_at_hold_deg": {
+     "median": 0.03783454054897106,
+     "p10": -1.8287519263933887,
+     "p90": 1.8568942402998347,
+     "n": 115
+    },
+    "heading_err_deg": {
+     "median": 0.03783454054897106,
+     "p10": -1.8287519263933887,
+     "p90": 1.8568942402998347,
+     "n": 115
+    },
+    "t_brake": {
+     "median": 7.479999999999908,
+     "p10": 7.307999999999912,
+     "p90": 8.011999999999897,
+     "n": 115
+    },
+    "t_touchdown": {
+     "median": 9.039999999999875,
+     "p10": 8.79999999999988,
+     "p90": 9.559999999999864,
+     "n": 115
+    },
+    "t_hold": {
+     "median": 10.559999999999842,
+     "p10": 10.347999999999846,
+     "p90": 11.15199999999983,
+     "n": 115
+    },
+    "slide_from_touchdown_mm": {
+     "median": 3.571644278372715,
+     "p10": 1.4035667624243788,
+     "p90": 6.453550554775534,
+     "n": 115
+    },
+    "slide_touchdown_to_hold_mm": {
+     "median": 3.028004528935182,
+     "p10": 1.2071285243820198,
+     "p90": 5.710207064628319,
+     "n": 115
+    },
+    "hold_foot_slide_mm": {
+     "median": 0.5045202614725917,
+     "p10": 0.14162708075051386,
+     "p90": 1.5236507380031252,
+     "n": 115
+    },
+    "torso_drift_from_touchdown_mm": {
+     "median": 12.27390337022897,
+     "p10": 7.590552734494733,
+     "p90": 20.05859564407333,
+     "n": 115
+    },
+    "hold_drift_mm": {
+     "median": 0.7410779236954098,
+     "p10": 0.4919750615112006,
+     "p90": 1.7705308224724257,
+     "n": 115
+    },
+    "stance_width_mm": {
+     "median": 128.96376249478132,
+     "p10": 121.79952956260959,
+     "p90": 138.58992826523198,
+     "n": 115
+    },
+    "t_stop": null
+   }
+  }
+ },
+ "outcomes_by_direction_90": {
+  "s0_left": {
+   "undershoot_miss": 31,
+   "overshoot_miss": 13,
+   "hold_fail": 13,
+   "stop": 26,
+   "success": 75,
+   "n": 158
+  },
+  "s0_right": {
+   "undershoot_miss": 21,
+   "overshoot_miss": 17,
+   "hold_fail": 13,
+   "stop": 30,
+   "success": 77,
+   "n": 158
+  },
+  "c91_left": {
+   "undershoot_miss": 30,
+   "overshoot_miss": 9,
+   "hold_fail": 16,
+   "stop": 29,
+   "success": 74,
+   "n": 158
+  },
+  "c91_right": {
+   "undershoot_miss": 18,
+   "overshoot_miss": 22,
+   "hold_fail": 14,
+   "stop": 29,
+   "success": 75,
+   "n": 158
+  }
+ },
+ "paired_differences_c91_minus_s0": {
+  "gains": {
+   "err_at_brake_deg": {
+    "median_c91_minus_s0": 0.14823220767083,
+    "n": 30
+   },
+   "sensed_err_at_brake_deg": {
+    "median_c91_minus_s0": 0.25251637393321147,
+    "n": 30
+   },
+   "rate_at_brake_dps": {
+    "median_c91_minus_s0": -0.7556146233297949,
+    "n": 30
+   },
+   "turned_brake_to_touchdown_deg": {
+    "median_c91_minus_s0": 0.033969215810664366,
+    "n": 30
+   },
+   "turned_touchdown_to_hold_deg": {
+    "median_c91_minus_s0": 0.0922151817893706,
+    "n": 28
+   },
+   "turned_brake_to_hold_deg": {
+    "median_c91_minus_s0": 0.4138920787822684,
+    "n": 28
+   },
+   "err_at_hold_deg": {
+    "median_c91_minus_s0": 0.83256419478532,
+    "n": 28
+   },
+   "heading_err_deg": {
+    "median_c91_minus_s0": 0.83256419478532,
+    "n": 28
+   },
+   "t_brake": {
+    "median_c91_minus_s0": -0.019999999999999574,
+    "n": 30
+   },
+   "t_touchdown": {
+    "median_c91_minus_s0": 0.0,
+    "n": 34
+   },
+   "t_hold": {
+    "median_c91_minus_s0": -0.019999999999999574,
+    "n": 28
+   },
+   "slide_from_touchdown_mm": {
+    "median_c91_minus_s0": 0.4683776115118503,
+    "n": 34
+   },
+   "slide_touchdown_to_hold_mm": {
+    "median_c91_minus_s0": 0.5423096281184225,
+    "n": 28
+   },
+   "hold_foot_slide_mm": {
+    "median_c91_minus_s0": NaN,
+    "n": 34
+   },
+   "torso_drift_from_touchdown_mm": {
+    "median_c91_minus_s0": 0.8074794385273076,
+    "n": 34
+   },
+   "hold_drift_mm": {
+    "median_c91_minus_s0": NaN,
+    "n": 34
+   },
+   "stance_width_mm": {
+    "median_c91_minus_s0": -2.706819560917502,
+    "n": 34
+   },
+   "t_stop": null
+  },
+  "losses": {
+   "err_at_brake_deg": {
+    "median_c91_minus_s0": 0.016567455808399245,
+    "n": 33
+   },
+   "sensed_err_at_brake_deg": {
+    "median_c91_minus_s0": -0.008316056559294793,
+    "n": 33
+   },
+   "rate_at_brake_dps": {
+    "median_c91_minus_s0": -0.8013203914371116,
+    "n": 33
+   },
+   "turned_brake_to_touchdown_deg": {
+    "median_c91_minus_s0": 0.48796534287259163,
+    "n": 32
+   },
+   "turned_touchdown_to_hold_deg": {
+    "median_c91_minus_s0": -0.10126870639408025,
+    "n": 31
+   },
+   "turned_brake_to_hold_deg": {
+    "median_c91_minus_s0": 0.4136881719027343,
+    "n": 31
+   },
+   "err_at_hold_deg": {
+    "median_c91_minus_s0": 0.18770844326064662,
+    "n": 31
+   },
+   "heading_err_deg": {
+    "median_c91_minus_s0": 0.18770844326064662,
+    "n": 31
+   },
+   "t_brake": {
+    "median_c91_minus_s0": 0.019999999999999574,
+    "n": 33
+   },
+   "t_touchdown": {
+    "median_c91_minus_s0": -0.019999999999999574,
+    "n": 37
+   },
+   "t_hold": {
+    "median_c91_minus_s0": 0.0,
+    "n": 31
+   },
+   "slide_from_touchdown_mm": {
+    "median_c91_minus_s0": 0.7153778218019717,
+    "n": 37
+   },
+   "slide_touchdown_to_hold_mm": {
+    "median_c91_minus_s0": 0.26674742634104875,
+    "n": 31
+   },
+   "hold_foot_slide_mm": {
+    "median_c91_minus_s0": NaN,
+    "n": 37
+   },
+   "torso_drift_from_touchdown_mm": {
+    "median_c91_minus_s0": 0.3650278605055952,
+    "n": 37
+   },
+   "hold_drift_mm": {
+    "median_c91_minus_s0": NaN,
+    "n": 37
+   },
+   "stance_width_mm": {
+    "median_c91_minus_s0": -1.6360534534017006,
+    "n": 37
+   },
+   "t_stop": null
+  }
+ },
+ "regression_45_15": {
+  "rule": "regression_45_15_ok = all(trained[A]['both']['success_rate'] >= step0[A]['both']['success_rate'] - 0.05 - 1e-12 for A in ('45','15'))",
+  "tol": 0.05,
+  "rows": [
+   {
+    "angle": 45,
+    "direction": "left",
+    "metric": "success rate",
+    "step0": "24/50 = 0.480",
+    "c91": "25/50 = 0.500",
+    "denominator": 50,
+    "threshold": "not tested separately",
+    "pass": null,
+    "stops_step0_c91": [
+     8,
+     7
+    ],
+    "misses_step0_c91": [
+     9,
+     10
+    ],
+    "hold_fails_step0_c91": [
+     9,
+     8
+    ]
+   },
+   {
+    "angle": 45,
+    "direction": "right",
+    "metric": "success rate",
+    "step0": "24/50 = 0.480",
+    "c91": "28/50 = 0.560",
+    "denominator": 50,
+    "threshold": "not tested separately",
+    "pass": null,
+    "stops_step0_c91": [
+     3,
+     3
+    ],
+    "misses_step0_c91": [
+     16,
+     14
+    ],
+    "hold_fails_step0_c91": [
+     7,
+     5
+    ]
+   },
+   {
+    "angle": 45,
+    "direction": "pooled L+R (the tested value)",
+    "metric": "success rate",
+    "step0": "48/100 = 0.480",
+    "c91": "53/100 = 0.530",
+    "denominator": 100,
+    "threshold": ">= 0.480 - 0.05 = 0.430",
+    "pass": true,
+    "stops_step0_c91": [
+     11,
+     10
+    ],
+    "misses_step0_c91": [
+     25,
+     24
+    ],
+    "hold_fails_step0_c91": [
+     16,
+     13
+    ]
+   },
+   {
+    "angle": 15,
+    "direction": "left",
+    "metric": "success rate",
+    "step0": "25/50 = 0.500",
+    "c91": "22/50 = 0.440",
+    "denominator": 50,
+    "threshold": "not tested separately",
+    "pass": null,
+    "stops_step0_c91": [
+     2,
+     2
+    ],
+    "misses_step0_c91": [
+     16,
+     19
+    ],
+    "hold_fails_step0_c91": [
+     7,
+     7
+    ]
+   },
+   {
+    "angle": 15,
+    "direction": "right",
+    "metric": "success rate",
+    "step0": "25/50 = 0.500",
+    "c91": "21/50 = 0.420",
+    "denominator": 50,
+    "threshold": "not tested separately",
+    "pass": null,
+    "stops_step0_c91": [
+     3,
+     5
+    ],
+    "misses_step0_c91": [
+     17,
+     18
+    ],
+    "hold_fails_step0_c91": [
+     5,
+     6
+    ]
+   },
+   {
+    "angle": 15,
+    "direction": "pooled L+R (the tested value)",
+    "metric": "success rate",
+    "step0": "50/100 = 0.500",
+    "c91": "43/100 = 0.430",
+    "denominator": 100,
+    "threshold": ">= 0.500 - 0.05 = 0.450",
+    "pass": false,
+    "stops_step0_c91": [
+     5,
+     7
+    ],
+    "misses_step0_c91": [
+     33,
+     37
+    ],
+    "hold_fails_step0_c91": [
+     12,
+     13
+    ]
+   }
+  ],
+  "failed": [
+   {
+    "angle": 15,
+    "direction": "pooled L+R (the tested value)",
+    "metric": "success rate",
+    "step0": "50/100 = 0.500",
+    "c91": "43/100 = 0.430",
+    "denominator": 100,
+    "threshold": ">= 0.500 - 0.05 = 0.450",
+    "pass": false,
+    "stops_step0_c91": [
+     5,
+     7
+    ],
+    "misses_step0_c91": [
+     33,
+     37
+    ],
+    "hold_fails_step0_c91": [
+     12,
+     13
+    ]
+   }
+  ]
+ }
+}

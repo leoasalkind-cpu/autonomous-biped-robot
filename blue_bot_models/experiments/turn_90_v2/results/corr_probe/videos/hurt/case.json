@@ -1,0 +1,53 @@
+{
+ "name": "hurt",
+ "group_size": 5,
+ "cell": "grip_high",
+ "seed": 700003800,
+ "angle_deg": 45.0,
+ "outcome_s0": "heading_miss",
+ "outcome_c91": "stop",
+ "watch_t": 9.019999999999875,
+ "first_joint": null,
+ "request_deg_toward_command": 5.465668187528936,
+ "sensed_err_at_decision_deg": -5.465668187528936,
+ "true_err_at_trigger_deg": -5.509588519317646,
+ "wait_final_true_err_deg": -5.509588519317646,
+ "pivot_final_true_err_deg": null,
+ "pivot_achieved_true_deg": 13.6775507638474,
+ "stop_reason": "tilt",
+ "t_brake": 4.779999999999964,
+ "t_arc_settled": 8.019999999999897,
+ "t_trigger": 9.019999999999875,
+ "roles": {
+  "s0 (blue)": "wait",
+  "c91 (orange)": "wait + pivot"
+ },
+ "marks": {
+  "s0": {
+   "t_brake": 4.779999999999964,
+   "t_touchdown": 6.239999999999933,
+   "t_hold": 9.019999999999875,
+   "t_hold_end": 14.019999999999875,
+   "t_stop": null,
+   "stop_reason": null
+  },
+  "c91": {
+   "t_brake": 4.779999999999964,
+   "t_touchdown": 18.799999999999667,
+   "t_hold": null,
+   "t_hold_end": null,
+   "t_stop": 18.859999999999665,
+   "stop_reason": "tilt"
+  }
+ },
+ "videos": [
+  "hurt_motion.mp4",
+  "hurt_joints.mp4"
+ ],
+ "csv": [
+  "hurt_s0_trace.csv",
+  "hurt_c91_trace.csv"
+ ],
+ "frames_per_video": 1468,
+ "conventions": "PHYSICAL side in deploy order (index 0-3 = physical left leg, 4-7 = physical right; the MJCF chain named left_* is the\nphysical right leg), servo frame (true angle minus the per-servo zero offset). Foot 0 / 1 = the plant's foot order (load_l / load_r)."
+}

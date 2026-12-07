@@ -1,0 +1,82 @@
+{
+ "updated": "2026-12-04 13:32:51",
+ "supervisor_pid": 19235,
+ "stage": "finished",
+ "budget_per_run": 30000000,
+ "total_steps": 60000000,
+ "total_budget": 60000000,
+ "running": {},
+ "runs": {
+  "A_straight": {
+   "steps": 30000000,
+   "done": true,
+   "running": false,
+   "flagged": false,
+   "best": "checkpoint_5000k",
+   "last_monitor": "checkpoint_30000k"
+  },
+  "B_clearance": {
+   "steps": 30000000,
+   "done": true,
+   "running": false,
+   "flagged": false,
+   "best": "checkpoint_2000k",
+   "last_monitor": "checkpoint_30000k"
+  }
+ },
+ "flagged": {},
+ "repairs_used": 0,
+ "events_tail": [
+  {
+   "t": "10:01:11",
+   "msg": "launch B_clearance -> 25,000,000 steps (pid 26681)"
+  },
+  {
+   "t": "10:24:53",
+   "msg": "A_straight -> 20,000,000 complete (exit 0)"
+  },
+  {
+   "t": "10:24:53",
+   "msg": "launch A_straight -> 25,000,000 steps (pid 27133)"
+  },
+  {
+   "t": "11:26:37",
+   "msg": "B_clearance -> 25,000,000 complete (exit 0)"
+  },
+  {
+   "t": "11:26:37",
+   "msg": "launch B_clearance -> 30,000,000 steps (pid 28199)"
+  },
+  {
+   "t": "11:50:59",
+   "msg": "A_straight -> 25,000,000 complete (exit 0)"
+  },
+  {
+   "t": "11:50:59",
+   "msg": "launch A_straight -> 30,000,000 steps (pid 28673)"
+  },
+  {
+   "t": "12:53:13",
+   "msg": "B_clearance -> 30,000,000 complete (exit 0)"
+  },
+  {
+   "t": "13:11:34",
+   "msg": "A_straight -> 30,000,000 complete (exit 0)"
+  },
+  {
+   "t": "13:11:34",
+   "msg": "training queue finished; flagged: none"
+  },
+  {
+   "t": "13:11:34",
+   "stage": "held-out final + videos + gallery"
+  },
+  {
+   "t": "13:32:51",
+   "stage": "finished"
+  }
+ ],
+ "eta_training_end": "13:32",
+ "eta_gallery": "14:02",
+ "aggregate_steps_per_s": 1795.7879419670132
+}

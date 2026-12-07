@@ -1,0 +1,14 @@
+{
+ "steps_per_branch": 6900000,
+ "measured_steps_per_s": 1378.4,
+ "measured": "2026-11-30 23:12 V9-E 160k steps, no monitor (results/bench.log); V8-C ran 1,387 steps/s incl. monitors",
+ "rule": "user: plan 7M per branch at ~1,390-1,410 steps/s; if V9 is slower reduce all five budgets equally -> 7.0 h x measured rate / 5, rounded down to 50k",
+ "estimate_hours": {
+  "preflight": 0.01,
+  "training": 6.95,
+  "final eval (6 policies x 288 episodes)": 0.15,
+  "videos (2 x 6 walkers, parallel)": 0.1,
+  "monitors (15 per branch x 23 s measured)": 0.48,
+  "total": 7.69
+ }
+}

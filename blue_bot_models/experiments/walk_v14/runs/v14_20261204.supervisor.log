@@ -1,0 +1,59 @@
+[V14 supervisor 2026-12-04 04:11:50] supervisor pid 19210 (caffeinate pid 19215); deadline 2026-12-05 04:11
+Traceback (most recent call last):
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v14/v14/supervisor14.py", line 399, in <module>
+    main()
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v14/v14/supervisor14.py", line 378, in main
+    s.event(f'pre-run integrity (V12 and earlier): {r.stdout.strip()} | {s.parents_intact()}')
+                                                                         ^^^^^^^^^^^^^^^^^^
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v14/v14/supervisor14.py", line 329, in parents_intact
+    cfg = C13.load_config(self.root / 'config_used.json')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v14/v14/common14.py", line 30, in load_config
+    return json.loads(Path(path or CONFIG).read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v14/runs/v14_20261204/config_used.json'
+[V14 supervisor 2026-12-04 04:12:04] supervisor pid 19235 (caffeinate pid 19239); deadline 2026-12-05 04:11
+[V14 supervisor 2026-12-04 04:12:10] pre-run integrity (V12 and earlier): [V13 integrity] 7246 protected files: missing 0, changed 0 -> ALL MATCH | V13 parent checkpoints unchanged
+[V14 supervisor 2026-12-04 04:12:10] STAGE preflight
+[V14 supervisor 2026-12-04 04:14:03] STAGE benchmark (2 lanes in parallel, no monitor, ~4 min)
+[V14 supervisor 2026-12-04 04:15:59] budget 30,000,000 steps per lane (chunks of 5,000,000); benchmark ['897', '904'] steps/s per lane; planning 808; training ETA 10.3 h (~2026-12-04 14:35)
+[V14 supervisor 2026-12-04 04:15:59] frozen into the run: config, calibration (parents, reference clearance, disturbance sizes), servo delay check, preflight, budget
+[V14 supervisor 2026-12-04 04:15:59] STAGE training
+[V14 supervisor 2026-12-04 04:15:59] launch A_straight -> 5,000,000 steps (pid 19420)
+[V14 supervisor 2026-12-04 04:16:19] launch B_clearance -> 5,000,000 steps (pid 19488)
+[V14 supervisor 2026-12-04 04:44:31] FAILURE A_straight -> 5,000,000 (stalled: no log output for 25 min (killed)); attempt 1; traceback + log tail -> experiments/walk_v14/runs/v14_20261204/failures/A_straight_5000k_attempt1.txt
+[V14 supervisor 2026-12-04 04:44:31] A_straight: one local retry from its latest valid checkpoint
+[V14 supervisor 2026-12-04 04:44:31] launch A_straight -> 5,000,000 steps (pid 20389)
+[V14 supervisor 2026-12-04 05:42:54] B_clearance -> 5,000,000 complete (exit 0)
+[V14 supervisor 2026-12-04 05:42:54] launch B_clearance -> 10,000,000 steps (pid 21853)
+[V14 supervisor 2026-12-04 06:06:56] A_straight -> 5,000,000 complete (exit 0)
+[V14 supervisor 2026-12-04 06:06:56] launch A_straight -> 10,000,000 steps (pid 22303)
+[V14 supervisor 2026-12-04 07:09:00] B_clearance -> 10,000,000 complete (exit 0)
+[V14 supervisor 2026-12-04 07:09:00] launch B_clearance -> 15,000,000 steps (pid 23437)
+[V14 supervisor 2026-12-04 07:31:11] A_straight -> 10,000,000 complete (exit 0)
+[V14 supervisor 2026-12-04 07:31:11] launch A_straight -> 15,000,000 steps (pid 23856)
+[V14 supervisor 2026-12-04 08:00:03] morning snapshot started (pid 24412; log experiments/walk_v14/runs/v14_20261204/logs/snapshot.log)
+[V14 supervisor 2026-12-04 08:07:44] morning snapshot built: experiments/walk_v14/runs/v14_20261204/snapshot
+[V14 supervisor 2026-12-04 08:36:46] B_clearance -> 15,000,000 complete (exit 0)
+[V14 supervisor 2026-12-04 08:36:46] launch B_clearance -> 20,000,000 steps (pid 25144)
+[V14 supervisor 2026-12-04 08:59:37] A_straight -> 15,000,000 complete (exit 0)
+[V14 supervisor 2026-12-04 08:59:37] launch A_straight -> 20,000,000 steps (pid 25581)
+[V14 supervisor 2026-12-04 10:01:11] B_clearance -> 20,000,000 complete (exit 0)
+[V14 supervisor 2026-12-04 10:01:11] launch B_clearance -> 25,000,000 steps (pid 26681)
+[V14 supervisor 2026-12-04 10:24:53] A_straight -> 20,000,000 complete (exit 0)
+[V14 supervisor 2026-12-04 10:24:53] launch A_straight -> 25,000,000 steps (pid 27133)
+[V14 supervisor 2026-12-04 11:26:37] B_clearance -> 25,000,000 complete (exit 0)
+[V14 supervisor 2026-12-04 11:26:37] launch B_clearance -> 30,000,000 steps (pid 28199)
+[V14 supervisor 2026-12-04 11:50:59] A_straight -> 25,000,000 complete (exit 0)
+[V14 supervisor 2026-12-04 11:50:59] launch A_straight -> 30,000,000 steps (pid 28673)
+[V14 supervisor 2026-12-04 12:53:13] B_clearance -> 30,000,000 complete (exit 0)
+[V14 supervisor 2026-12-04 13:11:34] A_straight -> 30,000,000 complete (exit 0)
+[V14 supervisor 2026-12-04 13:11:34] training queue finished; flagged: none
+[V14 supervisor 2026-12-04 13:11:34] STAGE held-out final + videos + gallery
+[V14 supervisor 2026-12-04 13:32:51] STAGE finished

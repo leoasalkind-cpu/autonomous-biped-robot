@@ -1,0 +1,31 @@
+{
+ "lane": "A_5cm",
+ "loaded_from": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v16/runs/v16_20261204/A_5cm/checkpoints/checkpoint_5000k.zip",
+ "resumed": true,
+ "ppo": {
+  "learning_rate": 3e-05,
+  "clip_range": 0.1,
+  "target_kl": 0.01,
+  "n_epochs": 10,
+  "n_steps": 512,
+  "batch_size": 512,
+  "gamma": 0.99,
+  "gae_lambda": 0.95,
+  "ent_coef": 0.0,
+  "vf_coef": 0.5,
+  "max_grad_norm": 1.0
+ },
+ "argv": [
+  "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v16/v16/train16.py",
+  "--run",
+  "v16_20261204",
+  "--name",
+  "A_5cm",
+  "--until",
+  "10000000"
+ ],
+ "pid": 70288,
+ "until": 10000000,
+ "env_seed": 5016,
+ "simulation_only": true
+}

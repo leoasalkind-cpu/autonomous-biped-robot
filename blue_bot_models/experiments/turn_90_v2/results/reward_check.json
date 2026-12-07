@@ -1,0 +1,619 @@
+{
+ "gamma": 0.99,
+ "episodes": 848,
+ "categories": {
+  "success": 420,
+  "hold_fail": 92,
+  "heading_miss": 239,
+  "timeout": 0,
+  "late_stop": 14,
+  "early_stop": 83
+ },
+ "controller_variant": {},
+ "old_weights": {
+  "shaping": 1.0,
+  "prog": 2.0,
+  "path": 0.5,
+  "slip": 0.3,
+  "tilt": 0.3,
+  "act": 0.05,
+  "time": 0.02,
+  "hold_bonus": 20.0,
+  "hold_err_deg": 2.0,
+  "hold_drift": 10.0,
+  "slide_w": 10.0,
+  "success": 10.0,
+  "miss": 0.0,
+  "unsafe": -100.0,
+  "timeout": -20.0,
+  "hold_q": 0.0
+ },
+ "old": {
+  "ok": false,
+  "distributions": {
+   "success": {
+    "n": 420,
+    "G_p05": -664.3273187999391,
+    "G_median": -171.76840995967507,
+    "G_p95": -10.890677464574743,
+    "G0disc_p05": -54.35041779947799,
+    "G0disc_median": -10.878650814939146,
+    "G0disc_p95": 2.3665379649765588
+   },
+   "hold_fail": {
+    "n": 92,
+    "G_p05": -815.7115304100588,
+    "G_median": -224.11680603634187,
+    "G_p95": -43.59909518622533,
+    "G0disc_p05": -55.98008014423902,
+    "G0disc_median": -22.041216379547752,
+    "G0disc_p95": 0.27559258804498893
+   },
+   "heading_miss": {
+    "n": 239,
+    "G_p05": -783.1556496721188,
+    "G_median": -249.2264798644495,
+    "G_p95": -49.41081372881069,
+    "G0disc_p05": -69.49270410044801,
+    "G0disc_median": -22.907425033303646,
+    "G0disc_p95": 1.7914324961842634
+   },
+   "timeout": {
+    "n": 751,
+    "G_p05": -840.5033933915004,
+    "G_median": -307.3301479216548,
+    "G_p95": -101.84940832179956,
+    "G0disc_p05": null,
+    "G0disc_median": null,
+    "G0disc_p95": null
+   },
+   "late_stop": {
+    "n": 14,
+    "G_p05": -414.01567012208875,
+    "G_median": -205.77500211196752,
+    "G_p95": -129.63023036328033,
+    "G0disc_p05": -61.66541372881814,
+    "G0disc_median": -49.94821194972984,
+    "G0disc_p95": -13.91804559566954
+   },
+   "early_stop": {
+    "n": 83,
+    "G_p05": -545.0207265064051,
+    "G_median": -138.40406644264584,
+    "G_p95": -91.18101195489004,
+    "G0disc_p05": -75.96542284865319,
+    "G0disc_median": -46.42664802756037,
+    "G0disc_p95": -6.482018682037322
+   }
+  },
+  "K1_ordering": {
+   "order_required": "success > hold failure and heading miss > timeout > protective stops (early and late stops are one class)",
+   "medians": {
+    "success": -171.76840995967507,
+    "hold_fail": -224.11680603634187,
+    "heading_miss": -249.2264798644495,
+    "timeout": -307.3301479216548,
+    "late_stop": -205.77500211196752,
+    "early_stop": -138.40406644264584
+   },
+   "medians_ok": false,
+   "timeout_note": "no episode timed out; every timeout here is the counterfactual of a recorded episode that reached HOLD_HOME (same ticks up to HOLD_HOME, then standing still to t_max, then the timeout penalty)",
+   "matched_pairs_checked": 1619,
+   "matched_pairs_where_better_outcome_scores_lower": 121,
+   "inversions_by_kind": {
+    "success<=hold_fail": 13,
+    "success<=heading_miss": 20,
+    "success<=early_stop": 7,
+    "timeout<=early_stop": 23,
+    "heading_miss<=timeout": 22,
+    "success<=timeout": 15,
+    "timeout<=late_stop": 5,
+    "hold_fail<=late_stop": 1,
+    "hold_fail<=early_stop": 2,
+    "heading_miss<=early_stop": 10,
+    "hold_fail<=timeout": 1,
+    "heading_miss<=late_stop": 2
+   },
+   "ok": false
+  },
+  "K2_stop_early": {
+   "undisc_violations": 198537,
+   "disc_violations": 63864,
+   "ticks_checked": 321707,
+   "episodes_with_violation": {
+    "success": 304,
+    "hold_fail": 73,
+    "heading_miss": 191
+   },
+   "worst_margin_disc": -151.95059825153373,
+   "worst_margin_undisc": -1003.3556174222156
+  },
+  "K3_wait_longer": {
+   "wait_violations_undisc": 0,
+   "wait_violations_disc": 337,
+   "stall_violations": 337,
+   "episodes_checked": 751,
+   "by_cat": {
+    "hold_fail": 90,
+    "heading_miss": 238,
+    "success": 9
+   }
+  },
+  "K4_signal_at_braking": {
+   "discounted_success_minus_miss_terminal_gap_median": 2.148744477060795,
+   "braking_to_hold_ticks_median": 153.0,
+   "shaping_return_sd_from_braking": 51.87118555115103,
+   "signal_to_spread": 0.041424626297424466,
+   "episodes": 357
+  }
+ },
+ "grid_size": 144,
+ "grid_passing": 64,
+ "choice_rule": "all of K1-K3 pass with zero violations and K4 signal >= 1; then the smallest largest-term magnitude, then the larger shaping scale, then the larger K4 signal",
+ "chosen_weights": {
+  "shaping": 0.1,
+  "prog": 2.0,
+  "path": 0.25,
+  "slip": 0.3,
+  "tilt": 0.3,
+  "act": 0.05,
+  "time": 0.02,
+  "hold_bonus": 20.0,
+  "hold_err_deg": 2.0,
+  "hold_drift": 0.0,
+  "slide_w": 0.0,
+  "success": 100.0,
+  "miss": 0.0,
+  "unsafe": -200.0,
+  "timeout": -150.0,
+  "hold_q": 0.0
+ },
+ "new": {
+  "ok": true,
+  "distributions": {
+   "success": {
+    "n": 420,
+    "G_p05": 65.94529549146458,
+    "G_median": 93.22485510049975,
+    "G_p95": 108.28826032855463,
+    "G0disc_p05": -2.520522197495922,
+    "G0disc_median": 0.9684030913906003,
+    "G0disc_p95": 10.053743204889974
+   },
+   "hold_fail": {
+    "n": 92,
+    "G_p05": -39.03757630979789,
+    "G_median": -10.282581597284587,
+    "G_p95": 4.504512680907457,
+    "G0disc_p05": -4.067352887438912,
+    "G0disc_median": -0.8894299831210575,
+    "G0disc_p95": 0.6037464542794736
+   },
+   "heading_miss": {
+    "n": 239,
+    "G_p05": -44.13666338917483,
+    "G_median": -12.798138343232585,
+    "G_p95": -2.6724403289736722,
+    "G0disc_p05": -5.039422316759208,
+    "G0disc_median": -1.4267708335904155,
+    "G0disc_p95": 0.5711434421480448
+   },
+   "timeout": {
+    "n": 751,
+    "G_p05": -199.10302143505714,
+    "G_median": -169.41162261410528,
+    "G_p95": -157.50233366489454,
+    "G0disc_p05": null,
+    "G0disc_median": null,
+    "G0disc_p95": null
+   },
+   "late_stop": {
+    "n": 14,
+    "G_p05": -219.65132450203023,
+    "G_median": -208.10302494351595,
+    "G_p95": -201.77786251682724,
+    "G0disc_p05": -80.79820669849656,
+    "G0disc_median": -16.753230227441406,
+    "G0disc_p95": -3.3453568145228885
+   },
+   "early_stop": {
+    "n": 83,
+    "G_p05": -227.82335726152402,
+    "G_median": -203.03424393539493,
+    "G_p95": -198.74003510758908,
+    "G0disc_p05": -144.4054355220168,
+    "G0disc_median": -33.649233261948076,
+    "G0disc_p95": -4.5920777281310245
+   }
+  },
+  "K1_ordering": {
+   "order_required": "success > hold failure and heading miss > timeout > protective stops (early and late stops are one class)",
+   "medians": {
+    "success": 93.22485510049975,
+    "hold_fail": -10.282581597284587,
+    "heading_miss": -12.798138343232585,
+    "timeout": -169.41162261410528,
+    "late_stop": -208.10302494351595,
+    "early_stop": -203.03424393539493
+   },
+   "medians_ok": true,
+   "timeout_note": "no episode timed out; every timeout here is the counterfactual of a recorded episode that reached HOLD_HOME (same ticks up to HOLD_HOME, then standing still to t_max, then the timeout penalty)",
+   "matched_pairs_checked": 1619,
+   "matched_pairs_where_better_outcome_scores_lower": 0,
+   "inversions_by_kind": {},
+   "ok": true
+  },
+  "K2_stop_early": {
+   "undisc_violations": 0,
+   "disc_violations": 0,
+   "ticks_checked": 321707,
+   "episodes_with_violation": {},
+   "worst_margin_disc": 184.1391178718252,
+   "worst_margin_undisc": 138.95349877447404
+  },
+  "K3_wait_longer": {
+   "wait_violations_undisc": 0,
+   "wait_violations_disc": 0,
+   "stall_violations": 0,
+   "episodes_checked": 751,
+   "by_cat": {}
+  },
+  "K4_signal_at_braking": {
+   "discounted_success_minus_miss_terminal_gap_median": 21.48744477060795,
+   "braking_to_hold_ticks_median": 153.0,
+   "shaping_return_sd_from_braking": 2.7677448281148345,
+   "signal_to_spread": 7.763520882538681,
+   "episodes": 357
+  }
+ },
+ "matched_examples": [
+  {
+   "start": {
+    "cell": "grip_high",
+    "seed": 703003000,
+    "angle_deg": -90.0
+   },
+   "runs": [
+    {
+     "mode": "deterministic",
+     "outcome": "heading_miss",
+     "ticks": 612,
+     "old_G": -661.7753698723101,
+     "old_G0disc": -42.07121865317215,
+     "new_G": -34.735747223618155,
+     "new_G0disc": -2.5918597791378324
+    },
+    {
+     "mode": "stochastic",
+     "outcome": "early_stop",
+     "ticks": 402,
+     "old_G": -515.9143638116252,
+     "old_G0disc": -46.42664802756037,
+     "new_G": -225.87422912838113,
+     "new_G0disc": -6.2965819668953795
+    }
+   ]
+  },
+  {
+   "start": {
+    "cell": "grip_high",
+    "seed": 703003000,
+    "angle_deg": 15.0
+   },
+   "runs": [
+    {
+     "mode": "deterministic",
+     "outcome": "success",
+     "ticks": 237,
+     "old_G": -143.58111445615398,
+     "old_G0disc": -35.99682860585423,
+     "new_G": 92.1030060046786,
+     "new_G0disc": 7.266826873468516
+    },
+    {
+     "mode": "stochastic",
+     "outcome": "hold_fail",
+     "ticks": 237,
+     "old_G": -147.01765464998715,
+     "old_G0disc": -36.282354328556494,
+     "new_G": -7.413580543819884,
+     "new_G0disc": -2.0562609300188512
+    }
+   ]
+  },
+  {
+   "start": {
+    "cell": "grip_high",
+    "seed": 703003000,
+    "angle_deg": 45.0
+   },
+   "runs": [
+    {
+     "mode": "deterministic",
+     "outcome": "success",
+     "ticks": 400,
+     "old_G": -458.5134301151518,
+     "old_G0disc": -49.08915745111134,
+     "new_G": 76.83503737149589,
+     "new_G0disc": -0.7375233824325859
+    },
+    {
+     "mode": "stochastic",
+     "outcome": "heading_miss",
+     "ticks": 403,
+     "old_G": -504.09001946500376,
+     "old_G0disc": -52.675107108206525,
+     "new_G": -25.354476819446205,
+     "new_G0disc": -2.681836831400897
+    }
+   ]
+  },
+  {
+   "start": {
+    "cell": "grip_high",
+    "seed": 703003000,
+    "angle_deg": 90.0
+   },
+   "runs": [
+    {
+     "mode": "deterministic",
+     "outcome": "heading_miss",
+     "ticks": 544,
+     "old_G": -668.1328438645701,
+     "old_G0disc": -47.05402870010324,
+     "new_G": -31.198739780311385,
+     "new_G0disc": -2.2918601075303457
+    },
+    {
+     "mode": "stochastic",
+     "outcome": "early_stop",
+     "ticks": 399,
+     "old_G": -460.5411915427479,
+     "old_G0disc": -48.355069022896956,
+     "new_G": -220.33216440961056,
+     "new_G0disc": -6.182231818564587
+    }
+   ]
+  },
+  {
+   "start": {
+    "cell": "grip_high",
+    "seed": 703003001,
+    "angle_deg": -45.0
+   },
+   "runs": [
+    {
+     "mode": "deterministic",
+     "outcome": "heading_miss",
+     "ticks": 365,
+     "old_G": -254.54043624641093,
+     "old_G0disc": -6.324902080750074,
+     "new_G": -11.742006295817529,
+     "new_G0disc": 0.7432822122596769
+    },
+    {
+     "mode": "stochastic",
+     "outcome": "success",
+     "ticks": 375,
+     "old_G": -254.43008382923617,
+     "old_G0disc": -5.416514004676046,
+     "new_G": 87.8134670541694,
+     "new_G0disc": 3.0760727597970687
+    }
+   ]
+  },
+  {
+   "start": {
+    "cell": "grip_high",
+    "seed": 703003001,
+    "angle_deg": 15.0
+   },
+   "runs": [
+    {
+     "mode": "deterministic",
+     "outcome": "success",
+     "ticks": 234,
+     "old_G": -21.125645553169182,
+     "old_G0disc": -1.798924879725715,
+     "new_G": 99.69857205382164,
+     "new_G0disc": 9.792009569757724
+    },
+    {
+     "mode": "stochastic",
+     "outcome": "heading_miss",
+     "ticks": 234,
+     "old_G": -41.701076644633375,
+     "old_G0disc": -5.555322567969272,
+     "new_G": -2.679793323449956,
+     "new_G0disc": -0.24115189447288243
+    }
+   ]
+  },
+  {
+   "start": {
+    "cell": "grip_high",
+    "seed": 703003002,
+    "angle_deg": -90.0
+   },
+   "runs": [
+    {
+     "mode": "deterministic",
+     "outcome": "heading_miss",
+     "ticks": 525,
+     "old_G": -573.059177523121,
+     "old_G0disc": -19.23647321108456,
+     "new_G": -27.553496691492004,
+     "new_G0disc": -0.514572330753878
+    },
+    {
+     "mode": "stochastic",
+     "outcome": "success",
+     "ticks": 553,
+     "old_G": -629.8932457405836,
+     "old_G0disc": -22.046465408587697,
+     "new_G": 71.02389208112302,
+     "new_G0disc": -0.3423603242315079
+    }
+   ]
+  },
+  {
+   "start": {
+    "cell": "grip_high",
+    "seed": 703003002,
+    "angle_deg": 45.0
+   },
+   "runs": [
+    {
+     "mode": "deterministic",
+     "outcome": "heading_miss",
+     "ticks": 350,
+     "old_G": -45.79308900007054,
+     "old_G0disc": 9.104869416549148,
+     "new_G": -2.4062906411017853,
+     "new_G0disc": 1.2957692554002684
+    },
+    {
+     "mode": "stochastic",
+     "outcome": "success",
+     "ticks": 365,
+     "old_G": -74.57524429540095,
+     "old_G0disc": 3.7090180921504534,
+     "new_G": 100.20166576942182,
+     "new_G0disc": 3.5770940409580883
+    }
+   ]
+  }
+ ],
+ "passing_examples": [
+  {
+   "W": {
+    "shaping": 0.1,
+    "path": 0.25,
+    "success": 50.0,
+    "unsafe": -200.0,
+    "timeout": -150.0,
+    "time": 0.02,
+    "hold_q": 0.0
+   },
+   "magnitude": 200.0,
+   "k4": 3.88176044126934
+  },
+  {
+   "W": {
+    "shaping": 0.1,
+    "path": 0.25,
+    "success": 50.0,
+    "unsafe": -200.0,
+    "timeout": -150.0,
+    "time": 0.02,
+    "hold_q": 10.0
+   },
+   "magnitude": 200.0,
+   "k4": 3.88176044126934
+  },
+  {
+   "W": {
+    "shaping": 0.1,
+    "path": 0.25,
+    "success": 50.0,
+    "unsafe": -200.0,
+    "timeout": -150.0,
+    "time": 0.02,
+    "hold_q": 20.0
+   },
+   "magnitude": 200.0,
+   "k4": 3.8817604412693405
+  },
+  {
+   "W": {
+    "shaping": 0.1,
+    "path": 0.25,
+    "success": 100.0,
+    "unsafe": -200.0,
+    "timeout": -150.0,
+    "time": 0.02,
+    "hold_q": 0.0
+   },
+   "magnitude": 200.0,
+   "k4": 7.763520882538681
+  },
+  {
+   "W": {
+    "shaping": 0.1,
+    "path": 0.25,
+    "success": 100.0,
+    "unsafe": -200.0,
+    "timeout": -150.0,
+    "time": 0.02,
+    "hold_q": 10.0
+   },
+   "magnitude": 200.0,
+   "k4": 7.763520882538681
+  },
+  {
+   "W": {
+    "shaping": 0.1,
+    "path": 0.25,
+    "success": 100.0,
+    "unsafe": -200.0,
+    "timeout": -150.0,
+    "time": 0.02,
+    "hold_q": 20.0
+   },
+   "magnitude": 200.0,
+   "k4": 7.763520882538681
+  },
+  {
+   "W": {
+    "shaping": 0.1,
+    "path": 0.25,
+    "success": 200.0,
+    "unsafe": -200.0,
+    "timeout": -150.0,
+    "time": 0.02,
+    "hold_q": 0.0
+   },
+   "magnitude": 220.0,
+   "k4": 15.52704176507736
+  },
+  {
+   "W": {
+    "shaping": 0.1,
+    "path": 0.25,
+    "success": 200.0,
+    "unsafe": -200.0,
+    "timeout": -150.0,
+    "time": 0.02,
+    "hold_q": 10.0
+   },
+   "magnitude": 230.0,
+   "k4": 15.52704176507736
+  },
+  {
+   "W": {
+    "shaping": 0.1,
+    "path": 0.25,
+    "success": 200.0,
+    "unsafe": -200.0,
+    "timeout": -150.0,
+    "time": 0.02,
+    "hold_q": 20.0
+   },
+   "magnitude": 240.0,
+   "k4": 15.52704176507736
+  },
+  {
+   "W": {
+    "shaping": 0.25,
+    "path": 0.5,
+    "success": 100.0,
+    "unsafe": -300.0,
+    "timeout": -150.0,
+    "time": 0.02,
+    "hold_q": 10.0
+   },
+   "magnitude": 300.0,
+   "k4": 1.6569850518969784
+  }
+ ]
+}

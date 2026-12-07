@@ -1,0 +1,29 @@
+{
+ "title": "20 cm vs 30 cm arc at +-90 deg: comparison rule, frozen before any episode is run",
+ "frozen_at": "2026-11-28, before t91/radius_probe.py run was first executed; sha256 stored in results/radius_probe/summary.json",
+ "versions": {
+  "R30": "c91_0k weights (identical to C2 arc_C2_1500k) + the turn_90_v2 C90 arc controller at radius 0.30 m + the multi-step correction (wait 1.0 s, trigger 0.5 s outside +-3 deg, P90 pivot to within 1 deg) = the reference",
+  "R20": "identical to R30 except radius 0.20 m (radius isolated: same weights, braking, wait, trigger and correction). Caveat stated up front: the policy receives R/0.3 as an input and these weights were trained only at 0.30 m",
+  "B2_20": "SEPARATE, labelled 'different weights': B2 arc_B2_850k (trained at 0.20 m) in the same controller + correction at 0.20 m; compared with R30 for information only, never part of the rule"
+ },
+ "seeds": "fresh T91_DEV offset 840, 40 per physics cell (6 cells), turn_left(90) and turn_right(90) on each, identical across versions",
+ "counting": "every standable attempt counts, early stops included; left and right reported separately and pooled",
+ "path_definitions": {
+  "frame": "start frame (x = initial forward, y = toward the turn; right turns mirrored only for pooled statistics), equal-scale axes",
+  "smoothing": "torso xy averaged over one gait cycle (26 ticks = 0.52 s, centred), as in results/stop_probe",
+  "deviation": "smoothed torso distance from the intended circle's centre minus R (negative = inside the arc), from the command to braking start",
+  "progress": "angle of the smoothed torso position around the intended centre / commanded angle",
+  "divergence_onset": "first time the smoothed path is more than 20 mm from the intended circle and stays more than 20 mm for at least 0.5 s (or until braking)",
+  "circle_fit": "algebraic (Kasa) circle fit to the smoothed path from 30 mm of travel to braking; 'meaningful' only if residual RMS <= 5 mm and the fitted arc sweeps >= 30 deg about its own centre; also fitted separately on the first and second half of that segment",
+  "first_clear_divergence_between_radii (videos)": "first time after the command that the two runs' true headings differ by more than 2 deg or their smoothed torso positions by more than 20 mm"
+ },
+ "rule_R20_vs_R30_paired": {
+  "P1_success": "R20 - R30 paired net successes >= 1 with one-sided sign test p <= 0.05, and neither direction worse by more than 5 % of that direction's scored attempts",
+  "P2_stops": "R20 protective stops <= R30 stops + max(2, 0.02 x scored attempts)",
+  "P3_path_fit": "R20 median RMS deviation from its own circle before braking (mm) <= R30's",
+  "PURSUE_20cm": "P1 and P2 and P3",
+  "KEEP_30cm": "R30 - R20 paired net >= 1 with one-sided p <= 0.05, or P2 fails",
+  "NEITHER_RADIUS_EXPLAINS": "otherwise; the report then states whether the early-divergence pattern (sign of the early deviation, onset progress) is shared by both radii"
+ },
+ "representative_fresh_case": "among pairs where both radii are standable and neither stopped: the pair whose (R30 RMS deviation, R20 RMS deviation, R30 onset progress, R20 onset progress) is closest to the medians, each scaled by its interquartile range; ties -> lowest seed"
+}

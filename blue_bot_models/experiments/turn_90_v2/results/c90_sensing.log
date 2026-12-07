@@ -1,0 +1,59 @@
+  [sensing] 76/768, 20 s
+  [sensing] 152/768, 34 s
+  [sensing] 228/768, 49 s
+  [sensing] 304/768, 63 s
+  [sensing] 380/768, 74 s
+  [sensing] 456/768, 93 s
+  [sensing] 532/768, 107 s
+  [sensing] 608/768, 120 s
+  [sensing] 684/768, 131 s
+  [sensing] 760/768, 139 s
+imu                90  L 54/99 R 55/99  stops 13/14  miss under/over L 18/9 R 13/9  err p05/50/95 -5.925762844743645/-0.4197808657212505/5.812049339601444
+imu                45  L 14/30 R 15/30  stops 2/2  miss under/over L 9/3 R 5/2  err p05/50/95 -6.2661594359566894/-0.3380518844624696/3.4303441823314085
+imu                15  L 15/30 R 17/30  stops 1/3  miss under/over L 2/9 R 1/7  err p05/50/95 -3.5257148823583346/0.8022339065918676/6.149655316255596
+truth              90  L 53/99 R 49/99  stops 14/16  miss under/over L 17/9 R 11/14  err p05/50/95 -4.253952446234171/-0.3872327525453443/4.9579334155594
+truth              45  L 18/30 R 13/30  stops 2/1  miss under/over L 4/3 R 5/4  err p05/50/95 -5.96924264927511/-0.010475976751514793/3.591306377920046
+truth              15  L 14/30 R 15/30  stops 1/3  miss under/over L 2/10 R 2/8  err p05/50/95 -3.3333543966511723/1.1083241134756552/5.9725080056203765
+{
+ "n": 171,
+ "final_true_err_sd_deg": 3.428450579288657,
+ "sensing_err_at_hold_sd_deg": 1.0175236671418728,
+ "final_sensed_err_sd_deg": 3.337769961544445,
+ "corr_final_true_err_vs_sensing_err": 0.23633445288372357,
+ "note": "final true error = final sensed error - (sensed - true): if the controller ends near its own sensed target, the true error mirrors the sensing error"
+} {
+ "90": {
+  "success->success": 91,
+  "heading_miss->heading_miss": 34,
+  "stop->stop": 24,
+  "success->heading_miss": 11,
+  "heading_miss->success": 8,
+  "hold_fail->hold_fail": 7,
+  "hold_fail->heading_miss": 6,
+  "success->hold_fail": 5,
+  "heading_miss->stop": 4,
+  "heading_miss->hold_fail": 3,
+  "stop->success": 3,
+  "success->stop": 2
+ },
+ "45": {
+  "success->success": 26,
+  "heading_miss->heading_miss": 13,
+  "hold_fail->hold_fail": 6,
+  "stop->stop": 3,
+  "heading_miss->success": 3,
+  "heading_miss->hold_fail": 3,
+  "success->heading_miss": 2,
+  "hold_fail->heading_miss": 1,
+  "success->hold_fail": 1,
+  "hold_fail->success": 1,
+  "stop->success": 1
+ },
+ "15": {
+  "success->success": 29,
+  "heading_miss->heading_miss": 19,
+  "hold_fail->hold_fail": 5,
+  "stop->stop": 4,
+  "success->heading_miss": 3
+ }
+}

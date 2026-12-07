@@ -1,0 +1,22 @@
+{
+ "id": "new_hardware",
+ "status": "PLACEHOLDER - NOT USED BY ANY RUN. Fill in only after the boards are identified and measured.",
+ "to_identify": {
+  "imu_board": null,
+  "imu_chip": null,
+  "controller_board": null,
+  "firmware": null,
+  "interfaces": null
+ },
+ "to_measure": [
+  "heading scale error over +-90 / +-180 deg turns (several repeats, both directions)",
+  "heading drift deg/min at rest",
+  "heading noise deg (standing still)",
+  "gyro noise rad/s, bias, vibration spectrum while stepping",
+  "gravity-vector noise",
+  "sample rate and age of each reading at the 50 Hz control tick",
+  "servo position read rate",
+  "whether the new controller board can read servo load / current or foot contact (would change what a settle rule can use)"
+ ],
+ "assumptions": null
+}

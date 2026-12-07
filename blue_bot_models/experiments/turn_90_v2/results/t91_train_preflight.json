@@ -1,0 +1,114 @@
+{
+ "wall_s": 38.05998778343201,
+ "steps": 14336,
+ "checkpoints": [
+  "c91_0k.zip",
+  "c91_7k.zip",
+  "c91_14k.zip"
+ ],
+ "gates_logged": 3,
+ "init_check": {
+  "init_actor_max_abs_diff_vs_c90_0k_npz": 1.2705710056293285e-07,
+  "policy_state_max_abs_diff_vs_c90_0k_zip": 0.0,
+  "trainable_parameters": 136595,
+  "log_std": [
+   -2.0376999378204346,
+   -2.0318000316619873,
+   -2.078000068664551,
+   -2.1182000637054443,
+   -2.0376999378204346,
+   -2.0318000316619873,
+   -2.078000068664551,
+   -2.1182000637054443,
+   -2.0039000511169434
+  ]
+ },
+ "step0_files": {
+  "c90_0k_sha256": {
+   ".zip": "96bb24e5ca3bd65923beeca1d0d6db3d06c5f7cde31c68f40aa1565fa62a85f2",
+   ".actor.npz": "31ba034fbefbf7797349feef822d74c782246184448f9682fdba23fb865e8049"
+  },
+  "policy_state_diff_vs_C2_parent": 0.0
+ },
+ "controller": {},
+ "reward": {
+  "shaping": 0.1,
+  "prog": 2.0,
+  "path": 0.25,
+  "slip": 0.3,
+  "tilt": 0.3,
+  "act": 0.05,
+  "time": 0.02,
+  "hold_bonus": 20.0,
+  "hold_err_deg": 2.0,
+  "hold_drift": 0.0,
+  "slide_w": 0.0,
+  "success": 100.0,
+  "miss": 0.0,
+  "unsafe": -200.0,
+  "timeout": -150.0,
+  "hold_q": 0.0
+ },
+ "seed_ranges": {
+  "train": [
+   710000000,
+   750000000
+  ],
+  "gate": [
+   "T91_SELECT",
+   0
+  ],
+  "select": [
+   "T91_SELECT",
+   100
+  ],
+  "confirm": [
+   "T91_CONFIRM",
+   0
+  ],
+  "reserved_untouched": {
+   "T90_FINAL": [
+    502000000,
+    502006000
+   ]
+  }
+ },
+ "integrity": {
+  "turn_90_v1_verify": null,
+  "turn_90_v1_files": 302,
+  "t91_code": 9,
+  "hardware_profile": 1,
+  "ok": true
+ },
+ "episode_mix_after_2_rollouts": {
+  "90R": 12,
+  "15R": 5,
+  "90L": 13,
+  "45R": 5,
+  "45L": 3,
+  "15L": 1
+ },
+ "done": {
+  "steps": 14336,
+  "stop_reason": "budget",
+  "best_gate_success_90": 0.5833333333333334,
+  "walker_hash": "26c95a6bddb3d82d4a82fc408de65badcb5a08c0437ae3ea1867e1c735ff0b17",
+  "integrity": "match",
+  "finished": "2026-11-28 15:21:55"
+ },
+ "reload_torch_vs_numpy_max_abs": 1.271270813063552e-07,
+ "step0_reload_vs_c90_0k_npz_max_abs": 1.348861741745644e-07,
+ "policy_moved_after_2_rollouts": 0.01131827446819511,
+ "stop_rule_path": {
+  "stop_reason": "success",
+  "steps": 21504,
+  "budget": 35840
+ },
+ "integrity_after": {
+  "turn_90_v1_verify": null,
+  "turn_90_v1_files": 302,
+  "t91_code": 9,
+  "hardware_profile": 1,
+  "ok": true
+ }
+}

@@ -1,0 +1,162 @@
+{
+ "rule": "regression_45_15_ok = all(trained[A]['both']['success_rate'] >= step0[A]['both']['success_rate'] - 0.05 - 1e-12 for A in ('45','15'))",
+ "tol": 0.05,
+ "rows": [
+  {
+   "angle": 45,
+   "direction": "left",
+   "metric": "success rate",
+   "step0": "24/50 = 0.480",
+   "c91": "25/50 = 0.500",
+   "denominator": 50,
+   "threshold": "not tested separately",
+   "pass": null,
+   "stops_step0_c91": [
+    8,
+    7
+   ],
+   "misses_step0_c91": [
+    9,
+    10
+   ],
+   "hold_fails_step0_c91": [
+    9,
+    8
+   ]
+  },
+  {
+   "angle": 45,
+   "direction": "right",
+   "metric": "success rate",
+   "step0": "24/50 = 0.480",
+   "c91": "28/50 = 0.560",
+   "denominator": 50,
+   "threshold": "not tested separately",
+   "pass": null,
+   "stops_step0_c91": [
+    3,
+    3
+   ],
+   "misses_step0_c91": [
+    16,
+    14
+   ],
+   "hold_fails_step0_c91": [
+    7,
+    5
+   ]
+  },
+  {
+   "angle": 45,
+   "direction": "pooled L+R (the tested value)",
+   "metric": "success rate",
+   "step0": "48/100 = 0.480",
+   "c91": "53/100 = 0.530",
+   "denominator": 100,
+   "threshold": ">= 0.480 - 0.05 = 0.430",
+   "pass": true,
+   "stops_step0_c91": [
+    11,
+    10
+   ],
+   "misses_step0_c91": [
+    25,
+    24
+   ],
+   "hold_fails_step0_c91": [
+    16,
+    13
+   ]
+  },
+  {
+   "angle": 15,
+   "direction": "left",
+   "metric": "success rate",
+   "step0": "25/50 = 0.500",
+   "c91": "22/50 = 0.440",
+   "denominator": 50,
+   "threshold": "not tested separately",
+   "pass": null,
+   "stops_step0_c91": [
+    2,
+    2
+   ],
+   "misses_step0_c91": [
+    16,
+    19
+   ],
+   "hold_fails_step0_c91": [
+    7,
+    7
+   ]
+  },
+  {
+   "angle": 15,
+   "direction": "right",
+   "metric": "success rate",
+   "step0": "25/50 = 0.500",
+   "c91": "21/50 = 0.420",
+   "denominator": 50,
+   "threshold": "not tested separately",
+   "pass": null,
+   "stops_step0_c91": [
+    3,
+    5
+   ],
+   "misses_step0_c91": [
+    17,
+    18
+   ],
+   "hold_fails_step0_c91": [
+    5,
+    6
+   ]
+  },
+  {
+   "angle": 15,
+   "direction": "pooled L+R (the tested value)",
+   "metric": "success rate",
+   "step0": "50/100 = 0.500",
+   "c91": "43/100 = 0.430",
+   "denominator": 100,
+   "threshold": ">= 0.500 - 0.05 = 0.450",
+   "pass": false,
+   "stops_step0_c91": [
+    5,
+    7
+   ],
+   "misses_step0_c91": [
+    33,
+    37
+   ],
+   "hold_fails_step0_c91": [
+    12,
+    13
+   ]
+  }
+ ],
+ "failed": [
+  {
+   "angle": 15,
+   "direction": "pooled L+R (the tested value)",
+   "metric": "success rate",
+   "step0": "50/100 = 0.500",
+   "c91": "43/100 = 0.430",
+   "denominator": 100,
+   "threshold": ">= 0.500 - 0.05 = 0.450",
+   "pass": false,
+   "stops_step0_c91": [
+    5,
+    7
+   ],
+   "misses_step0_c91": [
+    33,
+    37
+   ],
+   "hold_fails_step0_c91": [
+    12,
+    13
+   ]
+  }
+ ]
+}

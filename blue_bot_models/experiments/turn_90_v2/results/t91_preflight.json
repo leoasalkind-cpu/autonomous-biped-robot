@@ -1,0 +1,119 @@
+{
+ "Q1_blocks": {
+  "T91_DEV": [
+   700000000,
+   700006000
+  ],
+  "T91_SELECT": [
+   701000000,
+   701006000
+  ],
+  "T91_CONFIRM": [
+   702000000,
+   702006000
+  ],
+  "T91_AUDIT": [
+   703000000,
+   703006000
+  ],
+  "T91_TRAIN": [
+   710000000,
+   750000000
+  ],
+  "turn_90_v1 (all blocks, incl. reserved T90_FINAL)": [
+   500000000,
+   600000000
+  ],
+  "older (all earlier experiments)": [
+   0,
+   400000000
+  ]
+ },
+ "Q1_T90_FINAL_reads": [],
+ "Q2_integrity_ok": true,
+ "Q2_hardware": {
+  "active": "baseline_existing",
+  "new_hardware_loaded_by_code": []
+ },
+ "Q3_step0_equivalence": {
+  "episodes": 96,
+  "identical": 96,
+  "outcomes": {
+   "excluded": 16,
+   "heading_miss": 7,
+   "hold_fail": 13,
+   "stop": 3,
+   "success": 57
+  }
+ },
+ "Q4_reward": {
+  "old_weights_reproduced": true,
+  "old_weights_pass_checks": false,
+  "revised_pass_checks": true,
+  "revised_weights": {
+   "shaping": 0.1,
+   "prog": 2.0,
+   "path": 0.25,
+   "slip": 0.3,
+   "tilt": 0.3,
+   "act": 0.05,
+   "time": 0.02,
+   "hold_bonus": 20.0,
+   "hold_err_deg": 2.0,
+   "hold_drift": 0.0,
+   "slide_w": 0.0,
+   "success": 100.0,
+   "miss": 0.0,
+   "unsafe": -200.0,
+   "timeout": -150.0,
+   "hold_q": 0.0
+  }
+ },
+ "Q5_trainer_preflight": {
+  "stop_path": {
+   "stop_reason": "success",
+   "steps": 21504,
+   "budget": 35840
+  },
+  "reload": 1.271270813063552e-07,
+  "step0_vs_c90_0k": 1.348861741745644e-07,
+  "init": {
+   "init_actor_max_abs_diff_vs_c90_0k_npz": 1.2705710056293285e-07,
+   "policy_state_max_abs_diff_vs_c90_0k_zip": 0.0,
+   "trainable_parameters": 136595,
+   "log_std": [
+    -2.0376999378204346,
+    -2.0318000316619873,
+    -2.078000068664551,
+    -2.1182000637054443,
+    -2.0376999378204346,
+    -2.0318000316619873,
+    -2.078000068664551,
+    -2.1182000637054443,
+    -2.0039000511169434
+   ]
+  }
+ },
+ "Q5_launcher_dry_run": {
+  "ok": true,
+  "root": "scratch (deleted after use is fine)",
+  "wall_s": 55,
+  "log": [
+   "turn_90_v2 C91 start 2026-11-28 15:22:54 (dry=1, root /private/tmp/claude-501/-Users-leosalkind-BlueBot-turning-20261127-BlueBot-models-20261123/24e28021-b9c8-4939-8cc1-5e4158269655/scratchpad/c91_dry)",
+   "integrity before: protected 362 + turn_compare_v1 995 + turn_90_v1 parents/code match; turn_90_v1 files 302 match; turn_90_v2 code 9 match; hardware profile baseline: ALL MATCH",
+   "[C91] training start 2026-11-28 15:22:55 (14336 steps max)",
+   "[C91] training exit 0 2026-11-28 15:23:34: [c91] DONE at 14336 steps (budget); integrity matches; walker unchanged",
+   "[C91] selection exit 0 2026-11-28 15:23:47: C91 = c91_0k: highest +-90 success among eligible shortlist checkpoints on fresh T91_SELECT pairs (7/12; step 0 7/12), stops 0 (step 0 0)",
+   "[C91] confirmation exit 0 2026-11-28 15:23:48: selection chose step 0 (no trained checkpoint was eligible and better); nothing to confirm",
+   "integrity after: protected 362 + turn_compare_v1 995 + turn_90_v1 parents/code match; turn_90_v1 files 302 match; turn_90_v2 code 9 match; hardware profile baseline: ALL MATCH",
+   "turn_90_v2 C91 end 2026-11-28 15:23:49"
+  ],
+  "bench": {
+   "train_steps_per_s": 960,
+   "gate_s": 21,
+   "note": "72k-step benchmark in scratch; gate n90 6 / nreg 3"
+  }
+ },
+ "Q6_no_training_started": true,
+ "ok": true
+}

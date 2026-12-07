@@ -1,0 +1,132 @@
+[V9 final 23:26:05] chosen on dev seeds: {"A": {"policy": "V8C", "checkpoint": "checkpoint_0k (= V8-C)", "dev_score": 0.8789885143103792}, "B": {"policy": "V9:experiments/walk_v9/results/resume_test/runs/v9_B/checkpoints/checkpoint_40k.zip", "checkpoint": "checkpoint_40k", "dev_score": 0.8869002097148241}, "C": {"policy": "V9:experiments/walk_v9/results/resume_test/runs/v9_C/checkpoints/checkpoint_20k.zip", "checkpoint": "checkpoint_20k", "dev_score": 0.879659925188018}, "D": {"policy": "V8C", "checkpoint": "checkpoint_0k (= V8-C)", "dev_score": 0.8789885143103792}, "E": {"policy": "V8C", "checkpoint": "checkpoint_0k (= V8-C)", "dev_score": 0.8789885143103792}}
+[V9 final 23:26:10] grip low done (12 episodes)
+[V9 final 23:26:14] grip medium done (24 episodes)
+[V9 final 23:26:17] grip normal done (36 episodes)
+# BlueBot Walk V9: held-out comparison (SIMULATION ONLY)
+
+Fresh V9_FINAL seeds: 2 x 2 mass placements per grip, 12 episodes per policy, every attempted episode counted. Pi profile: 10 s from rest, 0 -> 0.025 m/s at 0.010 m/s^2 (219 mm commanded), no push. Return to crouch reported separately.
+
+## Chosen checkpoints (dev seeds)
+
+- V9-A: checkpoint_0k (= V8-C) (dev walk_score9 0.879)
+- V9-B: checkpoint_40k (dev walk_score9 0.887)
+- V9-C: checkpoint_20k (dev walk_score9 0.880)
+- V9-D: checkpoint_0k (= V8-C) (dev walk_score9 0.879)
+- V9-E: checkpoint_0k (= V8-C) (dev walk_score9 0.879)
+
+## Grip low
+
+| metric | V8C | V9-A | V9-B | V9-C | V9-D | V9-E |
+|---|---|---|---|---|---|---|
+| walk_score9 | 0.861 | 0.861 (+0.000 [0.000, 0.000]) | 0.853 (-0.008 [-0.017, 0.000]) | 0.862 (+0.000 [-0.002, 0.002]) | 0.861 (+0.000 [0.000, 0.000]) | 0.861 (+0.000 [0.000, 0.000]) |
+| travel_m | 646 mm | 646 mm (+0 mm [0 mm, 0 mm]) | 647 mm (+0 mm [-1 mm, 2 mm]) | 646 mm (-0 mm [-2 mm, 2 mm]) | 646 mm (+0 mm [0 mm, 0 mm]) | 646 mm (+0 mm [0 mm, 0 mm]) |
+| clean_A | 37.2 | 37.2 (+0.0 [0.0, 0.0]) | 37.0 (-0.2 [-1.2, 0.7]) | 37.5 (+0.2 [-0.2, 0.7]) | 37.2 (+0.0 [0.0, 0.0]) | 37.2 (+0.0 [0.0, 0.0]) |
+| clean_B | 35.5 | 35.5 (+0.0 [0.0, 0.0]) | 35.2 (-0.2 [-1.2, 0.7]) | 36.0 (+0.5 [-0.1, 1.1]) | 35.5 (+0.0 [0.0, 0.0]) | 35.5 (+0.0 [0.0, 0.0]) |
+| productive_m | 1219 mm | 1219 mm (+0 mm [0 mm, 0 mm]) | 1213 mm (-5 mm [-36 mm, 25 mm]) | 1228 mm (+9 mm [-6 mm, 24 mm]) | 1219 mm (+0 mm [0 mm, 0 mm]) | 1219 mm (+0 mm [0 mm, 0 mm]) |
+| slide_rate | 15.0 mm/s | 15.0 mm/s (+0.0 mm/s [0.0 mm/s, 0.0 mm/s]) | 15.4 mm/s (+0.4 mm/s [0.1 mm/s, 0.6 mm/s]) | 15.2 mm/s (+0.1 mm/s [-0.3 mm/s, 0.6 mm/s]) | 15.0 mm/s (+0.0 mm/s [0.0 mm/s, 0.0 mm/s]) | 15.0 mm/s (+0.0 mm/s [0.0 mm/s, 0.0 mm/s]) |
+| drag_share | 0.081 | 0.081 (+0.000 [0.000, 0.000]) | 0.083 (+0.003 [0.001, 0.005]) | 0.084 (+0.004 [-0.000, 0.008]) | 0.081 (+0.000 [0.000, 0.000]) | 0.081 (+0.000 [0.000, 0.000]) |
+| loop_frac | 0.314 | 0.314 (+0.000 [0.000, 0.000]) | 0.256 (-0.057 [-0.079, -0.035]) | 0.299 (-0.014 [-0.056, 0.027]) | 0.314 (+0.000 [0.000, 0.000]) | 0.314 (+0.000 [0.000, 0.000]) |
+| rev_per_swing | 0.045 | 0.045 (+0.000 [0.000, 0.000]) | 0.056 (+0.011 [-0.021, 0.044]) | 0.057 (+0.012 [-0.020, 0.045]) | 0.045 (+0.000 [0.000, 0.000]) | 0.045 (+0.000 [0.000, 0.000]) |
+| fwd_med_mm | 33.4 mm | 33.4 mm (+0.0 mm [0.0 mm, 0.0 mm]) | 33.5 mm (+0.1 mm [-0.4 mm, 0.7 mm]) | 33.7 mm (+0.3 mm [-0.2 mm, 0.8 mm]) | 33.4 mm (+0.0 mm [0.0 mm, 0.0 mm]) | 33.4 mm (+0.0 mm [0.0 mm, 0.0 mm]) |
+| first_two | 0.000 | 0.000 (+0.000 [0.000, 0.000]) | 0.000 (+0.000 [0.000, 0.000]) | 0.000 (+0.000 [0.000, 0.000]) | 0.000 (+0.000 [0.000, 0.000]) | 0.000 (+0.000 [0.000, 0.000]) |
+| head_max_deg | 4.4 deg | 4.4 deg (+0.0 deg [0.0 deg, 0.0 deg]) | 4.6 deg (+0.2 deg [-0.2 deg, 0.6 deg]) | 4.4 deg (+0.0 deg [-0.3 deg, 0.3 deg]) | 4.4 deg (+0.0 deg [0.0 deg, 0.0 deg]) | 4.4 deg (+0.0 deg [0.0 deg, 0.0 deg]) |
+| lat_max_m | 45 mm | 45 mm (+0 mm [0 mm, 0 mm]) | 48 mm (+3 mm [1 mm, 5 mm]) | 45 mm (+0 mm [-2 mm, 2 mm]) | 45 mm (+0 mm [0 mm, 0 mm]) | 45 mm (+0 mm [0 mm, 0 mm]) |
+| stopped | 0.000 | 0.000 (+0.000 [0.000, 0.000]) | 0.000 (+0.000 [0.000, 0.000]) | 0.000 (+0.000 [0.000, 0.000]) | 0.000 (+0.000 [0.000, 0.000]) | 0.000 (+0.000 [0.000, 0.000]) |
+| ret_success | 1.000 | 1.000 (+0.000 [0.000, 0.000]) | 1.000 (+0.000 [0.000, 0.000]) | 1.000 (+0.000 [0.000, 0.000]) | 1.000 (+0.000 [0.000, 0.000]) | 1.000 (+0.000 [0.000, 0.000]) |
+
+walking stops: V8C {}; V9-A {}; V9-B {}; V9-C {}; V9-D {}; V9-E {}
+return failures: V8C {}; V9-A {}; V9-B {}; V9-C {}; V9-D {}; V9-E {}
+
+## Grip medium
+
+| metric | V8C | V9-A | V9-B | V9-C | V9-D | V9-E |
+|---|---|---|---|---|---|---|
+| walk_score9 | 0.912 | 0.912 (+0.000 [0.000, 0.000]) | 0.898 (-0.014 [-0.039, 0.012]) | 0.926 (+0.014 [-0.009, 0.037]) | 0.912 (+0.000 [0.000, 0.000]) | 0.912 (+0.000 [0.000, 0.000]) |
+| travel_m | 677 mm | 677 mm (+0 mm [0 mm, 0 mm]) | 678 mm (+2 mm [0 mm, 3 mm]) | 678 mm (+2 mm [1 mm, 3 mm]) | 677 mm (+0 mm [0 mm, 0 mm]) | 677 mm (+0 mm [0 mm, 0 mm]) |
+| clean_A | 38.0 | 38.0 (+0.0 [0.0, 0.0]) | 37.8 (-0.2 [-0.7, 0.2]) | 38.0 (+0.0 [0.0, 0.0]) | 38.0 (+0.0 [0.0, 0.0]) | 38.0 (+0.0 [0.0, 0.0]) |
+| clean_B | 36.8 | 36.8 (+0.0 [0.0, 0.0]) | 36.5 (-0.2 [-0.7, 0.2]) | 37.0 (+0.2 [-0.2, 0.7]) | 36.8 (+0.0 [0.0, 0.0]) | 36.8 (+0.0 [0.0, 0.0]) |
+| productive_m | 1312 mm | 1312 mm (+0 mm [0 mm, 0 mm]) | 1303 mm (-10 mm [-21 mm, 1 mm]) | 1315 mm (+3 mm [-2 mm, 8 mm]) | 1312 mm (+0 mm [0 mm, 0 mm]) | 1312 mm (+0 mm [0 mm, 0 mm]) |
+| slide_rate | 12.7 mm/s | 12.7 mm/s (+0.0 mm/s [0.0 mm/s, 0.0 mm/s]) | 13.1 mm/s (+0.4 mm/s [-0.0 mm/s, 0.9 mm/s]) | 12.4 mm/s (-0.3 mm/s [-0.4 mm/s, -0.2 mm/s]) | 12.7 mm/s (+0.0 mm/s [0.0 mm/s, 0.0 mm/s]) | 12.7 mm/s (+0.0 mm/s [0.0 mm/s, 0.0 mm/s]) |
+| drag_share | 0.068 | 0.068 (+0.000 [0.000, 0.000]) | 0.066 (-0.002 [-0.003, -0.001]) | 0.071 (+0.002 [0.000, 0.005]) | 0.068 (+0.000 [0.000, 0.000]) | 0.068 (+0.000 [0.000, 0.000]) |
+| loop_frac | 0.142 | 0.142 (+0.000 [0.000, 0.000]) | 0.154 (+0.011 [-0.035, 0.058]) | 0.143 (+0.001 [-0.020, 0.022]) | 0.142 (+0.000 [0.000, 0.000]) | 0.142 (+0.000 [0.000, 0.000]) |
+| rev_per_swing | 0.039 | 0.039 (+0.000 [0.000, 0.000]) | 0.058 (+0.019 [-0.006, 0.043]) | 0.053 (+0.014 [-0.002, 0.029]) | 0.039 (+0.000 [0.000, 0.000]) | 0.039 (+0.000 [0.000, 0.000]) |
+| fwd_med_mm | 35.3 mm | 35.3 mm (+0.0 mm [0.0 mm, 0.0 mm]) | 35.5 mm (+0.2 mm [0.0 mm, 0.4 mm]) | 35.4 mm (+0.1 mm [-0.0 mm, 0.2 mm]) | 35.3 mm (+0.0 mm [0.0 mm, 0.0 mm]) | 35.3 mm (+0.0 mm [0.0 mm, 0.0 mm]) |
+| first_two | 0.250 | 0.250 (+0.000 [0.000, 0.000]) | 0.000 (-0.250 [-0.740, 0.240]) | 0.500 (+0.250 [-0.240, 0.740]) | 0.250 (+0.000 [0.000, 0.000]) | 0.250 (+0.000 [0.000, 0.000]) |
+| head_max_deg | 3.1 deg | 3.1 deg (+0.0 deg [0.0 deg, 0.0 deg]) | 3.0 deg (-0.0 deg [-0.3 deg, 0.2 deg]) | 2.9 deg (-0.2 deg [-0.4 deg, 0.1 deg]) | 3.1 deg (+0.0 deg [0.0 deg, 0.0 deg]) | 3.1 deg (+0.0 deg [0.0 deg, 0.0 deg]) |
+| lat_max_m | 32 mm | 32 mm (+0 mm [0 mm, 0 mm]) | 32 mm (+1 mm [-4 mm, 6 mm]) | 32 mm (+1 mm [-2 mm, 3 mm]) | 32 mm (+0 mm [0 mm, 0 mm]) | 32 mm (+0 mm [0 mm, 0 mm]) |
+| stopped | 0.000 | 0.000 (+0.000 [0.000, 0.000]) | 0.000 (+0.000 [0.000, 0.000]) | 0.000 (+0.000 [0.000, 0.000]) | 0.000 (+0.000 [0.000, 0.000]) | 0.000 (+0.000 [0.000, 0.000]) |
+| ret_success | 1.000 | 1.000 (+0.000 [0.000, 0.000]) | 1.000 (+0.000 [0.000, 0.000]) | 1.000 (+0.000 [0.000, 0.000]) | 1.000 (+0.000 [0.000, 0.000]) | 1.000 (+0.000 [0.000, 0.000]) |
+
+walking stops: V8C {}; V9-A {}; V9-B {}; V9-C {}; V9-D {}; V9-E {}
+return failures: V8C {}; V9-A {}; V9-B {}; V9-C {}; V9-D {}; V9-E {}
+
+## Grip normal
+
+| metric | V8C | V9-A | V9-B | V9-C | V9-D | V9-E |
+|---|---|---|---|---|---|---|
+| walk_score9 | 0.915 | 0.915 (+0.000 [0.000, 0.000]) | 0.903 (-0.012 [-0.037, 0.013]) | 0.904 (-0.011 [-0.036, 0.013]) | 0.915 (+0.000 [0.000, 0.000]) | 0.915 (+0.000 [0.000, 0.000]) |
+| travel_m | 685 mm | 685 mm (+0 mm [0 mm, 0 mm]) | 689 mm (+4 mm [3 mm, 5 mm]) | 687 mm (+2 mm [1 mm, 4 mm]) | 685 mm (+0 mm [0 mm, 0 mm]) | 685 mm (+0 mm [0 mm, 0 mm]) |
+| clean_A | 38.0 | 38.0 (+0.0 [0.0, 0.0]) | 37.5 (-0.5 [-1.1, 0.1]) | 37.5 (-0.5 [-1.1, 0.1]) | 38.0 (+0.0 [0.0, 0.0]) | 38.0 (+0.0 [0.0, 0.0]) |
+| clean_B | 37.0 | 37.0 (+0.0 [0.0, 0.0]) | 36.5 (-0.5 [-1.1, 0.1]) | 36.5 (-0.5 [-1.1, 0.1]) | 37.0 (+0.0 [0.0, 0.0]) | 37.0 (+0.0 [0.0, 0.0]) |
+| productive_m | 1327 mm | 1327 mm (+0 mm [0 mm, 0 mm]) | 1321 mm (-6 mm [-22 mm, 10 mm]) | 1316 mm (-11 mm [-29 mm, 7 mm]) | 1327 mm (+0 mm [0 mm, 0 mm]) | 1327 mm (+0 mm [0 mm, 0 mm]) |
+| slide_rate | 13.1 mm/s | 13.1 mm/s (+0.0 mm/s [0.0 mm/s, 0.0 mm/s]) | 12.9 mm/s (-0.2 mm/s [-0.2 mm/s, -0.1 mm/s]) | 13.0 mm/s (-0.1 mm/s [-0.6 mm/s, 0.3 mm/s]) | 13.1 mm/s (+0.0 mm/s [0.0 mm/s, 0.0 mm/s]) | 13.1 mm/s (+0.0 mm/s [0.0 mm/s, 0.0 mm/s]) |
+| drag_share | 0.052 | 0.052 (+0.000 [0.000, 0.000]) | 0.051 (-0.001 [-0.004, 0.003]) | 0.051 (-0.001 [-0.005, 0.003]) | 0.052 (+0.000 [0.000, 0.000]) | 0.052 (+0.000 [0.000, 0.000]) |
+| loop_frac | 0.103 | 0.103 (+0.000 [0.000, 0.000]) | 0.128 (+0.025 [-0.012, 0.061]) | 0.083 (-0.020 [-0.043, 0.003]) | 0.103 (+0.000 [0.000, 0.000]) | 0.103 (+0.000 [0.000, 0.000]) |
+| rev_per_swing | 0.045 | 0.045 (+0.000 [0.000, 0.000]) | 0.077 (+0.032 [0.019, 0.044]) | 0.058 (+0.012 [-0.013, 0.038]) | 0.045 (+0.000 [0.000, 0.000]) | 0.045 (+0.000 [0.000, 0.000]) |
+| fwd_med_mm | 35.7 mm | 35.7 mm (+0.0 mm [0.0 mm, 0.0 mm]) | 36.0 mm (+0.4 mm [-0.3 mm, 1.0 mm]) | 35.8 mm (+0.1 mm [-0.3 mm, 0.5 mm]) | 35.7 mm (+0.0 mm [0.0 mm, 0.0 mm]) | 35.7 mm (+0.0 mm [0.0 mm, 0.0 mm]) |
+| first_two | 0.250 | 0.250 (+0.000 [0.000, 0.000]) | 0.000 (-0.250 [-0.740, 0.240]) | 0.000 (-0.250 [-0.740, 0.240]) | 0.250 (+0.000 [0.000, 0.000]) | 0.250 (+0.000 [0.000, 0.000]) |
+| head_max_deg | 2.4 deg | 2.4 deg (+0.0 deg [0.0 deg, 0.0 deg]) | 2.5 deg (+0.1 deg [0.0 deg, 0.2 deg]) | 2.3 deg (-0.1 deg [-0.3 deg, 0.0 deg]) | 2.4 deg (+0.0 deg [0.0 deg, 0.0 deg]) | 2.4 deg (+0.0 deg [0.0 deg, 0.0 deg]) |
+| lat_max_m | 30 mm | 30 mm (+0 mm [0 mm, 0 mm]) | 29 mm (-1 mm [-2 mm, 0 mm]) | 29 mm (-1 mm [-1 mm, -0 mm]) | 30 mm (+0 mm [0 mm, 0 mm]) | 30 mm (+0 mm [0 mm, 0 mm]) |
+| stopped | 0.000 | 0.000 (+0.000 [0.000, 0.000]) | 0.000 (+0.000 [0.000, 0.000]) | 0.000 (+0.000 [0.000, 0.000]) | 0.000 (+0.000 [0.000, 0.000]) | 0.000 (+0.000 [0.000, 0.000]) |
+| ret_success | 1.000 | 1.000 (+0.000 [0.000, 0.000]) | 1.000 (+0.000 [0.000, 0.000]) | 1.000 (+0.000 [0.000, 0.000]) | 1.000 (+0.000 [0.000, 0.000]) | 1.000 (+0.000 [0.000, 0.000]) |
+
+walking stops: V8C {}; V9-A {}; V9-B {}; V9-C {}; V9-D {}; V9-E {}
+return failures: V8C {}; V9-A {}; V9-B {}; V9-C {}; V9-D {}; V9-E {}
+
+## Pooled (all grips)
+
+| metric | V8C | V9-A | V9-B | V9-C | V9-D | V9-E |
+|---|---|---|---|---|---|---|
+| walk_score9 | 0.896 | 0.896 (+0.000 [0.000, 0.000]) | 0.885 (-0.011 [-0.022, -0.000]) | 0.897 (+0.001 [-0.011, 0.013]) | 0.896 (+0.000 [0.000, 0.000]) | 0.896 (+0.000 [0.000, 0.000]) |
+| travel_m | 669 mm | 669 mm (+0 mm [0 mm, 0 mm]) | 671 mm (+2 mm [1 mm, 3 mm]) | 670 mm (+1 mm [0 mm, 2 mm]) | 669 mm (+0 mm [0 mm, 0 mm]) | 669 mm (+0 mm [0 mm, 0 mm]) |
+| clean_A | 37.8 | 37.8 (+0.0 [0.0, 0.0]) | 37.4 (-0.3 [-0.7, 0.0]) | 37.7 (-0.1 [-0.4, 0.2]) | 37.8 (+0.0 [0.0, 0.0]) | 37.8 (+0.0 [0.0, 0.0]) |
+| clean_B | 36.4 | 36.4 (+0.0 [0.0, 0.0]) | 36.1 (-0.3 [-0.7, 0.0]) | 36.5 (+0.1 [-0.3, 0.5]) | 36.4 (+0.0 [0.0, 0.0]) | 36.4 (+0.0 [0.0, 0.0]) |
+| productive_m | 1286 mm | 1286 mm (+0 mm [0 mm, 0 mm]) | 1279 mm (-7 mm [-18 mm, 4 mm]) | 1287 mm (+0 mm [-8 mm, 9 mm]) | 1286 mm (+0 mm [0 mm, 0 mm]) | 1286 mm (+0 mm [0 mm, 0 mm]) |
+| slide_rate | 13.6 mm/s | 13.6 mm/s (+0.0 mm/s [0.0 mm/s, 0.0 mm/s]) | 13.8 mm/s (+0.2 mm/s [-0.0 mm/s, 0.4 mm/s]) | 13.5 mm/s (-0.1 mm/s [-0.3 mm/s, 0.1 mm/s]) | 13.6 mm/s (+0.0 mm/s [0.0 mm/s, 0.0 mm/s]) | 13.6 mm/s (+0.0 mm/s [0.0 mm/s, 0.0 mm/s]) |
+| drag_share | 0.067 | 0.067 (+0.000 [0.000, 0.000]) | 0.067 (-0.000 [-0.002, 0.002]) | 0.069 (+0.002 [-0.000, 0.004]) | 0.067 (+0.000 [0.000, 0.000]) | 0.067 (+0.000 [0.000, 0.000]) |
+| loop_frac | 0.186 | 0.186 (+0.000 [0.000, 0.000]) | 0.180 (-0.007 [-0.035, 0.021]) | 0.175 (-0.011 [-0.028, 0.005]) | 0.186 (+0.000 [0.000, 0.000]) | 0.186 (+0.000 [0.000, 0.000]) |
+| rev_per_swing | 0.043 | 0.043 (+0.000 [0.000, 0.000]) | 0.064 (+0.021 [0.007, 0.034]) | 0.056 (+0.013 [-0.001, 0.026]) | 0.043 (+0.000 [0.000, 0.000]) | 0.043 (+0.000 [0.000, 0.000]) |
+| fwd_med_mm | 34.8 mm | 34.8 mm (+0.0 mm [0.0 mm, 0.0 mm]) | 35.0 mm (+0.2 mm [-0.0 mm, 0.5 mm]) | 35.0 mm (+0.2 mm [-0.0 mm, 0.4 mm]) | 34.8 mm (+0.0 mm [0.0 mm, 0.0 mm]) | 34.8 mm (+0.0 mm [0.0 mm, 0.0 mm]) |
+| first_two | 0.167 | 0.167 (+0.000 [0.000, 0.000]) | 0.000 (-0.167 [-0.387, 0.054]) | 0.167 (+0.000 [-0.241, 0.241]) | 0.167 (+0.000 [0.000, 0.000]) | 0.167 (+0.000 [0.000, 0.000]) |
+| head_max_deg | 3.3 deg | 3.3 deg (+0.0 deg [0.0 deg, 0.0 deg]) | 3.4 deg (+0.1 deg [-0.1 deg, 0.3 deg]) | 3.2 deg (-0.1 deg [-0.2 deg, 0.0 deg]) | 3.3 deg (+0.0 deg [0.0 deg, 0.0 deg]) | 3.3 deg (+0.0 deg [0.0 deg, 0.0 deg]) |
+| lat_max_m | 35 mm | 35 mm (+0 mm [0 mm, 0 mm]) | 37 mm (+1 mm [-1 mm, 3 mm]) | 36 mm (+0 mm [-1 mm, 1 mm]) | 35 mm (+0 mm [0 mm, 0 mm]) | 35 mm (+0 mm [0 mm, 0 mm]) |
+| stopped | 0.000 | 0.000 (+0.000 [0.000, 0.000]) | 0.000 (+0.000 [0.000, 0.000]) | 0.000 (+0.000 [0.000, 0.000]) | 0.000 (+0.000 [0.000, 0.000]) | 0.000 (+0.000 [0.000, 0.000]) |
+| ret_success | 1.000 | 1.000 (+0.000 [0.000, 0.000]) | 1.000 (+0.000 [0.000, 0.000]) | 1.000 (+0.000 [0.000, 0.000]) | 1.000 (+0.000 [0.000, 0.000]) | 1.000 (+0.000 [0.000, 0.000]) |
+
+walking stops: V8C {}; V9-A {}; V9-B {}; V9-C {}; V9-D {}; V9-E {}
+return failures: V8C {}; V9-A {}; V9-B {}; V9-C {}; V9-D {}; V9-E {}
+
+## Pairs (paired mean, 95 % interval)
+
+- V9-B - V9-A, low: travel_m 0 mm [-1 mm, 2 mm], slide_rate 0.4 mm/s [0.1 mm/s, 0.6 mm/s], clean_B -0.2 [-1.2, 0.7], loop_frac -0.057 [-0.079, -0.035], fwd_med_mm 0.1 mm [-0.4 mm, 0.7 mm], productive_m -5 mm [-36 mm, 25 mm], first_two 0.000 [0.000, 0.000], stopped 0.000 [0.000, 0.000]
+- V9-B - V9-A, all: travel_m 2 mm [1 mm, 3 mm], slide_rate 0.2 mm/s [-0.0 mm/s, 0.4 mm/s], clean_B -0.3 [-0.7, 0.0], loop_frac -0.007 [-0.035, 0.021], fwd_med_mm 0.2 mm [-0.0 mm, 0.5 mm], productive_m -7 mm [-18 mm, 4 mm], first_two -0.167 [-0.387, 0.054], stopped 0.000 [0.000, 0.000]
+- V9-C - V9-B, low: travel_m -1 mm [-3 mm, 2 mm], slide_rate -0.2 mm/s [-0.7 mm/s, 0.3 mm/s], clean_B 0.8 [-0.2, 1.7], loop_frac 0.043 [-0.010, 0.096], fwd_med_mm 0.2 mm [0.1 mm, 0.2 mm], productive_m 14 mm [-6 mm, 35 mm], first_two 0.000 [0.000, 0.000], stopped 0.000 [0.000, 0.000]
+- V9-C - V9-B, all: travel_m -1 mm [-2 mm, 0 mm], slide_rate -0.3 mm/s [-0.6 mm/s, 0.0 mm/s], clean_B 0.4 [0.0, 0.8], loop_frac -0.004 [-0.034, 0.026], fwd_med_mm -0.1 mm [-0.2 mm, 0.1 mm], productive_m 8 mm [-2 mm, 17 mm], first_two 0.167 [-0.054, 0.387], stopped 0.000 [0.000, 0.000]
+- V9-D - V9-B, low: travel_m -0 mm [-2 mm, 1 mm], slide_rate -0.4 mm/s [-0.6 mm/s, -0.1 mm/s], clean_B 0.2 [-0.7, 1.2], loop_frac 0.057 [0.035, 0.079], fwd_med_mm -0.1 mm [-0.7 mm, 0.4 mm], productive_m 5 mm [-25 mm, 36 mm], first_two 0.000 [0.000, 0.000], stopped 0.000 [0.000, 0.000]
+- V9-D - V9-B, all: travel_m -2 mm [-3 mm, -1 mm], slide_rate -0.2 mm/s [-0.4 mm/s, 0.0 mm/s], clean_B 0.3 [-0.0, 0.7], loop_frac 0.007 [-0.021, 0.035], fwd_med_mm -0.2 mm [-0.5 mm, 0.0 mm], productive_m 7 mm [-4 mm, 18 mm], first_two 0.167 [-0.054, 0.387], stopped 0.000 [0.000, 0.000]
+- V9-E - V9-B, low: travel_m -0 mm [-2 mm, 1 mm], slide_rate -0.4 mm/s [-0.6 mm/s, -0.1 mm/s], clean_B 0.2 [-0.7, 1.2], loop_frac 0.057 [0.035, 0.079], fwd_med_mm -0.1 mm [-0.7 mm, 0.4 mm], productive_m 5 mm [-25 mm, 36 mm], first_two 0.000 [0.000, 0.000], stopped 0.000 [0.000, 0.000]
+- V9-E - V9-B, all: travel_m -2 mm [-3 mm, -1 mm], slide_rate -0.2 mm/s [-0.4 mm/s, 0.0 mm/s], clean_B 0.3 [-0.0, 0.7], loop_frac 0.007 [-0.021, 0.035], fwd_med_mm -0.2 mm [-0.5 mm, 0.0 mm], productive_m 7 mm [-4 mm, 18 mm], first_two 0.167 [-0.054, 0.387], stopped 0.000 [0.000, 0.000]
+
+## Draft recommendation (rule fixed before training; review before any physical test)
+
+- rule: the candidate with the largest pooled walk_score9 gain over V8-C whose interval is above 0, whose
+walking-stop rate is not higher than V8-C's + 0.03 in any grip, and whose actual travel and planted-foot slide are not worse on low grip.
+- test first: **none eligible - keep V8-C**
+- V9-A: eligible False, walk_score9 gain +0.000 [+0.000, +0.000], stops ok True, low-grip travel +0 mm, low-grip slide +0.0 mm/s
+- V9-B: eligible False, walk_score9 gain -0.011 [-0.022, -0.000], stops ok True, low-grip travel +0 mm, low-grip slide +0.4 mm/s
+- V9-C: eligible False, walk_score9 gain +0.001 [-0.011, +0.013], stops ok True, low-grip travel -0 mm, low-grip slide +0.1 mm/s
+- V9-D: eligible False, walk_score9 gain +0.000 [+0.000, +0.000], stops ok True, low-grip travel +0 mm, low-grip slide +0.0 mm/s
+- V9-E: eligible False, walk_score9 gain +0.000 [+0.000, +0.000], stops ok True, low-grip travel +0 mm, low-grip slide +0.0 mm/s
+video -> experiments/walk_v9/results/resume_test/runs/final/video_low/walk_1x.mp4, experiments/walk_v9/results/resume_test/runs/final/video_low/first_steps_0.25x.mp4; seed 12900000, mu 0.44
+video -> experiments/walk_v9/results/resume_test/runs/final/video_normal/walk_1x.mp4, experiments/walk_v9/results/resume_test/runs/final/video_normal/first_steps_0.25x.mp4; seed 12900200, mu 0.75
+[V9 final 23:27:00] videos done -> experiments/walk_v9/results/resume_test/runs/final/video_low, experiments/walk_v9/results/resume_test/runs/final/video_normal

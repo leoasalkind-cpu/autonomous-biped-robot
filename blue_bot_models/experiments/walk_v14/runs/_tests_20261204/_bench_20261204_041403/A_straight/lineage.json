@@ -1,0 +1,27 @@
+{
+ "lane": "A_straight",
+ "parent": "V13 CL straight 4000k",
+ "init": "experiments/walk_v13/runs/v13_20261203/CL_straight/checkpoints/checkpoint_4000k.zip",
+ "init_sha256": "e5bf6d770b7505978b36c56533d5872923efe883871a948ff58bdc1e0406b3ed",
+ "budget_steps": 98304,
+ "seed": 14,
+ "config_sha256": "f51e27fe441e98faad7db7661011def7e03f2ac616ab1a2e851e2bb844f9a74e",
+ "calibration_sha256": "bbbee1485c4cfb201a2b8f1a77526e81b864cd052e846336425faef737c44416",
+ "handoff": {
+  "reset_optimizer": true,
+  "fresh_reward_normaliser": true,
+  "critic_warmup": 102400
+ },
+ "observation_normalisation": "none in VecNormalize (norm_obs False); the parent's fixed in-env observation scaling from its own _config.json",
+ "created": "2026-12-04T04:14:04",
+ "fork_parity": [
+  {
+   "weights_max_abs_diff": 0.0,
+   "same_tensors": true,
+   "ticks": 300,
+   "max_action_diff": 0.0,
+   "ok": true,
+   "at": "20261204_041404"
+  }
+ ]
+}
