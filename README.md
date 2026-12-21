@@ -375,4 +375,4 @@ the repository root. The files return to their original paths.
 
   [`blue_bot_models/PUBLISH_NOTES.md`](blue_bot_models/PUBLISH_NOTES.md) lists each exclusion and the reason.
 - **Release archives.** Intermediate checkpoints are published as release archives so that the repository stays practical to
-  clone. File lists and checksums are in `blue_bot_models/CHECKPOINT_ARCHIVES.*`.
+  clone. Archive checksums and per-file lists: [`blue_bot_models/CHECKPOINT_ARCHIVES.md`](blue_bot_models/CHECKPOINT_ARCHIVES.md).
