@@ -1,0 +1,74 @@
+{
+ "walker": "v19_sess_v65c1_S643",
+ "bundle_sha256": "d4abacad4568fa5fe2121b269b0a56f2bafe9f0c58351a8ebd7be594e1d2d704",
+ "open_loop_max_action_diff": {
+  "walk": 3.0125939787239986e-07,
+  "stop": 2.1793124815872034e-07,
+  "turn": 2.5656449881283905e-07
+ },
+ "sim_sequence": [
+  {
+   "kind": "walkstop",
+   "angle": null,
+   "stop": "",
+   "standing": true,
+   "settle_s": 1.7599999999999625,
+   "turn_strict": null,
+   "final_err_deg": null,
+   "advance_m": 0.47012634967338485
+  },
+  {
+   "kind": "turn",
+   "angle": 90.0,
+   "stop": "",
+   "standing": true,
+   "settle_s": 1.4399999999999693,
+   "turn_strict": 1.0,
+   "final_err_deg": -0.4944614723829793,
+   "advance_m": 0.9778671112996344
+  },
+  {
+   "kind": "walkstop",
+   "angle": null,
+   "stop": "",
+   "standing": true,
+   "settle_s": 1.739999999999963,
+   "turn_strict": null,
+   "final_err_deg": null,
+   "advance_m": 0.3555052787113822
+  },
+  {
+   "kind": "turn",
+   "angle": -90.0,
+   "stop": "",
+   "standing": true,
+   "settle_s": 2.019999999999957,
+   "turn_strict": 1.0,
+   "final_err_deg": 2.91437921462819,
+   "advance_m": 0.6164852298298328
+  }
+ ],
+ "npz": {
+  "base_actor.npz": "7123b8bee54a60c98fb1c1615255fd5b2e54b0d1973334a0da044094a8e52290",
+  "base_norm.npz": "90f18d0aef9bd93859dca2705c275449fc341d996faed6bc9e566a5d50aeb931",
+  "startup_actor.npz": "8e07fb1b670624cd961aa6904477faaf5f30fe61d8dd543ca1881ce87137b9e3",
+  "stop_residual_actor.npz": "ca912ca41e24474d67222d8aae8675178d089d1ae0187f7c1c6b9b45037de8c6",
+  "test_vectors.npz": "15e44d1acf866d481a1f286eea7196c5feae46679d4a40b0b3ad55810a6e6200",
+  "turn_residual_actor.npz": "f1db349cc0c19c740e02ee25475c283ab31d7426d423c3cdf83f970e07c9500c",
+  "walk_residual_actor.npz": "abc5534cab92c5e9830ed851d6f77985121153579a593d6eb12be089542611d1"
+ },
+ "sources": {
+  "walk": {
+   "zip": "experiments/pitch_v60_20261212/runs/v60_2_pitch_8_13/checkpoints/g1_2162k.zip",
+   "sha256": "c813b117d5f9502f294897157c5b6fd80f13bc0cc4f68a86434a7b250e8af309"
+  },
+  "turn": {
+   "zip": "experiments/turn_models/turn_90_v3/runs/v3_20261205/best/ckpt_15418k.zip",
+   "sha256": "7b804a1121f4e8880c6cf28bc03f90871af325685425101a517bf58d2ae3ff60"
+  },
+  "stop": {
+   "zip": "experiments/loco_v65_20261213/runs/c1_S_v602_stops/checkpoints/ckpt_643k.zip",
+   "sha256": "8c390c0a60a68fcf5b26a78a1072f3bbba28bdf474c8760cecc13362d320fcc4"
+  }
+ }
+}

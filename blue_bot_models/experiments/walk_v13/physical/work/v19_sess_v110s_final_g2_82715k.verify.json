@@ -1,0 +1,64 @@
+{
+ "walker": "v19_sess_v110s_final_g2_82715k",
+ "bundle_sha256": "29b9219abc8a77b8f62bf5d315e71dab1737737f69e704309a2351346b670a5a",
+ "open_loop_max_action_diff": {
+  "walk": 3.4671775372974167e-07,
+  "stop": 2.560395220285727e-07,
+  "turn": 2.405977033159701e-07
+ },
+ "sim_sequence": [
+  {
+   "kind": "walkstop",
+   "angle": null,
+   "stop": "",
+   "standing": true,
+   "settle_s": 1.6599999999999646,
+   "turn_strict": null,
+   "final_err_deg": null,
+   "advance_m": 0.8619787224120055
+  },
+  {
+   "kind": "turn",
+   "angle": 90.0,
+   "stop": "",
+   "standing": true,
+   "settle_s": 1.4399999999999693,
+   "turn_strict": 1.0,
+   "final_err_deg": 1.5354364532131903,
+   "advance_m": 0.7499045226071508
+  },
+  {
+   "kind": "walkstop",
+   "angle": null,
+   "stop": "gyro",
+   "standing": false,
+   "settle_s": null,
+   "turn_strict": null,
+   "final_err_deg": null,
+   "advance_m": 0.01588946878419334
+  }
+ ],
+ "npz": {
+  "base_actor.npz": "7123b8bee54a60c98fb1c1615255fd5b2e54b0d1973334a0da044094a8e52290",
+  "base_norm.npz": "90f18d0aef9bd93859dca2705c275449fc341d996faed6bc9e566a5d50aeb931",
+  "startup_actor.npz": "8e07fb1b670624cd961aa6904477faaf5f30fe61d8dd543ca1881ce87137b9e3",
+  "stop_residual_actor.npz": "ad532d38b3f2f38d9862e71186b596aa25df6a8740a1f550b4982455eabe8957",
+  "test_vectors.npz": "1d8b6738589405d622c1d596ade5a5e486443ad967b55628ef133b7ab4bc911c",
+  "turn_residual_actor.npz": "f1db349cc0c19c740e02ee25475c283ab31d7426d423c3cdf83f970e07c9500c",
+  "walk_residual_actor.npz": "53c00f07fd03335fda8422361c43f7a686c23b1d0c94cce7a64031d0a17d9eb2"
+ },
+ "sources": {
+  "walk": {
+   "zip": "speedsters/gait25_20261216/runs/v110s/checkpoints/g2_82715k.zip",
+   "sha256": "1c2f5682f89e58380836759afc7f9ae986e97c52cbeb454e80f4f2fefd1dd37b"
+  },
+  "turn": {
+   "zip": "experiments/turn_models/turn_90_v3/runs/v3_20261205/best/ckpt_15418k.zip",
+   "sha256": "7b804a1121f4e8880c6cf28bc03f90871af325685425101a517bf58d2ae3ff60"
+  },
+  "stop": {
+   "zip": "experiments/night_v17/runs/v17_20261205/S_hybrid_res/checkpoints/checkpoint_3500k.zip",
+   "sha256": "37310a42d998937dd0459dd57142242e3d2d1ccce16895df0bd6504cfb9dcd80"
+  }
+ }
+}

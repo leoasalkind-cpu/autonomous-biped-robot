@@ -1,0 +1,64 @@
+{
+ "walker": "v19_sess_v60_5_pitch_8_13_1400k",
+ "bundle_sha256": "c1e8ec6384e34e7dea82d7b966d83bff59bfd08e6665bc9c3c65369bb5bd14c3",
+ "open_loop_max_action_diff": {
+  "walk": 3.1012255735651806e-07,
+  "stop": 2.3476064081595638e-07,
+  "turn": 2.9324800610019963e-07
+ },
+ "sim_sequence": [
+  {
+   "kind": "walkstop",
+   "angle": null,
+   "stop": "",
+   "standing": true,
+   "settle_s": 1.6999999999999638,
+   "turn_strict": null,
+   "final_err_deg": null,
+   "advance_m": 0.4932455567010561
+  },
+  {
+   "kind": "turn",
+   "angle": 90.0,
+   "stop": "",
+   "standing": true,
+   "settle_s": 1.4399999999999693,
+   "turn_strict": 0.0,
+   "final_err_deg": 1.5498302482783424,
+   "advance_m": 0.7420241741824797
+  },
+  {
+   "kind": "walkstop",
+   "angle": null,
+   "stop": "tilt",
+   "standing": false,
+   "settle_s": null,
+   "turn_strict": null,
+   "final_err_deg": null,
+   "advance_m": 0.27749373385901205
+  }
+ ],
+ "npz": {
+  "base_actor.npz": "7123b8bee54a60c98fb1c1615255fd5b2e54b0d1973334a0da044094a8e52290",
+  "base_norm.npz": "90f18d0aef9bd93859dca2705c275449fc341d996faed6bc9e566a5d50aeb931",
+  "startup_actor.npz": "8e07fb1b670624cd961aa6904477faaf5f30fe61d8dd543ca1881ce87137b9e3",
+  "stop_residual_actor.npz": "ad532d38b3f2f38d9862e71186b596aa25df6a8740a1f550b4982455eabe8957",
+  "test_vectors.npz": "16383c2df6a53c53770bf520800137d2a5c31147f8f172c1c50d3971758e0a06",
+  "turn_residual_actor.npz": "f1db349cc0c19c740e02ee25475c283ab31d7426d423c3cdf83f970e07c9500c",
+  "walk_residual_actor.npz": "876fc993d47420ed84af2fd067da0249a80a052a49de0aadca55439152c1296d"
+ },
+ "sources": {
+  "walk": {
+   "zip": "experiments/pitch_v60_20261212/runs/v60_5_pitch_8_13/checkpoints/g0_1400k.zip",
+   "sha256": "52312d5d4ce7b6f39076676866e2c1949180beaa1514b4ea8319137e5e5c2b32"
+  },
+  "turn": {
+   "zip": "experiments/turn_models/turn_90_v3/runs/v3_20261205/best/ckpt_15418k.zip",
+   "sha256": "7b804a1121f4e8880c6cf28bc03f90871af325685425101a517bf58d2ae3ff60"
+  },
+  "stop": {
+   "zip": "experiments/night_v17/runs/v17_20261205/S_hybrid_res/checkpoints/checkpoint_3500k.zip",
+   "sha256": "37310a42d998937dd0459dd57142242e3d2d1ccce16895df0bd6504cfb9dcd80"
+  }
+ }
+}

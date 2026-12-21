@@ -1,0 +1,44 @@
+{
+ "walker": "v19_sess_v100_final_g6_40972k",
+ "bundle_sha256": "d253ab3086d59efb51be5f52c348e5d16206105992e84e17dc97cc33eade3463",
+ "open_loop_max_action_diff": {
+  "walk": 2.489046482256896e-07,
+  "stop": 0.0,
+  "turn": 0.0
+ },
+ "sim_sequence": [
+  {
+   "kind": "walkstop",
+   "angle": null,
+   "stop": "gyro",
+   "standing": false,
+   "settle_s": null,
+   "turn_strict": null,
+   "final_err_deg": null,
+   "advance_m": 0.1272094465043411
+  }
+ ],
+ "npz": {
+  "base_actor.npz": "7123b8bee54a60c98fb1c1615255fd5b2e54b0d1973334a0da044094a8e52290",
+  "base_norm.npz": "90f18d0aef9bd93859dca2705c275449fc341d996faed6bc9e566a5d50aeb931",
+  "startup_actor.npz": "8e07fb1b670624cd961aa6904477faaf5f30fe61d8dd543ca1881ce87137b9e3",
+  "stop_residual_actor.npz": "ad532d38b3f2f38d9862e71186b596aa25df6a8740a1f550b4982455eabe8957",
+  "test_vectors.npz": "a60acc7c884d754ada35b4e1cbba18e5d5b56af328c14cd8d7180b6a6add103c",
+  "turn_residual_actor.npz": "f1db349cc0c19c740e02ee25475c283ab31d7426d423c3cdf83f970e07c9500c",
+  "walk_residual_actor.npz": "c264a0402bb69c8746fbb4d04fe1685c693ab3b7bbe1d4f2194a2575d9f66e79"
+ },
+ "sources": {
+  "walk": {
+   "zip": "speedsters/runs/v100/checkpoints/g6_40972k.zip",
+   "sha256": "7158c56fb5a857a0792db5f2336fb2fb5190d0c7108ee0eb897fc45b2eea5e9d"
+  },
+  "turn": {
+   "zip": "experiments/turn_models/turn_90_v3/runs/v3_20261205/best/ckpt_15418k.zip",
+   "sha256": "7b804a1121f4e8880c6cf28bc03f90871af325685425101a517bf58d2ae3ff60"
+  },
+  "stop": {
+   "zip": "experiments/night_v17/runs/v17_20261205/S_hybrid_res/checkpoints/checkpoint_3500k.zip",
+   "sha256": "37310a42d998937dd0459dd57142242e3d2d1ccce16895df0bd6504cfb9dcd80"
+  }
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "walker": "v19_sess_v65c6_L1601",
+ "bundle_sha256": "353114e70c733b4cc8533fec4ca310d1e16bf608ea908fa0388d25743344d128",
+ "open_loop_max_action_diff": {
+  "walk": 2.846650182242172e-07,
+  "stop": 2.1972705371853252e-07,
+  "turn": 2.7211184588926685e-07
+ },
+ "sim_sequence": [
+  {
+   "kind": "walkstop",
+   "angle": null,
+   "stop": "",
+   "standing": true,
+   "settle_s": 1.4399999999999693,
+   "turn_strict": null,
+   "final_err_deg": null,
+   "advance_m": 0.47012634967338485
+  },
+  {
+   "kind": "turn",
+   "angle": 90.0,
+   "stop": "",
+   "standing": true,
+   "settle_s": 1.5000000000002345,
+   "turn_strict": 0.0,
+   "final_err_deg": -1.8857088647080984,
+   "advance_m": 2.0731488158454736
+  },
+  {
+   "kind": "walkstop",
+   "angle": null,
+   "stop": "",
+   "standing": true,
+   "settle_s": 1.8599999999999604,
+   "turn_strict": null,
+   "final_err_deg": null,
+   "advance_m": 0.3636670854375495
+  },
+  {
+   "kind": "turn",
+   "angle": -90.0,
+   "stop": "heading",
+   "standing": false,
+   "settle_s": null,
+   "turn_strict": 0.0,
+   "final_err_deg": -69.08691184207018,
+   "advance_m": 0.055259143026229106
+  }
+ ],
+ "npz": {
+  "base_actor.npz": "7123b8bee54a60c98fb1c1615255fd5b2e54b0d1973334a0da044094a8e52290",
+  "base_norm.npz": "90f18d0aef9bd93859dca2705c275449fc341d996faed6bc9e566a5d50aeb931",
+  "startup_actor.npz": "8e07fb1b670624cd961aa6904477faaf5f30fe61d8dd543ca1881ce87137b9e3",
+  "stop_residual_actor.npz": "ad532d38b3f2f38d9862e71186b596aa25df6a8740a1f550b4982455eabe8957",
+  "test_vectors.npz": "5df8d9743eb5a2a72f01787a941eaeee40061b04fdc2ec4f4ce2f7ab23dda41a",
+  "turn_residual_actor.npz": "518bc2664ddaa7a010f2548baca370496bea575c0135369030b57123988699f4",
+  "walk_residual_actor.npz": "abc5534cab92c5e9830ed851d6f77985121153579a593d6eb12be089542611d1"
+ },
+ "sources": {
+  "walk": {
+   "zip": "experiments/pitch_v60_20261212/runs/v60_2_pitch_8_13/checkpoints/g1_2162k.zip",
+   "sha256": "c813b117d5f9502f294897157c5b6fd80f13bc0cc4f68a86434a7b250e8af309"
+  },
+  "turn": {
+   "zip": "experiments/loco_v65_20261213/runs/c6_L_slow36/checkpoints/ckpt_1601k.zip",
+   "sha256": "3c218f98535d2fb3273fd322855dff617d8ced3a1bd0cd87a14775ea98dd3928"
+  },
+  "stop": {
+   "zip": "experiments/night_v17/runs/v17_20261205/S_hybrid_res/checkpoints/checkpoint_3500k.zip",
+   "sha256": "37310a42d998937dd0459dd57142242e3d2d1ccce16895df0bd6504cfb9dcd80"
+  }
+ }
+}
