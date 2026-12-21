@@ -1,15 +1,15 @@
 # Autonomous Biped Robot ("Blue Bot")
 
 <p align="center">
-  <a href="media/blue_bot_project_video_1080p.mp4">
-    <img src="media/blue_bot_speed_test.gif" width="640" alt="Blue Bot walking at 15 cm/s on the real floor, in real time">
+  <a href="https://github.com/leoasalkind-cpu/autonomous-biped-robot/releases/download/project-video-20261221/blue_bot_journey_video_1080p.mp4">
+    <img src="media/blue_bot_journey_preview.webp" width="720" alt="Blue-Bot: 20-second highlights of the journey video, from the first designs to walking and voice control">
   </a>
 </p>
 <p align="center">
-  <b>▶ <a href="media/blue_bot_project_video_1080p.mp4">Watch the 3-minute project video</a></b> (1080p, 42 MB)
-  · <a href="https://github.com/leoasalkind-cpu/autonomous-biped-robot/releases/tag/project-video-20261221">4K original</a><br>
-  <sub>From the first sketch to a robot that walks at 15 cm/s and follows spoken commands with a camera, LiDAR and Gemini.
-  Above: the real-time speed test after the DC/DC converter repair.</sub>
+  <b>⬇ <a href="https://github.com/leoasalkind-cpu/autonomous-biped-robot/releases/download/project-video-20261221/blue_bot_journey_video_1080p.mp4">Download the 3-minute journey video</a></b> (1080p, 42 MB, with sound)
+  · <a href="https://github.com/leoasalkind-cpu/autonomous-biped-robot/releases/download/project-video-20261221/blue_bot_journey_video_2k.mp4">full quality</a> (2048×1152, 100 MB)<br>
+  <sub>Above: a silent 20-second preview. From the first sketches and shell versions to walking on its own at 15 cm/s and following
+  spoken commands with a camera, LiDAR and Gemini.</sub>
 </p>
 
 A small two-legged robot that learns to walk in simulation and then walks on the real floor. Blue Bot has eight hobby servos, a
@@ -40,7 +40,7 @@ From the first attempt (V1, 2026-11-19) to the newest models (V131, 2026-12-20),
 | [`hardware/`](hardware/) | Sensor bring-up on the Pi: BNO055 IMU ([`hardware/imu`](hardware/imu)) and USB microphone ([`hardware/microphone`](hardware/microphone)) |
 | [`ros2_ws/`](ros2_ws/) | ROS 2 Jazzy (Docker on the Pi): the `biped_sensors` package publishes `/imu/data` and `/audio/raw` |
 | [`start_sensors.sh`](start_sensors.sh) | One command that starts the ROS 2 sensor nodes |
-| [`media/`](media/) | The project video (1080p) and the speed-test preview shown above |
+| [`media/`](media/) | The video preview shown above. The full journey video is a download in the release [`project-video-20261221`](https://github.com/leoasalkind-cpu/autonomous-biped-robot/releases/tag/project-video-20261221) |
 | [Release `checkpoints-20261221`](https://github.com/leoasalkind-cpu/autonomous-biped-robot/releases/tag/checkpoints-20261221) | The intermediate training snapshots of the 12-08 … 12-20 runs (20 GB, per-campaign zip files). They are outside git history so the repository stays clonable |
 
 The camera, LiDAR, microphone and the spoken-task agent run in a separate peripherals project on the Pi. A snapshot is published as
