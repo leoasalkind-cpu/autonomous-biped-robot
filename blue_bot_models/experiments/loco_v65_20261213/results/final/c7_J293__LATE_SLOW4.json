@@ -1,0 +1,7878 @@
+{
+ "candidate": "c7_J293",
+ "zip": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+ "profile": "LATE_SLOW4",
+ "summary": {
+  "FULL": {
+   "all": {
+    "n": 40,
+    "ok": 0.8,
+    "strict": 0.45,
+    "p_max_med": 13.51635705509326,
+    "fails": {
+     "2:tilt (Pi rule)": 2,
+     "3:tilt (Pi rule)": 2,
+     "1:tilt (Pi rule)": 2,
+     "turn L:heading miss": 1,
+     "0:tilt (Pi rule)": 1
+    }
+   },
+   "fric8": {
+    "n": 8,
+    "ok": 0.625,
+    "strict": 0.5,
+    "p_max_med": 12.80457614918491,
+    "fails": {
+     "1:tilt (Pi rule)": 1,
+     "0:tilt (Pi rule)": 1,
+     "2:tilt (Pi rule)": 1
+    }
+   },
+   "parquet": {
+    "n": 8,
+    "ok": 0.875,
+    "strict": 0.625,
+    "p_max_med": 13.231014311999376,
+    "fails": {
+     "3:tilt (Pi rule)": 1
+    }
+   },
+   "rug": {
+    "n": 24,
+    "ok": 0.8333333333333334,
+    "strict": 0.375,
+    "p_max_med": 14.048866006352679,
+    "fails": {
+     "2:tilt (Pi rule)": 1,
+     "3:tilt (Pi rule)": 1,
+     "1:tilt (Pi rule)": 1,
+     "turn L:heading miss": 1
+    }
+   },
+   "errors": 0
+  },
+  "L": {
+   "all": {
+    "n": 40,
+    "ok": 0.8,
+    "reached_turn": 1.0,
+    "ok_given_reached": 0.8,
+    "pi_rule": 0.1,
+    "p_max_med": 14.198746940808519,
+    "p_min_med": 2.8489913622608016,
+    "fails": {
+     "1:tilt (Pi rule)": 3,
+     "turn L:heading": 2,
+     "turn L:hold": 1,
+     "2:tilt (Pi rule)": 1,
+     "turn L:heading miss": 1
+    }
+   },
+   "fric8": {
+    "n": 8,
+    "ok": 0.875,
+    "reached_turn": 1.0,
+    "ok_given_reached": 0.875,
+    "pi_rule": 0.125,
+    "p_max_med": 13.78906052713106,
+    "p_min_med": 1.2756646350875227,
+    "fails": {
+     "1:tilt (Pi rule)": 1
+    }
+   },
+   "parquet": {
+    "n": 8,
+    "ok": 0.75,
+    "reached_turn": 1.0,
+    "ok_given_reached": 0.75,
+    "pi_rule": 0.0,
+    "p_max_med": 14.80923988349862,
+    "p_min_med": 2.7456823873007163,
+    "fails": {
+     "turn L:heading": 1,
+     "turn L:heading miss": 1
+    }
+   },
+   "rug": {
+    "n": 24,
+    "ok": 0.7916666666666666,
+    "reached_turn": 1.0,
+    "ok_given_reached": 0.7916666666666666,
+    "pi_rule": 0.125,
+    "p_max_med": 13.010267679710442,
+    "p_min_med": 3.359275988980521,
+    "fails": {
+     "1:tilt (Pi rule)": 2,
+     "turn L:hold": 1,
+     "turn L:heading": 1,
+     "2:tilt (Pi rule)": 1
+    }
+   },
+   "errors": 0
+  },
+  "R": {
+   "all": {
+    "n": 40,
+    "ok": 0.7,
+    "reached_turn": 0.9,
+    "ok_given_reached": 0.75,
+    "pi_rule": 0.15,
+    "p_max_med": 14.105788496105633,
+    "p_min_med": 3.2350891692715393,
+    "fails": {
+     "turn R:heading": 3,
+     "2:tilt (Pi rule)": 3,
+     "0:tilt (Pi rule)": 3,
+     "turn R:gyro": 2,
+     "walk+stop:hold": 1,
+     "turn R:hold": 1
+    }
+   },
+   "fric8": {
+    "n": 8,
+    "ok": 0.75,
+    "reached_turn": 0.875,
+    "ok_given_reached": 0.8571428571428571,
+    "pi_rule": 0.125,
+    "p_max_med": 13.83385410960719,
+    "p_min_med": 3.446803422258581,
+    "fails": {
+     "0:tilt (Pi rule)": 1,
+     "turn R:hold": 1
+    }
+   },
+   "parquet": {
+    "n": 8,
+    "ok": 0.5,
+    "reached_turn": 1.0,
+    "ok_given_reached": 0.5,
+    "pi_rule": 0.0,
+    "p_max_med": 15.356538710962429,
+    "p_min_med": 3.8601994964104946,
+    "fails": {
+     "turn R:gyro": 2,
+     "turn R:heading": 2
+    }
+   },
+   "rug": {
+    "n": 24,
+    "ok": 0.75,
+    "reached_turn": 0.875,
+    "ok_given_reached": 0.8095238095238095,
+    "pi_rule": 0.20833333333333334,
+    "p_max_med": 13.862531524351713,
+    "p_min_med": 1.313840820837741,
+    "fails": {
+     "2:tilt (Pi rule)": 3,
+     "0:tilt (Pi rule)": 2,
+     "turn R:heading": 1,
+     "walk+stop:hold": 1
+    }
+   },
+   "errors": 0
+  }
+ },
+ "rows": [
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "test": "L",
+   "surface": "rug",
+   "seed": 71000000,
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": 1,
+    "why": "tilt (Pi rule)"
+   },
+   "seg_ok": [
+    true,
+    false
+   ],
+   "n_segs_done": 1,
+   "pi_rule": true,
+   "p_max": 8.062774434005691,
+   "p_min": -9.825871795630603,
+   "t": 26.279999999999617,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000001,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.08828021462773539,
+     "peak_pitch_deg": 4.60834303203958,
+     "hold_tilt_change_deg": 0.6247519664140567,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.5709249537224637,
+     "peak_pitch_deg": 5.2163665748027315,
+     "final_err_deg": 2.154399588123779,
+     "hold_tilt_change_deg": 0.49025206370460184,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 10.835859365521864,
+   "p_min": 0.22363342519726892,
+   "t": 51.70000000000074,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000002,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.21852626019106994,
+     "peak_pitch_deg": 6.149804136581554,
+     "hold_tilt_change_deg": 0.3404883438381933,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.3098986389888435,
+     "peak_pitch_deg": 5.73863246304656,
+     "final_err_deg": 2.815918308373574,
+     "hold_tilt_change_deg": 0.24029794262254928,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 8.845371072197384,
+   "p_min": -0.9194928069016175,
+   "t": 54.76000000000107,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000003,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.2740938681639882,
+     "peak_pitch_deg": 6.402443582836797,
+     "hold_tilt_change_deg": 0.20519891853518338,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.375913880448204,
+     "peak_pitch_deg": 6.412891648937578,
+     "final_err_deg": -2.4669108710809216,
+     "hold_tilt_change_deg": 0.6021658990027676,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 14.724071373554926,
+   "p_min": 5.466247427102359,
+   "t": 49.62000000000039,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000004,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3135736471192972,
+     "peak_pitch_deg": 4.173476806747023,
+     "hold_tilt_change_deg": 1.5402202862148822,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.6781341478624023,
+     "peak_pitch_deg": 8.320134305671749,
+     "final_err_deg": 1.7036924025603524,
+     "hold_tilt_change_deg": 0.14473096311418435,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 12.965695273872894,
+   "p_min": -2.8801343056717483,
+   "t": 51.6200000000005,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000005,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3137528081915429,
+     "peak_pitch_deg": 3.6008192348852983,
+     "hold_tilt_change_deg": 0.47238257107042947,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.6994681125095499,
+     "peak_pitch_deg": 3.7193319529233064,
+     "final_err_deg": 3.090016000647381,
+     "hold_tilt_change_deg": 0.5797607726770536,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 11.547581665570243,
+   "p_min": 0.9206366728027255,
+   "t": 51.16000000000029,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000006,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.35281599410784376,
+     "peak_pitch_deg": 7.92031436980857,
+     "hold_tilt_change_deg": 0.41545706056879206,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.9264784072301294,
+     "peak_pitch_deg": 6.814309235228183,
+     "final_err_deg": -2.9921382613828165,
+     "hold_tilt_change_deg": 0.5778626167965695,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 16.228245725024124,
+   "p_min": 5.383985033182547,
+   "t": 48.76000000000013,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000007,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3450374511826879,
+     "peak_pitch_deg": 3.621814505342559,
+     "hold_tilt_change_deg": 0.42575329279984897,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.7351154528199235,
+     "peak_pitch_deg": 3.5032441086172277,
+     "final_err_deg": -3.653564968412514,
+     "hold_tilt_change_deg": 0.4843020154395687,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 11.05124907124553,
+   "p_min": 3.341785307259719,
+   "t": 49.44000000000011,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000009,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.33888722918799197,
+     "peak_pitch_deg": 11.174693958524012,
+     "hold_tilt_change_deg": 0.41284411271196975,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.454831170821288,
+     "peak_pitch_deg": 8.47052021812288,
+     "final_err_deg": -2.964082815884006,
+     "hold_tilt_change_deg": 0.24076467012855315,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 17.99564714296924,
+   "p_min": 7.956181040708226,
+   "t": 48.62000000000013,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000008,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.436810107657135,
+     "peak_pitch_deg": 9.586174479546862,
+     "hold_tilt_change_deg": 0.21556929099819996,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.6216164060628795,
+     "peak_pitch_deg": 8.032186911861167,
+     "final_err_deg": -0.9773519532845245,
+     "hold_tilt_change_deg": 0.38310865639812947,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 18.79439402966856,
+   "p_min": 7.25118916398503,
+   "t": 51.22000000000037,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000010,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    false
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": "turn L",
+    "i": 1,
+    "why": "hold"
+   },
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.36846748460284917,
+     "peak_pitch_deg": 7.8715841571433405,
+     "hold_tilt_change_deg": 0.5645637376942504,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.8986025192432969,
+     "peak_pitch_deg": 7.359503425889889,
+     "final_err_deg": -0.1670988554882609,
+     "hold_tilt_change_deg": 4.030302161482244,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 16.92175838614066,
+   "p_min": -1.9195034258898884,
+   "t": 51.10000000000044,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000012,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    false
+   ],
+   "seg_strict": [
+    true,
+    false
+   ],
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": "turn L",
+    "i": 1,
+    "why": "heading"
+   },
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3095466343413665,
+     "peak_pitch_deg": 3.8132074647738508,
+     "hold_tilt_change_deg": 0.27672761045317695,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "heading",
+     "protective": 1.0,
+     "standing": false,
+     "heading_ok": 0.0,
+     "advance_m": 0.6212466395526572,
+     "peak_pitch_deg": 0.0,
+     "final_err_deg": -57.24359420346575,
+     "hold_tilt_change_deg": null,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 10.277032099783483,
+   "p_min": 1.46786107233179,
+   "t": 27.1199999999996,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000011,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.34164446697884776,
+     "peak_pitch_deg": 5.695811004922848,
+     "hold_tilt_change_deg": 0.8596489430215216,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.2607818032128735,
+     "peak_pitch_deg": 6.535149602527082,
+     "final_err_deg": -0.8175644526548997,
+     "hold_tilt_change_deg": 0.7501833483962207,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 13.054840085547989,
+   "p_min": 3.7572890394185072,
+   "t": 49.9200000000001,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000013,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.15604955950758084,
+     "peak_pitch_deg": 4.779767443091852,
+     "hold_tilt_change_deg": 0.610231345062773,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.6608594339040844,
+     "peak_pitch_deg": 4.4129496283849,
+     "final_err_deg": -0.23455669537190715,
+     "hold_tilt_change_deg": 1.933222588332159,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 12.629136407427136,
+   "p_min": 0.7110474579272568,
+   "t": 49.96000000000049,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "test": "L",
+   "surface": "rug",
+   "seed": 71000017,
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": 2,
+    "why": "tilt (Pi rule)"
+   },
+   "seg_ok": [
+    true,
+    false,
+    false
+   ],
+   "n_segs_done": 2,
+   "pi_rule": true,
+   "p_max": 21.033479446462835,
+   "p_min": 10.7705954843747,
+   "t": 11.399999999999867,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000014,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.23949673449314385,
+     "peak_pitch_deg": 4.758312075916017,
+     "hold_tilt_change_deg": 0.388545475625671,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.4537801024661638,
+     "peak_pitch_deg": 5.33365327006383,
+     "final_err_deg": 2.4143713372906577,
+     "hold_tilt_change_deg": 0.21470897839519332,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 13.830630501319432,
+   "p_min": 2.0549746458897884,
+   "t": 48.940000000000346,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000015,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3808319305647535,
+     "peak_pitch_deg": 4.569163677414999,
+     "hold_tilt_change_deg": 0.3577549605850724,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.747208630330362,
+     "peak_pitch_deg": 4.007720678591567,
+     "final_err_deg": -2.1278779844088964,
+     "hold_tilt_change_deg": 0.2895693439294735,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 12.087728065283944,
+   "p_min": 3.628402919095376,
+   "t": 49.30000000000012,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "test": "L",
+   "surface": "rug",
+   "seed": 71000020,
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": 1,
+    "why": "tilt (Pi rule)"
+   },
+   "seg_ok": [
+    true,
+    false
+   ],
+   "n_segs_done": 1,
+   "pi_rule": true,
+   "p_max": 10.035046018257116,
+   "p_min": -9.42622185335482,
+   "t": 21.099999999999728,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000016,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.36439479697154176,
+     "peak_pitch_deg": 10.67031609257224,
+     "hold_tilt_change_deg": 0.25527085867475663,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.9196138730827779,
+     "peak_pitch_deg": 4.932908947175032,
+     "final_err_deg": -2.9480655418965225,
+     "hold_tilt_change_deg": 0.31206551485284667,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 16.490653405687226,
+   "p_min": 4.349231804751817,
+   "t": 49.500000000000114,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000018,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.4080021737722007,
+     "peak_pitch_deg": 3.740301259853978,
+     "hold_tilt_change_deg": 0.18767359310481935,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.0353281792724065,
+     "peak_pitch_deg": 2.528467006162235,
+     "final_err_deg": -1.9150124900923116,
+     "hold_tilt_change_deg": 0.5201028930890494,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 10.699005025838302,
+   "p_min": 2.854938449327785,
+   "t": 50.0800000000001,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000019,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.32334286245837107,
+     "peak_pitch_deg": 5.67041999516705,
+     "hold_tilt_change_deg": 0.5805453555118139,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.5753486575863144,
+     "peak_pitch_deg": 5.019388014032214,
+     "final_err_deg": -1.397574743795169,
+     "hold_tilt_change_deg": 0.36178121156237125,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 15.422376637191627,
+   "p_min": 4.091033417781292,
+   "t": 49.82000000000011,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000021,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.297028021197434,
+     "peak_pitch_deg": 7.1293577526122816,
+     "hold_tilt_change_deg": 0.6073831102220368,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.3664753131050178,
+     "peak_pitch_deg": 5.389040493029845,
+     "final_err_deg": -3.8316236471267198,
+     "hold_tilt_change_deg": 1.2255409734438594,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 15.662914262501124,
+   "p_min": 4.142355370949231,
+   "t": 47.720000000000155,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000022,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.20053935802523537,
+     "peak_pitch_deg": 7.93050028739484,
+     "hold_tilt_change_deg": 0.3470714529248773,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.7775583028170887,
+     "peak_pitch_deg": 5.444539204573139,
+     "final_err_deg": 3.4992030927413,
+     "hold_tilt_change_deg": 0.544145765867801,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 14.848511743107446,
+   "p_min": 5.554326015811693,
+   "t": 49.220000000000354,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000023,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3347604707535413,
+     "peak_pitch_deg": 3.882287701490974,
+     "hold_tilt_change_deg": 0.29843081277872213,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.3491017961189278,
+     "peak_pitch_deg": 2.660916700666986,
+     "final_err_deg": 1.4209746870816884,
+     "hold_tilt_change_deg": 0.42332239626715484,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 11.780542088886154,
+   "p_min": 3.3767666707013224,
+   "t": 49.94000000000025,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71001000,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.4675082136508696,
+     "peak_pitch_deg": 4.25848275723858,
+     "hold_tilt_change_deg": 0.35278659899359915,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.2670034924017193,
+     "peak_pitch_deg": 6.710681680516739,
+     "final_err_deg": 1.011473456049798,
+     "hold_tilt_change_deg": 0.24738357335503236,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 14.676110731449823,
+   "p_min": 1.1815172427614202,
+   "t": 50.2000000000001,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71001001,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.36198425833771136,
+     "peak_pitch_deg": 5.489355863512008,
+     "hold_tilt_change_deg": 0.284435451102599,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.9912089558697441,
+     "peak_pitch_deg": 7.557181983963814,
+     "final_err_deg": 2.1891051317288186,
+     "hold_tilt_change_deg": 0.18197276652198,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 14.534879465019626,
+   "p_min": -0.43259669831918846,
+   "t": 50.400000000000254,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71001002,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.5074096665288533,
+     "peak_pitch_deg": 5.583395075516878,
+     "hold_tilt_change_deg": 1.8163600891189586,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.2056720335169755,
+     "peak_pitch_deg": 9.26626871293361,
+     "final_err_deg": 1.5563170144336842,
+     "hold_tilt_change_deg": 0.9136053185023166,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 15.759290385171075,
+   "p_min": 1.9392378812710969,
+   "t": 50.3000000000001,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71001005,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    false
+   ],
+   "seg_strict": [
+    true,
+    false
+   ],
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": "turn L",
+    "i": 1,
+    "why": "heading"
+   },
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.29284228623204916,
+     "peak_pitch_deg": 4.754361402276221,
+     "hold_tilt_change_deg": 0.801426056090062,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "heading",
+     "protective": 1.0,
+     "standing": false,
+     "heading_ok": 0.0,
+     "advance_m": 0.3482778160686614,
+     "peak_pitch_deg": 0.0,
+     "final_err_deg": -60.98768817385313,
+     "hold_tilt_change_deg": null,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 15.01283533359342,
+   "p_min": -0.08648174984002033,
+   "t": 16.099999999999834,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71001003,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.554648803719356,
+     "peak_pitch_deg": 9.619690666553616,
+     "hold_tilt_change_deg": 0.28148783866060456,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.1929646705154395,
+     "peak_pitch_deg": 9.780518036342041,
+     "final_err_deg": 2.6960966622312474,
+     "hold_tilt_change_deg": 0.4146816707340148,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 18.128121219729806,
+   "p_min": 5.372606215138276,
+   "t": 51.060000000000315,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71001004,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.30472236681522874,
+     "peak_pitch_deg": 5.3838283203977255,
+     "hold_tilt_change_deg": 0.22706722755323294,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.9329040185860005,
+     "peak_pitch_deg": 6.405196850588686,
+     "final_err_deg": 0.5624060652190426,
+     "hold_tilt_change_deg": 0.3529175022524885,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 14.942369035547417,
+   "p_min": 3.5521268933303354,
+   "t": 47.64000000000016,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "test": "L",
+   "surface": "fric8",
+   "seed": 71002000,
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": 1,
+    "why": "tilt (Pi rule)"
+   },
+   "seg_ok": [
+    true,
+    false
+   ],
+   "n_segs_done": 1,
+   "pi_rule": true,
+   "p_max": 11.392273895653862,
+   "p_min": -9.712070501698848,
+   "t": 29.95999999999954,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71001006,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    false
+   ],
+   "seg_strict": [
+    true,
+    false
+   ],
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": "turn L",
+    "i": 1,
+    "why": "heading miss"
+   },
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.42828097462999976,
+     "peak_pitch_deg": 5.912896170090204,
+     "hold_tilt_change_deg": 0.39566465411785334,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 0.0,
+     "advance_m": 0.8692523278496371,
+     "peak_pitch_deg": 4.453140712609173,
+     "final_err_deg": 5.062918879310729,
+     "hold_tilt_change_deg": 0.5362016626476015,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 14.524316833058483,
+   "p_min": 4.505770944475056,
+   "t": 50.040000000000205,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71001007,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.37522759748824885,
+     "peak_pitch_deg": 5.636291944731246,
+     "hold_tilt_change_deg": 0.6123392049839992,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.2195512418162457,
+     "peak_pitch_deg": 5.964850443653129,
+     "final_err_deg": 1.6314783009993414,
+     "hold_tilt_change_deg": 0.6587215935597361,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 13.026090299313145,
+   "p_min": 5.37544953689463,
+   "t": 49.340000000000295,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71002001,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "fric8",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.4762790551923256,
+     "peak_pitch_deg": 11.984410770700263,
+     "hold_tilt_change_deg": 0.30123572212295663,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.5113639396435562,
+     "peak_pitch_deg": 7.804907625069778,
+     "final_err_deg": 1.8907689001673218,
+     "hold_tilt_change_deg": 0.16918434023784726,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 18.56871231177432,
+   "p_min": 8.268022798219512,
+   "t": 50.500000000000284,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71002002,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "fric8",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.4178497798400608,
+     "peak_pitch_deg": 5.4088063359722325,
+     "hold_tilt_change_deg": 0.2791243344906565,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.3704526054821036,
+     "peak_pitch_deg": 3.839085224521295,
+     "final_err_deg": -0.337601155142556,
+     "hold_tilt_change_deg": 0.7845567773896059,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 9.740012000858655,
+   "p_min": 0.03119366402776791,
+   "t": 49.020000000000124,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71002004,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "fric8",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.375877849732306,
+     "peak_pitch_deg": 5.439239307141514,
+     "hold_tilt_change_deg": 0.3300962940689971,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.178150179015654,
+     "peak_pitch_deg": 7.182672040684863,
+     "final_err_deg": 3.7120762049356197,
+     "hold_tilt_change_deg": 0.4434542606167187,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 13.704944005703565,
+   "p_min": 2.0008395580180953,
+   "t": 51.30000000000058,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71002003,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "fric8",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3939625291053537,
+     "peak_pitch_deg": 6.580792975632441,
+     "hold_tilt_change_deg": 0.17515876261763744,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.204691116003251,
+     "peak_pitch_deg": 4.88951028784305,
+     "final_err_deg": -0.5021609105442175,
+     "hold_tilt_change_deg": 0.2529864323510204,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 15.739455308213566,
+   "p_min": 0.5504897121569501,
+   "t": 50.82000000000052,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71002005,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "fric8",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.5119005311560788,
+     "peak_pitch_deg": 4.954843604261123,
+     "hold_tilt_change_deg": 0.17214610655019785,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.7826250615741124,
+     "peak_pitch_deg": 5.352227751274747,
+     "final_err_deg": 4.036350258246561,
+     "hold_tilt_change_deg": 0.20341794442586283,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 13.255396148077441,
+   "p_min": 2.8430442751938187,
+   "t": 52.700000000000536,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71002006,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "fric8",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3717840174489237,
+     "peak_pitch_deg": 6.235525261045955,
+     "hold_tilt_change_deg": 0.2924710922082375,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.3131970014491974,
+     "peak_pitch_deg": 6.800723480921356,
+     "final_err_deg": -1.3135712400605253,
+     "hold_tilt_change_deg": 0.383200279088117,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 14.698434869329956,
+   "p_min": 4.935580216286624,
+   "t": 48.24000000000014,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100001,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    false
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": "turn R",
+    "i": 1,
+    "why": "heading"
+   },
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.07109086607400181,
+     "peak_pitch_deg": 5.927694252439898,
+     "hold_tilt_change_deg": 0.31227080160853515,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "heading",
+     "protective": 1.0,
+     "standing": false,
+     "heading_ok": 0.0,
+     "advance_m": -0.018072271541618598,
+     "peak_pitch_deg": 0.0,
+     "final_err_deg": -98.37467973643763,
+     "hold_tilt_change_deg": null,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 10.2138662084607,
+   "p_min": -0.9392432923178617,
+   "t": 17.6399999999998,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71002007,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "fric8",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.400541266763507,
+     "peak_pitch_deg": 4.630237533364171,
+     "hold_tilt_change_deg": 0.1895336605049485,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.59990147192983,
+     "peak_pitch_deg": 4.924635104281951,
+     "final_err_deg": 3.8128760681968075,
+     "hold_tilt_change_deg": 1.2282413348511219,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 13.873177048558555,
+   "p_min": 0.515364895718049,
+   "t": 48.38000000000019,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100000,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.42566291345470003,
+     "peak_pitch_deg": 4.603913780181949,
+     "hold_tilt_change_deg": 0.44560107485130845,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.9071650145541242,
+     "peak_pitch_deg": 7.59570931763414,
+     "final_err_deg": 2.5249633674240397,
+     "hold_tilt_change_deg": 0.19246197465097997,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 14.915867454327236,
+   "p_min": 3.152409468787539,
+   "t": 52.60000000000042,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100002,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.39469616105717287,
+     "peak_pitch_deg": 5.366604568697062,
+     "hold_tilt_change_deg": 0.35778942985085094,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.260545636680077,
+     "peak_pitch_deg": 7.448304148500581,
+     "final_err_deg": 2.6476294069729396,
+     "hold_tilt_change_deg": 0.44543161056382286,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 14.982066786442777,
+   "p_min": 5.580056709862884,
+   "t": 49.24000000000012,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100003,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.2297561924270035,
+     "peak_pitch_deg": 5.659406408730517,
+     "hold_tilt_change_deg": 0.44372115554038827,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.2395386502493584,
+     "peak_pitch_deg": 6.322846629729184,
+     "final_err_deg": 0.14670838238419834,
+     "hold_tilt_change_deg": 0.2410917077486629,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 13.362509100980413,
+   "p_min": -0.8828466297291833,
+   "t": 49.00000000000035,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100004,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.34138354502859003,
+     "peak_pitch_deg": 5.687391553142883,
+     "hold_tilt_change_deg": 0.397640739213996,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.8233248432414205,
+     "peak_pitch_deg": 8.247534759788987,
+     "final_err_deg": 0.26090147955722537,
+     "hold_tilt_change_deg": 0.2605955701217016,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 15.51907263983607,
+   "p_min": 5.64177534571453,
+   "t": 50.74000000000043,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100005,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.25784954791296344,
+     "peak_pitch_deg": 6.14607123334805,
+     "hold_tilt_change_deg": 0.22999274534408307,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.6655086086791608,
+     "peak_pitch_deg": 4.659237058250829,
+     "final_err_deg": 3.503185546978598,
+     "hold_tilt_change_deg": 0.17763321217120787,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 14.376138052164054,
+   "p_min": 0.7807629417491713,
+   "t": 48.42000000000014,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100006,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.30137402459395346,
+     "peak_pitch_deg": 7.302341418318832,
+     "hold_tilt_change_deg": 0.39889447478672513,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.0074949248846965,
+     "peak_pitch_deg": 9.62860853234587,
+     "final_err_deg": -4.085242784555988,
+     "hold_tilt_change_deg": 0.18877910398387515,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 16.996438952486493,
+   "p_min": 7.111516783384034,
+   "t": 49.060000000000194,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100007,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.26543942885885785,
+     "peak_pitch_deg": 6.1107825769841115,
+     "hold_tilt_change_deg": 0.3715378774402078,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.9004652086084829,
+     "peak_pitch_deg": 4.323195440203747,
+     "final_err_deg": 0.6238094415617598,
+     "hold_tilt_change_deg": 0.23780349099715548,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 12.679027010263992,
+   "p_min": 1.8469186999263107,
+   "t": 49.220000000000184,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "test": "R",
+   "surface": "rug",
+   "seed": 71100010,
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": 2,
+    "why": "tilt (Pi rule)"
+   },
+   "seg_ok": [
+    true,
+    false,
+    false
+   ],
+   "n_segs_done": 2,
+   "pi_rule": true,
+   "p_max": 12.414009024797169,
+   "p_min": -10.097616542663948,
+   "t": 16.019999999999836,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "test": "R",
+   "surface": "rug",
+   "seed": 71100012,
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": 0,
+    "why": "tilt (Pi rule)"
+   },
+   "seg_ok": [
+    false
+   ],
+   "n_segs_done": 0,
+   "pi_rule": true,
+   "p_max": 8.369856262874594,
+   "p_min": -9.528546446307425,
+   "t": 2.820000000000002,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100008,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.21818288046706136,
+     "peak_pitch_deg": 3.675580692647673,
+     "hold_tilt_change_deg": 0.5955443793537315,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.4358235903963897,
+     "peak_pitch_deg": 8.00022121021307,
+     "final_err_deg": 2.619068685333067,
+     "hold_tilt_change_deg": 0.21958118578751523,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 13.08603135301353,
+   "p_min": -2.5602212102130695,
+   "t": 51.560000000000365,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100009,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.45009514087237756,
+     "peak_pitch_deg": 7.218876184335769,
+     "hold_tilt_change_deg": 0.6698862929213901,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.1255406994104744,
+     "peak_pitch_deg": 9.224530610410511,
+     "final_err_deg": 2.3890550606999015,
+     "hold_tilt_change_deg": 0.7522024885891192,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 16.67662503974553,
+   "p_min": 7.153052506961101,
+   "t": 52.680000000000426,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "test": "R",
+   "surface": "rug",
+   "seed": 71100015,
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": 0,
+    "why": "tilt (Pi rule)"
+   },
+   "seg_ok": [
+    false
+   ],
+   "n_segs_done": 0,
+   "pi_rule": true,
+   "p_max": -1.19903078941939,
+   "p_min": -9.294959891917918,
+   "t": 0.9800000000000005,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100011,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3364484106845181,
+     "peak_pitch_deg": 5.950199952772037,
+     "hold_tilt_change_deg": 0.14252251280549083,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.5068938200756399,
+     "peak_pitch_deg": 6.937693289077022,
+     "final_err_deg": -2.2409567472987284,
+     "hold_tilt_change_deg": 0.21092800018004254,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 14.082488809411396,
+   "p_min": -1.4976932890770218,
+   "t": 54.16000000000096,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100014,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.33250752629602226,
+     "peak_pitch_deg": 12.169264738270334,
+     "hold_tilt_change_deg": 0.4861264026680265,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.4527341519043411,
+     "peak_pitch_deg": 5.589393752109165,
+     "final_err_deg": 0.2947495563522244,
+     "hold_tilt_change_deg": 0.3387052235149018,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 17.609264738270333,
+   "p_min": 3.386315302405965,
+   "t": 50.66000000000024,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100013,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    false,
+    true
+   ],
+   "seg_strict": [
+    false,
+    true
+   ],
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": "walk+stop",
+    "i": 0,
+    "why": "hold"
+   },
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.14742094601163774,
+     "peak_pitch_deg": 5.892650043205813,
+     "hold_tilt_change_deg": 5.72284222323476,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.070322852258615,
+     "peak_pitch_deg": 6.588322346436827,
+     "final_err_deg": 2.152841983346829,
+     "hold_tilt_change_deg": 1.6395221559092181,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 14.25620068629838,
+   "p_min": -1.195465072090494,
+   "t": 53.8000000000006,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100016,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.4127859164517622,
+     "peak_pitch_deg": 5.204928017958059,
+     "hold_tilt_change_deg": 0.28159307482300205,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.413705648357201,
+     "peak_pitch_deg": 3.9489900131045435,
+     "final_err_deg": 0.7445002606215837,
+     "hold_tilt_change_deg": 0.3661891622882193,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 12.747752165450374,
+   "p_min": 4.117622300017251,
+   "t": 53.700000000000685,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100017,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.19770770545886945,
+     "peak_pitch_deg": 7.4796870459304,
+     "hold_tilt_change_deg": 0.8698301021072418,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.3666463235220754,
+     "peak_pitch_deg": 3.724787676789237,
+     "final_err_deg": 1.5855617531124315,
+     "hold_tilt_change_deg": 0.21592747194111178,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 11.699387844779606,
+   "p_min": -3.015593456091941,
+   "t": 50.38000000000034,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100018,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.1923553066709509,
+     "peak_pitch_deg": 4.773266993518918,
+     "hold_tilt_change_deg": 0.37787442082665723,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.40585450127733375,
+     "peak_pitch_deg": 6.193578528808409,
+     "final_err_deg": 2.5444652689360665,
+     "hold_tilt_change_deg": 0.22429327055741663,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 13.64257423929203,
+   "p_min": 4.37843084840703,
+   "t": 50.2000000000004,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "test": "R",
+   "surface": "rug",
+   "seed": 71100021,
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": 2,
+    "why": "tilt (Pi rule)"
+   },
+   "seg_ok": [
+    true,
+    false,
+    false
+   ],
+   "n_segs_done": 2,
+   "pi_rule": true,
+   "p_max": 20.95376053854713,
+   "p_min": 10.287478010699909,
+   "t": 13.319999999999828,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100019,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.29409072001360587,
+     "peak_pitch_deg": 2.68696194648679,
+     "hold_tilt_change_deg": 0.20692009501143685,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.9119171264018198,
+     "peak_pitch_deg": 3.873463750091392,
+     "final_err_deg": -0.8970656619453024,
+     "hold_tilt_change_deg": 0.7017426389064667,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 10.14673211639145,
+   "p_min": -1.1100606740880616,
+   "t": 50.60000000000022,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100020,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.22219105263960062,
+     "peak_pitch_deg": 7.388310834696511,
+     "hold_tilt_change_deg": 0.19643576545213237,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.22663047256101038,
+     "peak_pitch_deg": 4.056614321928365,
+     "final_err_deg": -0.20175839326929396,
+     "hold_tilt_change_deg": 0.5517274937475222,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 15.52864070837162,
+   "p_min": 5.739403544221056,
+   "t": 49.34000000000026,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "test": "R",
+   "surface": "rug",
+   "seed": 71100022,
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": 2,
+    "why": "tilt (Pi rule)"
+   },
+   "seg_ok": [
+    true,
+    false,
+    false
+   ],
+   "n_segs_done": 2,
+   "pi_rule": true,
+   "p_max": 20.905230934315796,
+   "p_min": 10.940141273186915,
+   "t": 12.79999999999984,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71101002,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    false
+   ],
+   "seg_strict": [
+    true,
+    false
+   ],
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": "turn R",
+    "i": 1,
+    "why": "gyro"
+   },
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.29955641970453223,
+     "peak_pitch_deg": 4.925770414736653,
+     "hold_tilt_change_deg": 0.4601050303571274,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "gyro",
+     "protective": 1.0,
+     "standing": false,
+     "heading_ok": 0.0,
+     "advance_m": 1.0200962525221062,
+     "peak_pitch_deg": 0.0,
+     "final_err_deg": -28.87868877551194,
+     "hold_tilt_change_deg": null,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 14.12908818279987,
+   "p_min": 3.342296136572896,
+   "t": 26.13999999999962,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71101003,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    false
+   ],
+   "seg_strict": [
+    true,
+    false
+   ],
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": "turn R",
+    "i": 1,
+    "why": "heading"
+   },
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.42810078013832764,
+     "peak_pitch_deg": 5.558149506205013,
+     "hold_tilt_change_deg": 0.27244390984097605,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "heading",
+     "protective": 1.0,
+     "standing": false,
+     "heading_ok": 0.0,
+     "advance_m": 0.047419301027739,
+     "peak_pitch_deg": 0.0,
+     "final_err_deg": -69.16590969399572,
+     "hold_tilt_change_deg": null,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 17.60482410505888,
+   "p_min": 5.181813348158569,
+   "t": 12.699999999999852,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71101000,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.5816957577285583,
+     "peak_pitch_deg": 9.670708768917029,
+     "hold_tilt_change_deg": 0.3228233238350402,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.8897000209062182,
+     "peak_pitch_deg": 9.507151006596771,
+     "final_err_deg": 2.4333633040785245,
+     "hold_tilt_change_deg": 0.3198402269672852,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 18.241889466577817,
+   "p_min": 8.417026446242373,
+   "t": 50.0000000000001,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100023,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.24230582662207073,
+     "peak_pitch_deg": 5.637055228294566,
+     "hold_tilt_change_deg": 0.2868486865164751,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.09351222003362951,
+     "peak_pitch_deg": 4.5428715984515655,
+     "final_err_deg": -0.88464384123082,
+     "hold_tilt_change_deg": 1.0281128045760417,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 10.53381603996363,
+   "p_min": -0.6780389472627739,
+   "t": 53.74000000000063,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71101001,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3480318568232356,
+     "peak_pitch_deg": 6.177340950512261,
+     "hold_tilt_change_deg": 1.2253242829388649,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.2941232348730247,
+     "peak_pitch_deg": 6.779356691222808,
+     "final_err_deg": -1.3715395395053995,
+     "hold_tilt_change_deg": 0.2799264515264947,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 14.808543881106806,
+   "p_min": 4.378102856248094,
+   "t": 49.60000000000041,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71101004,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    false
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": "turn R",
+    "i": 1,
+    "why": "heading"
+   },
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.32915149257028553,
+     "peak_pitch_deg": 5.489784132024211,
+     "hold_tilt_change_deg": 0.2750787790446824,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "heading",
+     "protective": 1.0,
+     "standing": false,
+     "heading_ok": 0.0,
+     "advance_m": 0.0597686810930894,
+     "peak_pitch_deg": 0.0,
+     "final_err_deg": -68.98883670862021,
+     "hold_tilt_change_deg": null,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 15.956278512867017,
+   "p_min": 3.31776886975554,
+   "t": 12.039999999999864,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71101007,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    false
+   ],
+   "seg_strict": [
+    true,
+    false
+   ],
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": "turn R",
+    "i": 1,
+    "why": "gyro"
+   },
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.5381407447072581,
+     "peak_pitch_deg": 5.176153327743824,
+     "hold_tilt_change_deg": 0.22071516090837126,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "gyro",
+     "protective": 1.0,
+     "standing": false,
+     "heading_ok": 0.0,
+     "advance_m": 0.01497045577527185,
+     "peak_pitch_deg": 0.0,
+     "final_err_deg": -84.85970082422278,
+     "hold_tilt_change_deg": null,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 10.933371288666644,
+   "p_min": 2.0708186903399355,
+   "t": 13.719999999999812,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "test": "R",
+   "surface": "fric8",
+   "seed": 71102001,
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": 0,
+    "why": "tilt (Pi rule)"
+   },
+   "seg_ok": [
+    false
+   ],
+   "n_segs_done": 0,
+   "pi_rule": true,
+   "p_max": 6.105940651975079,
+   "p_min": -9.81995796310717,
+   "t": 2.760000000000002,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71101005,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3220078194007787,
+     "peak_pitch_deg": 6.939467647296865,
+     "hold_tilt_change_deg": 0.5208855601491508,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.9708569361699126,
+     "peak_pitch_deg": 5.937608607260414,
+     "final_err_deg": 1.55056437715788,
+     "hold_tilt_change_deg": 0.45219175159547936,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 13.2286668070391,
+   "p_min": -1.4994676472968642,
+   "t": 49.680000000000256,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71101006,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.49248151053368616,
+     "peak_pitch_deg": 6.590360310176567,
+     "hold_tilt_change_deg": 0.3758136943669748,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.138472799727496,
+     "peak_pitch_deg": 8.055053916453115,
+     "final_err_deg": 0.45079334663015996,
+     "hold_tilt_change_deg": 0.5384693216766052,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 15.904533540818052,
+   "p_min": 5.085123524097635,
+   "t": 49.58000000000012,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71102000,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "fric8",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.4342498141951729,
+     "peak_pitch_deg": 7.075496734691852,
+     "hold_tilt_change_deg": 0.6062428669762391,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.0841465679764493,
+     "peak_pitch_deg": 7.849691662528898,
+     "final_err_deg": 3.394077693697074,
+     "hold_tilt_change_deg": 0.37434402789434307,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 14.219535145423928,
+   "p_min": 5.5718990431408475,
+   "t": 49.46000000000021,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71102002,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "fric8",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.5490197135850117,
+     "peak_pitch_deg": 10.22842620148496,
+     "hold_tilt_change_deg": 0.4317616397493621,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 2.0474992387917093,
+     "peak_pitch_deg": 12.625124825620139,
+     "final_err_deg": -0.9131961742018405,
+     "hold_tilt_change_deg": 0.7122107504794972,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 19.582071548637884,
+   "p_min": 10.54155246504653,
+   "t": 53.400000000000645,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71102003,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "fric8",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.48849681206972767,
+     "peak_pitch_deg": 4.1259160319337465,
+     "hold_tilt_change_deg": 0.4111728847976314,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.1684988216612884,
+     "peak_pitch_deg": 5.010247577167662,
+     "final_err_deg": 0.46146215813941954,
+     "hold_tilt_change_deg": 0.31467227832721245,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 11.899163654052137,
+   "p_min": 0.4297524228323386,
+   "t": 51.06000000000037,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71102004,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "fric8",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    false
+   ],
+   "seg_strict": [
+    true,
+    false
+   ],
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": "turn R",
+    "i": 1,
+    "why": "hold"
+   },
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.416672368082109,
+     "peak_pitch_deg": 3.9842781571287813,
+     "hold_tilt_change_deg": 0.41483669346382024,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.2390454170965384,
+     "peak_pitch_deg": 4.2991705065243435,
+     "final_err_deg": 1.1480350441198361,
+     "hold_tilt_change_deg": 3.1166925638610308,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 11.410612595795993,
+   "p_min": 1.3217078013763146,
+   "t": 54.20000000000067,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71102005,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "fric8",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.526892949247772,
+     "peak_pitch_deg": 6.500919442811145,
+     "hold_tilt_change_deg": 0.41778167603824,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.6207696110268057,
+     "peak_pitch_deg": 7.502168137423451,
+     "final_err_deg": 4.623797249771218,
+     "hold_tilt_change_deg": 0.7150401029035467,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 13.752723804465115,
+   "p_min": 6.1581312950973945,
+   "t": 49.66000000000011,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71102006,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "fric8",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3321243187847721,
+     "peak_pitch_deg": 4.981590846064419,
+     "hold_tilt_change_deg": 0.21762509503358915,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.8289365094772685,
+     "peak_pitch_deg": 6.950319618507976,
+     "final_err_deg": 4.555466286437912,
+     "hold_tilt_change_deg": 0.3324997748649371,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 13.914984414749265,
+   "p_min": -1.5103196185079755,
+   "t": 49.2000000000004,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71102007,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "fric8",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3850915631926756,
+     "peak_pitch_deg": 7.094474194118997,
+     "hold_tilt_change_deg": 0.25288011472018046,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.1593966330756857,
+     "peak_pitch_deg": 9.53204065822334,
+     "final_err_deg": 3.2622766854586853,
+     "hold_tilt_change_deg": 0.4322110356807219,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 15.969209693512367,
+   "p_min": 8.57394152661886,
+   "t": 48.92000000000013,
+   "n_seq": 2
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200000,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.34990642232255975,
+     "peak_pitch_deg": 7.57482182643014,
+     "hold_tilt_change_deg": 0.2251019651732726,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.6002679668732838,
+     "peak_pitch_deg": 5.486838406328213,
+     "final_err_deg": -1.6480538379448757,
+     "hold_tilt_change_deg": 0.8087185267942839,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.2414990544792186,
+     "peak_pitch_deg": 6.859493470315084,
+     "final_err_deg": -2.434426214670237,
+     "hold_tilt_change_deg": 0.45884934789352416,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.2602332882342395,
+     "peak_pitch_deg": 7.501120394440584,
+     "hold_tilt_change_deg": 1.2276647299540562,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 15.436696303774808,
+   "p_min": 3.774189645889729,
+   "t": 98.48000000000029,
+   "n_seq": 4
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200001,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.32828759513984646,
+     "peak_pitch_deg": 5.937563755893057,
+     "hold_tilt_change_deg": 0.2550331147155253,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.3756092458024623,
+     "peak_pitch_deg": 7.487182752557825,
+     "final_err_deg": 2.1083513353297882,
+     "hold_tilt_change_deg": 0.1649097164944461,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.7412387720313135,
+     "peak_pitch_deg": 6.155103656780315,
+     "final_err_deg": 2.6513289245678036,
+     "hold_tilt_change_deg": 0.17767250682545602,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.2635167405718222,
+     "peak_pitch_deg": 5.992644540846136,
+     "hold_tilt_change_deg": 0.22503893149465953,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 11.095245943596773,
+   "p_min": -2.0471827525578243,
+   "t": 99.64000000000047,
+   "n_seq": 4
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200002,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.31844198108661403,
+     "peak_pitch_deg": 10.48418490273757,
+     "hold_tilt_change_deg": 0.303814457173872,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.08365993698092924,
+     "peak_pitch_deg": 8.502572043308254,
+     "final_err_deg": -3.261781555333544,
+     "hold_tilt_change_deg": 0.5206926569045932,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.9908909574018322,
+     "peak_pitch_deg": 6.879583134945875,
+     "final_err_deg": 2.6326843464168728,
+     "hold_tilt_change_deg": 0.23526188768034792,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.23648027583016545,
+     "peak_pitch_deg": 10.374317968212338,
+     "hold_tilt_change_deg": 0.5878224743447275,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 17.252780406348712,
+   "p_min": 6.744848891457619,
+   "t": 99.38000000000044,
+   "n_seq": 4
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200003,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.36720168549722343,
+     "peak_pitch_deg": 3.1957328521121746,
+     "hold_tilt_change_deg": 0.248109818308566,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.5484172615668945,
+     "peak_pitch_deg": 4.099154636096729,
+     "final_err_deg": -1.4136994086055894,
+     "hold_tilt_change_deg": 0.2989355513816629,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.1700930639900693,
+     "peak_pitch_deg": 3.4150317975143456,
+     "final_err_deg": -2.7478897169654,
+     "hold_tilt_change_deg": 0.8828158248240336,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.2984954229581414,
+     "peak_pitch_deg": 4.362070598383472,
+     "hold_tilt_change_deg": 0.3909636651663375,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 14.053369806927089,
+   "p_min": 1.0779294016165286,
+   "t": 101.0800000000007,
+   "n_seq": 4
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "test": "FULL",
+   "surface": "rug",
+   "seed": 71200004,
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": 2,
+    "why": "tilt (Pi rule)"
+   },
+   "seg_ok": [
+    true,
+    true,
+    false
+   ],
+   "n_segs_done": 2,
+   "pi_rule": true,
+   "p_max": 9.393437792520153,
+   "p_min": -9.859213174452487,
+   "t": 52.02000000000017,
+   "n_seq": 4
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200005,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.44060445107356555,
+     "peak_pitch_deg": 6.825571423712699,
+     "hold_tilt_change_deg": 0.28912792830250367,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.0493836447643123,
+     "peak_pitch_deg": 3.210588755892376,
+     "final_err_deg": 2.641251613445819,
+     "hold_tilt_change_deg": 0.19546687476001512,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.8956808883615885,
+     "peak_pitch_deg": 5.348926018518195,
+     "final_err_deg": 2.839848386171892,
+     "hold_tilt_change_deg": 0.24029803765786983,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3500924549380898,
+     "peak_pitch_deg": 6.151103758236045,
+     "hold_tilt_change_deg": 0.5659308192674543,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 14.557347879548812,
+   "p_min": 2.4191096085157167,
+   "t": 98.94000000000037,
+   "n_seq": 4
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200006,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3378198200668139,
+     "peak_pitch_deg": 4.974346606463904,
+     "hold_tilt_change_deg": 0.3584101749048033,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.47675549939546497,
+     "peak_pitch_deg": 3.4261068476774077,
+     "final_err_deg": -1.7816019626664608,
+     "hold_tilt_change_deg": 0.4455196242109382,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.9368337848502373,
+     "peak_pitch_deg": 4.381810146924578,
+     "final_err_deg": -0.6043660547906776,
+     "hold_tilt_change_deg": 1.0713260636507107,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.2670991590558738,
+     "peak_pitch_deg": 3.848604858774737,
+     "hold_tilt_change_deg": 0.2146096904502865,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 14.044362205778269,
+   "p_min": 2.8451590590734885,
+   "t": 97.52000000000014,
+   "n_seq": 4
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200008,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3085353847808762,
+     "peak_pitch_deg": 5.757202048665007,
+     "hold_tilt_change_deg": 0.21501744950370053,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.4050338322942859,
+     "peak_pitch_deg": 5.245955304602064,
+     "final_err_deg": 0.14137580461922525,
+     "hold_tilt_change_deg": 0.9370356848155975,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.9011536991545279,
+     "peak_pitch_deg": 5.594237067260693,
+     "final_err_deg": 0.013453524957358173,
+     "hold_tilt_change_deg": 1.4671084257064428,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.2287765263046168,
+     "peak_pitch_deg": 6.262338473711441,
+     "hold_tilt_change_deg": 0.3237962901052439,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 13.426750631520443,
+   "p_min": 0.19404469539793645,
+   "t": 100.82000000000066,
+   "n_seq": 4
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200007,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3961397689986072,
+     "peak_pitch_deg": 7.956948799454704,
+     "hold_tilt_change_deg": 0.4949653280468146,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.0048034943972182,
+     "peak_pitch_deg": 5.69906421788201,
+     "final_err_deg": -3.6578360466981956,
+     "hold_tilt_change_deg": 1.740420425692041,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.0376731800110937,
+     "peak_pitch_deg": 7.5614228218644515,
+     "final_err_deg": 1.0447865086792698,
+     "hold_tilt_change_deg": 0.33129256460364426,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3293726725044431,
+     "peak_pitch_deg": 7.697505335157378,
+     "hold_tilt_change_deg": 0.41750551844683204,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 16.116158564967805,
+   "p_min": 4.68182204763255,
+   "t": 109.400000000002,
+   "n_seq": 4
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "test": "FULL",
+   "surface": "rug",
+   "seed": 71200010,
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": 3,
+    "why": "tilt (Pi rule)"
+   },
+   "seg_ok": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "n_segs_done": 3,
+   "pi_rule": true,
+   "p_max": 20.92653865302389,
+   "p_min": 5.398087559134094,
+   "t": 52.48000000000038,
+   "n_seq": 4
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200009,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.46432877940269557,
+     "peak_pitch_deg": 4.8254639290023755,
+     "hold_tilt_change_deg": 0.2405546802098323,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.168428856447726,
+     "peak_pitch_deg": 2.7696902525848577,
+     "final_err_deg": -1.0822794509918783,
+     "hold_tilt_change_deg": 0.34208099344209764,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.9896193601859181,
+     "peak_pitch_deg": 2.7960398755530047,
+     "final_err_deg": -1.8390620835325548,
+     "hold_tilt_change_deg": 0.317610689403217,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3806526318063161,
+     "peak_pitch_deg": 4.211395078343274,
+     "hold_tilt_change_deg": 0.3176327194054025,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 11.918235598482486,
+   "p_min": 2.6703097474151427,
+   "t": 98.6000000000003,
+   "n_seq": 4
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200011,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.22568390067325023,
+     "peak_pitch_deg": 4.24437736602543,
+     "hold_tilt_change_deg": 0.42341356232555516,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.7440469631034483,
+     "peak_pitch_deg": 5.079125018000158,
+     "final_err_deg": -2.0958134167485687,
+     "hold_tilt_change_deg": 0.3450463775150567,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.6779781006352238,
+     "peak_pitch_deg": 4.543108428370189,
+     "final_err_deg": 2.1482834841640055,
+     "hold_tilt_change_deg": 0.18492125664699505,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.16548799721543717,
+     "peak_pitch_deg": 4.034491364143816,
+     "hold_tilt_change_deg": 0.17480513004324108,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 12.898318642812852,
+   "p_min": 0.7535826081172621,
+   "t": 102.80000000000096,
+   "n_seq": 4
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200012,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.2974383763872265,
+     "peak_pitch_deg": 9.69296335684211,
+     "hold_tilt_change_deg": 0.23858786409579533,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.6775740791746847,
+     "peak_pitch_deg": 7.892336671912724,
+     "final_err_deg": -1.3343806951190649,
+     "hold_tilt_change_deg": 0.5243743984834717,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.4225419483873557,
+     "peak_pitch_deg": 7.696108172265195,
+     "final_err_deg": 0.5327143902341734,
+     "hold_tilt_change_deg": 0.15031321788301838,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.2310581507806232,
+     "peak_pitch_deg": 8.253020413145219,
+     "hold_tilt_change_deg": 0.20853507229006063,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 20.42155739405778,
+   "p_min": 7.896668110698622,
+   "t": 97.44000000000013,
+   "n_seq": 4
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200013,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.33559803027405777,
+     "peak_pitch_deg": 4.3236286052329955,
+     "hold_tilt_change_deg": 0.22050552909475377,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.7843874787514175,
+     "peak_pitch_deg": 6.152740773751469,
+     "final_err_deg": 4.1771179019876685,
+     "hold_tilt_change_deg": 0.27435448546926194,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.9904926927999369,
+     "peak_pitch_deg": 3.9510305355762196,
+     "final_err_deg": 1.3366100860813799,
+     "hold_tilt_change_deg": 0.46568345604495487,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.2953625491099175,
+     "peak_pitch_deg": 4.760088680250415,
+     "hold_tilt_change_deg": 0.18526049224389918,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 15.990623522164379,
+   "p_min": 2.8575267500681827,
+   "t": 99.58000000000047,
+   "n_seq": 4
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200014,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3488797685012899,
+     "peak_pitch_deg": 7.343161289426049,
+     "hold_tilt_change_deg": 0.41316875802295516,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.0035010521694396,
+     "peak_pitch_deg": 6.188272411809053,
+     "final_err_deg": 3.336177280748395,
+     "hold_tilt_change_deg": 0.25615474585868503,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.3577523106178367,
+     "peak_pitch_deg": 6.082221933656074,
+     "final_err_deg": 4.671678432250341,
+     "hold_tilt_change_deg": 0.30482806493848785,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.27709622629141856,
+     "peak_pitch_deg": 6.988151172427725,
+     "hold_tilt_change_deg": 0.27752987562417575,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 14.335733957288165,
+   "p_min": 4.789395050073869,
+   "t": 99.56000000000046,
+   "n_seq": 4
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200016,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3578725122977344,
+     "peak_pitch_deg": 7.301129248096888,
+     "hold_tilt_change_deg": 0.5008152493024852,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.5544120351143688,
+     "peak_pitch_deg": 4.942691803539641,
+     "final_err_deg": 2.3383146899564875,
+     "hold_tilt_change_deg": 1.8765410469490948,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.8373926270198743,
+     "peak_pitch_deg": 6.604552673169695,
+     "final_err_deg": 1.5091496679389778,
+     "hold_tilt_change_deg": 0.28357722962639154,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.30840396822909427,
+     "peak_pitch_deg": 7.2945430428282165,
+     "hold_tilt_change_deg": 0.44010918882265854,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 14.175800417124625,
+   "p_min": 3.6260253804932807,
+   "t": 99.58000000000047,
+   "n_seq": 4
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200015,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.4663274968232798,
+     "peak_pitch_deg": 5.875050924158495,
+     "hold_tilt_change_deg": 0.4426870159050448,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.277543189496431,
+     "peak_pitch_deg": 4.634167891987731,
+     "final_err_deg": -0.2825150697224694,
+     "hold_tilt_change_deg": 0.7568839697797897,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.2515101538734918,
+     "peak_pitch_deg": 6.342570502711525,
+     "final_err_deg": -3.3213045833364894,
+     "hold_tilt_change_deg": 0.28682129565382164,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3707686801201327,
+     "peak_pitch_deg": 5.601431360901131,
+     "hold_tilt_change_deg": 0.392093927152203,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 13.588370680021926,
+   "p_min": 2.956314386951779,
+   "t": 100.4600000000006,
+   "n_seq": 4
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200017,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.19635658648796656,
+     "peak_pitch_deg": 5.616990375659291,
+     "hold_tilt_change_deg": 0.21042672814490807,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.3563426393141084,
+     "peak_pitch_deg": 3.079431985182867,
+     "final_err_deg": 0.5214426323269874,
+     "hold_tilt_change_deg": 0.7052013316243999,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.26936476450818825,
+     "peak_pitch_deg": 6.222340870794351,
+     "final_err_deg": 1.4808221791606482,
+     "hold_tilt_change_deg": 0.44767223670077266,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.14141296877997975,
+     "peak_pitch_deg": 7.255523114388849,
+     "hold_tilt_change_deg": 0.2872228796332073,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 15.30893486357307,
+   "p_min": 2.8189182672704045,
+   "t": 99.20000000000041,
+   "n_seq": 4
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200018,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.43370055655214557,
+     "peak_pitch_deg": 11.882396205932178,
+     "hold_tilt_change_deg": 0.14742472883804134,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.5630447832367016,
+     "peak_pitch_deg": 9.505020006456999,
+     "final_err_deg": -1.6322222475836714,
+     "hold_tilt_change_deg": 0.4072162660705581,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.8342577278303153,
+     "peak_pitch_deg": 9.272803649324048,
+     "final_err_deg": 0.3893521530279446,
+     "hold_tilt_change_deg": 0.46140099392416867,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3352443321548972,
+     "peak_pitch_deg": 10.418325099665225,
+     "hold_tilt_change_deg": 0.37100265878699,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 17.689477676309927,
+   "p_min": 6.369096877138222,
+   "t": 97.84000000000019,
+   "n_seq": 4
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200020,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true,
+    false,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.2985424560020828,
+     "peak_pitch_deg": 3.865046151276591,
+     "hold_tilt_change_deg": 0.2761052535708786,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.1022630413232182,
+     "peak_pitch_deg": 4.451962360688676,
+     "final_err_deg": -0.4625411276947602,
+     "hold_tilt_change_deg": 0.2063439312637982,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.19509494475771064,
+     "peak_pitch_deg": 4.153394734574435,
+     "final_err_deg": 3.4471172437096858,
+     "hold_tilt_change_deg": 0.8941430882303992,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.23696235855224004,
+     "peak_pitch_deg": 3.7433847507271145,
+     "hold_tilt_change_deg": 0.4235433086466853,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 11.173567781212805,
+   "p_min": 0.9929943474437151,
+   "t": 98.32000000000026,
+   "n_seq": 4
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "test": "FULL",
+   "surface": "rug",
+   "seed": 71200023,
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": 1,
+    "why": "tilt (Pi rule)"
+   },
+   "seg_ok": [
+    false,
+    false
+   ],
+   "n_segs_done": 1,
+   "pi_rule": true,
+   "p_max": -4.4817333456156065,
+   "p_min": -10.469878925663474,
+   "t": 0.23999999999999996,
+   "n_seq": 4
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200019,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.29606282559268376,
+     "peak_pitch_deg": 2.9607408708749716,
+     "hold_tilt_change_deg": 0.4922796981780293,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.8818799765176134,
+     "peak_pitch_deg": 3.9934404199145446,
+     "final_err_deg": 0.8026176583858293,
+     "hold_tilt_change_deg": 0.20006628038403274,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.5399067694748763,
+     "peak_pitch_deg": 3.7107505420486557,
+     "final_err_deg": 1.7551778001108498,
+     "hold_tilt_change_deg": 0.5949681453954614,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.23674078580538063,
+     "peak_pitch_deg": 2.7324788754003264,
+     "hold_tilt_change_deg": 0.34991320053642044,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 11.596567519319139,
+   "p_min": 0.6732723029114478,
+   "t": 100.02000000000052,
+   "n_seq": 4
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200021,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": "turn L",
+    "i": 1,
+    "why": "heading miss"
+   },
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.28824944037530237,
+     "peak_pitch_deg": 3.6644548158888735,
+     "hold_tilt_change_deg": 1.897954632838354,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 0.0,
+     "advance_m": 0.45976139524930315,
+     "peak_pitch_deg": 3.5374218839820766,
+     "final_err_deg": 5.268457088733566,
+     "hold_tilt_change_deg": 1.921559126068063,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.0636838374929798,
+     "peak_pitch_deg": 4.077070522689982,
+     "final_err_deg": 1.4434644955332634,
+     "hold_tilt_change_deg": 0.7315616433586036,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.21519733684881306,
+     "peak_pitch_deg": 3.595496786151634,
+     "hold_tilt_change_deg": 2.2635757543008572,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 11.901976756703473,
+   "p_min": 1.3629294773100185,
+   "t": 100.66000000000064,
+   "n_seq": 4
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200022,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3215623045897992,
+     "peak_pitch_deg": 6.153626278021877,
+     "hold_tilt_change_deg": 0.2483615898549127,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.7022455954658753,
+     "peak_pitch_deg": 5.799380107574278,
+     "final_err_deg": 4.0917805054999725,
+     "hold_tilt_change_deg": 1.0791117233074474,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.071695091216949,
+     "peak_pitch_deg": 6.072684381028969,
+     "final_err_deg": -3.3716180635386075,
+     "hold_tilt_change_deg": 0.5988343430655628,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.2759977669181959,
+     "peak_pitch_deg": 6.067319015518551,
+     "hold_tilt_change_deg": 0.2748414393971598,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 9.917633280979592,
+   "p_min": -1.108247711589729,
+   "t": 99.40000000000043,
+   "n_seq": 4
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71201000,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.4436634701604386,
+     "peak_pitch_deg": 4.208815227899804,
+     "hold_tilt_change_deg": 1.2821949775254202,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.246105868232005,
+     "peak_pitch_deg": 6.526428448844658,
+     "final_err_deg": 0.17230276976624856,
+     "hold_tilt_change_deg": 1.163871410420201,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.6646454822313264,
+     "peak_pitch_deg": 6.266051476606369,
+     "final_err_deg": 1.8974396086560419,
+     "hold_tilt_change_deg": 0.2031533491919073,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3745302118303813,
+     "peak_pitch_deg": 4.118222981457561,
+     "hold_tilt_change_deg": 0.3917067886163387,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 13.867569076142233,
+   "p_min": 0.6787727685206368,
+   "t": 100.30000000000058,
+   "n_seq": 4
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "test": "FULL",
+   "surface": "parquet",
+   "seed": 71201001,
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": 3,
+    "why": "tilt (Pi rule)"
+   },
+   "seg_ok": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "n_segs_done": 3,
+   "pi_rule": true,
+   "p_max": 12.869684544678046,
+   "p_min": -10.165879170208418,
+   "t": 81.63999999999952,
+   "n_seq": 4
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71201002,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.4277726197039529,
+     "peak_pitch_deg": 3.857028487223446,
+     "hold_tilt_change_deg": 0.16372566050850546,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.3406376107575788,
+     "peak_pitch_deg": 4.500370683617747,
+     "final_err_deg": 3.2880650164821246,
+     "hold_tilt_change_deg": 1.391262391008262,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.4991158762768313,
+     "peak_pitch_deg": 4.306755479105764,
+     "final_err_deg": 0.14243896690186741,
+     "hold_tilt_change_deg": 0.3643102264580856,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.34152074337879734,
+     "peak_pitch_deg": 4.725616650704465,
+     "hold_tilt_change_deg": 0.20293596717017792,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 12.678522259839939,
+   "p_min": 1.1655312826944924,
+   "t": 97.22000000000008,
+   "n_seq": 4
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71201003,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    true,
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.4693990799237863,
+     "peak_pitch_deg": 6.093636903155073,
+     "hold_tilt_change_deg": 2.0151132439037918,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.369675660770182,
+     "peak_pitch_deg": 6.628742614832257,
+     "final_err_deg": -0.7281148799633292,
+     "hold_tilt_change_deg": 2.7946482828533505,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.9823972526739111,
+     "peak_pitch_deg": 6.844833216310197,
+     "final_err_deg": 1.6808917413146105,
+     "hold_tilt_change_deg": 0.39190262627391614,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.38751276240665083,
+     "peak_pitch_deg": 5.803686529844222,
+     "hold_tilt_change_deg": 1.9362419147309482,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 14.86478254719358,
+   "p_min": 1.652669827223595,
+   "t": 97.54000000000013,
+   "n_seq": 4
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71201004,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.4405220977484886,
+     "peak_pitch_deg": 5.2268769922045974,
+     "hold_tilt_change_deg": 0.17726287790347808,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.399377354822187,
+     "peak_pitch_deg": 5.741884674743909,
+     "final_err_deg": 1.3582699668737301,
+     "hold_tilt_change_deg": 0.32360407495583593,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.9492678878773357,
+     "peak_pitch_deg": 7.1081205363326205,
+     "final_err_deg": 0.3370259152538156,
+     "hold_tilt_change_deg": 0.3210682457004233,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.34085206094454346,
+     "peak_pitch_deg": 4.496482341901079,
+     "hold_tilt_change_deg": 0.5124097070988847,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 13.444343430164595,
+   "p_min": 2.7329211656942847,
+   "t": 97.46000000000014,
+   "n_seq": 4
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71201005,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.4931285312019241,
+     "peak_pitch_deg": 7.751717226522517,
+     "hold_tilt_change_deg": 0.22480628959336424,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.3908161136936483,
+     "peak_pitch_deg": 6.866858005195458,
+     "final_err_deg": 1.7798045085556609,
+     "hold_tilt_change_deg": 0.34693483354453675,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.2734393668327377,
+     "peak_pitch_deg": 8.433108993507615,
+     "final_err_deg": 4.15801361401794,
+     "hold_tilt_change_deg": 0.6032205003205451,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3837948845730848,
+     "peak_pitch_deg": 7.364527848292568,
+     "hold_tilt_change_deg": 0.272123665032231,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 16.80522652861456,
+   "p_min": 5.652618324007711,
+   "t": 96.74000000000002,
+   "n_seq": 4
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71201006,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.41646550026725426,
+     "peak_pitch_deg": 5.65674502471673,
+     "hold_tilt_change_deg": 0.2553386840419966,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.3231056873488511,
+     "peak_pitch_deg": 6.61567492815129,
+     "final_err_deg": 1.9635392516108352,
+     "hold_tilt_change_deg": 0.3572417154620085,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.2389326785824541,
+     "peak_pitch_deg": 5.910233851580051,
+     "final_err_deg": -0.9806158777704014,
+     "hold_tilt_change_deg": 0.560033338601431,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3439799971852569,
+     "peak_pitch_deg": 5.655210682737306,
+     "hold_tilt_change_deg": 0.33453163819048765,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 13.017685193834156,
+   "p_min": -1.17567492815129,
+   "t": 99.54000000000046,
+   "n_seq": 4
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "test": "FULL",
+   "surface": "fric8",
+   "seed": 71202002,
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": 1,
+    "why": "tilt (Pi rule)"
+   },
+   "seg_ok": [
+    false,
+    false
+   ],
+   "n_segs_done": 1,
+   "pi_rule": true,
+   "p_max": 4.313655228881361,
+   "p_min": -9.374328366018586,
+   "t": 1.1000000000000005,
+   "n_seq": 4
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71201007,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.4176884238593074,
+     "peak_pitch_deg": 5.077334851293181,
+     "hold_tilt_change_deg": 0.23659250293578646,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.9388833921973045,
+     "peak_pitch_deg": 4.663939818045853,
+     "final_err_deg": -1.0745986546158335,
+     "hold_tilt_change_deg": 0.26342428042156313,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.3471732667406917,
+     "peak_pitch_deg": 5.247647965826142,
+     "final_err_deg": -1.620843409100272,
+     "hold_tilt_change_deg": 0.34200825578438904,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3398803765590217,
+     "peak_pitch_deg": 4.827145276263242,
+     "hold_tilt_change_deg": 0.12980207343152833,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 12.985880234915188,
+   "p_min": 0.19235203417385804,
+   "t": 96.98000000000006,
+   "n_seq": 4
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71202000,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "fric8",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.5581610417914487,
+     "peak_pitch_deg": 8.62813258585811,
+     "hold_tilt_change_deg": 1.1106131607289147,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.0046812398283123,
+     "peak_pitch_deg": 6.368600990421044,
+     "final_err_deg": 0.13323121498938434,
+     "hold_tilt_change_deg": 0.38674734019198004,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.8581524358483075,
+     "peak_pitch_deg": 7.345788604860302,
+     "final_err_deg": 3.3400920638502236,
+     "hold_tilt_change_deg": 1.226635583684655,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.45138517922765586,
+     "peak_pitch_deg": 7.401619048971943,
+     "hold_tilt_change_deg": 0.265063040507372,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 17.29688767178439,
+   "p_min": 6.081549621204066,
+   "t": 98.18000000000023,
+   "n_seq": 4
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71202001,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "fric8",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.5416626090704177,
+     "peak_pitch_deg": 6.235982934977311,
+     "hold_tilt_change_deg": 0.3355628455740179,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.7931063069057415,
+     "peak_pitch_deg": 6.583697781696804,
+     "final_err_deg": -0.809266434129454,
+     "hold_tilt_change_deg": 0.1985527757286409,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.6534713670696897,
+     "peak_pitch_deg": 5.023058995062806,
+     "final_err_deg": 3.307507016371193,
+     "hold_tilt_change_deg": 0.4004324044945944,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.42603435168510634,
+     "peak_pitch_deg": 4.701552558458981,
+     "hold_tilt_change_deg": 0.4461948133950827,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 15.935702422130964,
+   "p_min": 4.7192958294396234,
+   "t": 98.62000000000032,
+   "n_seq": 4
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "test": "FULL",
+   "surface": "fric8",
+   "seed": 71202006,
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": 0,
+    "why": "tilt (Pi rule)"
+   },
+   "seg_ok": [
+    false
+   ],
+   "n_segs_done": 0,
+   "pi_rule": true,
+   "p_max": 4.196077859028999,
+   "p_min": -9.301256425694854,
+   "t": 1.2600000000000007,
+   "n_seq": 4
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "test": "FULL",
+   "surface": "fric8",
+   "seed": 71202004,
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": 2,
+    "why": "tilt (Pi rule)"
+   },
+   "seg_ok": [
+    true,
+    true,
+    false
+   ],
+   "n_segs_done": 2,
+   "pi_rule": true,
+   "p_max": 13.244656294982528,
+   "p_min": -10.052431812942276,
+   "t": 51.4400000000001,
+   "n_seq": 4
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71202003,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "fric8",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.5621467248460055,
+     "peak_pitch_deg": 8.94480598901136,
+     "hold_tilt_change_deg": 0.37351849102840895,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.1476452563454145,
+     "peak_pitch_deg": 11.397094262311091,
+     "final_err_deg": -3.0811116306379933,
+     "hold_tilt_change_deg": 0.2467903309716719,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.7642042478675637,
+     "peak_pitch_deg": 8.829289991433567,
+     "final_err_deg": 1.5085904048939032,
+     "hold_tilt_change_deg": 0.3650321458795173,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.44509796934560864,
+     "peak_pitch_deg": 8.971851112933493,
+     "hold_tilt_change_deg": 0.25411171242389047,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 19.987914556145377,
+   "p_min": 8.384677602121457,
+   "t": 101.00000000000068,
+   "n_seq": 4
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71202005,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "fric8",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.46802600030537844,
+     "peak_pitch_deg": 3.8655272858876804,
+     "hold_tilt_change_deg": 0.5489812286550176,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.0701539603911698,
+     "peak_pitch_deg": 5.054679634318142,
+     "final_err_deg": 3.3792117088514972,
+     "hold_tilt_change_deg": 0.38885863523267583,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.0360345402296063,
+     "peak_pitch_deg": 5.308225208324805,
+     "final_err_deg": 4.186373126433668,
+     "hold_tilt_change_deg": 1.514669008259818,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.38329812967689597,
+     "peak_pitch_deg": 3.441311617136499,
+     "hold_tilt_change_deg": 0.5133949140895078,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 11.932956719414578,
+   "p_min": 1.9384119175684793,
+   "t": 100.62000000000063,
+   "n_seq": 4
+  },
+  {
+   "name": "c7_J293__LATE_SLOW4",
+   "turn": "runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71202007,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "fric8",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.4900277838676188,
+     "peak_pitch_deg": 4.183586395055324,
+     "hold_tilt_change_deg": 2.801007330222816,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.3117948192806312,
+     "peak_pitch_deg": 5.042976207039634,
+     "final_err_deg": 3.740791359525239,
+     "hold_tilt_change_deg": 0.8897506869188446,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.0594506333891598,
+     "peak_pitch_deg": 3.7710754151826933,
+     "final_err_deg": 0.9826547919144538,
+     "hold_tilt_change_deg": 1.8934378362120081,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3937191045783079,
+     "peak_pitch_deg": 3.753824218555541,
+     "hold_tilt_change_deg": 0.6501560922313834,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 12.364496003387291,
+   "p_min": 0.3970237929603666,
+   "t": 99.00000000000037,
+   "n_seq": 4
+  }
+ ]
+}

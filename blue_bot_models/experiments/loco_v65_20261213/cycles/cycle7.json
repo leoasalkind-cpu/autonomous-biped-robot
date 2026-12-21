@@ -1,0 +1,276 @@
+{
+ "cycle": 7,
+ "hours": 1.0,
+ "ckpt_min": 15.0,
+ "profile": "LATE_SLOW6",
+ "v_turn": 0.025,
+ "idea": "36 s profile: L continues L1601k (left, plain); J continues J1728k (both + backward floor); R right only from J1728k + backward floor; S continues the both-walker stop, judged after V60.2 walking",
+ "decided": "cycle 6 (36 s, from R700k): L1601k 0.879 vs 0.827 (other direction R unchanged 0.722); J1728k with the backward floor 0.798 vs 0.774 (R 0.786 vs 0.722, L 0.804 vs 0.821) and the best FULL (0.66 vs parent 0.56); plain R no gain (2nd time in 3 cycles); S identical on every checkpoint. 135 of 198 L/R tilt failures are BACKWARD in the first seconds of the turn -> keep the backward floor where it helped (J) and give it to R; L continues plain.",
+ "base_turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+ "base_stop": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/night_v17/runs/v17_20261205/S_hybrid_res/checkpoints/checkpoint_3500k.zip",
+ "anchor_turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v3/runs/v3_20261205/best/ckpt_15418k.zip",
+ "tracks": {
+  "L": {
+   "run": "c7_L_cont1601",
+   "n_envs": 3,
+   "idea": "continue left only from L1601k, 36 s, plain",
+   "config": {
+    "tag": "C7L",
+    "kind": "turn",
+    "direction": 1.0,
+    "parent_zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_L_slow36/checkpoints/ckpt_1601k.zip",
+    "profile": "LATE_SLOW6",
+    "v_turn": 0.025,
+    "train_overrides": {
+     "reward": {
+      "w_head_hold": 0.4,
+      "head_free_deg": 1.0,
+      "head_full_deg": 5.0
+     },
+     "train": {
+      "p_90": 1.0,
+      "p_noturn": 0.0,
+      "angle_deg": [
+       90.0,
+       90.0
+      ]
+     }
+    },
+    "stop_reward": {
+     "w_slip": 0.8,
+     "slip_free_mmps": 1.0,
+     "slip_full_mmps": 15.0,
+     "w_speed": 1.0,
+     "speed_full": 0.015
+    },
+    "rew4": {
+     "w_plan": 1.0,
+     "plan_free_deg": 2.0,
+     "plan_full_deg": 15.0,
+     "near_deg": 20.0,
+     "w_over": 0.6,
+     "over_free_deg": 1.0,
+     "over_full_deg": 8.0,
+     "w_spin": 0.4,
+     "spin_free_dps": 4.0,
+     "spin_full_dps": 20.0,
+     "w_reach": 30.0,
+     "reach_deg": 3.0,
+     "reach_rate_dps": 5.0,
+     "w_partial": 100.0,
+     "partial_deg": 10.0,
+     "w_in5": 0.3
+    },
+    "train_spec": {
+     "p": {
+      "rest_turn": 0.9,
+      "walk_turn": 0.1
+     },
+     "p_away_after_turn": 0.0
+    },
+    "seed": 6670,
+    "p_rug": 0.6,
+    "p_level": 0.25,
+    "extra": {},
+    "w_extra": 0.0,
+    "warmup": 10240
+   }
+  },
+  "R": {
+   "run": "c7_R_backfloor",
+   "n_envs": 3,
+   "idea": "right only from J1728k, 36 s, backward floor only (the change that lifted right turns in cycle 6)",
+   "config": {
+    "tag": "C7R",
+    "kind": "turn",
+    "direction": -1.0,
+    "parent_zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+    "profile": "LATE_SLOW6",
+    "v_turn": 0.025,
+    "train_overrides": {
+     "reward": {
+      "w_head_hold": 0.4,
+      "head_free_deg": 1.0,
+      "head_full_deg": 5.0
+     },
+     "train": {
+      "p_90": 1.0,
+      "p_noturn": 0.0,
+      "angle_deg": [
+       90.0,
+       90.0
+      ]
+     }
+    },
+    "stop_reward": {
+     "w_slip": 0.8,
+     "slip_free_mmps": 1.0,
+     "slip_full_mmps": 15.0,
+     "w_speed": 1.0,
+     "speed_full": 0.015
+    },
+    "rew4": {
+     "w_plan": 1.0,
+     "plan_free_deg": 2.0,
+     "plan_full_deg": 15.0,
+     "near_deg": 20.0,
+     "w_over": 0.6,
+     "over_free_deg": 1.0,
+     "over_full_deg": 8.0,
+     "w_spin": 0.4,
+     "spin_free_dps": 4.0,
+     "spin_full_dps": 20.0,
+     "w_reach": 30.0,
+     "reach_deg": 3.0,
+     "reach_rate_dps": 5.0,
+     "w_partial": 100.0,
+     "partial_deg": 10.0,
+     "w_in5": 0.3
+    },
+    "train_spec": {
+     "p": {
+      "rest_turn": 0.9,
+      "walk_turn": 0.1
+     },
+     "p_away_after_turn": 0.0
+    },
+    "seed": 6671,
+    "p_rug": 0.6,
+    "p_level": 0.25,
+    "extra": {
+     "k_hi": 0.0,
+     "k_drag": 0.0,
+     "P_LO": 2.0,
+     "k_lo": 0.2
+    },
+    "w_extra": 1.0,
+    "warmup": 10240
+   }
+  },
+  "J": {
+   "run": "c7_J_cont1728_backfloor",
+   "n_envs": 4,
+   "idea": "continue both directions from J1728k, 36 s, backward floor only",
+   "config": {
+    "tag": "C7J",
+    "kind": "turn",
+    "direction": 0.0,
+    "parent_zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+    "profile": "LATE_SLOW6",
+    "v_turn": 0.025,
+    "train_overrides": {
+     "reward": {
+      "w_head_hold": 0.4,
+      "head_free_deg": 1.0,
+      "head_full_deg": 5.0
+     },
+     "train": {
+      "p_90": 1.0,
+      "p_noturn": 0.0,
+      "angle_deg": [
+       90.0,
+       90.0
+      ]
+     }
+    },
+    "stop_reward": {
+     "w_slip": 0.8,
+     "slip_free_mmps": 1.0,
+     "slip_full_mmps": 15.0,
+     "w_speed": 1.0,
+     "speed_full": 0.015
+    },
+    "rew4": {
+     "w_plan": 1.0,
+     "plan_free_deg": 2.0,
+     "plan_full_deg": 15.0,
+     "near_deg": 20.0,
+     "w_over": 0.6,
+     "over_free_deg": 1.0,
+     "over_full_deg": 8.0,
+     "w_spin": 0.4,
+     "spin_free_dps": 4.0,
+     "spin_full_dps": 20.0,
+     "w_reach": 30.0,
+     "reach_deg": 3.0,
+     "reach_rate_dps": 5.0,
+     "w_partial": 100.0,
+     "partial_deg": 10.0,
+     "w_in5": 0.3
+    },
+    "train_spec": {
+     "p": {
+      "rest_turn": 0.9,
+      "walk_turn": 0.1
+     },
+     "p_away_after_turn": 0.0
+    },
+    "seed": 6673,
+    "p_rug": 0.6,
+    "p_level": 0.25,
+    "extra": {
+     "k_hi": 0.0,
+     "k_drag": 0.0,
+     "P_LO": 2.0,
+     "k_lo": 0.2
+    },
+    "w_extra": 1.0,
+    "warmup": 10240
+   },
+   "eval_tests": [
+    "L",
+    "R"
+   ]
+  },
+  "S": {
+   "run": "c7_S_bothwalkers_v602eval",
+   "n_envs": 2,
+   "idea": "continue the both-walker stop (S876k, ranks V60.2 / V63.1), judged after V60.2 walking this time",
+   "config": {
+    "tag": "C7S",
+    "kind": "stop",
+    "parent_zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_S_bothwalkers/checkpoints/ckpt_876k.zip",
+    "profile": "LATE_SLOW",
+    "v_turn": 0.025,
+    "stop_reward": {
+     "w_slip": 0.8,
+     "slip_free_mmps": 1.0,
+     "slip_full_mmps": 15.0,
+     "w_speed": 1.0,
+     "speed_full": 0.015
+    },
+    "stop_spec": {
+     "t_stop": [
+      3.0,
+      12.0
+     ],
+     "p_restart": 0.6,
+     "t_stop2": [
+      2.6,
+      6.0
+     ]
+    },
+    "seed": 6672,
+    "p_rug": 0.6,
+    "p_level": 0.25,
+    "extra": {
+     "k_drag": 0.1
+    },
+    "w_extra": 1.0,
+    "warmup": 10240,
+    "levels": [
+     4,
+     6,
+     8,
+     10
+    ],
+    "prefix_walkers": [
+     "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/pitch_v60_20261212/runs/v60_2_pitch_8_13/checkpoints/g1_2162k.zip",
+     "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/pitch_v63_20261213/runs/v63_1_pitch_10/checkpoints/g0_5200k.zip"
+    ]
+   },
+   "eval_walker": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/pitch_v60_20261212/runs/v60_2_pitch_8_13/checkpoints/g1_2162k.zip"
+  }
+ },
+ "anchor_label": "deployed V3"
+}

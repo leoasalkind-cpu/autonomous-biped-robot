@@ -1,0 +1,48 @@
+[FAIL] FIFO shutdown idle: no thread exception in 150 cycles: OSError: [Errno 9] Bad file descriptor
+[FAIL] FIFO shutdown idle: __exit__ returns at once (never delays TORQUE OFF): 7 slow
+[PASS] FIFO shutdown idle: reader closed the FIFO and exited within 0.2 s: 0 not closed
+[PASS] FIFO shutdown idle: a reused descriptor number is never read: 0 read
+[PASS] FIFO shutdown after a command: no thread exception in 150 cycles
+[PASS] FIFO shutdown after a command: __exit__ returns at once (never delays TORQUE OFF): 0 slow
+[PASS] FIFO shutdown after a command: reader closed the FIFO and exited within 0.2 s: 0 not closed
+[PASS] FIFO shutdown after a command: a reused descriptor number is never read: 0 read
+[PASS] FIFO shutdown after a command: nothing dispatched after the run ended: 0 late dispatches
+[PASS] FIFO shutdown after a command: a client right after __exit__ is refused (no reader left): 0 accepted
+[PASS] FIFO shutdown during an abort: no thread exception in 150 cycles
+[PASS] FIFO shutdown during an abort: __exit__ returns at once (never delays TORQUE OFF): 0 slow
+[PASS] FIFO shutdown during an abort: reader closed the FIFO and exited within 0.2 s: 0 not closed
+[PASS] FIFO shutdown during an abort: a reused descriptor number is never read: 0 read
+[PASS] FIFO shutdown during an abort: nothing dispatched after the run ended: 0 late dispatches
+[PASS] FIFO shutdown during an abort: a client right after __exit__ is refused (no reader left): 0 accepted
+[PASS] FIFO listener still delivers a command during the run: [('Stop_and_Stand #abc', 'agent')]
+[PASS] gate clean completed run: PASS: {"reads/tick >= 2.5": true, "no stale-feedback fault ticks": true, "no overruns": true, "max feedback age / same-joint gap <= 120 ms": true, "no bus errors": true, "run completed (counters cover the whole run)": true}
+[PASS] gate clean completed run: same PASS/FAIL as the previous formula (fail closed unchanged)
+[PASS] report clean completed run: counter and run end text distinguish it: overruns 0; stale fault ticks 0; PPO LOOP: completed
+[PASS] gate genuine timing failure (completed, 3 overruns): FAIL: {"reads/tick >= 2.5": true, "no stale-feedback fault ticks": true, "no overruns": false, "max feedback age / same-joint gap <= 120 ms": true, "no bus errors": true, "run completed (counters cover the whole run)": true}
+[PASS] gate genuine timing failure (completed, 3 overruns): same PASS/FAIL as the previous formula (fail closed unchanged)
+[PASS] report genuine timing failure (completed, 3 overruns): counter and run end text distinguish it: overruns 3; stale fault ticks 0; PPO LOOP: completed
+[PASS] gate early safety abort, incomplete counters: FAIL: {"reads/tick >= 2.5": true, "no stale-feedback fault ticks": true, "no overruns": true, "max feedback age / same-joint gap <= 120 ms": true, "no bus errors": true, "run completed (counters cover the whole run)": false}
+[PASS] gate early safety abort, incomplete counters: same PASS/FAIL as the previous formula (fail closed unchanged)
+[PASS] report early safety abort, incomplete counters: counter and run end text distinguish it: overruns 0 (counted until the run ended early (tick 129)); stale fault ticks 0 (counted until the run ended early (tick 129)); PPO LOOP: safety abort: SAFETY STOP: floor: heading off by 20 deg > 20.0 (slip / spin)
+[PASS] gate early abort with a stale fault: FAIL: {"reads/tick >= 2.5": true, "no stale-feedback fault ticks": false, "no overruns": true, "max feedback age / same-joint gap <= 120 ms": true, "no bus errors": true, "run completed (counters cover the whole run)": false}
+[PASS] gate early abort with a stale fault: same PASS/FAIL as the previous formula (fail closed unchanged)
+[PASS] report early abort with a stale fault: counter and run end text distinguish it: overruns 0 (counted until the run ended early (tick 81)); stale fault ticks 1 (counted until the run ended early (tick 81)); PPO LOOP: safety abort: SAFETY STOP: stale servo 6 (left_knee) 121 ms
+[PASS] gate counters unavailable (old log / loop never ran): FAIL: {"reads/tick >= 2.5": true, "no stale-feedback fault ticks": false, "no overruns": false, "max feedback age / same-joint gap <= 120 ms": true, "no bus errors": true, "run completed (counters cover the whole run)": false}
+[PASS] gate counters unavailable (old log / loop never ran): same PASS/FAIL as the previous formula (fail closed unchanged)
+[PASS] report counters unavailable (old log / loop never ran): counter and run end text distinguish it: overruns unavailable (not recorded); stale fault ticks unavailable (not recorded); PPO LOOP: aborted: no reason recorded (e.g. Ctrl+C)
+[PASS] session: a safety-aborted walk no longer reads "no stop": #0 walk (session start (Enter 2)): ENDED BY SAFETY ABORT at 2.58 s: SAFETY STOP: floor: heading off by 20 deg > 20.0 (slip / spin)
+[PASS] session: a scripted stop and a run that reached its end are told apart: #0 walk (session start (Enter 2)): stop by timer (scripted --script / --stop-at) at 3.0 s, standing +1.44 s; #1 walk (Walk_Forward (timer)): no stop request (ran to the end of the run)
+[PASS] session: an operator stop followed by an abort (e.g. Ctrl+C) shows both: #0 walk (session start (Enter 2)): stop by keyboard (operator) at 4.5 s, standing +None s, then ENDED BY ABORT at 5.0 s: no reason recorded (e.g. Ctrl+C)
+[PASS] launcher abort: exit 1 through the normal STOPPED path: exit 1
+[FAIL] launcher abort: no FIFO shutdown traceback
+[PASS] launcher abort: counters say "counted until the run ended early", never None: 80 ticks at 49.9 Hz, overruns 0 (counted until the run ended early (tick 80)); position reads/tick 2.16; measured per-jo
+[PASS] launcher abort: PPO LOOP line names the safety abort: PPO LOOP: safety abort: SAFETY STOP: stale servo 6 (left_knee) 122 ms
+[PASS] launcher abort: gate FAIL lists the incomplete run:  "run completed (counters cover the whole run)": false} | failed: reads/tick >= 2.5, no stale-feedback fault ticks, run completed (counters cover the whole run)
+[PASS] launcher abort: SESSION text says ENDED BY SAFETY ABORT (not "no stop"): SESSION: #0 walk (session start (Enter 2)): ENDED BY SAFETY ABORT at 1.6 s: SAFETY STOP: stale servo 6 (left_knee) 122 ms
+[PASS] launcher abort log: ppo_counters complete False, gate counters + run_end recorded, no "ppo" (not completed): {"ppo_counters": {"ticks": 80, "overruns": 0, "fault_ticks": 1, "stale_fault_ticks": 1, "complete": false}}
+[PASS] launcher rehearsal (completed, dead servo): measured stale fault ticks printed as a number: tick p95 2105 ms, max age/gap 4502 ms; stale fault ticks 220
+[PASS] launcher rehearsal: PPO LOOP completed, gate FAIL on the measured checks only: e, "run completed (counters cover the whole run)": true} | failed: reads/tick >= 2.5, no stale-feedback fault ticks, max feedback age / same-joint gap <= 120 ms
+[FAIL] launcher rehearsal: no FIFO shutdown traceback
+[PASS] the real logs/ folder (floor gate input) was not written
+
+42/46 passed: FAILURES

@@ -1,0 +1,236 @@
+{
+ "arm": "v63_2_pitch_11",
+ "arm_cfg": {
+  "target": 11.0,
+  "seed": 63000000,
+  "family": "v60_2",
+  "beta": 0.01,
+  "gait_k": 3.0,
+  "scale": 1.0,
+  "start": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/pitch_v60_20261212/runs/v60_2_pitch_8_13/checkpoints/g1_2162k",
+  "anchor_ref": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v13/runs/v13_20261203/CL_clearance/checkpoints/checkpoint_3500k",
+  "share": "fixed 0.01",
+  "band": [
+   11.0,
+   11.0
+  ]
+ },
+ "levels": [
+  4,
+  6,
+  8,
+  10
+ ],
+ "start": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/pitch_v60_20261212/runs/v60_2_pitch_8_13/checkpoints/g1_2162k",
+ "parent": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v13/runs/v13_20261203/CL_clearance/checkpoints/checkpoint_3500k",
+ "family": "v60_2",
+ "band": [
+  11.0,
+  11.0
+ ],
+ "pitch_cfg": {
+  "start_s": 0.0
+ },
+ "tilt": {
+  "limit_deg": 13.0,
+  "offset_deg": 3.2,
+  "barrier_from_deg": 11.5,
+  "barrier_k": 0.3,
+  "start_max_deg": 6.0
+ },
+ "anchor_cfg": {
+  "fixed": true,
+  "rad_per_unit": 0.25
+ },
+ "gait_ref": {
+  "step_m": 0.0398460746345934,
+  "lift_m": [
+   0.027651478009290235,
+   0.02699209715766773
+  ],
+  "z_m": -0.003539461642449811,
+  "n_walks": 20,
+  "n_cycles": 644,
+  "stops": [
+   "tilt13",
+   "tilt13",
+   "tilt13",
+   "tilt13",
+   "tilt13",
+   "tilt13",
+   "tilt13",
+   "tilt13",
+   "tilt13",
+   "heading"
+  ],
+  "tilt13_walks": 9,
+  "source": "v13_CL_clearance_3500k deterministic, level 0 (parquet), seeds 50900000+",
+  "spread": {
+   "step_m_p10_p90": [
+    0.027436458385824276,
+    0.04885508665255612
+   ],
+   "lift_L_p10_p90": [
+    0.022237762470849784,
+    0.032342949750781905
+   ],
+   "z_p10_p90": [
+    -0.006136144631862622,
+    -0.0009711513194841029
+   ]
+  }
+ },
+ "ppo": {
+  "lr": 3e-05,
+  "clip": 0.1,
+  "kl": 0.01,
+  "epochs": 10,
+  "rollout": 4096,
+  "batch": 512,
+  "gamma": 0.99,
+  "lambda": 0.95
+ },
+ "walk_s": 30.0,
+ "warmup": 51200,
+ "segments": [
+  {
+   "gen": 0,
+   "from": "start",
+   "n_envs": 2,
+   "started": "2026-12-13 00:46:01",
+   "pid": 41360,
+   "deadline": "2026-12-13 00:51",
+   "last_ckpt": "g0_147k",
+   "steps": 147348,
+   "ended": "2026-12-13 00:51:00"
+  }
+ ],
+ "history": [
+  {
+   "steps": 50000,
+   "at": "00:47:28",
+   "sps": 595.2202160711894,
+   "walks": 34,
+   "completed": 0.9411764705882353,
+   "tilt13": 0.0,
+   "stops": {
+    "heading": 1,
+    "tilt": 1
+   },
+   "dist_m": 2.246910292351012,
+   "drift_cm_per_m": 10.499248091725999,
+   "tilt_max_med": 12.103443196344003,
+   "step_mm": 43.41396547921161,
+   "lift_mm": 22.478139631127846,
+   "cost_gait": -557.063122700585,
+   "cost_barrier": 0.0,
+   "cost_stop": -11695.66171028807,
+   "anchor": {
+    "steps": 49152,
+    "dev_deg": 0.5906959970421533,
+    "beta_old": 0.01,
+    "beta": 0.01,
+    "anchor_loss": 0.48281339183449745,
+    "pg_loss": 1.63825461640954e-08,
+    "approx_kl": 0.0,
+    "entropy": -6.915772438049316,
+    "value_loss": 0.9495176774449646,
+    "clip_fraction": 0.0,
+    "log_std_mean": -2.2834105491638184,
+    "explained_variance": 0.2192676067352295
+   },
+   "pitch_cyc_med": 7.520684496533875,
+   "pitch_rug_med": 7.688079173278905,
+   "in_band": 1.0,
+   "cost_pitch": 0.0,
+   "cost_stab": -48.01678555559476,
+   "w_max_med": 43.89755705357709,
+   "a_max_med": 3.079110773479486,
+   "dp_cyc_med": 0.6514663922785681,
+   "dv_cyc_med": 0.010057450280133605,
+   "rug_completed": 0.8823529411764706,
+   "rug_dist_m": 1.848163712854222,
+   "q_pitch_mean": 9.708451155369033,
+   "q_pitch_std": 0.8803351463852008,
+   "q_abs_err": 1.7473323454479504,
+   "q_in1": 0.30569395962073687,
+   "q_pen_per_tick": 12.541107972430742,
+   "pi_tilt_stops": 0.0,
+   "q_lift_L": 5.833,
+   "q_lift_R": 5.92,
+   "q_apex_L": 8.149,
+   "q_apex_R": 7.545,
+   "q_low_share": 0.7174085872199081,
+   "q_steps_per_s": 3.925925925925926,
+   "q_clear_per_tick": 8.550449650085895,
+   "q_drag_per_tick": 0.030190957794718275,
+   "q_flight_per_tick": 0.0,
+   "q_pos_per_tick": 0.5556311844420156,
+   "q_pitch_rug": 10.223115894741461
+  },
+  {
+   "steps": 100000,
+   "at": "00:49:32",
+   "sps": 480.8948455418319,
+   "walks": 69,
+   "completed": 0.927536231884058,
+   "tilt13": 0.0,
+   "stops": {
+    "heading": 3,
+    "tilt": 1,
+    "broke": 1
+   },
+   "dist_m": 2.290700261145507,
+   "drift_cm_per_m": 9.490591463414702,
+   "tilt_max_med": 12.04836207347745,
+   "step_mm": 44.313078882836535,
+   "lift_mm": 22.88716815262607,
+   "cost_gait": -495.9673752805182,
+   "cost_barrier": 0.0,
+   "cost_stop": -6106.426209670812,
+   "anchor": {
+    "steps": 98304,
+    "dev_deg": 0.561069431197308,
+    "beta_old": 0.01,
+    "beta": 0.01,
+    "anchor_loss": 0.4363338824361563,
+    "pg_loss": -0.009527152735972776,
+    "approx_kl": 0.003803880885243416,
+    "entropy": -6.9265891969203945,
+    "value_loss": 0.2022209729999304,
+    "clip_fraction": 0.1973388671875,
+    "log_std_mean": -2.2848501205444336,
+    "explained_variance": 0.6353285312652588
+   },
+   "pitch_cyc_med": 7.284874506515873,
+   "pitch_rug_med": 7.49526060759241,
+   "in_band": 1.0,
+   "cost_pitch": 0.0,
+   "cost_stab": -38.94828572350319,
+   "w_max_med": 45.84630474693787,
+   "a_max_med": 3.129286429772676,
+   "dp_cyc_med": 0.6386301876320755,
+   "dv_cyc_med": 0.010052830802879423,
+   "rug_completed": 0.8709677419354839,
+   "rug_dist_m": 1.8625138385439703,
+   "q_pitch_mean": 9.889928272026543,
+   "q_pitch_std": 0.8749884893069915,
+   "q_abs_err": 1.4061597889547799,
+   "q_in1": 0.33222063182170786,
+   "q_pen_per_tick": 7.401314507168166,
+   "pi_tilt_stops": 0.0,
+   "q_lift_L": 5.7620000000000005,
+   "q_lift_R": 6.297,
+   "q_apex_L": 8.321,
+   "q_apex_R": 8.85,
+   "q_low_share": 0.7103062645293136,
+   "q_steps_per_s": 3.925925925925926,
+   "q_clear_per_tick": 8.814052645707628,
+   "q_drag_per_tick": 0.027430033832293844,
+   "q_flight_per_tick": 5.857093460007326e-05,
+   "q_pos_per_tick": 0.5404656411720608,
+   "q_pitch_rug": 9.971676857312405
+  }
+ ],
+ "updated": "2026-12-13 00:51:00"
+}

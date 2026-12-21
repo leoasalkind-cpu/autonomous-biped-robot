@@ -1,0 +1,26 @@
+{
+ "pow2": {
+  "w": 0.1000424707032625
+ },
+ "accum": {
+  "e": 0.5002123535163125,
+  "a": 1.000424707032625,
+  "b": 0.5002123535163125
+ },
+ "rule": "w = 0.4 x parent progress pay per gait cycle / 25 (steady 5 cm = 40 % of progress pay); e = 5w; a = 2e; b = e",
+ "reward_per_cycle": -9.498594712001317,
+ "progress_per_cycle": 6.252654418953905,
+ "pow2_head": {
+  "w": 0.1000424707032625,
+  "wh": 0.1000424707032625
+ },
+ "rule_head": "pow2_head: w as pow2; wh = w per deg^2 per cycle on |cycle-mean heading error| capped at 10 deg (5 deg costs the same as 5 cm)",
+ "slope": {
+  "ws": 0.1000424707032625
+ },
+ "slope_pos": {
+  "w": 0.1000424707032625,
+  "ws": 0.1000424707032625
+ },
+ "rule_slope": "ws = w = 0.100 per deg^2 per cycle on the 3-cycle travel angle (cap 15 deg): 5 deg costs the same as 5 cm"
+}

@@ -1,0 +1,27 @@
+{
+ "type": "v15_stop",
+ "formula": "a_walk = clip(a_V05A + k_startup * w(t) * d_A2 + k8 * clip(lambda * e), -1, 1); after the request a = clip((1 - beta) a_walk + beta (stand_pd + k_learn_stand * clip(lambda * e)), -1, 1)",
+ "k_startup": 1.0,
+ "k8": 0.5,
+ "window_s": [
+  1.5,
+  2.5
+ ],
+ "inputs": "121 = V05-A-normalised obs[:106], w(t), min(t, 2.5) / 2.5, a_V05A[8], [request, min(t since request, 3) / 3, reference amplitude, stand blend, standing]",
+ "stop": {
+  "brake_decel": 0.5,
+  "fade_s": 0.45,
+  "blend_s": 0.4,
+  "stand_kd_pitch": 0.02,
+  "stand_limit": 0.3,
+  "settle_gyro": 0.1,
+  "settle_qd": 0.3,
+  "settle_avg_s": 0.5,
+  "settle_hold_s": 0.5,
+  "k_learn_stand": 0.3
+ },
+ "handoff": null,
+ "walking_parent": "v14_b_clr_2000k",
+ "source_zip": "experiments/stop_and_stand_v15/runs/s15_20261204/v15_v14_clearance/checkpoints/checkpoint_4000k.zip",
+ "source_zip_sha256": "8be2f88ae8ef1d8678b7e09d3f2b634c3a86931ae96e1bf89903c8ec915a16a9"
+}

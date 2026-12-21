@@ -1,0 +1,1315 @@
+{
+ "branch": "ss_drift_mod",
+ "family": "v19",
+ "parent": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/night_v19/runs/w19_20261206/C_L125/checkpoints/checkpoint_6000k",
+ "parent_sha256": "47d55dc16d6df01b0ea9861289f97079515541290cb22cb42a73b2556f613fa2",
+ "parent_vecnormalize_sha256": "de47f35a2be122da17ee4ac755cbe8df1fefc669d571218d03eae7acbaca02ac",
+ "shape": {
+  "w_drift_per_cm_per_cycle": 0.25
+ },
+ "training_mass": "1.839 kg (1.76 V7 placement + 79 g converter, position ESTIMATED, jittered)",
+ "train_mix": [
+  [
+   0.55,
+   "parquet"
+  ],
+  [
+   0.15,
+   "medium"
+  ],
+  [
+   0.3,
+   "rug"
+  ]
+ ],
+ "surface_ranges": {
+  "parquet": {
+   "name": "parquet",
+   "mu": [
+    0.4,
+    0.5
+   ],
+   "condim": 3,
+   "torsion": 0.005,
+   "solref_t": 0.02,
+   "solimp_w": 0.001,
+   "margin": 0.0
+  },
+  "medium": {
+   "name": "medium",
+   "mu": [
+    0.5,
+    1.25
+   ],
+   "condim": 3,
+   "torsion": 0.005,
+   "solref_t": 0.02,
+   "solimp_w": 0.001,
+   "margin": 0.0
+  },
+  "rug": {
+   "name": "rug",
+   "mu": [
+    1.5,
+    2.05
+   ],
+   "condim": 4,
+   "torsion": [
+    0.02,
+    0.05
+   ],
+   "solref_t": [
+    0.03,
+    0.06
+   ],
+   "solimp_w": [
+    0.002,
+    0.006
+   ],
+   "margin": [
+    0.0,
+    0.006
+   ]
+  }
+ },
+ "ppo": {
+  "lr": 3e-05,
+  "clip": 0.1,
+  "kl": 0.01,
+  "epochs": 10,
+  "rollout": 4096,
+  "batch": 512,
+  "gamma": 0.99,
+  "lambda": 0.95
+ },
+ "started": "2026-12-09 16:21:40",
+ "deadline_unix": 1796860300.3169332,
+ "budget_steps": 50000000,
+ "checkpoints": [
+  {
+   "steps": 400002,
+   "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/straight_speed_20261209/runs/ss_drift_mod/checkpoints/ss_400k",
+   "at": "16:39:24",
+   "recent": {
+    "steps": 400002,
+    "at": "16:39:24",
+    "sps": 376.8957899265626,
+    "episodes": 300,
+    "completed": 0.4766666666666667,
+    "stops": {
+     "gyro": 23,
+     "tilt": 88,
+     "heading": 25,
+     "broke": 21
+    },
+    "completed_by_surface": {
+     "medium": 0.6190476190476191,
+     "parquet": 0.42528735632183906,
+     "rug": 0.5119047619047619
+    },
+    "dist_m_mean": 0.8792084073536633,
+    "lat_abs_mean": 0.09389811524049312,
+    "cyc_cm_mean": 4.549841008364127,
+    "drift_cost_mean": -28.004481832609258,
+    "straight_b_mean": -260.7337282033667,
+    "R_mean": -660.9831814342026,
+    "warmup": false
+   }
+  },
+  {
+   "steps": 800001,
+   "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/straight_speed_20261209/runs/ss_drift_mod/checkpoints/ss_800k",
+   "at": "16:52:54",
+   "recent": {
+    "steps": 800001,
+    "at": "16:52:54",
+    "sps": 427.5884030339132,
+    "episodes": 300,
+    "completed": 0.47,
+    "stops": {
+     "tilt": 80,
+     "gyro": 32,
+     "heading": 28,
+     "broke": 19
+    },
+    "completed_by_surface": {
+     "medium": 0.5581395348837209,
+     "parquet": 0.4161849710982659,
+     "rug": 0.5357142857142857
+    },
+    "dist_m_mean": 0.8681979170273716,
+    "lat_abs_mean": 0.09672431476861822,
+    "cyc_cm_mean": 4.762727266914604,
+    "drift_cost_mean": -29.051096459168498,
+    "straight_b_mean": -265.6562155266301,
+    "R_mean": -687.7501545663902,
+    "warmup": false
+   }
+  },
+  {
+   "steps": 1200000,
+   "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/straight_speed_20261209/runs/ss_drift_mod/checkpoints/ss_1200k",
+   "at": "17:04:18",
+   "recent": {
+    "steps": 1200000,
+    "at": "17:04:18",
+    "sps": 469.7628723774695,
+    "episodes": 300,
+    "completed": 0.41,
+    "stops": {
+     "heading": 30,
+     "broke": 21,
+     "tilt": 92,
+     "gyro": 34
+    },
+    "completed_by_surface": {
+     "medium": 0.4528301886792453,
+     "parquet": 0.4451219512195122,
+     "rug": 0.3132530120481928
+    },
+    "dist_m_mean": 0.7826019703685927,
+    "lat_abs_mean": 0.08341456246957422,
+    "cyc_cm_mean": 4.153145285539724,
+    "drift_cost_mean": -24.809435662656796,
+    "straight_b_mean": -240.39973314337104,
+    "R_mean": -811.8484392582396,
+    "warmup": false
+   }
+  },
+  {
+   "steps": 1600002,
+   "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/straight_speed_20261209/runs/ss_drift_mod/checkpoints/ss_1600k",
+   "at": "17:15:44",
+   "recent": {
+    "steps": 1600002,
+    "at": "17:15:44",
+    "sps": 493.72505108109914,
+    "episodes": 300,
+    "completed": 0.43333333333333335,
+    "stops": {
+     "heading": 28,
+     "broke": 33,
+     "tilt": 78,
+     "gyro": 31
+    },
+    "completed_by_surface": {
+     "medium": 0.4166666666666667,
+     "parquet": 0.42196531791907516,
+     "rug": 0.46835443037974683
+    },
+    "dist_m_mean": 0.8751942964749315,
+    "lat_abs_mean": 0.084668144213466,
+    "cyc_cm_mean": 4.186334866695771,
+    "drift_cost_mean": -24.592329379408408,
+    "straight_b_mean": -256.20263318525144,
+    "R_mean": -706.9731860405577,
+    "warmup": false
+   }
+  },
+  {
+   "steps": 2000001,
+   "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/straight_speed_20261209/runs/ss_drift_mod/checkpoints/ss_2000k",
+   "at": "17:28:00",
+   "recent": {
+    "steps": 2000001,
+    "at": "17:28:00",
+    "sps": 502.90467116385435,
+    "episodes": 300,
+    "completed": 0.4,
+    "stops": {
+     "broke": 18,
+     "heading": 34,
+     "tilt": 100,
+     "gyro": 28
+    },
+    "completed_by_surface": {
+     "medium": 0.38461538461538464,
+     "parquet": 0.41830065359477125,
+     "rug": 0.37894736842105264
+    },
+    "dist_m_mean": 0.8368023829956189,
+    "lat_abs_mean": 0.08225367122504651,
+    "cyc_cm_mean": 4.1338499226517635,
+    "drift_cost_mean": -24.294307306561613,
+    "straight_b_mean": -245.41277645366023,
+    "R_mean": -755.406620348598,
+    "warmup": false
+   }
+  },
+  {
+   "steps": 2400000,
+   "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/straight_speed_20261209/runs/ss_drift_mod/checkpoints/ss_2400k",
+   "at": "17:39:26",
+   "recent": {
+    "steps": 2400000,
+    "at": "17:39:26",
+    "sps": 514.6741386372416,
+    "episodes": 300,
+    "completed": 0.39,
+    "stops": {
+     "tilt": 81,
+     "gyro": 27,
+     "broke": 36,
+     "heading": 39
+    },
+    "completed_by_surface": {
+     "medium": 0.42424242424242425,
+     "parquet": 0.3717277486910995,
+     "rug": 0.42105263157894735
+    },
+    "dist_m_mean": 0.8288556119382755,
+    "lat_abs_mean": 0.08594226482182257,
+    "cyc_cm_mean": 4.158477478994626,
+    "drift_cost_mean": -23.89406559481652,
+    "straight_b_mean": -245.3857804581132,
+    "R_mean": -779.0784202404153,
+    "warmup": false
+   }
+  },
+  {
+   "steps": 2800002,
+   "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/straight_speed_20261209/runs/ss_drift_mod/checkpoints/ss_2800k",
+   "at": "17:50:43",
+   "recent": {
+    "steps": 2800002,
+    "at": "17:50:43",
+    "sps": 524.3987360080421,
+    "episodes": 300,
+    "completed": 0.45666666666666667,
+    "stops": {
+     "tilt": 82,
+     "broke": 30,
+     "heading": 24,
+     "gyro": 27
+    },
+    "completed_by_surface": {
+     "medium": 0.4126984126984127,
+     "parquet": 0.4726027397260274,
+     "rug": 0.46153846153846156
+    },
+    "dist_m_mean": 0.9076316584021551,
+    "lat_abs_mean": 0.08469964169300419,
+    "cyc_cm_mean": 4.28871883697101,
+    "drift_cost_mean": -25.743404575439996,
+    "straight_b_mean": -258.70976551825163,
+    "R_mean": -671.0989840455635,
+    "warmup": false
+   }
+  },
+  {
+   "steps": 3200001,
+   "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/straight_speed_20261209/runs/ss_drift_mod/checkpoints/ss_3200k",
+   "at": "18:02:09",
+   "recent": {
+    "steps": 3200001,
+    "at": "18:02:09",
+    "sps": 531.0572155381863,
+    "episodes": 300,
+    "completed": 0.43,
+    "stops": {
+     "tilt": 90,
+     "gyro": 33,
+     "heading": 21,
+     "broke": 27
+    },
+    "completed_by_surface": {
+     "medium": 0.5263157894736842,
+     "parquet": 0.38181818181818183,
+     "rug": 0.4742268041237113
+    },
+    "dist_m_mean": 0.8377466642089161,
+    "lat_abs_mean": 0.08915326221802689,
+    "cyc_cm_mean": 4.344950901659317,
+    "drift_cost_mean": -25.200650507819727,
+    "straight_b_mean": -247.40340405897277,
+    "R_mean": -768.4129634848404,
+    "warmup": false
+   }
+  },
+  {
+   "steps": 3600000,
+   "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/straight_speed_20261209/runs/ss_drift_mod/checkpoints/ss_3600k",
+   "at": "18:14:37",
+   "recent": {
+    "steps": 3600000,
+    "at": "18:14:37",
+    "sps": 531.4450670983913,
+    "episodes": 300,
+    "completed": 0.4533333333333333,
+    "stops": {
+     "tilt": 90,
+     "broke": 22,
+     "heading": 16,
+     "gyro": 36
+    },
+    "completed_by_surface": {
+     "medium": 0.5217391304347826,
+     "parquet": 0.42857142857142855,
+     "rug": 0.46236559139784944
+    },
+    "dist_m_mean": 0.8649831180532035,
+    "lat_abs_mean": 0.0966211631779741,
+    "cyc_cm_mean": 4.901129692646339,
+    "drift_cost_mean": -29.37944955192704,
+    "straight_b_mean": -251.2056100869168,
+    "R_mean": -716.4026053357086,
+    "warmup": false
+   }
+  }
+ ],
+ "history": [
+  {
+   "steps": 100002,
+   "at": "16:24:46",
+   "sps": 548.3011549444753,
+   "episodes": 194,
+   "completed": 0.4484536082474227,
+   "stops": {
+    "heading": 14,
+    "broke": 16,
+    "tilt": 57,
+    "gyro": 20
+   },
+   "completed_by_surface": {
+    "medium": 0.48,
+    "parquet": 0.3786407766990291,
+    "rug": 0.5454545454545454
+   },
+   "dist_m_mean": 0.8274549432535376,
+   "lat_abs_mean": 0.09294988473715915,
+   "cyc_cm_mean": 4.483162226912538,
+   "drift_cost_mean": -26.7410672817284,
+   "straight_b_mean": -253.055964441135,
+   "R_mean": -711.2053585877463,
+   "warmup": true
+  },
+  {
+   "steps": 200001,
+   "at": "16:33:24",
+   "sps": 285.2353713680285,
+   "episodes": 300,
+   "completed": 0.48333333333333334,
+   "stops": {
+    "tilt": 86,
+    "heading": 28,
+    "gyro": 23,
+    "broke": 18
+   },
+   "completed_by_surface": {
+    "medium": 0.4222222222222222,
+    "parquet": 0.48299319727891155,
+    "rug": 0.5092592592592593
+   },
+   "dist_m_mean": 0.8752092680626566,
+   "lat_abs_mean": 0.09763371997155602,
+   "cyc_cm_mean": 4.773619391400823,
+   "drift_cost_mean": -29.676242614501994,
+   "straight_b_mean": -263.6922998758559,
+   "R_mean": -660.0430154008571,
+   "warmup": false
+  },
+  {
+   "steps": 300000,
+   "at": "16:36:26",
+   "sps": 339.78640869951795,
+   "episodes": 300,
+   "completed": 0.44333333333333336,
+   "stops": {
+    "tilt": 100,
+    "heading": 32,
+    "gyro": 19,
+    "broke": 16
+   },
+   "completed_by_surface": {
+    "medium": 0.5277777777777778,
+    "parquet": 0.43125,
+    "rug": 0.4326923076923077
+   },
+   "dist_m_mean": 0.8217177103973664,
+   "lat_abs_mean": 0.08551967507309134,
+   "cyc_cm_mean": 4.222908446091398,
+   "drift_cost_mean": -25.61990646722164,
+   "straight_b_mean": -248.89233713844442,
+   "R_mean": -733.3251882141503,
+   "warmup": false
+  },
+  {
+   "steps": 400002,
+   "at": "16:39:24",
+   "sps": 376.8957899265626,
+   "episodes": 300,
+   "completed": 0.4766666666666667,
+   "stops": {
+    "gyro": 23,
+    "tilt": 88,
+    "heading": 25,
+    "broke": 21
+   },
+   "completed_by_surface": {
+    "medium": 0.6190476190476191,
+    "parquet": 0.42528735632183906,
+    "rug": 0.5119047619047619
+   },
+   "dist_m_mean": 0.8792084073536633,
+   "lat_abs_mean": 0.09389811524049312,
+   "cyc_cm_mean": 4.549841008364127,
+   "drift_cost_mean": -28.004481832609258,
+   "straight_b_mean": -260.7337282033667,
+   "R_mean": -660.9831814342026,
+   "warmup": false
+  },
+  {
+   "steps": 500001,
+   "at": "16:42:25",
+   "sps": 402.53946630007385,
+   "episodes": 300,
+   "completed": 0.5066666666666667,
+   "stops": {
+    "broke": 16,
+    "tilt": 78,
+    "heading": 25,
+    "gyro": 29
+   },
+   "completed_by_surface": {
+    "medium": 0.6216216216216216,
+    "parquet": 0.48214285714285715,
+    "rug": 0.5052631578947369
+   },
+   "dist_m_mean": 0.8816837184698316,
+   "lat_abs_mean": 0.0987559952054851,
+   "cyc_cm_mean": 4.720386747206653,
+   "drift_cost_mean": -30.011845140340945,
+   "straight_b_mean": -267.43874334011326,
+   "R_mean": -656.7776916931007,
+   "warmup": false
+  },
+  {
+   "steps": 600000,
+   "at": "16:46:07",
+   "sps": 409.9597893587305,
+   "episodes": 300,
+   "completed": 0.4633333333333333,
+   "stops": {
+    "tilt": 73,
+    "gyro": 35,
+    "heading": 37,
+    "broke": 16
+   },
+   "completed_by_surface": {
+    "medium": 0.4482758620689655,
+    "parquet": 0.4764705882352941,
+    "rug": 0.44554455445544555
+   },
+   "dist_m_mean": 0.8072480890820215,
+   "lat_abs_mean": 0.08844927064074248,
+   "cyc_cm_mean": 4.214645868713284,
+   "drift_cost_mean": -25.4404466678514,
+   "straight_b_mean": -256.1484499166991,
+   "R_mean": -765.613447699834,
+   "warmup": false
+  },
+  {
+   "steps": 700002,
+   "at": "16:49:44",
+   "sps": 416.3391649972291,
+   "episodes": 300,
+   "completed": 0.4666666666666667,
+   "stops": {
+    "tilt": 80,
+    "gyro": 31,
+    "broke": 14,
+    "heading": 35
+   },
+   "completed_by_surface": {
+    "medium": 0.5277777777777778,
+    "parquet": 0.4785276073619632,
+    "rug": 0.42574257425742573
+   },
+   "dist_m_mean": 0.8629378073049527,
+   "lat_abs_mean": 0.09590991216231326,
+   "cyc_cm_mean": 4.602572338289435,
+   "drift_cost_mean": -28.11222727103207,
+   "straight_b_mean": -262.5711268157307,
+   "R_mean": -688.9130629342145,
+   "warmup": false
+  },
+  {
+   "steps": 800001,
+   "at": "16:52:54",
+   "sps": 427.5884030339132,
+   "episodes": 300,
+   "completed": 0.47,
+   "stops": {
+    "tilt": 80,
+    "gyro": 32,
+    "heading": 28,
+    "broke": 19
+   },
+   "completed_by_surface": {
+    "medium": 0.5581395348837209,
+    "parquet": 0.4161849710982659,
+    "rug": 0.5357142857142857
+   },
+   "dist_m_mean": 0.8681979170273716,
+   "lat_abs_mean": 0.09672431476861822,
+   "cyc_cm_mean": 4.762727266914604,
+   "drift_cost_mean": -29.051096459168498,
+   "straight_b_mean": -265.6562155266301,
+   "R_mean": -687.7501545663902,
+   "warmup": false
+  },
+  {
+   "steps": 900000,
+   "at": "16:55:46",
+   "sps": 440.5739992310759,
+   "episodes": 300,
+   "completed": 0.45,
+   "stops": {
+    "tilt": 73,
+    "heading": 32,
+    "broke": 27,
+    "gyro": 33
+   },
+   "completed_by_surface": {
+    "medium": 0.5555555555555556,
+    "parquet": 0.3806818181818182,
+    "rug": 0.5443037974683544
+   },
+   "dist_m_mean": 0.8898705254341301,
+   "lat_abs_mean": 0.08386688498612567,
+   "cyc_cm_mean": 4.278308158248611,
+   "drift_cost_mean": -25.239232679812705,
+   "straight_b_mean": -257.8429086282715,
+   "R_mean": -690.6460941970644,
+   "warmup": false
+  },
+  {
+   "steps": 1000002,
+   "at": "16:58:36",
+   "sps": 451.9953478840328,
+   "episodes": 300,
+   "completed": 0.44333333333333336,
+   "stops": {
+    "tilt": 74,
+    "heading": 39,
+    "gyro": 35,
+    "broke": 19
+   },
+   "completed_by_surface": {
+    "medium": 0.46153846153846156,
+    "parquet": 0.4339622641509434,
+    "rug": 0.449438202247191
+   },
+   "dist_m_mean": 0.8856569414450289,
+   "lat_abs_mean": 0.08832081106938558,
+   "cyc_cm_mean": 4.329968813043526,
+   "drift_cost_mean": -25.637245258170033,
+   "straight_b_mean": -257.741269826412,
+   "R_mean": -685.2403010883992,
+   "warmup": false
+  },
+  {
+   "steps": 1100001,
+   "at": "17:01:26",
+   "sps": 461.6007049265037,
+   "episodes": 300,
+   "completed": 0.43666666666666665,
+   "stops": {
+    "tilt": 78,
+    "heading": 33,
+    "broke": 25,
+    "gyro": 33
+   },
+   "completed_by_surface": {
+    "medium": 0.5263157894736842,
+    "parquet": 0.4155844155844156,
+    "rug": 0.4157303370786517
+   },
+   "dist_m_mean": 0.8591247570939466,
+   "lat_abs_mean": 0.09242135260775651,
+   "cyc_cm_mean": 4.5931243929128165,
+   "drift_cost_mean": -27.87787613072606,
+   "straight_b_mean": -252.68827338121633,
+   "R_mean": -708.1055830956229,
+   "warmup": false
+  },
+  {
+   "steps": 1200000,
+   "at": "17:04:18",
+   "sps": 469.7628723774695,
+   "episodes": 300,
+   "completed": 0.41,
+   "stops": {
+    "heading": 30,
+    "broke": 21,
+    "tilt": 92,
+    "gyro": 34
+   },
+   "completed_by_surface": {
+    "medium": 0.4528301886792453,
+    "parquet": 0.4451219512195122,
+    "rug": 0.3132530120481928
+   },
+   "dist_m_mean": 0.7826019703685927,
+   "lat_abs_mean": 0.08341456246957422,
+   "cyc_cm_mean": 4.153145285539724,
+   "drift_cost_mean": -24.809435662656796,
+   "straight_b_mean": -240.39973314337104,
+   "R_mean": -811.8484392582396,
+   "warmup": false
+  },
+  {
+   "steps": 1300002,
+   "at": "17:07:08",
+   "sps": 477.1532717568763,
+   "episodes": 300,
+   "completed": 0.42333333333333334,
+   "stops": {
+    "tilt": 92,
+    "gyro": 28,
+    "heading": 34,
+    "broke": 19
+   },
+   "completed_by_surface": {
+    "medium": 0.46511627906976744,
+    "parquet": 0.4329268292682927,
+    "rug": 0.3870967741935484
+   },
+   "dist_m_mean": 0.7905665245825438,
+   "lat_abs_mean": 0.08610738213424309,
+   "cyc_cm_mean": 4.22992250000833,
+   "drift_cost_mean": -25.72355864546058,
+   "straight_b_mean": -243.43461501855455,
+   "R_mean": -779.38418353513,
+   "warmup": false
+  },
+  {
+   "steps": 1400001,
+   "at": "17:09:57",
+   "sps": 483.70173568638575,
+   "episodes": 300,
+   "completed": 0.45,
+   "stops": {
+    "heading": 35,
+    "tilt": 84,
+    "gyro": 22,
+    "broke": 24
+   },
+   "completed_by_surface": {
+    "medium": 0.574468085106383,
+    "parquet": 0.39285714285714285,
+    "rug": 0.4690265486725664
+   },
+   "dist_m_mean": 0.863594024297516,
+   "lat_abs_mean": 0.09321152215999506,
+   "cyc_cm_mean": 4.513973857250393,
+   "drift_cost_mean": -27.6867944948615,
+   "straight_b_mean": -257.16446677856845,
+   "R_mean": -704.3596774964067,
+   "warmup": false
+  },
+  {
+   "steps": 1500000,
+   "at": "17:12:48",
+   "sps": 489.41053868147924,
+   "episodes": 300,
+   "completed": 0.41333333333333333,
+   "stops": {
+    "tilt": 80,
+    "heading": 30,
+    "broke": 36,
+    "gyro": 30
+   },
+   "completed_by_surface": {
+    "medium": 0.5263157894736842,
+    "parquet": 0.35542168674698793,
+    "rug": 0.46875
+   },
+   "dist_m_mean": 0.862935568024633,
+   "lat_abs_mean": 0.08841566407016037,
+   "cyc_cm_mean": 4.271607889133769,
+   "drift_cost_mean": -25.1721964852536,
+   "straight_b_mean": -258.4638414714334,
+   "R_mean": -701.9990017275487,
+   "warmup": false
+  },
+  {
+   "steps": 1600002,
+   "at": "17:15:44",
+   "sps": 493.72505108109914,
+   "episodes": 300,
+   "completed": 0.43333333333333335,
+   "stops": {
+    "heading": 28,
+    "broke": 33,
+    "tilt": 78,
+    "gyro": 31
+   },
+   "completed_by_surface": {
+    "medium": 0.4166666666666667,
+    "parquet": 0.42196531791907516,
+    "rug": 0.46835443037974683
+   },
+   "dist_m_mean": 0.8751942964749315,
+   "lat_abs_mean": 0.084668144213466,
+   "cyc_cm_mean": 4.186334866695771,
+   "drift_cost_mean": -24.592329379408408,
+   "straight_b_mean": -256.20263318525144,
+   "R_mean": -706.9731860405577,
+   "warmup": false
+  },
+  {
+   "steps": 1700001,
+   "at": "17:18:38",
+   "sps": 497.7933116251524,
+   "episodes": 300,
+   "completed": 0.4633333333333333,
+   "stops": {
+    "tilt": 87,
+    "heading": 31,
+    "gyro": 17,
+    "broke": 26
+   },
+   "completed_by_surface": {
+    "medium": 0.4909090909090909,
+    "parquet": 0.47096774193548385,
+    "rug": 0.43333333333333335
+   },
+   "dist_m_mean": 0.9160937363275896,
+   "lat_abs_mean": 0.09986854554064438,
+   "cyc_cm_mean": 4.817984745581654,
+   "drift_cost_mean": -29.00165077508585,
+   "straight_b_mean": -267.41522785099284,
+   "R_mean": -676.3180181903389,
+   "warmup": false
+  },
+  {
+   "steps": 1800000,
+   "at": "17:21:34",
+   "sps": 501.26650564485095,
+   "episodes": 300,
+   "completed": 0.45666666666666667,
+   "stops": {
+    "heading": 33,
+    "gyro": 29,
+    "broke": 22,
+    "tilt": 79
+   },
+   "completed_by_surface": {
+    "medium": 0.6,
+    "parquet": 0.42168674698795183,
+    "rug": 0.449438202247191
+   },
+   "dist_m_mean": 0.8995169554482197,
+   "lat_abs_mean": 0.09880853781111426,
+   "cyc_cm_mean": 4.672538397195394,
+   "drift_cost_mean": -28.933831771610656,
+   "straight_b_mean": -266.512947539261,
+   "R_mean": -699.5298263571844,
+   "warmup": false
+  },
+  {
+   "steps": 1900002,
+   "at": "17:24:47",
+   "sps": 502.19418343510404,
+   "episodes": 300,
+   "completed": 0.39,
+   "stops": {
+    "tilt": 101,
+    "gyro": 30,
+    "heading": 34,
+    "broke": 18
+   },
+   "completed_by_surface": {
+    "medium": 0.5,
+    "parquet": 0.3475609756097561,
+    "rug": 0.4148936170212766
+   },
+   "dist_m_mean": 0.8199745347301696,
+   "lat_abs_mean": 0.08761528098014823,
+   "cyc_cm_mean": 4.240052291035282,
+   "drift_cost_mean": -25.358071619680487,
+   "straight_b_mean": -243.0510541847844,
+   "R_mean": -817.4840396118726,
+   "warmup": false
+  },
+  {
+   "steps": 2000001,
+   "at": "17:28:00",
+   "sps": 502.90467116385435,
+   "episodes": 300,
+   "completed": 0.4,
+   "stops": {
+    "broke": 18,
+    "heading": 34,
+    "tilt": 100,
+    "gyro": 28
+   },
+   "completed_by_surface": {
+    "medium": 0.38461538461538464,
+    "parquet": 0.41830065359477125,
+    "rug": 0.37894736842105264
+   },
+   "dist_m_mean": 0.8368023829956189,
+   "lat_abs_mean": 0.08225367122504651,
+   "cyc_cm_mean": 4.1338499226517635,
+   "drift_cost_mean": -24.294307306561613,
+   "straight_b_mean": -245.41277645366023,
+   "R_mean": -755.406620348598,
+   "warmup": false
+  },
+  {
+   "steps": 2100000,
+   "at": "17:30:55",
+   "sps": 505.8400566425143,
+   "episodes": 300,
+   "completed": 0.4166666666666667,
+   "stops": {
+    "tilt": 95,
+    "gyro": 35,
+    "broke": 18,
+    "heading": 27
+   },
+   "completed_by_surface": {
+    "medium": 0.5294117647058824,
+    "parquet": 0.4090909090909091,
+    "rug": 0.3684210526315789
+   },
+   "dist_m_mean": 0.8539988204522588,
+   "lat_abs_mean": 0.08933922255929863,
+   "cyc_cm_mean": 4.401327625461159,
+   "drift_cost_mean": -26.022238280590862,
+   "straight_b_mean": -248.62043916199923,
+   "R_mean": -738.730552878508,
+   "warmup": false
+  },
+  {
+   "steps": 2200002,
+   "at": "17:33:45",
+   "sps": 509.0459270395766,
+   "episodes": 300,
+   "completed": 0.4533333333333333,
+   "stops": {
+    "heading": 27,
+    "tilt": 85,
+    "broke": 20,
+    "gyro": 32
+   },
+   "completed_by_surface": {
+    "medium": 0.5454545454545454,
+    "parquet": 0.48863636363636365,
+    "rug": 0.325
+   },
+   "dist_m_mean": 0.8745580017680102,
+   "lat_abs_mean": 0.09166580966699826,
+   "cyc_cm_mean": 4.520123206552052,
+   "drift_cost_mean": -27.097978156615444,
+   "straight_b_mean": -253.628371473279,
+   "R_mean": -702.9209559936805,
+   "warmup": false
+  },
+  {
+   "steps": 2300001,
+   "at": "17:36:36",
+   "sps": 511.9120867936102,
+   "episodes": 300,
+   "completed": 0.49333333333333335,
+   "stops": {
+    "tilt": 70,
+    "gyro": 24,
+    "heading": 29,
+    "broke": 29
+   },
+   "completed_by_surface": {
+    "medium": 0.475,
+    "parquet": 0.5191256830601093,
+    "rug": 0.44155844155844154
+   },
+   "dist_m_mean": 0.9214117140690257,
+   "lat_abs_mean": 0.09549666887258652,
+   "cyc_cm_mean": 4.715653915784489,
+   "drift_cost_mean": -29.006841059251915,
+   "straight_b_mean": -264.918925805804,
+   "R_mean": -652.6744283346626,
+   "warmup": false
+  },
+  {
+   "steps": 2400000,
+   "at": "17:39:26",
+   "sps": 514.6741386372416,
+   "episodes": 300,
+   "completed": 0.39,
+   "stops": {
+    "tilt": 81,
+    "gyro": 27,
+    "broke": 36,
+    "heading": 39
+   },
+   "completed_by_surface": {
+    "medium": 0.42424242424242425,
+    "parquet": 0.3717277486910995,
+    "rug": 0.42105263157894735
+   },
+   "dist_m_mean": 0.8288556119382755,
+   "lat_abs_mean": 0.08594226482182257,
+   "cyc_cm_mean": 4.158477478994626,
+   "drift_cost_mean": -23.89406559481652,
+   "straight_b_mean": -245.3857804581132,
+   "R_mean": -779.0784202404153,
+   "warmup": false
+  },
+  {
+   "steps": 2500002,
+   "at": "17:42:15",
+   "sps": 517.3979687733929,
+   "episodes": 300,
+   "completed": 0.41333333333333333,
+   "stops": {
+    "tilt": 93,
+    "heading": 29,
+    "gyro": 24,
+    "broke": 30
+   },
+   "completed_by_surface": {
+    "medium": 0.48717948717948717,
+    "parquet": 0.40236686390532544,
+    "rug": 0.40217391304347827
+   },
+   "dist_m_mean": 0.9067353260595382,
+   "lat_abs_mean": 0.09505548735290499,
+   "cyc_cm_mean": 4.705408147212545,
+   "drift_cost_mean": -27.91424907291003,
+   "straight_b_mean": -256.44255187037953,
+   "R_mean": -716.5110680806598,
+   "warmup": false
+  },
+  {
+   "steps": 2600001,
+   "at": "17:45:04",
+   "sps": 519.8631159094786,
+   "episodes": 300,
+   "completed": 0.4266666666666667,
+   "stops": {
+    "tilt": 91,
+    "heading": 34,
+    "broke": 23,
+    "gyro": 24
+   },
+   "completed_by_surface": {
+    "medium": 0.47368421052631576,
+    "parquet": 0.41139240506329117,
+    "rug": 0.4235294117647059
+   },
+   "dist_m_mean": 0.905952650236075,
+   "lat_abs_mean": 0.09749178546345558,
+   "cyc_cm_mean": 4.79894514802323,
+   "drift_cost_mean": -28.61722138667668,
+   "straight_b_mean": -254.66617055078402,
+   "R_mean": -719.2445810688374,
+   "warmup": false
+  },
+  {
+   "steps": 2700000,
+   "at": "17:47:54",
+   "sps": 522.1679039330182,
+   "episodes": 300,
+   "completed": 0.4766666666666667,
+   "stops": {
+    "heading": 30,
+    "broke": 22,
+    "tilt": 77,
+    "gyro": 28
+   },
+   "completed_by_surface": {
+    "medium": 0.52,
+    "parquet": 0.46,
+    "rug": 0.48
+   },
+   "dist_m_mean": 0.9073836190304346,
+   "lat_abs_mean": 0.09461005580082987,
+   "cyc_cm_mean": 4.674717110895372,
+   "drift_cost_mean": -28.616142332584282,
+   "straight_b_mean": -256.0547341409764,
+   "R_mean": -687.0539173592027,
+   "warmup": false
+  },
+  {
+   "steps": 2800002,
+   "at": "17:50:43",
+   "sps": 524.3987360080421,
+   "episodes": 300,
+   "completed": 0.45666666666666667,
+   "stops": {
+    "tilt": 82,
+    "broke": 30,
+    "heading": 24,
+    "gyro": 27
+   },
+   "completed_by_surface": {
+    "medium": 0.4126984126984127,
+    "parquet": 0.4726027397260274,
+    "rug": 0.46153846153846156
+   },
+   "dist_m_mean": 0.9076316584021551,
+   "lat_abs_mean": 0.08469964169300419,
+   "cyc_cm_mean": 4.28871883697101,
+   "drift_cost_mean": -25.743404575439996,
+   "straight_b_mean": -258.70976551825163,
+   "R_mean": -671.0989840455635,
+   "warmup": false
+  },
+  {
+   "steps": 2900001,
+   "at": "17:53:31",
+   "sps": 526.473647604969,
+   "episodes": 300,
+   "completed": 0.43666666666666665,
+   "stops": {
+    "tilt": 93,
+    "broke": 28,
+    "gyro": 25,
+    "heading": 23
+   },
+   "completed_by_surface": {
+    "medium": 0.3220338983050847,
+    "parquet": 0.48717948717948717,
+    "rug": 0.4235294117647059
+   },
+   "dist_m_mean": 0.8718341592314333,
+   "lat_abs_mean": 0.08518671795558332,
+   "cyc_cm_mean": 4.339018889543177,
+   "drift_cost_mean": -25.528720637545145,
+   "straight_b_mean": -258.75858859075794,
+   "R_mean": -718.2667842936075,
+   "warmup": false
+  },
+  {
+   "steps": 3000000,
+   "at": "17:56:21",
+   "sps": 528.4116714021119,
+   "episodes": 300,
+   "completed": 0.4266666666666667,
+   "stops": {
+    "gyro": 31,
+    "tilt": 82,
+    "broke": 32,
+    "heading": 27
+   },
+   "completed_by_surface": {
+    "medium": 0.40425531914893614,
+    "parquet": 0.42441860465116277,
+    "rug": 0.4444444444444444
+   },
+   "dist_m_mean": 0.82264619288448,
+   "lat_abs_mean": 0.08998291425752757,
+   "cyc_cm_mean": 4.515178567613252,
+   "drift_cost_mean": -26.522765829830508,
+   "straight_b_mean": -241.3288322267057,
+   "R_mean": -780.2939479863132,
+   "warmup": false
+  },
+  {
+   "steps": 3100002,
+   "at": "17:59:10",
+   "sps": 530.1592547120009,
+   "episodes": 300,
+   "completed": 0.41333333333333333,
+   "stops": {
+    "tilt": 73,
+    "gyro": 44,
+    "broke": 32,
+    "heading": 27
+   },
+   "completed_by_surface": {
+    "medium": 0.4583333333333333,
+    "parquet": 0.36627906976744184,
+    "rug": 0.4875
+   },
+   "dist_m_mean": 0.8268477553661988,
+   "lat_abs_mean": 0.08641979694055602,
+   "cyc_cm_mean": 4.246418986790033,
+   "drift_cost_mean": -24.8140975243021,
+   "straight_b_mean": -245.36536720818452,
+   "R_mean": -791.5944816885415,
+   "warmup": false
+  },
+  {
+   "steps": 3200001,
+   "at": "18:02:09",
+   "sps": 531.0572155381863,
+   "episodes": 300,
+   "completed": 0.43,
+   "stops": {
+    "tilt": 90,
+    "gyro": 33,
+    "heading": 21,
+    "broke": 27
+   },
+   "completed_by_surface": {
+    "medium": 0.5263157894736842,
+    "parquet": 0.38181818181818183,
+    "rug": 0.4742268041237113
+   },
+   "dist_m_mean": 0.8377466642089161,
+   "lat_abs_mean": 0.08915326221802689,
+   "cyc_cm_mean": 4.344950901659317,
+   "drift_cost_mean": -25.200650507819727,
+   "straight_b_mean": -247.40340405897277,
+   "R_mean": -768.4129634848404,
+   "warmup": false
+  },
+  {
+   "steps": 3300000,
+   "at": "18:05:08",
+   "sps": 531.806547104843,
+   "episodes": 300,
+   "completed": 0.44666666666666666,
+   "stops": {
+    "gyro": 22,
+    "broke": 27,
+    "tilt": 97,
+    "heading": 20
+   },
+   "completed_by_surface": {
+    "medium": 0.5675675675675675,
+    "parquet": 0.3780487804878049,
+    "rug": 0.5151515151515151
+   },
+   "dist_m_mean": 0.860845034002823,
+   "lat_abs_mean": 0.08952669060995938,
+   "cyc_cm_mean": 4.32644268573617,
+   "drift_cost_mean": -25.62292859036228,
+   "straight_b_mean": -248.05249220745807,
+   "R_mean": -750.5758367162889,
+   "warmup": false
+  },
+  {
+   "steps": 3400002,
+   "at": "18:08:04",
+   "sps": 532.8476517080034,
+   "episodes": 300,
+   "completed": 0.5033333333333333,
+   "stops": {
+    "tilt": 85,
+    "broke": 20,
+    "gyro": 22,
+    "heading": 22
+   },
+   "completed_by_surface": {
+    "medium": 0.6904761904761905,
+    "parquet": 0.4810126582278481,
+    "rug": 0.46
+   },
+   "dist_m_mean": 0.9569543063391716,
+   "lat_abs_mean": 0.09919028155374437,
+   "cyc_cm_mean": 4.82442389926071,
+   "drift_cost_mean": -29.57465482475564,
+   "straight_b_mean": -271.23800910203977,
+   "R_mean": -632.8703436124139,
+   "warmup": false
+  },
+  {
+   "steps": 3500001,
+   "at": "18:11:15",
+   "sps": 532.5643463461471,
+   "episodes": 300,
+   "completed": 0.5033333333333333,
+   "stops": {
+    "tilt": 75,
+    "heading": 27,
+    "broke": 17,
+    "gyro": 30
+   },
+   "completed_by_surface": {
+    "medium": 0.6052631578947368,
+    "parquet": 0.5182926829268293,
+    "rug": 0.4387755102040816
+   },
+   "dist_m_mean": 0.915629699905675,
+   "lat_abs_mean": 0.09982309229167706,
+   "cyc_cm_mean": 4.879742420935075,
+   "drift_cost_mean": -30.19344867301325,
+   "straight_b_mean": -269.9012983952836,
+   "R_mean": -658.4915181503923,
+   "warmup": false
+  },
+  {
+   "steps": 3600000,
+   "at": "18:14:37",
+   "sps": 531.4450670983913,
+   "episodes": 300,
+   "completed": 0.4533333333333333,
+   "stops": {
+    "tilt": 90,
+    "broke": 22,
+    "heading": 16,
+    "gyro": 36
+   },
+   "completed_by_surface": {
+    "medium": 0.5217391304347826,
+    "parquet": 0.42857142857142855,
+    "rug": 0.46236559139784944
+   },
+   "dist_m_mean": 0.8649831180532035,
+   "lat_abs_mean": 0.0966211631779741,
+   "cyc_cm_mean": 4.901129692646339,
+   "drift_cost_mean": -29.37944955192704,
+   "straight_b_mean": -251.2056100869168,
+   "R_mean": -716.4026053357086,
+   "warmup": false
+  },
+  {
+   "steps": 3700002,
+   "at": "18:17:48",
+   "sps": 531.2261597333122,
+   "episodes": 300,
+   "completed": 0.46,
+   "stops": {
+    "tilt": 96,
+    "gyro": 28,
+    "broke": 18,
+    "heading": 20
+   },
+   "completed_by_surface": {
+    "medium": 0.5,
+    "parquet": 0.46,
+    "rug": 0.4387755102040816
+   },
+   "dist_m_mean": 0.8807270312787648,
+   "lat_abs_mean": 0.10537055907162883,
+   "cyc_cm_mean": 5.150410315225036,
+   "drift_cost_mean": -30.95183367067345,
+   "straight_b_mean": -258.1648170878459,
+   "R_mean": -708.4747090776837,
+   "warmup": false
+  },
+  {
+   "steps": 3800001,
+   "at": "18:21:22",
+   "sps": 529.3526695218018,
+   "episodes": 300,
+   "completed": 0.49666666666666665,
+   "stops": {
+    "tilt": 90,
+    "gyro": 22,
+    "heading": 22,
+    "broke": 17
+   },
+   "completed_by_surface": {
+    "medium": 0.5102040816326531,
+    "parquet": 0.5138888888888888,
+    "rug": 0.4672897196261682
+   },
+   "dist_m_mean": 0.9065174550417352,
+   "lat_abs_mean": 0.09799690894837454,
+   "cyc_cm_mean": 4.874564785833787,
+   "drift_cost_mean": -29.733249273039704,
+   "straight_b_mean": -263.923676606616,
+   "R_mean": -655.035599982679,
+   "warmup": false
+  }
+ ],
+ "resumes": [],
+ "updated": "2026-12-09 18:21:22",
+ "pid": 66692
+}

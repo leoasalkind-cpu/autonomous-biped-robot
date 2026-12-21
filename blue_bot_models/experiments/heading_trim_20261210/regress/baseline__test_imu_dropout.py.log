@@ -1,0 +1,14 @@
+[FAIL] replayed real tick 19 gravity step is REJECTED (gravity_jump); ticks 17-18 accepted ['ok', 'ok', 'bit_error']; error vs gyro-tracked reference 7.28 deg > tolerance 3.36 deg (old |w| rule allowed 7.0 deg)
+[PASS] pure yaw at 6 rad/s, gravity constant: all 100 samples accepted 
+[PASS] pitch at 2 rad/s with a consistent gyro (46 deg in 0.4 s): all accepted 
+[FAIL] a sustained real 8 deg change is re-anchored after 3 consistent samples (ImuFilter v2; V1 needed 5) ['bit_error', 'bit_error', 'bit_error', 'bit_error', 'bit_error', 'bit_error']
+[PASS] alternating I2C failures: each attempt traced (read_error:OSError / ok), about half lost (102 attempts in 1 s, 45 read errors; s.errors={'imu': 46, 'servo': 0})
+[PASS] every attempt carries raw values, consecutive-failure count, scheduler delay and transaction times 
+[FAIL] persistent 8 deg step: exactly 2 gravity_jump rejections (consec 1..2), re-anchored on the 3rd (v2) (gap between accepted samples nan ms vs stale limit 50 ms)
+[PASS] deploy_config imu_max_age_s is still 0.05 s 
+[PASS] stale IMU: no fault at 49 ms, fault at 51 ms 
+[PASS] simulated floor trial: SAFETY STOP stale IMU, torque off read back plot: /Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/heading_trim_20261210/baseline/logs
+[FAIL] log has the faulting tick (age > 50 ms) and the per-attempt IMU trace with the read errors (fault tick None age None ms; PPO attempts 760 {'ok': 760})
+[FAIL] analyze_imu_trace.py classifies it as I2C communication failures BUS QUALITY: PASS (zero corruption, zero read errors, zero invalid values)
+
+7/12 passed

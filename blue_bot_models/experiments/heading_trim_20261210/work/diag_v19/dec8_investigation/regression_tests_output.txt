@@ -1,0 +1,114 @@
+=== test_floor_gate.py
+[PASS] passing rehearsal, no suspended run -> eligible: eligible=True (expected True) | required: ['ppo_rehearsal_v13_cl_wid_4000k_20261204_010000.json: gate PASS'] | suspended (optional): none run
+[PASS] latest rehearsal FAILED (earlier one passed) -> blocked: eligible=False (expected False) | required: ['ppo_rehearsal_v13_cl_wid_4000k_20261204_020000.json: gate FAIL'] | suspended (optional): none run
+[PASS] no rehearsal at all -> blocked: eligible=False (expected False) | required: ['no rehearsal log for v13_cl_wid_4000k found'] | suspended (optional): none run
+[PASS] rehearsal passed for a DIFFERENT walker hash -> blocked: eligible=False (expected False) | required: ['no rehearsal log for v13_cl_wid_4000k found'] | suspended (optional): none run
+[PASS] passing rehearsal + suspended run that failed its gate (overrun, as the CL parent) -> eligible, failure still reported: eligible=True (expected True) | required: ['ppo_rehearsal_v13_cl_wid_4000k_20261204_010000.json: gate PASS'] | suspended (optional): ppo_suspended_v13_cl_wid_4000k_20261204_014139.json: did not complete cleanly
+[PASS] only a PASSING --fake rehearsal (simulated bus) -> blocked: a simulation never opens the floor: eligible=False (expected False) | required: ['no rehearsal log for v13_cl_wid_4000k found'] | suspended (optional): none run
+[PASS] real rehearsal FAILED, newer --fake rehearsal passed -> blocked: eligible=False (expected False) | required: ['ppo_rehearsal_v13_cl_wid_4000k_20261204_010000.json: gate FAIL'] | suspended (optional): none run
+[PASS] real rehearsal passed, newer --fake rehearsal (test suite) failed -> eligible: the real latest rehearsal decides: eligible=True (expected True) | required: ['ppo_rehearsal_v13_cl_wid_4000k_20261204_010000.json: gate PASS'] | suspended (optional): none run
+ALL FLOOR-GATE TESTS PASSED
+exit 0
+=== test_live_stop.py
+[PASS] live-only mode walks identically before the request: 225 ticks
+[PASS] agent request latched at the next observation, source 'agent': received 4.5 latched 4.52 receipt->braking 0.02 s
+[PASS] the brake acts on the latch tick: cmd 0.0250 -> 0.0150
+[PASS] standing reached after a live stop (still sensors): settle 1.44 s
+[PASS] a request in the first 3 s waits until 3 s: received 1.0 latched 3.0
+[PASS] timer + earlier keyboard request: keyboard wins, later requests ignored and logged: source keyboard ignored [{'source': 'agent', 't': 5.5}, {'source': 'keyboard', 't': 7.0}]
+[PASS] timer only: source 'timer', latched at 6 s (unchanged path)
+[PASS] handler: unknown command ignored
+[PASS] handler: Stop_and_Stand() from the keyboard accepted: STOP received (keyboard) at t = 4.00 s
+[PASS] handler: a second request is ignored
+[PASS] FIFO round trip: Stop_and_Stand reaches the controller as source 'agent': 10 ms
+[PASS] client refuses when no live trial is listening
+[PASS] launcher --live-stop (fake rehearsal): agent command accepted
+[PASS] launcher shows braking and standing live
+[PASS] launcher run ended normally: exit 0
+[PASS] launcher refuses --live-stop: walking-only bundle: --stop-at / --live-stop are only for Stop_and_Stand() walkers (v13_cl_str_4000k is not one)
+[PASS] launcher refuses --live-stop: turn bundle: --stop-at / --live-stop are only for Stop_and_Stand() walkers (v17_turn_k3_2500k is not one)
+[PASS] launcher refuses --live-stop: run too short: --live-stop refused: the run (4 s) must leave 3 s of walking + 1.5 s after a stop
+
+18/18 passed: ALL LIVE-STOP TESTS PASSED
+exit 0
+=== test_session.py
+[PASS] transition: walk_accepted: True
+[PASS] transition: restart: True
+[PASS] transition: turn_accepted: True
+[PASS] transition: turn_anchor: True
+[PASS] transition: stop_in_turn_refused: True
+[PASS] transition: turn_finished_standing: True
+[PASS] transition: watchdog_err_max_when_following_plan_deg: 0.2503 deg (one tick of plan motion: sensors are read before the clock advances)
+[PASS] transition: walk_after_turn_accepted: True
+[PASS] transition: walk_after_turn_heading: True
+[PASS] transition: watchdog_after_turn_measures_new_heading: True
+[PASS] networks per phase: walk residual walking, stop residual after STOP, turn residual in the turn (K1: also its stop): ['stop', 'turn', 'walk']
+[PASS] launcher (fake rehearsal): keyboard s through a terminal -> STOP received (keyboard): STOP received (keyboard) at t = 4.56 s
+[PASS] launcher: scripted Walk_Forward / Stop / Turn_Right accepted in order (timer): [('Stop_and_Stand', 'keyboard', True), ('Walk_Forward', 'timer', True), ('Stop_and_Stand', 'timer', True), ('Turn_Right', 'timer', True), ('Stop_and_Stand', 'agent', False)]
+[PASS] launcher: agent Stop during the turn reached the same handler and was refused (the turn stops by itself)
+[PASS] launcher: live transitions printed
+[PASS] launcher: session record + outcome in the log (segments, sources, times): #0 walk (session start (Enter 2)): stop by keyboard (operator) at 4.58 s, standing +1.44 s; #1 walk (Walk_Forward (timer)): stop by timer (scripted --script / --stop-at) at 5.5 s, standing +1.44 s; #2 turn_right (Turn_Right (timer)): no stop request (ran to the end of the run)
+[PASS] launcher: per-tick log has segment, phase, planned and measured heading
+[PASS] launcher: run ended normally at the session time: exit 0
+[PASS] Ctrl+C during a session aborts through the normal STOPPED path (exit 1, log written): STOPPED: 
+[PASS] launcher refuses: rehearsal shorter than 5 s: session run 4 s refused: at least 5 s (3 s of walking + a timed STOP)
+[PASS] launcher refuses: --turn with a session walker: V19 session walkers take commands live (keys s / w / l / r, bluebot_command.py) or by --script; --turn / --turn-at / --live-stop are not used with the
+[PASS] launcher refuses: unknown scripted command: --script: unknown command 'Jump' (known: Stop_and_Stand, Walk_Forward, Turn_Left, Turn_Right)
+[PASS] launcher refuses: --script on a walking-only bundle: --script is only for V19 session walkers (v13_cl_clr_3500k is not one)
+
+42/42 passed: ALL SESSION TESTS PASSED
+exit 0
+=== test_heading_watchdog.py
+[PASS] correct LEFT across +180 90 deg turn: crosses 20 deg from the starting yaw, no fault, finishes, final heading = command yaw +90: max 91.2 deg from start; command yaw 167.979 -> final 257.979; max |tracking error| vs plan 19.6 deg; profile done 8.88 s, brake 9.44 s, end phase standing
+[PASS] correct RIGHT across -180 90 deg turn: crosses 20 deg from the starting yaw, no fault, finishes, final heading = command yaw -90: max 95.2 deg from start; command yaw -172.021 -> final -262.021; max |tracking error| vs plan 19.68 deg; profile done 9.14 s, brake 9.7 s, end phase standing
+[PASS] wrong-way rotation (commanded LEFT, robot spins RIGHT at 15 deg/s) -> fault: {"t": 4.08, "text": "floor: heading off by 20 deg > 20.0 (slip / spin) [reference: planned turn trajectory]", "yaw_deg": -16.2, "ref_deg": 0.8, "phase": "turn"}
+[PASS] wrong-way rotation (commanded RIGHT, robot spins LEFT at 15 deg/s) -> fault: {"t": 4.08, "text": "floor: heading off by 20 deg > 20.0 (slip / spin) [reference: planned turn trajectory]", "yaw_deg": 16.2, "ref_deg": -0.8, "phase": "turn"}
+[PASS] overshoot past the final heading (keeps rotating left at 10 deg/s) -> fault: {"t": 12.82, "text": "floor: heading off by 21 deg > 20.0 (slip / spin) [reference: commanded final heading]", "yaw_deg": 108.7, "ref_deg": 88.2, "phase": "standing"}
+[PASS] sudden 25 deg slip away from the trajectory mid-turn -> fault: {"t": 7.7, "text": "floor: heading off by 21 deg > 20.0 (slip / spin) [reference: planned turn trajectory]", "yaw_deg": 103.6, "ref_deg": 82.7, "phase": "turn"}
+[PASS] excessive lag: robot turns at most 8 deg/s (plan peaks at 28 deg/s) -> fault against the planned trajectory: {"t": 5.8, "text": "floor: heading off by 21 deg > 20.0 (slip / spin) [reference: planned turn trajectory]", "yaw_deg": 19.7, "ref_deg": 30.1, "phase": "turn"}
+[PASS] excessive lag: stalled turn (robot never rotates) -> fault (the plan does not wait for the robot): {"t": 5.06, "text": "floor: heading off by 20 deg > 20.0 (slip / spin) [reference: planned turn trajectory]", "yaw_deg": 0.0, "ref_deg": 10.0, "phase": "turn"}
+[PASS] slow heading drift after the turn (2 deg/s while standing) -> fault against the commanded final heading: {"t": 20.5, "text": "floor: heading off by 20 deg > 20.0 (slip / spin) [reference: commanded final heading]", "yaw_deg": 108.0, "ref_deg": 88.2, "phase": "standing"}
+[PASS] straight walker (start yaw +0 deg, drift 0.5 deg/s + noise): identical value, decision, tick and text: first fault tick old 1529 / new 1529
+[PASS] straight walker (start yaw +175 deg, drift 0.5 deg/s + noise): identical value, decision, tick and text: first fault tick old 1430 / new 1430
+[PASS] straight walker (start yaw -178 deg, drift 0.5 deg/s + noise): identical value, decision, tick and text: first fault tick old 1616 / new 1616
+[PASS] launcher --fake rehearsal, turn left at 3 s: turn commanded, reference = trajectory in the per-tick log: log: /tmp/claude-1000/s/126216733345/scratchpad/fix/shadow_after/logs/ppo_rehearsal_v17_turn_k3_2500k_20261208_180613.js
+[PASS] servo staleness limit unchanged (120 ms) and heading limit 20 deg: SERVO_MAX_AGE_S 0.12
+[PASS] launcher --fake 30 s floor run, turn right, fake yaw never rotates: FIRST and ONLY fault = heading against the planned turn (no stale / other fault before or with it), logged stop reason, torque off read back; per-tick phase / planned / measured / signed tracking error; feedback age inside the 120 ms servo limit with margin: {"fault_t": 5.0603, "faults": ["floor: heading off by 20 deg > 20.0 (slip / spin) [reference: planned turn trajectory]"], "stop_reason": "SAFETY STOP: floor: heading off by 20 deg > 20.0 (slip / spin) [reference: planned turn trajectory]", "peak_feedback_age_ms": 38.9, "yaw_span_deg": 0.06531718864491397, "torque_off_read_back": true, "last_turn_tick": {"state": "turn", "feats_in": [0.0, 0.0, 0.0,
+[PASS] launcher --fake, servo 7 (left_hip_pitch) stops replying at 3.5 s: SAFETY STOP stale servo 7 (age >= 120 ms) within 200 ms, logged stop reason, torque off sent to all 8 (none reads back ON; the dead servo cannot report), no heading fault: {"dead": {"id": 7, "k": 175, "t": 3.5, "monotonic": 20767.6409}, "fault_t": 3.6201, "faults": ["stale servo 7 (left_hip_pitch) 126 ms"], "lag_ms": 120.09999999999988, "stop_reason": "SAFETY STOP: stale servo 7 (left_hip_pitch) 126 ms"}
+[PASS] launcher --fake, servo 2 (right_knee) stops replying at 4.2 s (mid-turn, other leg): SAFETY STOP stale servo 2 within 200 ms, torque off sent to all 8, no heading fault: {"dead": {"id": 2, "k": 210, "t": 4.2, "monotonic": 20780.1286}, "fault_t": 4.3201, "faults": ["stale servo 2 (right_knee) 136 ms"], "lag_ms": 120.09999999999988, "stop_reason": "SAFETY STOP: stale servo 2 (right_knee) 136 ms"}
+[PASS] launcher refuses --seconds 5 --command 0.025: v17_turn_k3_2500k is a turn walker: give --turn left or --turn right
+[PASS] launcher refuses --seconds 5 --command 0.025 --turn left --turn-at 4: --turn-at 4 refused: needs 3 s <= turn-at <= run length - 1.5 s (5 - 1.5)
+[PASS] launcher refuses --enable-motion --floor --floor-seconds 15 --turn left: --turn-at 3 refused: needs 3 s <= turn-at <= run length - 15 s (15 - 15) (profile 6 s + finish, standing and a 5 s hold must fit; use --floo
+[PASS] launcher refuses --enable-motion --floor --floor-seconds 31 --turn left: --floor-seconds 31 refused: above the maximum 30 s for this walker type
+[PASS] launcher refuses --enable-motion --floor --floor-seconds 30: --floor-seconds 30 refused: above the maximum 15 s (floor_limits.json max_seconds)
+[PASS] launcher refuses --seconds 5 --command 0.025 --turn left: --turn / --turn-at are only for turn walkers (v13_cl_str_4000k is not one)
+
+25/25 passed: ALL HEADING-WATCHDOG TESTS PASSED
+exit 0
+=== test_stop_adapter.py
+[PASS] v15_stop_clr_4000k: blend done +0.40 s, fade done +0.46 s: 4.4 / 4.46
+[PASS] v15_stop_clr_4000k: no handoff, lambda stays 1
+[PASS] v15_stop_clr_4000k: standing reached on still sensors after fade + blend + 0.5 s window + 0.5 s hold: 5.44
+[PASS] v15_stop_clr_4000k: walking ticks before the request = the plain walker pipeline: max diff 0.0e+00
+[PASS] v17_stop_hres_3500k: residual replays 401 recorded vectors: max diff 1.0e-15
+[PASS] v17_stop_hres_3500k: request at stop_at (4.00 s): 4.0
+[PASS] v17_stop_hres_3500k: brake 0.025 -> 0 at 0.5 m/s^2 and the operator ramp is ignored afterwards: [0.015, 0.005, 0.0, 0.0]
+[PASS] v17_stop_hres_3500k: blend done +0.40 s, fade done +0.46 s: 4.4 / 4.46
+[PASS] v17_stop_hres_3500k: handoff at +0.8 s, lambda -> 0.15 after 0.3 s: handoff 4.8, lambda after 0.15000000000000002
+[PASS] v17_stop_hres_3500k: standing reached on still sensors after fade + blend + 0.5 s window + 0.5 s hold: 5.44
+[PASS] v17_stop_hres_3500k: walking ticks before the request = the plain walker pipeline: max diff 0.0e+00
+[PASS] launcher refuses --seconds 10 --command 0.025: sed ***
+v15_stop_clr_4000k is a Stop_and_Stand() walker: give --stop-at <seconds of walking> (e.g. 6) and/or --live-stop
+[PASS] launcher refuses --seconds 10 --command 0.025 --stop-at 2: ED servo bus: no hardware is used ***
+--stop-at 2 refused: needs 3 s <= stop-at <= run length - 1.5 s (10 - 1.5 = 8.5 s)
+[PASS] launcher refuses --seconds 5 --command 0.025 --stop-at 4: TED servo bus: no hardware is used ***
+--stop-at 4 refused: needs 3 s <= stop-at <= run length - 1.5 s (5 - 1.5 = 3.5 s)
+[PASS] launcher refuses --enable-motion --floor --floor-seconds 15 --hold-for-lowering --cover both --mass-kg 1.76 --stop-at 12: d ***
+--stop-at 12 refused: needs 3 s <= stop-at <= run length - 4 s (15 - 4 = 11 s) so standing can be reached and held
+[PASS] launcher refuses --seconds 10 --stop-at 4:  hardware is used ***
+Stop_and_Stand() walkers: give a walking command (e.g. --command 0.025) so there is a walk to stop
+[PASS] launcher refuses --seconds 5 --command 0.025 --stop-at 4: bus: no hardware is used ***
+--stop-at / --live-stop are only for Stop_and_Stand() walkers (v13_cl_str_4000k is not one)
+
+21/21 passed: ALL STOP-ADAPTER TESTS PASSED
+exit 0

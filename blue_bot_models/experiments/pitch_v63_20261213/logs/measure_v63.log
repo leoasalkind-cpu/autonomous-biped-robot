@@ -1,0 +1,119 @@
+32 walks in 56 s
+{
+ "cal_train": 2.5902879146919435,
+ "cal_rule": "robot-equivalent pitch = sim pitch + 3.2 + cal_train; V60.2 rug mean in this env 7.41 -> 10 (physical)",
+ "lambda_pitch": 0.5784245860098485,
+ "lambda_clear": 7.366728218049957,
+ "f_steps": 3.925925925925926,
+ "ref": {
+  "rug": [
+   {
+    "lift": 5.7395,
+    "apex": 7.2705,
+    "air": 7.0,
+    "n": 716,
+    "lift_mean": 5.8053072625698325,
+    "lift_p10": 1.352,
+    "apex_mean": 7.606668994413408,
+    "apex_p10": 3.847,
+    "lift_std": 3.133510765649111
+   },
+   {
+    "lift": 6.98,
+    "apex": 8.693,
+    "air": 7.0,
+    "n": 703,
+    "lift_mean": 6.52715931721195,
+    "lift_p10": 0.608,
+    "apex_mean": 8.474322901849218,
+    "apex_p10": 4.0738,
+    "lift_std": 4.7252564683353935
+   }
+  ],
+  "hard": [
+   {
+    "lift": 9.65,
+    "apex": 11.151,
+    "air": 9.0,
+    "n": 849,
+    "lift_mean": 9.832216725559482,
+    "lift_p10": 2.9462,
+    "apex_mean": 11.494839811542992,
+    "apex_p10": 5.3284,
+    "lift_std": 5.053922699981481
+   },
+   {
+    "lift": 9.663,
+    "apex": 11.519,
+    "air": 9.0,
+    "n": 847,
+    "lift_mean": 10.187605667060213,
+    "lift_p10": 4.0372,
+    "apex_mean": 12.100584415584414,
+    "apex_p10": 7.282800000000001,
+    "lift_std": 4.99717771023225
+   }
+  ]
+ },
+ "asym": {
+  "rug": 1.2405000000000008,
+  "hard": 0.0129999999999999
+ },
+ "rates": {
+  "rug": {
+   "drag_ticks_per_s": 3.613419377652051,
+   "flight_ticks_per_s": 0.0,
+   "drag_share": 0.07226838755304102
+  },
+  "hard": {
+   "drag_ticks_per_s": 1.0148305084745763,
+   "flight_ticks_per_s": 0.0,
+   "drag_share": 0.020296610169491525
+  }
+ },
+ "v60_2_cost_per_tick": {
+  "rug": {
+   "clear_deficit_per_tick": 5.856327633337135,
+   "low_step_share": 0.6370683579985905,
+   "drag_per_tick_if_all_counted": 0.041801812151967044,
+   "flight_per_tick": 0.0
+  },
+  "hard": {
+   "clear_deficit_per_tick": 8.19929732859774,
+   "low_step_share": 0.5424528301886793,
+   "drag_per_tick_if_all_counted": 0.011740058334691416,
+   "flight_per_tick": 0.0
+  }
+ },
+ "v60_2_pitch": {
+  "mean": 6.722200208429829,
+  "median": 6.4815000000000005,
+  "std": 1.95910933674842,
+  "p5_p95": [
+   3.9907500000000002,
+   9.913
+  ],
+  "rug_mean": 7.4097120853080565,
+  "hard_mean": 6.065202898550725
+ },
+ "pitch_cost_per_tick": {
+  "T10": 11.033975749736719,
+  "T11": 18.999330575720226
+ },
+ "scale_check": {
+  "pitch": {
+   "0.5 deg off": 0.01920550383235825,
+   "1 deg off": 0.09037884156403883,
+   "2 deg off": 0.5784245860098485,
+   "3 deg off": 2.1148648925985083,
+   "4 deg off": 5.784245860098485
+  },
+  "clearance_per_step": {
+   "0.5 mm low": 1.8416820545124892,
+   "1 mm low": 7.366728218049957,
+   "2 mm low": 29.466912872199828,
+   "3 mm low": 66.30055396244961
+  }
+ },
+ "units": "pitch deg (math.degrees of the body-frame gravity angle + 3.2); lift / apex mm; air ticks of 20 ms"
+}

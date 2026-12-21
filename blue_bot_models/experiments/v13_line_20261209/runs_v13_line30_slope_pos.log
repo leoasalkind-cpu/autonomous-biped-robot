@@ -1,0 +1,32 @@
+{"steps": 100000, "at": "19:55:05", "sps": 830.45505353366, "episodes": 76, "completed": 0.7631578947368421, "stops": {"gyro": 2, "broke": 6, "heading": 4, "tilt": 6}, "completed_by_surface": {"medium": 0.7777777777777778, "parquet": 0.7441860465116279, "rug": 0.7916666666666666}, "cyc_cm_mean": 10.037152514155688, "cyc_cm_median": 7.492108587498981, "lat_end_abs_cm": 20.039937280630067, "head_abs_deg": 6.200723848528803, "dist_m_mean": 1.5327896118509072, "slope_deg_mean": 10.661879134449713, "head_cyc_deg_mean": 3.9903655933211426, "speed_mps_completed": 0.0602779904200607, "line_cost_mean": {"pow": -257.55887265871655, "away": 0.0, "stay": 0.0, "near": 0.0, "head": 0.0, "slope": -420.45266878506004}, "R_mean": -1774.141477139618, "warmup": true}
+{"steps": 200000, "at": "19:57:06", "sps": 827.8778283321689, "episodes": 154, "completed": 0.7727272727272727, "stops": {"gyro": 6, "broke": 9, "heading": 7, "tilt": 13}, "completed_by_surface": {"medium": 0.7058823529411765, "parquet": 0.7731958762886598, "rug": 0.8}, "cyc_cm_mean": 9.498742241440118, "cyc_cm_median": 7.673521749029524, "lat_end_abs_cm": 18.901676524466136, "head_abs_deg": 6.277957326031796, "dist_m_mean": 1.5558060594797027, "slope_deg_mean": 9.955898973420444, "head_cyc_deg_mean": 4.112614802961296, "speed_mps_completed": 0.06248805608619031, "line_cost_mean": {"pow": -256.564047784746, "away": 0.0, "stay": 0.0, "near": 0.0, "head": 0.0, "slope": -382.75144664768294}, "R_mean": -1762.8155542594955, "warmup": false}
+Traceback (most recent call last):
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/v13_line_20261209/train_line.py", line 168, in <module>
+    main()
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/v13_line_20261209/train_line.py", line 151, in main
+    model.learn(total_timesteps=10 ** 10, callback=CB(), reset_num_timesteps=False)
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/stable_baselines3/ppo/ppo.py", line 311, in learn
+    return super().learn(
+           ^^^^^^^^^^^^^^
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/stable_baselines3/common/on_policy_algorithm.py", line 324, in learn
+    continue_training = self.collect_rollouts(self.env, callback, self.rollout_buffer, n_rollout_steps=self.n_steps)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/stable_baselines3/common/on_policy_algorithm.py", line 218, in collect_rollouts
+    new_obs, rewards, dones, infos = env.step(clipped_actions)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/stable_baselines3/common/vec_env/base_vec_env.py", line 222, in step
+    return self.step_wait()
+           ^^^^^^^^^^^^^^^^
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/stable_baselines3/common/vec_env/vec_normalize.py", line 181, in step_wait
+    obs, rewards, dones, infos = self.venv.step_wait()
+                                 ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/stable_baselines3/common/vec_env/subproc_vec_env.py", line 137, in step_wait
+    results = [remote.recv() for remote in self.remotes]
+               ^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/connection.py", line 251, in recv
+    return _ForkingPickler.loads(buf.getbuffer())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/v13_line_20261209/train_line.py", line 39, in _stop
+    raise KeyboardInterrupt                                 # SIGTERM / SIGINT -> the finally block saves a final checkpoint
+    ^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

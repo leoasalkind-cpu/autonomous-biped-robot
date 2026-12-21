@@ -1,0 +1,426 @@
+{
+ "mode": "ppo_floor",
+ "cycles": [],
+ "events": [
+  {
+   "event": "STOPPED",
+   "reason": "homing refused before arming: servo 5 (left_ankle) at -21.6 deg is OUTSIDE its safe window [-19.68, 18.96]: mechanical inspection needed (it will not be forced through)"
+  }
+ ],
+ "started": "2026-12-14T20:03:47",
+ "fake": false,
+ "windows_counts": {
+  "8": [
+   299,
+   613
+  ],
+  "7": [
+   122,
+   696
+  ],
+  "6": [
+   540,
+   804
+  ],
+  "5": [
+   551,
+   712
+  ],
+  "4": [
+   328,
+   642
+  ],
+  "3": [
+   141,
+   715
+  ],
+  "2": [
+   439,
+   703
+  ],
+  "1": [
+   412,
+   573
+  ]
+ },
+ "args": {
+  "walker": "v19_sess_v101_w1_g0_48800k",
+  "cover": "both",
+  "mass_kg": 1.839,
+  "trial_note": "rug, continuous 30 s",
+  "seconds": 30.0,
+  "floor_seconds": 30.0,
+  "command": 0.025,
+  "stop_at": null,
+  "script": null,
+  "live_stop": false,
+  "turn": null,
+  "turn_at": null,
+  "heading_trim_deg": 0.0,
+  "heading_trim_ramp_s": 5.0,
+  "enable_motion": true,
+  "floor": true,
+  "floor_speed": 0.025,
+  "speed_dps": 15.0,
+  "recover": false,
+  "estimator": "extrap",
+  "home_only": false,
+  "hold_for_lowering": true,
+  "fake": false,
+  "fake_blocked": null,
+  "fake_txn_ms": 4.0,
+  "fake_limp": false,
+  "fake_dead_servo": null,
+  "fake_dead_at": 3.0,
+  "fake_stdin": false,
+  "dashboard_session": null,
+  "fake_static_tilt_deg": null
+ },
+ "policy": {
+  "walker": "v19_sess_v101_w1_g0_48800k",
+  "source_run": "experiments/turn_models/turn_90_v3/runs/v3_20261205/best/ckpt_15418k.zip",
+  "selection": "12-14 v101 V101 w1 g0_48800k 48.80M walk residual (V101 reliable runner: V100 final g6_40972k trained for reliability at the same speed (speed floor, launch ramp, margin to the Pi stops, more low-grip practice) and a little straighter (heading cost)) with the v19_sess_v3late recipe: V17 hybrid stop + V3 turn, LATE",
+  "model_sha256": "7b804a1121f4e8880c6cf28bc03f90871af325685425101a517bf58d2ae3ff60",
+  "actor_sha256": "33c71217d334ba1bdf83222eb33862f8dffdc1d7fdb42887db26fcee66ceea93",
+  "operating_mps": 0.025,
+  "trained_speeds": "V8 stack: 'pi' episodes 0 -> 0.025 m/s at 0.010 m/s^2 (Pi floor profile) + native 0.065 m/s",
+  "command_accel_mps2": 0.01,
+  "yaw_source": "gyro"
+ },
+ "reference": {
+  "override": null,
+  "effective_lift_m": 0.008568707491773601,
+  "shared_lift_m": 0.008568707491773601
+ },
+ "trial": {
+  "cover": "both",
+  "mass_kg": 1.839,
+  "note": "rug, continuous 30 s",
+  "command_mps": 0.025,
+  "seconds": 30.0,
+  "stop_at_s": null,
+  "turn": null,
+  "turn_at_s": null,
+  "heading_trim_deg": 0.0,
+  "heading_trim_ramp_s": 5.0
+ },
+ "tilt_rule": {
+  "base_deg": 15.0,
+  "forward_deg": 20.0,
+  "cap_deg": 20.0,
+  "formula": "boundary = base + (forward - base) * max(g_x,0)^2/(g_x^2+g_y^2), min cap; fault if tilt > boundary"
+ },
+ "floor_prerequisites": {
+  "rule": "latest rehearsal of this walker (name + actor sha256) passed its gate; suspended run optional",
+  "required": [
+   "ppo_rehearsal_v19_sess_v101_w1_g0_48800k_20261214_200226.json: gate PASS"
+  ],
+  "informational": "suspended (optional): none run",
+  "eligible": true
+ },
+ "imu_calibration": {
+  "monotonic": 3255.8955,
+  "iso": "2026-12-14T20:03:48",
+  "startup": {
+   "chip_rate_hz_measured": 220.8,
+   "bias_dps": [
+    0.332,
+    -1.131,
+    0.048
+   ],
+   "accel_norm_g": 1.022,
+   "samples": 222
+  },
+  "reader": "ISM330Reader"
+ },
+ "enter_home": {
+  "monotonic": 3258.0911,
+  "wall_time": 1797296630.599806
+ },
+ "precheck": {
+  "counts": {
+   "1": 544,
+   "2": 538,
+   "3": 570,
+   "4": 362,
+   "5": 720,
+   "6": 721,
+   "7": 222,
+   "8": 580
+  },
+  "temps_vin": {
+   "8": [
+    34.0,
+    11.178
+   ],
+   "7": [
+    32.0,
+    11.304
+   ],
+   "6": [
+    35.0,
+    11.264
+   ],
+   "5": [
+    33.0,
+    11.131
+   ],
+   "4": [
+    32.0,
+    11.193
+   ],
+   "3": [
+    32.0,
+    11.178
+   ],
+   "2": [
+    32.0,
+    11.178
+   ],
+   "1": [
+    33.0,
+    11.26
+   ]
+  }
+ },
+ "homing": {
+  "plan": [
+   {
+    "id": 8,
+    "joint": "left_hip_roll",
+    "current_deg": 3.36,
+    "home_deg": 0.0,
+    "correction_deg": -3.36,
+    "counts": 580,
+    "window_deg": [
+     -64.08,
+     11.28
+    ],
+    "margin_to_window_deg": 7.92
+   },
+   {
+    "id": 7,
+    "joint": "left_hip_pitch",
+    "current_deg": -36.96,
+    "home_deg": -12.0,
+    "correction_deg": 24.96,
+    "counts": 222,
+    "window_deg": [
+     -60.96,
+     76.8
+    ],
+    "margin_to_window_deg": 24.0
+   },
+   {
+    "id": 6,
+    "joint": "left_knee",
+    "current_deg": 45.6,
+    "home_deg": 24.0,
+    "correction_deg": -21.6,
+    "counts": 721,
+    "window_deg": [
+     2.16,
+     65.52
+    ],
+    "margin_to_window_deg": 19.92
+   },
+   {
+    "id": 5,
+    "joint": "left_ankle",
+    "current_deg": -21.6,
+    "home_deg": -12.0,
+    "correction_deg": 9.6,
+    "counts": 720,
+    "window_deg": [
+     -19.68,
+     18.96
+    ],
+    "margin_to_window_deg": -1.92
+   },
+   {
+    "id": 4,
+    "joint": "right_hip_roll",
+    "current_deg": -3.12,
+    "home_deg": 0.0,
+    "correction_deg": 3.12,
+    "counts": 362,
+    "window_deg": [
+     -11.28,
+     64.08
+    ],
+    "margin_to_window_deg": 8.16
+   },
+   {
+    "id": 3,
+    "joint": "right_hip_pitch",
+    "current_deg": -26.16,
+    "home_deg": -12.0,
+    "correction_deg": 14.16,
+    "counts": 570,
+    "window_deg": [
+     -60.96,
+     76.8
+    ],
+    "margin_to_window_deg": 34.8
+   },
+   {
+    "id": 2,
+    "joint": "right_knee",
+    "current_deg": 25.92,
+    "home_deg": 24.0,
+    "correction_deg": -1.92,
+    "counts": 538,
+    "window_deg": [
+     2.16,
+     65.52
+    ],
+    "margin_to_window_deg": 23.76
+   },
+   {
+    "id": 1,
+    "joint": "right_ankle",
+    "current_deg": -12.72,
+    "home_deg": -12.0,
+    "correction_deg": 0.72,
+    "counts": 544,
+    "window_deg": [
+     -19.68,
+     18.96
+    ],
+    "margin_to_window_deg": 6.96
+   }
+  ],
+  "duration_s": 2.0,
+  "problems": [
+   "servo 5 (left_ankle) at -21.6 deg is OUTSIDE its safe window [-19.68, 18.96]: mechanical inspection needed (it will not be forced through)"
+  ],
+  "passed": false
+ },
+ "system_snapshot": {
+  "before": null,
+  "after": {
+   "label": "after stop, before walking",
+   "monotonic": 3258.1885,
+   "wall": "2026-12-14T20:03:50",
+   "memory": {
+    "MemTotal_mb": 1843.6,
+    "MemFree_mb": 88.3,
+    "MemAvailable_mb": 811.9,
+    "SwapCached_mb": 0.2,
+    "SwapTotal_mb": 1843.0,
+    "SwapFree_mb": 1757.2,
+    "SwapUsed_mb": 85.8
+   },
+   "vmstat": {
+    "pswpin": 8994,
+    "pswpout": 31077,
+    "pgfault": 2259491,
+    "pgmajfault": 11637,
+    "pgscan_kswapd": 224960,
+    "pgscan_direct": 13131,
+    "allocstall": 87
+   },
+   "pressure": {
+    "cpu": null,
+    "memory": null,
+    "io": null
+   },
+   "cpu": {
+    "governor": "ondemand",
+    "cur_freq_khz": {
+     "cpu0": 1800000,
+     "cpu1": 1800000,
+     "cpu2": 1800000,
+     "cpu3": 1800000
+    },
+    "time_in_state_10ms": {
+     "600000": 171526,
+     "700000": 10772,
+     "800000": 16454,
+     "900000": 14979,
+     "1000000": 6131,
+     "1100000": 1253,
+     "1200000": 489,
+     "1300000": 22,
+     "1400000": 14,
+     "1500000": 13,
+     "1600000": 11,
+     "1700000": 8,
+     "1800000": 104013
+    },
+    "total_trans": 5232
+   },
+   "temp_c": 53.07,
+   "throttle": {
+    "get_throttled": "0x0",
+    "flags": [],
+    "undervoltage_alarm": 0
+   },
+   "loadavg": [
+    "0.26",
+    "0.29",
+    "0.22"
+   ],
+   "ms": 6.58
+  },
+  "note": "diagnostics only; the run ended before the 50 Hz loop, so there is no before-loop snapshot; counters are cumulative since boot"
+ },
+ "summary": {},
+ "stop_reason": "homing refused before arming: servo 5 (left_ankle) at -21.6 deg is OUTSIDE its safe window [-19.68, 18.96]: mechanical inspection needed (it will not be forced through)",
+ "imu_continuity": {
+  "max_gap_ms": 11.5,
+  "limit_ms": 250.0,
+  "checks": 25,
+  "bias_dps": [
+   0.332,
+   -1.131,
+   0.048
+  ],
+  "startup": {
+   "chip_rate_hz_measured": 220.8,
+   "bias_dps": [
+    0.332,
+    -1.131,
+    0.048
+   ],
+   "accel_norm_g": 1.022,
+   "samples": 222
+  },
+  "reader": "ISM330Reader",
+  "longest_gap": {
+   "ms": 11.5,
+   "from_s": 2.2744,
+   "to_s": 2.2859,
+   "from_monotonic": 3258.1699,
+   "between_checks": [
+    "after Enter 1",
+    ""
+   ],
+   "attempts_inside": 0,
+   "read_errors_inside": 0,
+   "classification": "no IMU attempt at all inside the gap: the IMU thread did not run (GIL / scheduler starvation)",
+   "outcomes_inside": [],
+   "next_attempt": {
+    "start_late_ms": 0.16,
+    "read_ms": 1.74,
+    "outcome": "ok",
+    "parts_ms": [
+     1.4,
+     0.0,
+     0.0,
+     null
+    ]
+   },
+   "threads": [
+    "MainThread",
+    "agent-servo-health",
+    "imu"
+   ]
+  }
+ },
+ "ticks": [],
+ "commands_sent": {
+  "writes": 0,
+  "armed": false
+ }
+}

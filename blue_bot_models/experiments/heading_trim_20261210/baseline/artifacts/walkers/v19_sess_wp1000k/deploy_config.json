@@ -1,0 +1,335 @@
+{
+ "source_run": "experiments/turn_models/turn_90_v3/runs/v3_20261205/best/ckpt_15418k.zip",
+ "model_file": "checkpoint_3500k.zip",
+ "model_sha256": "7b804a1121f4e8880c6cf28bc03f90871af325685425101a517bf58d2ae3ff60",
+ "vecnormalize_sha256": "a06bdbdcff2e756e516ba6c8f459a9b38c873cceae3f9cc02b5db4a63c63fddd",
+ "calibration_sha256": "af3f2a0bb368d32758233db38733a14efd77a8549296f6f9eab388c15a610ba4",
+ "control_hz": 50.0,
+ "dt": 0.02,
+ "history": 3,
+ "actor_obs_dim": 106,
+ "obs_layout": [
+  "per history frame (oldest first, 3 frames): gravity_robot[3], gyro_robot_lowpassed[3], q_minus_home[8], 0.1*qd[8], previous_action[8]",
+  "command[vx, vy, wz]",
+  "clock[sin(2 pi phase), cos(2 pi phase)]",
+  "heading[sin(yaw_err), cos(yaw_err)]",
+  "reference_minus_home[8]",
+  "ref_amp[1]"
+ ],
+ "robot_frame": "x forward, y left, z up; gravity_robot = unit gravity direction (upright = [0, 0, -1])",
+ "gyro_lowpass_hz": 4.0,
+ "yaw_source": "gyro",
+ "trained_with_robust_hardware_model": true,
+ "command_accel_mps2": 0.01,
+ "goal_version": 3,
+ "selection": "comparison: walking pilot (lift credit x2) checkpoint_1000k with the selected turn",
+ "joint_order_physical": [
+  "left_hip_roll",
+  "left_hip_pitch",
+  "left_knee",
+  "left_ankle",
+  "right_hip_roll",
+  "right_hip_pitch",
+  "right_knee",
+  "right_ankle"
+ ],
+ "home_rad": [
+  0.0,
+  -0.20944,
+  0.418879,
+  -0.20944,
+  0.0,
+  -0.20944,
+  0.418879,
+  -0.20944
+ ],
+ "training_limits_rad": [
+  [
+   -1.156106096521044,
+   0.2345722514680379
+  ],
+  [
+   -1.1016518238588207,
+   1.3781119773747226
+  ],
+  [
+   0.0,
+   1.1812388377497625
+  ],
+  [
+   -0.39793506945470714,
+   0.3686135380212024
+  ],
+  [
+   -0.2345722514680379,
+   1.156106096521044
+  ],
+  [
+   -1.1016518238588207,
+   1.3781119773747226
+  ],
+  [
+   0.0,
+   1.1812388377497625
+  ],
+  [
+   -0.39793506945470714,
+   0.3686135380212024
+  ]
+ ],
+ "roll_out_sign": [
+  -1.0,
+  1.0
+ ],
+ "controller_limits_rad": [
+  [
+   -1.156106096521044,
+   0.2345722514680379
+  ],
+  [
+   -1.1016518238588207,
+   1.3781119773747226
+  ],
+  [
+   0.0,
+   1.1812388377497625
+  ],
+  [
+   -0.3455751918948773,
+   0.3686135380212024
+  ],
+  [
+   -0.2345722514680379,
+   1.156106096521044
+  ],
+  [
+   -1.1016518238588207,
+   1.3781119773747226
+  ],
+  [
+   0.0,
+   1.1812388377497625
+  ],
+  [
+   -0.3455751918948773,
+   0.3686135380212024
+  ]
+ ],
+ "residual_scale": 0.25,
+ "residual_filter": 0.6,
+ "ref_amp": 0.7324999999999997,
+ "reference_params": {
+  "period": 0.5135092091068567,
+  "sway_deg": 3.2800204296546096,
+  "sway_phase": 0.1933257503703634,
+  "lift_m": 0.008568707491773601,
+  "swing_frac": 0.39670189006182005,
+  "swing_abd_deg": 2.3988250404279343,
+  "crouch_m": 0.012805535206633172,
+  "foot_fwd_m": 0.010152642477090858,
+  "ankle_offset_deg": 0.053213359289297955,
+  "stance_ext_m": 0.0011153902470050093,
+  "lift_peak": 0.45863896176986263,
+  "ramp_s": 1.0,
+  "speed_gain": 1.0
+ },
+ "command_range_mps": [
+  0.0,
+  0.05
+ ],
+ "sim_servo_model": {
+  "kp": 15.0,
+  "kd": 0.2,
+  "stall_nm": 3.43,
+  "latency_s": 0.0,
+  "action_delay_steps": 0
+ },
+ "servos": [
+  {
+   "physical_joint": "left_hip_roll",
+   "servo_id": 8,
+   "mjcf_joint": "right_hip_roll",
+   "direction_sign": 1,
+   "neutral_counts": 566,
+   "permitted_counts": [
+    283,
+    634
+   ],
+   "raw_limit_counts": [
+    270,
+    647
+   ],
+   "permitted_qpos_rad": [
+    -1.18543,
+    0.28484
+   ]
+  },
+  {
+   "physical_joint": "left_hip_pitch",
+   "servo_id": 7,
+   "mjcf_joint": "right_hip_pitch",
+   "direction_sign": 1,
+   "neutral_counts": 376,
+   "permitted_counts": [
+    113,
+    714
+   ],
+   "raw_limit_counts": [
+    100,
+    727
+   ],
+   "permitted_qpos_rad": [
+    -1.10165,
+    1.41581
+   ]
+  },
+  {
+   "physical_joint": "left_knee",
+   "servo_id": 6,
+   "mjcf_joint": "right_knee",
+   "direction_sign": 1,
+   "neutral_counts": 531,
+   "permitted_counts": [
+    151,
+    813
+   ],
+   "raw_limit_counts": [
+    138,
+    826
+   ],
+   "permitted_qpos_rad": [
+    -1.59174,
+    1.18124
+   ]
+  },
+  {
+   "physical_joint": "left_ankle",
+   "servo_id": 5,
+   "mjcf_joint": "right_ankle",
+   "direction_sign": -1,
+   "neutral_counts": 630,
+   "permitted_counts": [
+    542,
+    740
+   ],
+   "raw_limit_counts": [
+    529,
+    753
+   ],
+   "permitted_qpos_rad": [
+    -0.46077,
+    0.36861
+   ]
+  },
+  {
+   "physical_joint": "right_hip_roll",
+   "servo_id": 4,
+   "mjcf_joint": "left_hip_roll",
+   "direction_sign": 1,
+   "neutral_counts": 375,
+   "permitted_counts": [
+    319,
+    651
+   ],
+   "raw_limit_counts": [
+    306,
+    664
+   ],
+   "permitted_qpos_rad": [
+    -0.23457,
+    1.15611
+   ]
+  },
+  {
+   "physical_joint": "right_hip_pitch",
+   "servo_id": 3,
+   "mjcf_joint": "left_hip_pitch",
+   "direction_sign": -1,
+   "neutral_counts": 461,
+   "permitted_counts": [
+    132,
+    794
+   ],
+   "raw_limit_counts": [
+    119,
+    807
+   ],
+   "permitted_qpos_rad": [
+    -1.39487,
+    1.37811
+   ]
+  },
+  {
+   "physical_joint": "right_knee",
+   "servo_id": 2,
+   "mjcf_joint": "left_knee",
+   "direction_sign": 1,
+   "neutral_counts": 430,
+   "permitted_counts": [
+    129,
+    787
+   ],
+   "raw_limit_counts": [
+    116,
+    800
+   ],
+   "permitted_qpos_rad": [
+    -1.26083,
+    1.4954
+   ]
+  },
+  {
+   "physical_joint": "right_ankle",
+   "servo_id": 1,
+   "mjcf_joint": "left_ankle",
+   "direction_sign": -1,
+   "neutral_counts": 491,
+   "permitted_counts": [
+    387,
+    586
+   ],
+   "raw_limit_counts": [
+    374,
+    599
+   ],
+   "permitted_qpos_rad": [
+    -0.39794,
+    0.43563
+   ]
+  }
+ ],
+ "degrees_per_count": 0.24,
+ "safety": {
+  "max_combined_inward_roll_deg": 14.0,
+  "imu_max_age_s": 0.05,
+  "servo_max_age_s": 0.06,
+  "max_tilt_deg": 30.0,
+  "temp_warn_c": 60.0,
+  "temp_fault_c": 70.0,
+  "temp_overrides": {
+   "1": {
+    "warn_c": 55.0,
+    "fault_c": 63.0
+   }
+  },
+  "max_target_step_rad": 0.12,
+  "mapping_tolerance_counts": 6,
+  "startup_max_home_error_rad": 0.35,
+  "vin_min_v": 9.5
+ },
+ "walker": "v19_sess_wp1000k",
+ "operating_mps": 0.025,
+ "trained_speeds": "V8 stack: 'pi' episodes 0 -> 0.025 m/s at 0.010 m/s^2 (Pi floor profile) + native 0.065 m/s",
+ "composite": {
+  "type": "v8_composite",
+  "base": "V05-A 450K (frozen)",
+  "startup": "V06-A2 400K (frozen, w(t) 1.5 -> 2.5 s)",
+  "residual_zip_sha256": "c218db63c7f07fe94315362b876dc9f16997e0c9dfa05dfffe54affacbec2644",
+  "trial": "CL-clr",
+  "parent": "CL",
+  "objective": "clearance"
+ },
+ "session_walker": true,
+ "walk_model_sha256": "5a431e9f485583b6e3a2bf0dfc25298d31d0006257eff76e5975de9ffdd71564",
+ "stop_model_sha256": "37310a42d998937dd0459dd57142242e3d2d1ccce16895df0bd6504cfb9dcd80"
+}

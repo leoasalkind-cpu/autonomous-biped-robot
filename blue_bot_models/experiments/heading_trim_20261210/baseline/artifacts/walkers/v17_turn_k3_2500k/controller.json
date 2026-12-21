@@ -1,0 +1,50 @@
+{
+ "type": "v17_turn",
+ "k_startup": 1.0,
+ "k8": 0.5,
+ "window_s": [
+  1.5,
+  2.5
+ ],
+ "inputs": "turn residual 125 = walker 116 + 5 stop inputs + [turn active, A / 90 deg, sin(yaw - final heading), progress]; stop residual 121 = walker 116 + 5 stop inputs",
+ "stop": {
+  "brake_decel": 0.5,
+  "fade_s": 0.45,
+  "blend_s": 0.4,
+  "stand_kd_pitch": 0.02,
+  "stand_limit": 0.3,
+  "settle_gyro": 0.1,
+  "settle_qd": 0.3,
+  "settle_avg_s": 0.5,
+  "settle_hold_s": 0.5,
+  "k_learn_stand": 0.3
+ },
+ "handoff": {
+  "kind": "delay",
+  "delay_s": 0.8,
+  "handoff_s": 0.3,
+  "k_post": 0.15
+ },
+ "turn": {
+  "turn_rate_dps": 15.0,
+  "lead_deg": 10.0,
+  "min_rate_dps": 6.0,
+  "extra_s": 2.0
+ },
+ "finish": {
+  "win_s": 0.5,
+  "tol_deg": 2.0,
+  "rate_dps": 5.0,
+  "bias_deg": 0.0,
+  "hold_s": 0.1,
+  "kp": 0.5,
+  "ki": 0.5,
+  "clamp_deg": 8.0
+ },
+ "variant": "V18 K3_PI+hybrid_stop",
+ "walking_parent": "v13_cl_str_4000k",
+ "source_zip": "experiments/night_v17/runs/v17_20261205/T_signed/checkpoints/checkpoint_2500k.zip",
+ "source_zip_sha256": "5c6ffcfe5701d5abeb7bf0dee8a51afa6653766e2ebbc31e8d3c43b7d5b2fdbf",
+ "stop_source_zip": "experiments/night_v17/runs/v17_20261205/S_hybrid_res/checkpoints/checkpoint_3500k.zip",
+ "stop_source_zip_sha256": "37310a42d998937dd0459dd57142242e3d2d1ccce16895df0bd6504cfb9dcd80"
+}

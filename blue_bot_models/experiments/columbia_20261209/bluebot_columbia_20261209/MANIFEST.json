@@ -1,0 +1,126 @@
+{
+ "package": "bluebot_columbia_20261209",
+ "built": "2026-12-09 09:44:00",
+ "pi_folder": "~/bluebot_walk_v13_ism330",
+ "install": "adds walkers/<preset>/ to ~/bluebot_walk_v13_ism330/artifacts/walkers/ only; no launcher file, default walker, config or existing bundle changes",
+ "hash_kinds": {
+  "walking_policy_npz_sha256": "sha256 of the walking network file alone (residual_actor.npz for V13 composites, walk_residual_actor.npz for V19 sessions) = the part each child changes",
+  "source_zip_sha256 / source_vecnormalize_sha256": "the selected SB3 checkpoint and its normaliser file on the Mac (norm_obs False: observation scaling is fixed inside the bundle)",
+  "bundle_sha256": "the launcher's own bundle hash (sha256 over the per-file sha256 of controller.json + every network / normalisation file), printed by the launcher and checked by the floor gate",
+  "SHA256SUMS": "per-file hashes of everything in this package"
+ },
+ "presets": {
+  "v13_2_strait_7000k": {
+   "family": "V13 plain walker (no live commands)",
+   "status": "RECOMMENDED FOR A FLOOR TRIAL (A/B against the parent; the parent stays the default)",
+   "parent_preset": "v13_cl_str_4000k",
+   "source_stem": "experiments/walk_v13_2/runs/v132_strait_improved/best/v13_2_strait_improved_7000k",
+   "source_checkpoint": "experiments/walk_v13_2/runs/v132_strait_improved/checkpoints/v132_7000k (byte copy in best/)",
+   "selection": "DEV seeds 27100000.. at 1.839 kg, original campaign rule (failures, guard, time > 13 deg estimated, |drift|); FINAL seeds 27500000.. untouched",
+   "training_mass_kg": "1.755-1.855",
+   "evaluation_mass_kg": "1.839 primary (1.760 paired)",
+   "bundle_type": "v8_composite",
+   "bundle_sha256": "237fa00d3ae35e6cb59dd9e84badd3a19178d53eefddcbdf4e70560b5f2c1e37",
+   "walking_policy_npz": "residual_actor.npz",
+   "walking_policy_npz_sha256": "482252fd038337a830d4ff4241055987a65fb03fdf54345bd59b61299ddebbeb",
+   "source_zip_sha256": "497b3220071ae72f413f0dbe7e61d2ff5a0333e105a0640aac830217029ceb80",
+   "source_vecnormalize_sha256": "84e1ee90b5135333bc841a42ada89c72f99f4321ad7ba3a1ed28334fd621a3b1",
+   "files_sha256": {
+    "base_actor.npz": "7123b8bee54a60c98fb1c1615255fd5b2e54b0d1973334a0da044094a8e52290",
+    "base_norm.npz": "90f18d0aef9bd93859dca2705c275449fc341d996faed6bc9e566a5d50aeb931",
+    "controller.json": "45cd5b835f17f7af9281d044048b3fe65af19078e5a8d5ca039f2751009c6fa9",
+    "deploy_config.json": "5894edc05edf0e8e1ba5fbb8162a883d32c48f7ac8155df9126388f3a367bcba",
+    "residual_actor.npz": "482252fd038337a830d4ff4241055987a65fb03fdf54345bd59b61299ddebbeb",
+    "startup_actor.npz": "8e07fb1b670624cd961aa6904477faaf5f30fe61d8dd543ca1881ce87137b9e3",
+    "test_vectors.npz": "84679a825cb7c3ce12f0fc7ad88b0033bfd01fe845bec062dcc2f953f65b6506"
+   },
+   "parent_bundle_sha256": "ec94bb05c2273332899ec8fb32575c4fe7d983fd935ccce2fd3e1b9c2e40f801",
+   "same_as_parent_files": [
+    "base_actor.npz",
+    "base_norm.npz",
+    "startup_actor.npz"
+   ],
+   "differs_from_parent_files": [
+    "residual_actor.npz"
+   ]
+  },
+  "v19_2_straiter_sym_3000k": {
+   "family": "V19 session walker (live commands s / w / l / r)",
+   "status": "EXPERIMENTAL ONLY (missed the promotion rule)",
+   "parent_preset": "v19_sess_w6000k",
+   "source_stem": "experiments/walk_v19_2/runs/v192_straiter_sym/best/v19_2_straiter_sym_3000k",
+   "source_checkpoint": "experiments/walk_v19_2/runs/v192_straiter_sym/checkpoints/v192_3000k (byte copy in best/)",
+   "components_from_parent": "stop residual (v17_stop_hres_3500k file), standing / braking / restart settings, V3 turn residual + LATE profile + K3 finish, base / startup / normalisation: byte-identical to v19_sess_w6000k; only walk_residual_actor.npz differs",
+   "selection": "DEV seeds at 1.839 kg; FINAL seeds untouched",
+   "training_mass_kg": "1.71-1.81 (1.839 is 29 g above)",
+   "evaluation_mass_kg": "1.839 primary (1.760 paired)",
+   "bundle_type": "v19_session",
+   "bundle_sha256": "4d3ad11001aae41346cda717203a68e90077eceb259c729860a9dd16001e05e8",
+   "walking_policy_npz": "walk_residual_actor.npz",
+   "walking_policy_npz_sha256": "5c4740edfdc67b4d52e5dc4d2505ed74cfa1d0ad36842502bba15544d1ee8729",
+   "source_zip_sha256": "ff64fb52883b5fc54664b69803cd13e4b68a3749b81879c6406a9acda08b9979",
+   "source_vecnormalize_sha256": "22edc1a02d60a0e410184304ed464fb484d6d519928dba9b6a9047a45a16851d",
+   "files_sha256": {
+    "base_actor.npz": "7123b8bee54a60c98fb1c1615255fd5b2e54b0d1973334a0da044094a8e52290",
+    "base_norm.npz": "90f18d0aef9bd93859dca2705c275449fc341d996faed6bc9e566a5d50aeb931",
+    "controller.json": "6f252b38be0561d010580745c566abc531c9dd71625301eea1d0045172be6028",
+    "deploy_config.json": "34cfd648e56cf3688741b6a30d3e2f7cb1b71a592c0a8090620cbf5c408ea730",
+    "startup_actor.npz": "8e07fb1b670624cd961aa6904477faaf5f30fe61d8dd543ca1881ce87137b9e3",
+    "stop_residual_actor.npz": "ad532d38b3f2f38d9862e71186b596aa25df6a8740a1f550b4982455eabe8957",
+    "test_vectors.npz": "fdea464fc279cce37d785df7e0f04622ed1e115c88eb4051aa756ed1e72d6bf7",
+    "turn_residual_actor.npz": "f1db349cc0c19c740e02ee25475c283ab31d7426d423c3cdf83f970e07c9500c",
+    "walk_residual_actor.npz": "5c4740edfdc67b4d52e5dc4d2505ed74cfa1d0ad36842502bba15544d1ee8729"
+   },
+   "parent_bundle_sha256": "5193ad0c79baa6a4566e50bbb3429c0f31cd383424ea0ae7cf835b8a90406614",
+   "same_as_parent_files": [
+    "base_actor.npz",
+    "base_norm.npz",
+    "startup_actor.npz",
+    "stop_residual_actor.npz",
+    "turn_residual_actor.npz"
+   ],
+   "differs_from_parent_files": [
+    "walk_residual_actor.npz"
+   ]
+  },
+  "v19_2_straiter_4000k": {
+   "family": "V19 session walker (live commands s / w / l / r)",
+   "status": "EXPERIMENTAL ONLY (missed the promotion rule)",
+   "parent_preset": "v19_sess_w6000k",
+   "source_stem": "experiments/walk_v19_2/runs/v192_straiter/best/v19_2_straiter_4000k",
+   "source_checkpoint": "experiments/walk_v19_2/runs/v192_straiter/checkpoints/v192_4000k (byte copy in best/)",
+   "components_from_parent": "stop residual (v17_stop_hres_3500k file), standing / braking / restart settings, V3 turn residual + LATE profile + K3 finish, base / startup / normalisation: byte-identical to v19_sess_w6000k; only walk_residual_actor.npz differs",
+   "selection": "DEV seeds at 1.839 kg; FINAL seeds untouched",
+   "training_mass_kg": "1.71-1.81 (1.839 is 29 g above)",
+   "evaluation_mass_kg": "1.839 primary (1.760 paired)",
+   "bundle_type": "v19_session",
+   "bundle_sha256": "e7f4910286fee2069e2cb97e565352ba4c9001a04b574aa8551049775da22648",
+   "walking_policy_npz": "walk_residual_actor.npz",
+   "walking_policy_npz_sha256": "44b44692d4b35531a58f87220b1cbf67f65e098ea4f8ce1b243b0574e3e6e707",
+   "source_zip_sha256": "808efe6fadecd68271f6d83c366aca75d3dad6d51f847bb5a19f693d9c671de6",
+   "source_vecnormalize_sha256": "61b5d87b3509757813d421ebacfa8dcae539a712e9faf21ddc5a4e4c25aec235",
+   "files_sha256": {
+    "base_actor.npz": "7123b8bee54a60c98fb1c1615255fd5b2e54b0d1973334a0da044094a8e52290",
+    "base_norm.npz": "90f18d0aef9bd93859dca2705c275449fc341d996faed6bc9e566a5d50aeb931",
+    "controller.json": "e8a699d632d2bbec1c12d5bdfeb91f2e7062597469b1e4a6f230f93cae265322",
+    "deploy_config.json": "9967325b900ad56d4df2794274fb67da3dd2df999857aa57dc30998e407d9242",
+    "startup_actor.npz": "8e07fb1b670624cd961aa6904477faaf5f30fe61d8dd543ca1881ce87137b9e3",
+    "stop_residual_actor.npz": "ad532d38b3f2f38d9862e71186b596aa25df6a8740a1f550b4982455eabe8957",
+    "test_vectors.npz": "a0b1ae71cce7c42b2a2c658a3cf89757e9320873488758265516749ba8bd723a",
+    "turn_residual_actor.npz": "f1db349cc0c19c740e02ee25475c283ab31d7426d423c3cdf83f970e07c9500c",
+    "walk_residual_actor.npz": "44b44692d4b35531a58f87220b1cbf67f65e098ea4f8ce1b243b0574e3e6e707"
+   },
+   "parent_bundle_sha256": "5193ad0c79baa6a4566e50bbb3429c0f31cd383424ea0ae7cf835b8a90406614",
+   "same_as_parent_files": [
+    "base_actor.npz",
+    "base_norm.npz",
+    "startup_actor.npz",
+    "stop_residual_actor.npz",
+    "turn_residual_actor.npz"
+   ],
+   "differs_from_parent_files": [
+    "walk_residual_actor.npz"
+   ]
+  }
+ }
+}

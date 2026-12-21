@@ -1,0 +1,206 @@
+{
+ "arm": "v62_2_pitch_14",
+ "arm_cfg": {
+  "target": 14.0,
+  "seed": 62200000,
+  "family": "v60_2",
+  "beta": 0.01,
+  "gait_k": 3.0,
+  "scale": 1.0,
+  "start": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/pitch_v60_20261212/runs/v60_2_pitch_8_13/checkpoints/g1_2162k",
+  "anchor_ref": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v13/runs/v13_20261203/CL_clearance/checkpoints/checkpoint_3500k",
+  "share": "fixed 0.01",
+  "band": [
+   14.0,
+   14.0
+  ]
+ },
+ "levels": [
+  4,
+  6,
+  8,
+  10
+ ],
+ "start": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/pitch_v60_20261212/runs/v60_2_pitch_8_13/checkpoints/g1_2162k",
+ "parent": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v13/runs/v13_20261203/CL_clearance/checkpoints/checkpoint_3500k",
+ "family": "v60_2",
+ "band": [
+  14.0,
+  14.0
+ ],
+ "pitch_cfg": {
+  "start_s": 0.0
+ },
+ "tilt": {
+  "limit_deg": 13.0,
+  "offset_deg": 3.2,
+  "barrier_from_deg": 11.5,
+  "barrier_k": 0.3,
+  "start_max_deg": 6.0
+ },
+ "anchor_cfg": {
+  "fixed": true,
+  "rad_per_unit": 0.25
+ },
+ "gait_ref": {
+  "step_m": 0.0398460746345934,
+  "lift_m": [
+   0.027651478009290235,
+   0.02699209715766773
+  ],
+  "z_m": -0.003539461642449811,
+  "n_walks": 20,
+  "n_cycles": 644,
+  "stops": [
+   "tilt13",
+   "tilt13",
+   "tilt13",
+   "tilt13",
+   "tilt13",
+   "tilt13",
+   "tilt13",
+   "tilt13",
+   "tilt13",
+   "heading"
+  ],
+  "tilt13_walks": 9,
+  "source": "v13_CL_clearance_3500k deterministic, level 0 (parquet), seeds 50900000+",
+  "spread": {
+   "step_m_p10_p90": [
+    0.027436458385824276,
+    0.04885508665255612
+   ],
+   "lift_L_p10_p90": [
+    0.022237762470849784,
+    0.032342949750781905
+   ],
+   "z_p10_p90": [
+    -0.006136144631862622,
+    -0.0009711513194841029
+   ]
+  }
+ },
+ "ppo": {
+  "lr": 3e-05,
+  "clip": 0.1,
+  "kl": 0.01,
+  "epochs": 10,
+  "rollout": 4096,
+  "batch": 512,
+  "gamma": 0.99,
+  "lambda": 0.95
+ },
+ "walk_s": 30.0,
+ "warmup": 51200,
+ "segments": [
+  {
+   "gen": 0,
+   "from": "start",
+   "n_envs": 2,
+   "started": "2026-12-12 18:56:24",
+   "pid": 30989,
+   "deadline": "2026-12-12 19:00",
+   "last_ckpt": "g0_134k",
+   "steps": 134962,
+   "ended": "2026-12-12 19:00:23"
+  }
+ ],
+ "history": [
+  {
+   "steps": 50000,
+   "at": "18:57:42",
+   "sps": 660.9949343059473,
+   "walks": 35,
+   "completed": 0.8857142857142857,
+   "tilt13": 0.0,
+   "stops": {
+    "heading": 2,
+    "broke": 1,
+    "gyro": 1
+   },
+   "dist_m": 1.7724412007993848,
+   "drift_cm_per_m": 8.988382566712778,
+   "tilt_max_med": 11.974123556522686,
+   "step_mm": 37.52780607814034,
+   "lift_mm": 21.577963589830702,
+   "cost_gait": -1417.817737566398,
+   "cost_barrier": 0.0,
+   "cost_stop": -13740.819094153712,
+   "anchor": {
+    "steps": 49152,
+    "dev_deg": 0.5970965179545832,
+    "beta_old": 0.01,
+    "beta": 0.01,
+    "anchor_loss": 0.4964284457266331,
+    "pg_loss": 3.2782554626464846e-08,
+    "approx_kl": 0.0
+   },
+   "pitch_cyc_med": 7.088262920923005,
+   "pitch_rug_med": 6.534009875143555,
+   "in_band": 1.0,
+   "cost_pitch": 0.0,
+   "cost_stab": -99.90962171588929,
+   "w_max_med": 42.65981423462293,
+   "a_max_med": 3.230179093055388,
+   "dp_cyc_med": 0.7611976144212038,
+   "dv_cyc_med": 0.012030137931481688,
+   "rug_completed": 0.9090909090909091,
+   "rug_dist_m": 1.4854751477626116,
+   "q_pitch_mean": 6.939809988585006,
+   "q_pitch_std": 1.0288666533241888,
+   "q_abs_err": 7.060190011414994,
+   "q_in1": 0.00018687707641196015,
+   "q_pen_per_tick": 79.66108471626377,
+   "pi_tilt_stops": 0.0
+  },
+  {
+   "steps": 100000,
+   "at": "18:59:16",
+   "sps": 590.6453489304376,
+   "walks": 69,
+   "completed": 0.8985507246376812,
+   "tilt13": 0.0,
+   "stops": {
+    "heading": 4,
+    "broke": 1,
+    "gyro": 1,
+    "tilt": 1
+   },
+   "dist_m": 1.96168135601576,
+   "drift_cm_per_m": 7.393278616209513,
+   "tilt_max_med": 12.135035852266261,
+   "step_mm": 40.41625646806612,
+   "lift_mm": 23.150809933134713,
+   "cost_gait": -1078.5622198699007,
+   "cost_barrier": 0.0,
+   "cost_stop": -26477.7424292106,
+   "anchor": {
+    "steps": 98304,
+    "dev_deg": 0.6309939130420301,
+    "beta_old": 0.01,
+    "beta": 0.01,
+    "anchor_loss": 0.5579896867275238,
+    "pg_loss": -0.008571178157581016,
+    "approx_kl": 0.003555318107828498
+   },
+   "pitch_cyc_med": 6.8542246674623195,
+   "pitch_rug_med": 6.680218938081419,
+   "in_band": 1.0,
+   "cost_pitch": 0.0,
+   "cost_stab": -103.42881410708571,
+   "w_max_med": 46.20669792686806,
+   "a_max_med": 3.2690453410984732,
+   "dp_cyc_med": 0.7379890039749386,
+   "dv_cyc_med": 0.012072872392806345,
+   "rug_completed": 0.8918918918918919,
+   "rug_dist_m": 1.6012707267720996,
+   "q_pitch_mean": 6.715214321860495,
+   "q_pitch_std": 1.0128693178284853,
+   "q_abs_err": 7.284785678139505,
+   "q_in1": 0.0004002359285473542,
+   "q_pen_per_tick": 95.3742297442905,
+   "pi_tilt_stops": 0.0
+  }
+ ],
+ "updated": "2026-12-12 19:00:23"
+}

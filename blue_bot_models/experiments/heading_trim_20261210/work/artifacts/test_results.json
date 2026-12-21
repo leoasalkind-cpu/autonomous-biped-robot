@@ -1,0 +1,90 @@
+{
+  "2_counts_conversion_and_limits": {
+    "pass": true,
+    "round_trip_err_deg": 0.11975267267585987,
+    "id1_neutral_counts": 491.0,
+    "extreme_targets_clamped_inside_permitted": true,
+    "events_extreme": [
+      "training_limit"
+    ],
+    "combined_inward_after_cap_deg": 14.0
+  },
+  "3_transmit_guard_read_only": {
+    "pass": true,
+    "frames_sent": [
+      "555501031cdf"
+    ],
+    "blocked": [
+      "5555010701f401e80316",
+      "555501041f00db",
+      "555509031cd7",
+      "00"
+    ],
+    "allowed_frame_count": 24,
+    "motion_gate_armable": false
+  },
+  "4_imu_expected_signs_match_mujoco": {
+    "pass": true,
+    "physical_left_foot_robot_y": 0.09105,
+    "nose_down_gravity": [
+      0.342,
+      0.0,
+      -0.94
+    ],
+    "left_side_down_gravity": [
+      0.0,
+      0.342,
+      -0.94
+    ],
+    "gyro": {
+      "turn_ccw": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "nose_down": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "left_down": [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "yaw_change_for_10deg_ccw": 10.000000000000002,
+    "deploy_transform_reproduces_env": true
+  },
+  "1_closed_loop_matches_training_stack": {
+    "pass": true,
+    "max_abs_error": {
+      "obs": 0.0,
+      "action_vs_sb3": 1.1975612768111432e-07,
+      "target": 0.0
+    },
+    "walking": {
+      "0.000": {
+        "survival": 1.0,
+        "speed_mps": 0.0013987229552844,
+        "alt_steps_per_s": 3.6833333333333953,
+        "clear_mm": 10.989050224830264,
+        "leg_contact_steps": 0.0
+      },
+      "0.025": {
+        "survival": 1.0,
+        "speed_mps": 0.031042998260312888,
+        "alt_steps_per_s": 3.700000000000063,
+        "clear_mm": 12.145847414724324,
+        "leg_contact_steps": 0.0
+      },
+      "0.050": {
+        "survival": 1.0,
+        "speed_mps": 0.061087616162145066,
+        "alt_steps_per_s": 3.7166666666667294,
+        "clear_mm": 12.796926530060823,
+        "leg_contact_steps": 0.0
+      }
+    }
+  }
+}

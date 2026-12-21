@@ -20,6 +20,9 @@ import common22 as C  # noqa: E402
 
 PPO_CFG = {'lr': 5e-5, 'clip': 0.15, 'kl': 0.02, 'epochs': 10, 'rollout': 4608, 'batch': 512, 'gamma': 0.99, 'lambda': 0.95}
 WARMUP = 200_000
+# gentle curriculum (env_v22.CUR): every 100k steps, over recent episodes AT the current level c:
+#   completed >= 0.6 AND median toe apex (worse foot) >= the pre-registered retention floor -> c += 0.05;  completed < 0.25 -> c -= 0.05
+CURRIC = {'step': 0.05, 'up_complete': 0.6, 'down_complete': 0.25, 'min_eps': 60}
 
 
 def main():
@@ -47,7 +50,7 @@ def main():
             raise SystemExit('parent checkpoint hash mismatch')
         st = {'parent': str(C.PARENT), 'parent_sha256': C.PARENT_SHA256, 'pattern': C.PATTERNS[a.pattern], 'pattern_name': a.pattern, 'ppo': PPO_CFG,
               'reward_v22': RW, 'started': time.strftime('%Y-%m-%d %H:%M:%S'), 'deadline_unix': time.time() + 3600 * a.hours, 'hours': a.hours,
-              'checkpoints': [], 'history': [], 'resumes': []}
+              'checkpoints': [], 'history': [], 'resumes': [], 'cur': 0.0, 'curriculum': CURRIC}
     elif st['pattern_name'] != a.pattern:
         raise SystemExit(f"resume refused: run was started with pattern {st['pattern_name']}")
 
@@ -76,6 +79,8 @@ def main():
         model.num_timesteps = 0
         model._num_timesteps_at_start = 0
     model.set_random_seed(seed)
+    venv.env_method('set_cur', st.get('cur', 0.0))
+    from env_v22 import LOW_FLOOR_M
     save()
 
     class CB(BaseCallback):
@@ -107,7 +112,22 @@ def main():
                 self.next_log += 100_000
                 E = list(self.eps)
                 med = lambda xs: float(np.median(xs)) if xs else None   # noqa: E731
-                rec = {'steps': n, 'at': time.strftime('%H:%M:%S'), 'sps': round((n - self.n0) / max(time.time() - self.t0, 1), 1), 'episodes': len(E)}
+                rec = {'steps': n, 'at': time.strftime('%H:%M:%S'), 'sps': round((n - self.n0) / max(time.time() - self.t0, 1), 1), 'episodes': len(E),
+                       'cur': st['cur']}
+                X = [e for e in E if abs(e.get('c', 1.0) - st['cur']) < 1e-6]
+                if len(X) >= CURRIC['min_eps']:
+                    comp = float(np.mean([e['completed'] for e in X]))
+                    ap = [min(v for v in e['toe_apex_mm'].values() if v is not None) for e in X if all(v is not None for v in e['toe_apex_mm'].values())]
+                    apm = float(np.median(ap)) if ap else 0.0
+                    old = st['cur']
+                    if comp >= CURRIC['up_complete'] and apm >= 1000 * LOW_FLOOR_M and st['cur'] < 1.0:
+                        st['cur'] = round(min(1.0, st['cur'] + CURRIC['step']), 4)
+                    elif comp < CURRIC['down_complete'] and st['cur'] > 0.0:
+                        st['cur'] = round(max(0.0, st['cur'] - CURRIC['step']), 4)
+                    rec.update({'at_level_n': len(X), 'at_level_completed': comp, 'at_level_apex_worse_foot_mm': apm, 'cur_next': st['cur']})
+                    if st['cur'] != old:
+                        self.training_env.env_method('set_cur', st['cur'])
+                        self.eps.clear()
                 if E:
                     rec.update({'completed': float(np.mean([e['completed'] for e in E])),
                                 'stops': {s: sum(1 for e in E if e['stop'] == s) for s in {e['stop'] for e in E if e['stop']}},
@@ -127,7 +147,7 @@ def main():
                 stem = ck / f'v22_{n // 1000}k'
                 self.model.save(str(stem) + '.zip')
                 venv.save(str(stem) + '_vecnormalize.pkl')
-                st['checkpoints'].append({'steps': n, 'stem': str(stem), 'at': time.strftime('%H:%M:%S'), 'recent': st['history'][-1] if st['history'] else None})
+                st['checkpoints'].append({'steps': n, 'stem': str(stem), 'at': time.strftime('%H:%M:%S'), 'cur': st['cur'], 'recent': st['history'][-1] if st['history'] else None})
                 save()
             return time.time() < st['deadline_unix']
 

@@ -1,0 +1,170 @@
+{
+ "arm": "v60_2_pitch_8_10",
+ "arm_cfg": {
+  "band": [
+   8.0,
+   10.0
+  ],
+  "seed": 60200000,
+  "beta": 0.01,
+  "gait_k": 3.0,
+  "share": "1/100 (fixed 0.01)"
+ },
+ "levels": [
+  4,
+  6,
+  8,
+  10
+ ],
+ "start": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/friction_v50_20261212/runs/v50_8_friction_steangth/checkpoints/g0_7200k",
+ "parent": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v13/runs/v13_20261203/CL_clearance/checkpoints/checkpoint_3500k",
+ "tilt": {
+  "limit_deg": 13.0,
+  "offset_deg": 3.2,
+  "barrier_from_deg": 11.5,
+  "barrier_k": 0.3,
+  "start_max_deg": 6.0
+ },
+ "anchor_cfg": {
+  "fixed": true,
+  "rad_per_unit": 0.25
+ },
+ "gait_ref": {
+  "step_m": 0.0398460746345934,
+  "lift_m": [
+   0.027651478009290235,
+   0.02699209715766773
+  ],
+  "z_m": -0.003539461642449811,
+  "n_walks": 20,
+  "n_cycles": 644,
+  "stops": [
+   "tilt13",
+   "tilt13",
+   "tilt13",
+   "tilt13",
+   "tilt13",
+   "tilt13",
+   "tilt13",
+   "tilt13",
+   "tilt13",
+   "heading"
+  ],
+  "tilt13_walks": 9,
+  "source": "v13_CL_clearance_3500k deterministic, level 0 (parquet), seeds 50900000+",
+  "spread": {
+   "step_m_p10_p90": [
+    0.027436458385824276,
+    0.04885508665255612
+   ],
+   "lift_L_p10_p90": [
+    0.022237762470849784,
+    0.032342949750781905
+   ],
+   "z_p10_p90": [
+    -0.006136144631862622,
+    -0.0009711513194841029
+   ]
+  }
+ },
+ "ppo": {
+  "lr": 3e-05,
+  "clip": 0.1,
+  "kl": 0.01,
+  "epochs": 10,
+  "rollout": 4096,
+  "batch": 512,
+  "gamma": 0.99,
+  "lambda": 0.95
+ },
+ "walk_s": 30.0,
+ "warmup": 51200,
+ "segments": [
+  {
+   "gen": 0,
+   "from": "start",
+   "n_envs": 2,
+   "started": "2026-12-12 14:01:54",
+   "pid": 13878,
+   "deadline": "2026-12-12 14:06",
+   "last_ckpt": "g0_108k",
+   "steps": 108596,
+   "ended": "2026-12-12 14:06:53"
+  }
+ ],
+ "history": [
+  {
+   "steps": 50000,
+   "at": "14:04:14",
+   "sps": 366.3230057721841,
+   "walks": 52,
+   "completed": 0.5384615384615384,
+   "tilt13": 0.2692307692307692,
+   "stops": {
+    "tilt13": 14,
+    "heading": 2,
+    "tilt": 8
+   },
+   "dist_m": 1.2312468592427828,
+   "drift_cm_per_m": 8.039918482422028,
+   "tilt_max_med": 12.321771758070302,
+   "step_mm": 37.90331811751285,
+   "lift_mm": 22.59794739981601,
+   "cost_gait": -881.5338070686975,
+   "cost_barrier": -1.6427734967983052,
+   "cost_stop": -1640.1438099286886,
+   "anchor": {
+    "steps": 49152,
+    "dev_deg": 0.061456344609642145,
+    "beta_old": 0.01,
+    "beta": 0.01,
+    "anchor_loss": 0.0052818415279034525,
+    "pg_loss": 8.774804882705212e-09,
+    "approx_kl": 0.0
+   },
+   "pitch_cyc_med": 6.249034780630097,
+   "pitch_rug_med": 6.539265409484373,
+   "in_band": 0.2170223955938241,
+   "cost_pitch": -642.5276858799455,
+   "rug_completed": 0.5,
+   "rug_dist_m": 0.9172285587334322
+  },
+  {
+   "steps": 100000,
+   "at": "14:06:33",
+   "sps": 362.6888209420177,
+   "walks": 100,
+   "completed": 0.57,
+   "tilt13": 0.25,
+   "stops": {
+    "tilt13": 25,
+    "heading": 4,
+    "tilt": 14
+   },
+   "dist_m": 1.377212325542408,
+   "drift_cm_per_m": 8.278650043992034,
+   "tilt_max_med": 12.301809797889515,
+   "step_mm": 39.86346612457881,
+   "lift_mm": 23.001946403452664,
+   "cost_gait": -737.596903627544,
+   "cost_barrier": -1.5176003017415143,
+   "cost_stop": -1441.8894329609527,
+   "anchor": {
+    "steps": 98304,
+    "dev_deg": 0.18939995840547677,
+    "beta_old": 0.01,
+    "beta": 0.01,
+    "anchor_loss": 0.050463023409247396,
+    "pg_loss": -0.011433534912066534,
+    "approx_kl": 0.0042949942871928215
+   },
+   "pitch_cyc_med": 6.3502469138717785,
+   "pitch_rug_med": 6.618998064331583,
+   "in_band": 0.19096964799345462,
+   "cost_pitch": -573.0252404913059,
+   "rug_completed": 0.5357142857142857,
+   "rug_dist_m": 1.0823771752510585
+  }
+ ],
+ "updated": "2026-12-12 14:06:53"
+}

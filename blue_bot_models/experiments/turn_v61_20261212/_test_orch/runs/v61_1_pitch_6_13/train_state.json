@@ -1,0 +1,87 @@
+{
+ "arm": "v61_1_pitch_6_13",
+ "arm_cfg": {
+  "band": [
+   6.0,
+   13.0
+  ],
+  "seed": 61100000,
+  "beta": 0.01,
+  "scale": 11.0,
+  "start": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v3/runs/v3_20261205/best/ckpt_15418k",
+  "anchor_ref": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v3/runs/v3_20261205/best/ckpt_15418k",
+  "family": "v3turn",
+  "share": "fixed 0.01",
+  "gait_k": 0.0
+ },
+ "levels": [
+  4,
+  6,
+  8,
+  10
+ ],
+ "start": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v3/runs/v3_20261205/best/ckpt_15418k",
+ "parent": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v3/runs/v3_20261205/best/ckpt_15418k",
+ "family": "v3turn",
+ "band": [
+  6.0,
+  13.0
+ ],
+ "pitch_cfg": {
+  "k1": 5.0,
+  "k2": 5.0,
+  "k3": 2.0,
+  "start_s": 2.0,
+  "hi": 13.0
+ },
+ "tilt": {
+  "limit_deg": 13.0,
+  "offset_deg": 3.2,
+  "barrier_from_deg": 11.5,
+  "barrier_k": 0.3,
+  "start_max_deg": 6.0
+ },
+ "anchor_cfg": {
+  "fixed": true,
+  "rad_per_unit": 0.25
+ },
+ "gait_ref": null,
+ "ppo": {
+  "lr": 3e-05,
+  "clip": 0.1,
+  "kl": 0.01,
+  "epochs": 10,
+  "rollout": 4096,
+  "batch": 512,
+  "gamma": 0.99,
+  "lambda": 0.95
+ },
+ "walk_s": 30.0,
+ "warmup": 51200,
+ "segments": [
+  {
+   "gen": 0,
+   "from": "start",
+   "n_envs": 2,
+   "started": "2026-12-12 15:03:04",
+   "pid": 18004,
+   "deadline": "2026-12-12 15:08",
+   "last_ckpt": "g0_12k",
+   "steps": 12222,
+   "ended": "2026-12-12 15:05:05"
+  },
+  {
+   "gen": 1,
+   "from": "start",
+   "n_envs": 2,
+   "started": "2026-12-12 15:05:09",
+   "pid": 18322,
+   "deadline": "2026-12-12 15:08",
+   "last_ckpt": "g1_19k",
+   "steps": 19452,
+   "ended": "2026-12-12 15:08:02"
+  }
+ ],
+ "history": [],
+ "updated": "2026-12-12 15:08:02"
+}

@@ -1,0 +1,7771 @@
+{
+ "candidate": "c6_J1728",
+ "zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+ "profile": "LATE_SLOW4",
+ "summary": {
+  "FULL": {
+   "all": {
+    "n": 40,
+    "ok": 0.725,
+    "strict": 0.35,
+    "p_max_med": 13.662941675682413,
+    "fails": {
+     "3:tilt (Pi rule)": 5,
+     "1:tilt (Pi rule)": 2,
+     "sequence:ended early": 1,
+     "turn L:heading": 1,
+     "turn L:heading miss": 1,
+     "0:tilt (Pi rule)": 1
+    }
+   },
+   "fric8": {
+    "n": 8,
+    "ok": 0.625,
+    "strict": 0.375,
+    "p_max_med": 12.39181702404877,
+    "fails": {
+     "1:tilt (Pi rule)": 1,
+     "0:tilt (Pi rule)": 1,
+     "3:tilt (Pi rule)": 1
+    }
+   },
+   "parquet": {
+    "n": 8,
+    "ok": 0.75,
+    "strict": 0.375,
+    "p_max_med": 13.590029520922688,
+    "fails": {
+     "turn L:heading": 1,
+     "turn L:heading miss": 1
+    }
+   },
+   "rug": {
+    "n": 24,
+    "ok": 0.75,
+    "strict": 0.3333333333333333,
+    "p_max_med": 13.776809760278965,
+    "fails": {
+     "3:tilt (Pi rule)": 4,
+     "sequence:ended early": 1,
+     "1:tilt (Pi rule)": 1
+    }
+   },
+   "errors": 0
+  },
+  "L": {
+   "all": {
+    "n": 40,
+    "ok": 0.8,
+    "reached_turn": 1.0,
+    "ok_given_reached": 0.8,
+    "pi_rule": 0.15,
+    "p_max_med": 13.926462350082968,
+    "p_min_med": 2.9103159933586356,
+    "fails": {
+     "2:tilt (Pi rule)": 4,
+     "1:tilt (Pi rule)": 2,
+     "turn L:heading": 2
+    }
+   },
+   "fric8": {
+    "n": 8,
+    "ok": 0.75,
+    "reached_turn": 1.0,
+    "ok_given_reached": 0.75,
+    "pi_rule": 0.25,
+    "p_max_med": 13.58843823032571,
+    "p_min_med": 1.284037278182636,
+    "fails": {
+     "1:tilt (Pi rule)": 1,
+     "2:tilt (Pi rule)": 1
+    }
+   },
+   "parquet": {
+    "n": 8,
+    "ok": 0.75,
+    "reached_turn": 1.0,
+    "ok_given_reached": 0.75,
+    "pi_rule": 0.0,
+    "p_max_med": 14.871803354583276,
+    "p_min_med": 2.7154336005763104,
+    "fails": {
+     "turn L:heading": 2
+    }
+   },
+   "rug": {
+    "n": 24,
+    "ok": 0.8333333333333334,
+    "reached_turn": 1.0,
+    "ok_given_reached": 0.8333333333333334,
+    "pi_rule": 0.16666666666666666,
+    "p_max_med": 13.07619682486536,
+    "p_min_med": 3.251439495616583,
+    "fails": {
+     "2:tilt (Pi rule)": 3,
+     "1:tilt (Pi rule)": 1
+    }
+   },
+   "errors": 0
+  },
+  "R": {
+   "all": {
+    "n": 40,
+    "ok": 0.725,
+    "reached_turn": 0.9,
+    "ok_given_reached": 0.7777777777777778,
+    "pi_rule": 0.1,
+    "p_max_med": 14.2260139116667,
+    "p_min_med": 3.1965397176479016,
+    "fails": {
+     "turn R:heading": 5,
+     "0:tilt (Pi rule)": 3,
+     "walk+stop:hold": 1,
+     "2:tilt (Pi rule)": 1,
+     "turn R:gyro": 1,
+     "turn R:heading miss": 1
+    }
+   },
+   "fric8": {
+    "n": 8,
+    "ok": 0.75,
+    "reached_turn": 0.875,
+    "ok_given_reached": 0.8571428571428571,
+    "pi_rule": 0.125,
+    "p_max_med": 14.17918802228433,
+    "p_min_med": 3.4749886253706004,
+    "fails": {
+     "0:tilt (Pi rule)": 1,
+     "turn R:heading miss": 1
+    }
+   },
+   "parquet": {
+    "n": 8,
+    "ok": 0.5,
+    "reached_turn": 1.0,
+    "ok_given_reached": 0.5,
+    "pi_rule": 0.0,
+    "p_max_med": 15.190623058789132,
+    "p_min_med": 4.059109522601788,
+    "fails": {
+     "turn R:heading": 3,
+     "turn R:gyro": 1
+    }
+   },
+   "rug": {
+    "n": 24,
+    "ok": 0.7916666666666666,
+    "reached_turn": 0.875,
+    "ok_given_reached": 0.8571428571428571,
+    "pi_rule": 0.125,
+    "p_max_med": 13.784452385677879,
+    "p_min_med": 1.308486260780292,
+    "fails": {
+     "turn R:heading": 2,
+     "0:tilt (Pi rule)": 2,
+     "walk+stop:hold": 1,
+     "2:tilt (Pi rule)": 1
+    }
+   },
+   "errors": 0
+  }
+ },
+ "rows": [
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "test": "L",
+   "surface": "rug",
+   "seed": 71000000,
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": 2,
+    "why": "tilt (Pi rule)"
+   },
+   "seg_ok": [
+    true,
+    false,
+    false
+   ],
+   "n_segs_done": 2,
+   "pi_rule": true,
+   "p_max": 8.085078586268171,
+   "p_min": -10.269387853824137,
+   "t": 15.37999999999985,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000001,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.08828021462773539,
+     "peak_pitch_deg": 4.60834303203958,
+     "hold_tilt_change_deg": 0.6247519664140567,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.48172978941731376,
+     "peak_pitch_deg": 5.259900240720024,
+     "final_err_deg": 0.8253154260258071,
+     "hold_tilt_change_deg": 0.3897605875759329,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 11.356348605210187,
+   "p_min": 0.180099759279976,
+   "t": 51.660000000000736,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000002,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.21852626019106994,
+     "peak_pitch_deg": 6.149804136581554,
+     "hold_tilt_change_deg": 0.3404883438381933,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.22776864060776758,
+     "peak_pitch_deg": 5.7688667199222445,
+     "final_err_deg": 3.546918757401984,
+     "hold_tilt_change_deg": 0.38977759176383703,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 8.832957117596562,
+   "p_min": -0.9194928069016175,
+   "t": 52.800000000000765,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000003,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.2740938681639882,
+     "peak_pitch_deg": 6.402443582836797,
+     "hold_tilt_change_deg": 0.20519891853518338,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.2859522880064653,
+     "peak_pitch_deg": 4.8835356366814455,
+     "final_err_deg": 2.7680498954891157,
+     "hold_tilt_change_deg": 0.2904369920857386,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 15.263073622709422,
+   "p_min": 5.532949849506046,
+   "t": 49.42000000000036,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000004,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3135736471192972,
+     "peak_pitch_deg": 4.173476806747023,
+     "hold_tilt_change_deg": 1.5402202862148822,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.5693129086224453,
+     "peak_pitch_deg": 8.403388847235966,
+     "final_err_deg": -0.21503819091344054,
+     "hold_tilt_change_deg": 1.4053815833921914,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 12.746902754762129,
+   "p_min": -2.963388847235966,
+   "t": 50.72000000000036,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000005,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3137528081915429,
+     "peak_pitch_deg": 3.6008192348852983,
+     "hold_tilt_change_deg": 0.47238257107042947,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.6412840521246049,
+     "peak_pitch_deg": 3.7270442037637106,
+     "final_err_deg": 4.930598216060496,
+     "hold_tilt_change_deg": 0.5121745592456873,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 11.230342056169986,
+   "p_min": 0.9206366728027255,
+   "t": 51.2400000000003,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000006,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.35281599410784376,
+     "peak_pitch_deg": 7.92031436980857,
+     "hold_tilt_change_deg": 0.41545706056879206,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.8110826711926193,
+     "peak_pitch_deg": 6.688852677611381,
+     "final_err_deg": -3.0495027223207654,
+     "hold_tilt_change_deg": 0.5482359440823612,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 16.434779672224458,
+   "p_min": 5.298786112577531,
+   "t": 48.76000000000013,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000007,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3450374511826879,
+     "peak_pitch_deg": 3.621814505342559,
+     "hold_tilt_change_deg": 0.42575329279984897,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.6763297340120258,
+     "peak_pitch_deg": 3.750301740427945,
+     "final_err_deg": -3.862045420996521,
+     "hold_tilt_change_deg": 0.42564465280401076,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 11.343324129127874,
+   "p_min": 3.6102781359506126,
+   "t": 49.44000000000011,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000008,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.436810107657135,
+     "peak_pitch_deg": 9.586174479546862,
+     "hold_tilt_change_deg": 0.21556929099819996,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.5505793486985686,
+     "peak_pitch_deg": 7.754430309363854,
+     "final_err_deg": 2.072299468618912,
+     "hold_tilt_change_deg": 0.28471287160846026,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 18.50196439385129,
+   "p_min": 7.554559810298246,
+   "t": 51.06000000000034,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000009,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.33888722918799197,
+     "peak_pitch_deg": 11.174693958524012,
+     "hold_tilt_change_deg": 0.41284411271196975,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.3688614792175717,
+     "peak_pitch_deg": 8.462583195785191,
+     "final_err_deg": -3.012024718094877,
+     "hold_tilt_change_deg": 0.2254647760698848,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 18.002796511605624,
+   "p_min": 7.729332347414122,
+   "t": 48.62000000000013,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000010,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.36846748460284917,
+     "peak_pitch_deg": 7.8715841571433405,
+     "hold_tilt_change_deg": 0.5645637376942504,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.8091287612693819,
+     "peak_pitch_deg": 7.681876340607535,
+     "final_err_deg": 2.8620774044024073,
+     "hold_tilt_change_deg": 1.9619126537751919,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 16.13537809187057,
+   "p_min": -2.2418763406075346,
+   "t": 50.800000000000395,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "test": "L",
+   "surface": "rug",
+   "seed": 71000012,
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": 2,
+    "why": "tilt (Pi rule)"
+   },
+   "seg_ok": [
+    true,
+    false,
+    false
+   ],
+   "n_segs_done": 2,
+   "pi_rule": true,
+   "p_max": 10.271154453411159,
+   "p_min": -10.02337032687972,
+   "t": 28.05999999999958,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000011,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.34164446697884776,
+     "peak_pitch_deg": 5.695811004922848,
+     "hold_tilt_change_deg": 0.8596489430215216,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.1796729477567083,
+     "peak_pitch_deg": 6.428113312178523,
+     "final_err_deg": -0.9543662112799765,
+     "hold_tilt_change_deg": 0.7070502325864261,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 13.405490894968588,
+   "p_min": 3.7572890394185072,
+   "t": 49.9200000000001,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000013,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.15604955950758084,
+     "peak_pitch_deg": 4.779767443091852,
+     "hold_tilt_change_deg": 0.610231345062773,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.5865704400930656,
+     "peak_pitch_deg": 4.762590152241763,
+     "final_err_deg": 0.8585383659506958,
+     "hold_tilt_change_deg": 1.4637560239091227,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 12.570974430121721,
+   "p_min": 0.7110474579272568,
+   "t": 50.040000000000504,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000014,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.23949673449314385,
+     "peak_pitch_deg": 4.758312075916017,
+     "hold_tilt_change_deg": 0.388545475625671,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.3830628315087208,
+     "peak_pitch_deg": 6.20578398358455,
+     "final_err_deg": 1.0002149485418812,
+     "hold_tilt_change_deg": 0.41147917935001843,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 14.254928585992511,
+   "p_min": 2.0549746458897884,
+   "t": 49.060000000000365,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000015,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3808319305647535,
+     "peak_pitch_deg": 4.569163677414999,
+     "hold_tilt_change_deg": 0.3577549605850724,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.6748212669549649,
+     "peak_pitch_deg": 3.9593228973234162,
+     "final_err_deg": -2.0464981181478303,
+     "hold_tilt_change_deg": 0.24472599897333275,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 12.083142073822042,
+   "p_min": 3.506603997425106,
+   "t": 49.30000000000012,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "test": "L",
+   "surface": "rug",
+   "seed": 71000017,
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": 2,
+    "why": "tilt (Pi rule)"
+   },
+   "seg_ok": [
+    true,
+    false,
+    false
+   ],
+   "n_segs_done": 2,
+   "pi_rule": true,
+   "p_max": 21.143523979560534,
+   "p_min": 10.782325557654792,
+   "t": 11.399999999999867,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000016,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.36439479697154176,
+     "peak_pitch_deg": 10.67031609257224,
+     "hold_tilt_change_deg": 0.25527085867475663,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.8321559889024683,
+     "peak_pitch_deg": 4.694364506583919,
+     "final_err_deg": -3.0027739149408164,
+     "hold_tilt_change_deg": 0.3093013767840604,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 16.56745433209192,
+   "p_min": 4.146381778915314,
+   "t": 49.500000000000114,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "test": "L",
+   "surface": "rug",
+   "seed": 71000020,
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": 1,
+    "why": "tilt (Pi rule)"
+   },
+   "seg_ok": [
+    true,
+    false
+   ],
+   "n_segs_done": 1,
+   "pi_rule": true,
+   "p_max": 10.60130311241984,
+   "p_min": -9.955088669854229,
+   "t": 22.91999999999969,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000018,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.4080021737722007,
+     "peak_pitch_deg": 3.740301259853978,
+     "hold_tilt_change_deg": 0.18767359310481935,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.9462336943436924,
+     "peak_pitch_deg": 2.6156430070907892,
+     "final_err_deg": -2.3082975419512435,
+     "hold_tilt_change_deg": 0.5292394724214994,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 10.983888418145993,
+   "p_min": 2.824356992909211,
+   "t": 50.0800000000001,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000019,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.32334286245837107,
+     "peak_pitch_deg": 5.67041999516705,
+     "hold_tilt_change_deg": 0.5805453555118139,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.4831516623941494,
+     "peak_pitch_deg": 4.754481573379338,
+     "final_err_deg": -1.1183854733067973,
+     "hold_tilt_change_deg": 0.5024975306663874,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 14.124959259818143,
+   "p_min": 3.5969052696023365,
+   "t": 49.82000000000011,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000021,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.297028021197434,
+     "peak_pitch_deg": 7.1293577526122816,
+     "hold_tilt_change_deg": 0.6073831102220368,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.2666532713622067,
+     "peak_pitch_deg": 5.320158720945781,
+     "final_err_deg": -3.7030728503840997,
+     "hold_tilt_change_deg": 1.1956884669478314,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 15.736393883687478,
+   "p_min": 4.026988074052936,
+   "t": 47.720000000000155,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71001001,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    false
+   ],
+   "seg_strict": [
+    true,
+    false
+   ],
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": "turn L",
+    "i": 1,
+    "why": "heading"
+   },
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.36198425833771136,
+     "peak_pitch_deg": 5.489355863512008,
+     "hold_tilt_change_deg": 0.284435451102599,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "heading",
+     "protective": 1.0,
+     "standing": false,
+     "heading_ok": 0.0,
+     "advance_m": 0.07467615632463076,
+     "peak_pitch_deg": 0.0,
+     "final_err_deg": -68.05139906756763,
+     "hold_tilt_change_deg": null,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 13.104306210376743,
+   "p_min": -0.43259669831918846,
+   "t": 14.179999999999836,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000022,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.20053935802523537,
+     "peak_pitch_deg": 7.93050028739484,
+     "hold_tilt_change_deg": 0.3470714529248773,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.7312281410627528,
+     "peak_pitch_deg": 5.145746354626693,
+     "final_err_deg": 1.654076547683434,
+     "hold_tilt_change_deg": 0.3414326961989922,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 14.848511743107446,
+   "p_min": 6.48634298099637,
+   "t": 49.30000000000037,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71000023,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3347604707535413,
+     "peak_pitch_deg": 3.882287701490974,
+     "hold_tilt_change_deg": 0.29843081277872213,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.2703261280321454,
+     "peak_pitch_deg": 2.47375852772439,
+     "final_err_deg": -0.698864261919995,
+     "hold_tilt_change_deg": 0.6152284229707647,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 11.790956794598243,
+   "p_min": 2.99627499380806,
+   "t": 49.76000000000023,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71001000,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.4675082136508696,
+     "peak_pitch_deg": 4.25848275723858,
+     "hold_tilt_change_deg": 0.35278659899359915,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.2827538598912271,
+     "peak_pitch_deg": 6.385612229106196,
+     "final_err_deg": 1.2080200187756884,
+     "hold_tilt_change_deg": 0.3619427868531454,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 14.16862909318172,
+   "p_min": 1.1815172427614202,
+   "t": 50.2000000000001,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71001005,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    false
+   ],
+   "seg_strict": [
+    true,
+    false
+   ],
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": "turn L",
+    "i": 1,
+    "why": "heading"
+   },
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.29284228623204916,
+     "peak_pitch_deg": 4.754361402276221,
+     "hold_tilt_change_deg": 0.801426056090062,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "heading",
+     "protective": 1.0,
+     "standing": false,
+     "heading_ok": 0.0,
+     "advance_m": 0.027233999455114937,
+     "peak_pitch_deg": 0.0,
+     "final_err_deg": -69.24447196003081,
+     "hold_tilt_change_deg": null,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 15.399808190332378,
+   "p_min": -0.08648174984002033,
+   "t": 12.03999999999986,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71001002,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.5074096665288533,
+     "peak_pitch_deg": 5.583395075516878,
+     "hold_tilt_change_deg": 1.8163600891189586,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.2205297698180098,
+     "peak_pitch_deg": 9.246446275874542,
+     "final_err_deg": 1.2513223194261187,
+     "hold_tilt_change_deg": 0.811383761869105,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 16.208835521374468,
+   "p_min": 1.9710672325520098,
+   "t": 50.3000000000001,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71001003,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.554648803719356,
+     "peak_pitch_deg": 9.619690666553616,
+     "hold_tilt_change_deg": 0.28148783866060456,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.1769969264767277,
+     "peak_pitch_deg": 8.60656486902151,
+     "final_err_deg": -0.2604520157295376,
+     "hold_tilt_change_deg": 0.4550879932701726,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 18.128121219729806,
+   "p_min": 5.277292423552015,
+   "t": 50.72000000000026,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71001004,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.30472236681522874,
+     "peak_pitch_deg": 5.3838283203977255,
+     "hold_tilt_change_deg": 0.22706722755323294,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.91281049664325,
+     "peak_pitch_deg": 6.491861311227177,
+     "final_err_deg": 0.7683717511393343,
+     "hold_tilt_change_deg": 0.3483704231059519,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 15.172599528670029,
+   "p_min": 3.4597999686006116,
+   "t": 47.64000000000016,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71001006,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.42828097462999976,
+     "peak_pitch_deg": 5.912896170090204,
+     "hold_tilt_change_deg": 0.39566465411785334,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.88197019364074,
+     "peak_pitch_deg": 5.679094745682671,
+     "final_err_deg": 3.0637124413432675,
+     "hold_tilt_change_deg": 0.3252443949699189,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 14.571007180496524,
+   "p_min": 3.9698173535574695,
+   "t": 50.160000000000224,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "test": "L",
+   "surface": "fric8",
+   "seed": 71002000,
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": 1,
+    "why": "tilt (Pi rule)"
+   },
+   "seg_ok": [
+    true,
+    false
+   ],
+   "n_segs_done": 1,
+   "pi_rule": true,
+   "p_max": 11.629876820329404,
+   "p_min": -10.01509088150277,
+   "t": 29.87999999999954,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "test": "L",
+   "surface": "fric8",
+   "seed": 71002002,
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": 2,
+    "why": "tilt (Pi rule)"
+   },
+   "seg_ok": [
+    true,
+    false,
+    false
+   ],
+   "n_segs_done": 2,
+   "pi_rule": true,
+   "p_max": 9.762826642307843,
+   "p_min": -10.410935096270935,
+   "t": 14.359999999999847,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71001007,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.37522759748824885,
+     "peak_pitch_deg": 5.636291944731246,
+     "hold_tilt_change_deg": 0.6123392049839992,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.191907333456691,
+     "peak_pitch_deg": 6.177795192007792,
+     "final_err_deg": 1.7733054073707937,
+     "hold_tilt_change_deg": 0.672261048904712,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 13.537810480122433,
+   "p_min": 5.331364740465052,
+   "t": 49.340000000000295,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71002001,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "fric8",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.4762790551923256,
+     "peak_pitch_deg": 11.984410770700263,
+     "hold_tilt_change_deg": 0.30123572212295663,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.428084166901294,
+     "peak_pitch_deg": 7.305568523888445,
+     "final_err_deg": -0.7120216273622564,
+     "hold_tilt_change_deg": 0.807219507483667,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 18.481462955909784,
+   "p_min": 8.324728365751138,
+   "t": 50.40000000000027,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71002003,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "fric8",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3939625291053537,
+     "peak_pitch_deg": 6.580792975632441,
+     "hold_tilt_change_deg": 0.17515876261763744,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.1139884376133753,
+     "peak_pitch_deg": 5.203973493961158,
+     "final_err_deg": -0.5412604200474215,
+     "hold_tilt_change_deg": 0.2645879641141419,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 16.082962423924073,
+   "p_min": 0.23602650603884268,
+   "t": 50.84000000000053,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71002004,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "fric8",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.375877849732306,
+     "peak_pitch_deg": 5.439239307141514,
+     "hold_tilt_change_deg": 0.3300962940689971,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.1059315273056929,
+     "peak_pitch_deg": 7.147801642517318,
+     "final_err_deg": 3.8334764695549004,
+     "hold_tilt_change_deg": 0.27458733873634017,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 13.448911020303628,
+   "p_min": 2.0008395580180953,
+   "t": 51.24000000000056,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71002005,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "fric8",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.5119005311560788,
+     "peak_pitch_deg": 4.954843604261123,
+     "hold_tilt_change_deg": 0.17214610655019785,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.6974718172667789,
+     "peak_pitch_deg": 5.540354573976576,
+     "final_err_deg": -1.4253697475803415,
+     "hold_tilt_change_deg": 0.4676513693751389,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 13.24853487600294,
+   "p_min": 3.4377790299517277,
+   "t": 52.4800000000005,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71002006,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "fric8",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3717840174489237,
+     "peak_pitch_deg": 6.235525261045955,
+     "hold_tilt_change_deg": 0.2924710922082375,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.2436959938596162,
+     "peak_pitch_deg": 6.872143638911054,
+     "final_err_deg": -1.1808883328596553,
+     "hold_tilt_change_deg": 0.3813978848604898,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 14.85643394570002,
+   "p_min": 4.935580216286624,
+   "t": 48.24000000000014,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71002007,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "fric8",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.400541266763507,
+     "peak_pitch_deg": 4.630237533364171,
+     "hold_tilt_change_deg": 0.1895336605049485,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.4958410593481442,
+     "peak_pitch_deg": 4.872765001652824,
+     "final_err_deg": 1.4160219205596256,
+     "hold_tilt_change_deg": 0.22982598493073653,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "L",
+   "pi_rule": false,
+   "p_max": 13.727965440347793,
+   "p_min": 0.5672349983471765,
+   "t": 48.42000000000019,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100001,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    false
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": "turn R",
+    "i": 1,
+    "why": "heading"
+   },
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.07109086607400181,
+     "peak_pitch_deg": 5.927694252439898,
+     "hold_tilt_change_deg": 0.31227080160853515,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "heading",
+     "protective": 1.0,
+     "standing": false,
+     "heading_ok": 0.0,
+     "advance_m": -0.0213396314978431,
+     "peak_pitch_deg": 0.0,
+     "final_err_deg": -99.55841087808722,
+     "hold_tilt_change_deg": null,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 10.110482296136325,
+   "p_min": -0.9392432923178617,
+   "t": 17.119999999999813,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100000,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.42566291345470003,
+     "peak_pitch_deg": 4.603913780181949,
+     "hold_tilt_change_deg": 0.44560107485130845,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.9217742224436482,
+     "peak_pitch_deg": 7.3521645137291,
+     "final_err_deg": 3.7584050654093524,
+     "hold_tilt_change_deg": 0.3369901900139963,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 14.746202664343093,
+   "p_min": 3.152409468787539,
+   "t": 53.020000000000486,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100002,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.39469616105717287,
+     "peak_pitch_deg": 5.366604568697062,
+     "hold_tilt_change_deg": 0.35778942985085094,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.2111173567757272,
+     "peak_pitch_deg": 7.481669636953069,
+     "final_err_deg": 2.923349634358229,
+     "hold_tilt_change_deg": 0.4299578527228113,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 15.06374212857939,
+   "p_min": 5.580056709862884,
+   "t": 49.24000000000012,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100003,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.2297561924270035,
+     "peak_pitch_deg": 5.659406408730517,
+     "hold_tilt_change_deg": 0.44372115554038827,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.1764395893726844,
+     "peak_pitch_deg": 6.373623783046093,
+     "final_err_deg": 0.9948522573435028,
+     "hold_tilt_change_deg": 0.99653599409884,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 13.4787600582842,
+   "p_min": -0.9336237830460927,
+   "t": 49.12000000000037,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100004,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.34138354502859003,
+     "peak_pitch_deg": 5.687391553142883,
+     "hold_tilt_change_deg": 0.397640739213996,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.7731574545809572,
+     "peak_pitch_deg": 8.155365833703234,
+     "final_err_deg": 0.6074949890970391,
+     "hold_tilt_change_deg": 0.288528287637815,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 15.81898259035034,
+   "p_min": 5.64177534571453,
+   "t": 50.74000000000043,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100005,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.25784954791296344,
+     "peak_pitch_deg": 6.14607123334805,
+     "hold_tilt_change_deg": 0.22999274534408307,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.5720942289777597,
+     "peak_pitch_deg": 4.669946178365727,
+     "final_err_deg": 3.1469581026842226,
+     "hold_tilt_change_deg": 0.19120598556787316,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 14.361883110261841,
+   "p_min": 0.7700538216342734,
+   "t": 48.42000000000014,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100006,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.30137402459395346,
+     "peak_pitch_deg": 7.302341418318832,
+     "hold_tilt_change_deg": 0.39889447478672513,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.9347483221863233,
+     "peak_pitch_deg": 9.948063637994549,
+     "final_err_deg": -4.046647329599305,
+     "hold_tilt_change_deg": 0.188297617712376,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 16.8914577653307,
+   "p_min": 7.111516783384034,
+   "t": 49.04000000000019,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100007,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.26543942885885785,
+     "peak_pitch_deg": 6.1107825769841115,
+     "hold_tilt_change_deg": 0.3715378774402078,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.8109022118592035,
+     "peak_pitch_deg": 4.063113149851816,
+     "final_err_deg": -0.4641089047255025,
+     "hold_tilt_change_deg": 0.8169077238154785,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 12.650523466792313,
+   "p_min": 1.8469186999263107,
+   "t": 49.18000000000018,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100010,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    false
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": "turn R",
+    "i": 1,
+    "why": "heading"
+   },
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.2966358490287738,
+     "peak_pitch_deg": 4.268311633267818,
+     "hold_tilt_change_deg": 0.19086956929320162,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "heading",
+     "protective": 1.0,
+     "standing": false,
+     "heading_ok": 0.0,
+     "advance_m": 0.24205472722323196,
+     "peak_pitch_deg": 0.0,
+     "final_err_deg": -56.2137545181235,
+     "hold_tilt_change_deg": null,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 12.262533970845084,
+   "p_min": -6.162960478197499,
+   "t": 27.0999999999996,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100008,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.21818288046706136,
+     "peak_pitch_deg": 3.675580692647673,
+     "hold_tilt_change_deg": 0.5955443793537315,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.3270414040790806,
+     "peak_pitch_deg": 8.078257932702664,
+     "final_err_deg": 1.8954523001205392,
+     "hold_tilt_change_deg": 0.6699582474079513,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 13.250624509797229,
+   "p_min": -2.638257932702664,
+   "t": 51.440000000000346,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "test": "R",
+   "surface": "rug",
+   "seed": 71100012,
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": 0,
+    "why": "tilt (Pi rule)"
+   },
+   "seg_ok": [
+    false
+   ],
+   "n_segs_done": 0,
+   "pi_rule": true,
+   "p_max": 8.369856262874594,
+   "p_min": -9.528546446307425,
+   "t": 2.820000000000002,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100009,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.45009514087237756,
+     "peak_pitch_deg": 7.218876184335769,
+     "hold_tilt_change_deg": 0.6698862929213901,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.0317255301181665,
+     "peak_pitch_deg": 9.252557333718102,
+     "final_err_deg": 2.3215200283062125,
+     "hold_tilt_change_deg": 1.2773862994334289,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 16.52685193457424,
+   "p_min": 7.153052506961101,
+   "t": 52.66000000000042,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "test": "R",
+   "surface": "rug",
+   "seed": 71100015,
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": 0,
+    "why": "tilt (Pi rule)"
+   },
+   "seg_ok": [
+    false
+   ],
+   "n_segs_done": 0,
+   "pi_rule": true,
+   "p_max": -1.19903078941939,
+   "p_min": -9.294959891917918,
+   "t": 0.9800000000000005,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100014,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.33250752629602226,
+     "peak_pitch_deg": 12.169264738270334,
+     "hold_tilt_change_deg": 0.4861264026680265,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.37071351995778107,
+     "peak_pitch_deg": 4.99958764604214,
+     "final_err_deg": 2.608316540182301,
+     "hold_tilt_change_deg": 0.5074814437294799,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 17.609264738270333,
+   "p_min": 3.4850378861381612,
+   "t": 49.82000000000011,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100011,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3364484106845181,
+     "peak_pitch_deg": 5.950199952772037,
+     "hold_tilt_change_deg": 0.14252251280549083,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.41725576827391053,
+     "peak_pitch_deg": 6.9039115901866595,
+     "final_err_deg": -1.7270928638024918,
+     "hold_tilt_change_deg": 0.2215798397065136,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 14.090144713071558,
+   "p_min": -1.463911590186659,
+   "t": 54.260000000000986,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100013,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    false,
+    true
+   ],
+   "seg_strict": [
+    false,
+    true
+   ],
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": "walk+stop",
+    "i": 0,
+    "why": "hold"
+   },
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.14742094601163774,
+     "peak_pitch_deg": 5.892650043205813,
+     "hold_tilt_change_deg": 5.72284222323476,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.01235690987108963,
+     "peak_pitch_deg": 6.626526260500514,
+     "final_err_deg": 2.8464591172875027,
+     "hold_tilt_change_deg": 1.6030381169162453,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 14.55194371409828,
+   "p_min": -1.195465072090494,
+   "t": 53.180000000000504,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100016,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.4127859164517622,
+     "peak_pitch_deg": 5.204928017958059,
+     "hold_tilt_change_deg": 0.28159307482300205,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.3571694854361414,
+     "peak_pitch_deg": 3.3637633763792834,
+     "final_err_deg": -0.4794961957042242,
+     "hold_tilt_change_deg": 0.33715049927577134,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 12.646927944750223,
+   "p_min": 3.690793344089637,
+   "t": 53.760000000000694,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100017,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.19770770545886945,
+     "peak_pitch_deg": 7.4796870459304,
+     "hold_tilt_change_deg": 0.8698301021072418,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.28373767032295893,
+     "peak_pitch_deg": 3.781497729882544,
+     "final_err_deg": -0.45502807245581517,
+     "hold_tilt_change_deg": 0.2153066572886154,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 11.717173423492952,
+   "p_min": -3.015593456091941,
+   "t": 50.34000000000033,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100018,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.1923553066709509,
+     "peak_pitch_deg": 4.773266993518918,
+     "hold_tilt_change_deg": 0.37787442082665723,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.2990722484511512,
+     "peak_pitch_deg": 5.603346117375307,
+     "final_err_deg": 1.8952480740223698,
+     "hold_tilt_change_deg": 0.27351921924288464,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 13.436968532840664,
+   "p_min": 4.37843084840703,
+   "t": 50.24000000000041,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100019,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.29409072001360587,
+     "peak_pitch_deg": 2.68696194648679,
+     "hold_tilt_change_deg": 0.20692009501143685,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.810005174487783,
+     "peak_pitch_deg": 4.01618291239437,
+     "final_err_deg": 0.3107357782641347,
+     "hold_tilt_change_deg": 0.5550809166349319,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 10.12820987467056,
+   "p_min": -1.1100606740880616,
+   "t": 50.54000000000022,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "test": "R",
+   "surface": "rug",
+   "seed": 71100021,
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": 2,
+    "why": "tilt (Pi rule)"
+   },
+   "seg_ok": [
+    true,
+    false,
+    false
+   ],
+   "n_segs_done": 2,
+   "pi_rule": true,
+   "p_max": 21.270321372856962,
+   "p_min": 10.298861535535558,
+   "t": 13.339999999999828,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100020,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.22219105263960062,
+     "peak_pitch_deg": 7.388310834696511,
+     "hold_tilt_change_deg": 0.19643576545213237,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.1601503687894759,
+     "peak_pitch_deg": 4.522493601734365,
+     "final_err_deg": 0.13764683101089606,
+     "hold_tilt_change_deg": 0.521844170346887,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 15.571578940402214,
+   "p_min": 5.415071647070046,
+   "t": 49.34000000000026,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100022,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.28044024669762585,
+     "peak_pitch_deg": 11.998154264603267,
+     "hold_tilt_change_deg": 0.46391572713661716,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.46347647782891604,
+     "peak_pitch_deg": 3.6835652499953304,
+     "final_err_deg": 0.08893128598266975,
+     "hold_tilt_change_deg": 0.9387707645991442,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 19.709803406291627,
+   "p_min": 3.240669966508264,
+   "t": 51.020000000000394,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71101000,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.5816957577285583,
+     "peak_pitch_deg": 9.670708768917029,
+     "hold_tilt_change_deg": 0.3228233238350402,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.8444690506640191,
+     "peak_pitch_deg": 9.851981079607071,
+     "final_err_deg": 4.201698279905595,
+     "hold_tilt_change_deg": 0.28972375173915405,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 18.124265785109436,
+   "p_min": 8.292775811218771,
+   "t": 50.0000000000001,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71100023,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.24230582662207073,
+     "peak_pitch_deg": 5.637055228294566,
+     "hold_tilt_change_deg": 0.2868486865164751,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.010127457451340915,
+     "peak_pitch_deg": 4.476201972052057,
+     "final_err_deg": 3.1578434219093845,
+     "hold_tilt_change_deg": 0.22869851884277326,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 10.826084726381547,
+   "p_min": -0.6780389472627739,
+   "t": 54.40000000000073,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71101001,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3480318568232356,
+     "peak_pitch_deg": 6.177340950512261,
+     "hold_tilt_change_deg": 1.2253242829388649,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.253077633315803,
+     "peak_pitch_deg": 6.950605238804931,
+     "final_err_deg": -1.2638065974986554,
+     "hold_tilt_change_deg": 1.1949975554958465,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 14.718977015168365,
+   "p_min": 4.77592290863068,
+   "t": 49.420000000000385,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71101002,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    false
+   ],
+   "seg_strict": [
+    true,
+    false
+   ],
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": "turn R",
+    "i": 1,
+    "why": "heading"
+   },
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.29955641970453223,
+     "peak_pitch_deg": 4.925770414736653,
+     "hold_tilt_change_deg": 0.4601050303571274,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "heading",
+     "protective": 1.0,
+     "standing": false,
+     "heading_ok": 0.0,
+     "advance_m": 0.5079211487808716,
+     "peak_pitch_deg": 0.0,
+     "final_err_deg": -49.56961376368516,
+     "hold_tilt_change_deg": null,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 13.743102191087074,
+   "p_min": 3.342296136572896,
+   "t": 18.67999999999978,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71101003,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    false
+   ],
+   "seg_strict": [
+    true,
+    false
+   ],
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": "turn R",
+    "i": 1,
+    "why": "heading"
+   },
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.42810078013832764,
+     "peak_pitch_deg": 5.558149506205013,
+     "hold_tilt_change_deg": 0.27244390984097605,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "heading",
+     "protective": 1.0,
+     "standing": false,
+     "heading_ok": 0.0,
+     "advance_m": 0.03780178525787016,
+     "peak_pitch_deg": 0.0,
+     "final_err_deg": -68.95408933734377,
+     "hold_tilt_change_deg": null,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 17.700586894712693,
+   "p_min": 5.181813348158569,
+   "t": 12.67999999999985,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71101004,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    false
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": "turn R",
+    "i": 1,
+    "why": "heading"
+   },
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.32915149257028553,
+     "peak_pitch_deg": 5.489784132024211,
+     "hold_tilt_change_deg": 0.2750787790446824,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "heading",
+     "protective": 1.0,
+     "standing": false,
+     "heading_ok": 0.0,
+     "advance_m": 0.0754763620724327,
+     "peak_pitch_deg": 0.0,
+     "final_err_deg": -68.64208386468852,
+     "hold_tilt_change_deg": null,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 16.050605435141314,
+   "p_min": 3.31776886975554,
+   "t": 12.399999999999864,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71101007,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    false
+   ],
+   "seg_strict": [
+    true,
+    false
+   ],
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": "turn R",
+    "i": 1,
+    "why": "gyro"
+   },
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.5381407447072581,
+     "peak_pitch_deg": 5.176153327743824,
+     "hold_tilt_change_deg": 0.22071516090837126,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "gyro",
+     "protective": 1.0,
+     "standing": false,
+     "heading_ok": 0.0,
+     "advance_m": 0.013768596662710405,
+     "peak_pitch_deg": 0.0,
+     "final_err_deg": -84.6609248047237,
+     "hold_tilt_change_deg": null,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 10.933371288666644,
+   "p_min": 2.0708186903399355,
+   "t": 13.719999999999812,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "test": "R",
+   "surface": "fric8",
+   "seed": 71102001,
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": 0,
+    "why": "tilt (Pi rule)"
+   },
+   "seg_ok": [
+    false
+   ],
+   "n_segs_done": 0,
+   "pi_rule": true,
+   "p_max": 6.105940651975079,
+   "p_min": -9.81995796310717,
+   "t": 2.760000000000002,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71101005,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3220078194007787,
+     "peak_pitch_deg": 6.939467647296865,
+     "hold_tilt_change_deg": 0.5208855601491508,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.92204950251721,
+     "peak_pitch_deg": 6.657242628048649,
+     "final_err_deg": -0.09185718149683522,
+     "hold_tilt_change_deg": 0.637330898900152,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 13.759758322261648,
+   "p_min": -1.4994676472968642,
+   "t": 49.940000000000296,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71101006,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.49248151053368616,
+     "peak_pitch_deg": 6.590360310176567,
+     "hold_tilt_change_deg": 0.3758136943669748,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.1061103830374956,
+     "peak_pitch_deg": 9.929505856757636,
+     "final_err_deg": -0.9460834917669323,
+     "hold_tilt_change_deg": 0.4095105412128086,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 15.6622691024099,
+   "p_min": 5.085123524097635,
+   "t": 50.1200000000002,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71102000,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "fric8",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.4342498141951729,
+     "peak_pitch_deg": 7.075496734691852,
+     "hold_tilt_change_deg": 0.6062428669762391,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.9998205713598458,
+     "peak_pitch_deg": 7.860470059066366,
+     "final_err_deg": 3.417394592448604,
+     "hold_tilt_change_deg": 0.30785884028638083,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 14.506702917981725,
+   "p_min": 6.374702557211979,
+   "t": 49.54000000000022,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71102002,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "fric8",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.5490197135850117,
+     "peak_pitch_deg": 10.22842620148496,
+     "hold_tilt_change_deg": 0.4317616397493621,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.9997241942654396,
+     "peak_pitch_deg": 12.23697946964634,
+     "final_err_deg": 2.648479292694849,
+     "hold_tilt_change_deg": 0.535372332071816,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 19.596266798568642,
+   "p_min": 10.54155246504653,
+   "t": 53.520000000000664,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71102003,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "fric8",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.48849681206972767,
+     "peak_pitch_deg": 4.1259160319337465,
+     "hold_tilt_change_deg": 0.4111728847976314,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.0479049547149517,
+     "peak_pitch_deg": 5.060580984974403,
+     "final_err_deg": 0.9740189184125174,
+     "hold_tilt_change_deg": 0.31708710100203186,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 12.622985977045323,
+   "p_min": 0.37941901502559716,
+   "t": 51.040000000000376,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71102005,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "fric8",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.526892949247772,
+     "peak_pitch_deg": 6.500919442811145,
+     "hold_tilt_change_deg": 0.41778167603824,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.524772259424418,
+     "peak_pitch_deg": 6.797863149904821,
+     "final_err_deg": 4.464636856301641,
+     "hold_tilt_change_deg": 0.6179641038493666,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 13.851673126586936,
+   "p_min": 5.628269449364886,
+   "t": 50.04000000000017,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71102004,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "fric8",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.416672368082109,
+     "peak_pitch_deg": 3.9842781571287813,
+     "hold_tilt_change_deg": 0.41483669346382024,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.168438223041168,
+     "peak_pitch_deg": 3.805672062544315,
+     "final_err_deg": -0.669258158200257,
+     "hold_tilt_change_deg": 2.963591847578358,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 11.534822355045973,
+   "p_min": 1.3217078013763146,
+   "t": 53.7400000000006,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71102006,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "fric8",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    false
+   ],
+   "seg_strict": [
+    true,
+    false
+   ],
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": "turn R",
+    "i": 1,
+    "why": "heading miss"
+   },
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3321243187847721,
+     "peak_pitch_deg": 4.981590846064419,
+     "hold_tilt_change_deg": 0.21762509503358915,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 0.0,
+     "advance_m": 1.6872525839708505,
+     "peak_pitch_deg": 6.913923302160798,
+     "final_err_deg": 5.939280310368032,
+     "hold_tilt_change_deg": 0.32718189839951134,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 14.65693021900159,
+   "p_min": -1.4739233021607978,
+   "t": 49.100000000000385,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71102007,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "fric8",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3850915631926756,
+     "peak_pitch_deg": 7.094474194118997,
+     "hold_tilt_change_deg": 0.25288011472018046,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.077320358568059,
+     "peak_pitch_deg": 9.4200908616767,
+     "final_err_deg": 3.2184433926349763,
+     "hold_tilt_change_deg": 0.41907297052884523,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "R",
+   "pi_rule": false,
+   "p_max": 15.877803342416902,
+   "p_min": 8.57394152661886,
+   "t": 48.92000000000013,
+   "n_seq": 2
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "test": "FULL",
+   "surface": "rug",
+   "seed": 71200002,
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": 3,
+    "why": "tilt (Pi rule)"
+   },
+   "seg_ok": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "n_segs_done": 3,
+   "pi_rule": true,
+   "p_max": 21.356679235518143,
+   "p_min": 7.536618462887192,
+   "t": 52.48000000000038,
+   "n_seq": 4
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200000,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.34990642232255975,
+     "peak_pitch_deg": 7.57482182643014,
+     "hold_tilt_change_deg": 0.2251019651732726,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.5052402954540112,
+     "peak_pitch_deg": 5.606519964726097,
+     "final_err_deg": -1.5440032728471222,
+     "hold_tilt_change_deg": 0.8611119022649059,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.1736697434999217,
+     "peak_pitch_deg": 6.932963949830519,
+     "final_err_deg": -2.371693777140173,
+     "hold_tilt_change_deg": 0.4755625733174382,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.25410648924606527,
+     "peak_pitch_deg": 7.5986801892697295,
+     "hold_tilt_change_deg": 0.18135436016473655,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 15.25381134569133,
+   "p_min": 3.7380365998136984,
+   "t": 98.50000000000028,
+   "n_seq": 4
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200001,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.32828759513984646,
+     "peak_pitch_deg": 5.937563755893057,
+     "hold_tilt_change_deg": 0.2550331147155253,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.32363282905282886,
+     "peak_pitch_deg": 7.394084995416103,
+     "final_err_deg": -0.19859571436464662,
+     "hold_tilt_change_deg": 0.18691484843549291,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.6081197617327138,
+     "peak_pitch_deg": 6.647947166932797,
+     "final_err_deg": -3.0967867750683262,
+     "hold_tilt_change_deg": 0.5183747324078061,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.2697085731100694,
+     "peak_pitch_deg": 6.11727425798243,
+     "hold_tilt_change_deg": 0.2385275854793575,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 11.432193802236283,
+   "p_min": -1.9540849954161024,
+   "t": 100.10000000000055,
+   "n_seq": 4
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "test": "FULL",
+   "surface": "rug",
+   "seed": 71200004,
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": 3,
+    "why": "tilt (Pi rule)"
+   },
+   "seg_ok": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "n_segs_done": 3,
+   "pi_rule": true,
+   "p_max": 9.377994068135092,
+   "p_min": -11.141079531545712,
+   "t": 51.80000000000009,
+   "n_seq": 4
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200003,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.36720168549722343,
+     "peak_pitch_deg": 3.1957328521121746,
+     "hold_tilt_change_deg": 0.248109818308566,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.5168372010159819,
+     "peak_pitch_deg": 3.894060813890265,
+     "final_err_deg": -1.3622570854071145,
+     "hold_tilt_change_deg": 0.29349410460196734,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.0619438924759987,
+     "peak_pitch_deg": 3.4769152978663547,
+     "final_err_deg": 2.0671224308025873,
+     "hold_tilt_change_deg": 0.3112031670671256,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.28939496681344584,
+     "peak_pitch_deg": 3.8420685464397,
+     "hold_tilt_change_deg": 0.2501473450386894,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 15.201022437357464,
+   "p_min": 1.9630847021336457,
+   "t": 100.4200000000006,
+   "n_seq": 4
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200006,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3378198200668139,
+     "peak_pitch_deg": 4.974346606463904,
+     "hold_tilt_change_deg": 0.3584101749048033,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.39467160765128684,
+     "peak_pitch_deg": 3.4607622771931434,
+     "final_err_deg": -1.8591982075722304,
+     "hold_tilt_change_deg": 0.4687449437625212,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.8403334461149292,
+     "peak_pitch_deg": 3.9635426490706394,
+     "final_err_deg": -0.9435819945178009,
+     "hold_tilt_change_deg": 1.2155723190477088,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.2794156733300372,
+     "peak_pitch_deg": 3.6185374509507198,
+     "hold_tilt_change_deg": 0.6995154269208083,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 13.833290204960141,
+   "p_min": 2.9482205933486836,
+   "t": 97.46000000000012,
+   "n_seq": 4
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200005,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.44060445107356555,
+     "peak_pitch_deg": 6.825571423712699,
+     "hold_tilt_change_deg": 0.28912792830250367,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.9566708838960964,
+     "peak_pitch_deg": 3.7302070069629605,
+     "final_err_deg": -0.4878110679394631,
+     "hold_tilt_change_deg": 0.30945141954110467,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.8204948121258614,
+     "peak_pitch_deg": 5.260999948219129,
+     "final_err_deg": -0.03318190858341345,
+     "hold_tilt_change_deg": 0.2867160361255384,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.34884736598269683,
+     "peak_pitch_deg": 8.459480923547767,
+     "hold_tilt_change_deg": 0.16438197513896977,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 14.565923988148382,
+   "p_min": 2.4942135119554925,
+   "t": 99.96000000000052,
+   "n_seq": 4
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200008,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true,
+    false,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3085353847808762,
+     "peak_pitch_deg": 5.757202048665007,
+     "hold_tilt_change_deg": 0.21501744950370053,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.2944151643250935,
+     "peak_pitch_deg": 5.258146952396289,
+     "final_err_deg": 0.26908038861880584,
+     "hold_tilt_change_deg": 0.19153872493925506,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.787772530394663,
+     "peak_pitch_deg": 5.9393328904603075,
+     "final_err_deg": -1.2384856464797618,
+     "hold_tilt_change_deg": 1.1793363980229707,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.23640108650853642,
+     "peak_pitch_deg": 5.695096292065522,
+     "hold_tilt_change_deg": 0.32743020342844253,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 13.565649924099764,
+   "p_min": 0.18185304760371146,
+   "t": 101.0800000000007,
+   "n_seq": 4
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "test": "FULL",
+   "surface": "rug",
+   "seed": 71200010,
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": 3,
+    "why": "tilt (Pi rule)"
+   },
+   "seg_ok": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "n_segs_done": 3,
+   "pi_rule": true,
+   "p_max": 20.717272979549648,
+   "p_min": 5.398087559134094,
+   "t": 52.26000000000035,
+   "n_seq": 4
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200007,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true,
+    true
+   ],
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": "sequence",
+    "i": 3,
+    "why": "ended early"
+   },
+   "n_segs_done": 3,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3961397689986072,
+     "peak_pitch_deg": 7.956948799454704,
+     "hold_tilt_change_deg": 0.4949653280468146,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.861474641189537,
+     "peak_pitch_deg": 5.01972260356085,
+     "final_err_deg": -2.9513444186062525,
+     "hold_tilt_change_deg": 2.1098049122349436,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.201693346987905,
+     "peak_pitch_deg": 7.575656689614786,
+     "final_err_deg": -0.2101941514731186,
+     "hold_tilt_change_deg": 0.497744350659673,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 16.521324219233605,
+   "p_min": 4.973931164211226,
+   "t": 120.02000000000406,
+   "n_seq": 4
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200009,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.46432877940269557,
+     "peak_pitch_deg": 4.8254639290023755,
+     "hold_tilt_change_deg": 0.2405546802098323,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.0547061328213214,
+     "peak_pitch_deg": 2.8312110204960934,
+     "final_err_deg": -0.8540447219812398,
+     "hold_tilt_change_deg": 0.31294435816678995,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.915017482043864,
+     "peak_pitch_deg": 2.5086428839620742,
+     "final_err_deg": 0.4673469922304286,
+     "hold_tilt_change_deg": 0.34062998233297725,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.379049843264779,
+     "peak_pitch_deg": 4.255898546699848,
+     "hold_tilt_change_deg": 0.29993330208897173,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 12.071396323631484,
+   "p_min": 2.608788979503907,
+   "t": 98.5000000000003,
+   "n_seq": 4
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "test": "FULL",
+   "surface": "rug",
+   "seed": 71200012,
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": 3,
+    "why": "tilt (Pi rule)"
+   },
+   "seg_ok": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "n_segs_done": 3,
+   "pi_rule": true,
+   "p_max": 21.013017812283927,
+   "p_min": 8.261258865565992,
+   "t": 49.93999999999999,
+   "n_seq": 4
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200011,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.22568390067325023,
+     "peak_pitch_deg": 4.24437736602543,
+     "hold_tilt_change_deg": 0.42341356232555516,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.7130532912337174,
+     "peak_pitch_deg": 5.478878343737772,
+     "final_err_deg": -3.068434373002938,
+     "hold_tilt_change_deg": 0.35811643168797824,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.582029399432379,
+     "peak_pitch_deg": 4.5467522330868615,
+     "final_err_deg": -0.6585058457215013,
+     "hold_tilt_change_deg": 0.5698606287504745,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.1800319319842107,
+     "peak_pitch_deg": 4.052433455985926,
+     "hold_tilt_change_deg": 0.2586598233233262,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 13.410864768731617,
+   "p_min": 0.7535826081172621,
+   "t": 103.22000000000104,
+   "n_seq": 4
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200013,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.33559803027405777,
+     "peak_pitch_deg": 4.3236286052329955,
+     "hold_tilt_change_deg": 0.22050552909475377,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.7319539218046398,
+     "peak_pitch_deg": 6.734917764981905,
+     "final_err_deg": 0.1060527096351884,
+     "hold_tilt_change_deg": 0.28958203845207864,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.8640801185384892,
+     "peak_pitch_deg": 2.3263208561227695,
+     "final_err_deg": 2.010457137656521,
+     "hold_tilt_change_deg": 0.26134978659376346,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.28569985978262674,
+     "peak_pitch_deg": 4.0952447556298255,
+     "hold_tilt_change_deg": 0.28827805042575144,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 15.771729879019803,
+   "p_min": 4.222617959196947,
+   "t": 98.80000000000034,
+   "n_seq": 4
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200014,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3488797685012899,
+     "peak_pitch_deg": 7.343161289426049,
+     "hold_tilt_change_deg": 0.41316875802295516,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.9264496282065713,
+     "peak_pitch_deg": 4.900446775266551,
+     "final_err_deg": 4.719058595663341,
+     "hold_tilt_change_deg": 0.1898503778495194,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.24925300761410968,
+     "peak_pitch_deg": 6.093762799758714,
+     "final_err_deg": 3.853483269900416,
+     "hold_tilt_change_deg": 0.25175425645220517,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.2625422170059075,
+     "peak_pitch_deg": 7.287410397479796,
+     "hold_tilt_change_deg": 0.3411287002915755,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 13.72032931559779,
+   "p_min": 5.372482624429852,
+   "t": 97.40000000000012,
+   "n_seq": 4
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200015,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.4663274968232798,
+     "peak_pitch_deg": 5.875050924158495,
+     "hold_tilt_change_deg": 0.4426870159050448,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.2021805944890536,
+     "peak_pitch_deg": 4.877595608995589,
+     "final_err_deg": -2.0739056062697703,
+     "hold_tilt_change_deg": 0.580438737006085,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.2282431762237966,
+     "peak_pitch_deg": 6.142888091583119,
+     "final_err_deg": 0.4115238669369104,
+     "hold_tilt_change_deg": 0.22472463834991005,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3771425831547811,
+     "peak_pitch_deg": 5.5485602990670735,
+     "hold_tilt_change_deg": 0.42254091129585597,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 13.605554035767037,
+   "p_min": 1.9910687194501753,
+   "t": 99.38000000000042,
+   "n_seq": 4
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200016,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3578725122977344,
+     "peak_pitch_deg": 7.301129248096888,
+     "hold_tilt_change_deg": 0.5008152493024852,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.48465738271659076,
+     "peak_pitch_deg": 5.171727881909181,
+     "final_err_deg": 3.440335720603711,
+     "hold_tilt_change_deg": 1.777136363053506,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.7863247347894262,
+     "peak_pitch_deg": 6.78129550636466,
+     "final_err_deg": 2.2234487116956068,
+     "hold_tilt_change_deg": 0.5961226071850974,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3073502509836963,
+     "peak_pitch_deg": 8.337002661067933,
+     "hold_tilt_change_deg": 0.215010947307709,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 14.526401173268694,
+   "p_min": 3.6035516571760136,
+   "t": 101.60000000000079,
+   "n_seq": 4
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200017,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.19635658648796656,
+     "peak_pitch_deg": 5.616990375659291,
+     "hold_tilt_change_deg": 0.21042672814490807,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.2931610692043473,
+     "peak_pitch_deg": 3.3129658226167376,
+     "final_err_deg": 1.154346379270931,
+     "hold_tilt_change_deg": 0.23679989856849687,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.2382071668115492,
+     "peak_pitch_deg": 6.764031373688402,
+     "final_err_deg": 0.12788671182363776,
+     "hold_tilt_change_deg": 0.27415452568594134,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.15597075437549682,
+     "peak_pitch_deg": 6.908918830045681,
+     "hold_tilt_change_deg": 0.27354267977299845,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 15.175520017398442,
+   "p_min": 3.2485907956066877,
+   "t": 99.62000000000046,
+   "n_seq": 4
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200018,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.43370055655214557,
+     "peak_pitch_deg": 11.882396205932178,
+     "hold_tilt_change_deg": 0.14742472883804134,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.505117331807248,
+     "peak_pitch_deg": 9.346867751488837,
+     "final_err_deg": -1.6672725050099988,
+     "hold_tilt_change_deg": 0.32341355676586797,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.779205132349315,
+     "peak_pitch_deg": 8.362919703691588,
+     "final_err_deg": 0.9320963633125079,
+     "hold_tilt_change_deg": 0.5710392413573365,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.323798677299779,
+     "peak_pitch_deg": 10.183491384473028,
+     "hold_tilt_change_deg": 0.2161499765363187,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 18.03181417393231,
+   "p_min": 6.102419426911315,
+   "t": 97.9400000000002,
+   "n_seq": 4
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200019,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.29606282559268376,
+     "peak_pitch_deg": 2.9607408708749716,
+     "hold_tilt_change_deg": 0.4922796981780293,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.7734082266954367,
+     "peak_pitch_deg": 3.2837228882575196,
+     "final_err_deg": -0.7493695846690039,
+     "hold_tilt_change_deg": 1.118203684133237,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.4568467746682037,
+     "peak_pitch_deg": 4.862868524047117,
+     "final_err_deg": 1.2663358306314307,
+     "hold_tilt_change_deg": 0.17196706377022947,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.23371602197585598,
+     "peak_pitch_deg": 2.944106057708808,
+     "hold_tilt_change_deg": 0.5688991115744882,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 11.473436076483521,
+   "p_min": 0.5771314759528838,
+   "t": 98.74000000000032,
+   "n_seq": 4
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "test": "FULL",
+   "surface": "rug",
+   "seed": 71200023,
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": 1,
+    "why": "tilt (Pi rule)"
+   },
+   "seg_ok": [
+    false,
+    false
+   ],
+   "n_segs_done": 1,
+   "pi_rule": true,
+   "p_max": -4.4817333456156065,
+   "p_min": -10.469878925663474,
+   "t": 0.23999999999999996,
+   "n_seq": 4
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200020,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.2985424560020828,
+     "peak_pitch_deg": 3.865046151276591,
+     "hold_tilt_change_deg": 0.2761052535708786,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.9873013041641162,
+     "peak_pitch_deg": 4.484725587048862,
+     "final_err_deg": -1.8699118630909055,
+     "hold_tilt_change_deg": 0.27478851865103815,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.11652386113024321,
+     "peak_pitch_deg": 4.241112083667433,
+     "final_err_deg": 2.931236198633296,
+     "hold_tilt_change_deg": 0.4812792078696168,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.2525909367035579,
+     "peak_pitch_deg": 3.75319650131043,
+     "hold_tilt_change_deg": 0.3786200040118628,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 10.797076233344647,
+   "p_min": 0.9552744129511384,
+   "t": 98.30000000000027,
+   "n_seq": 4
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200021,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.28824944037530237,
+     "peak_pitch_deg": 3.6644548158888735,
+     "hold_tilt_change_deg": 1.897954632838354,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.4345691247670204,
+     "peak_pitch_deg": 3.6124670640187335,
+     "final_err_deg": 1.54596293786809,
+     "hold_tilt_change_deg": 0.9884645294797648,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.9457609646427296,
+     "peak_pitch_deg": 3.6138061087209046,
+     "final_err_deg": -4.484492250126277,
+     "hold_tilt_change_deg": 1.945805623003271,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.22955852948616123,
+     "peak_pitch_deg": 3.6415544055329088,
+     "hold_tilt_change_deg": 0.8486058519169996,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 11.43673138447935,
+   "p_min": 1.775545184111127,
+   "t": 101.0800000000007,
+   "n_seq": 4
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71201001,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L"
+   ],
+   "seg_ok": [
+    true,
+    false
+   ],
+   "seg_strict": [
+    true,
+    false
+   ],
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": "turn L",
+    "i": 1,
+    "why": "heading"
+   },
+   "n_segs_done": 2,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.39768597119657895,
+     "peak_pitch_deg": 5.253980632669678,
+     "hold_tilt_change_deg": 0.22653653646379943,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "heading",
+     "protective": 1.0,
+     "standing": false,
+     "heading_ok": 0.0,
+     "advance_m": 0.4396222696215084,
+     "peak_pitch_deg": 0.0,
+     "final_err_deg": -39.27517589018813,
+     "hold_tilt_change_deg": null,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 13.010905686899271,
+   "p_min": 0.01973588145476235,
+   "t": 22.519999999999698,
+   "n_seq": 4
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71200022,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "rug",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3215623045897992,
+     "peak_pitch_deg": 6.153626278021877,
+     "hold_tilt_change_deg": 0.2483615898549127,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.620948586756461,
+     "peak_pitch_deg": 5.827357579816899,
+     "final_err_deg": 3.9971676689484834,
+     "hold_tilt_change_deg": 0.34116127860926915,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.988286143279056,
+     "peak_pitch_deg": 6.1272532102624835,
+     "final_err_deg": -2.950353842319086,
+     "hold_tilt_change_deg": 0.5854584567422004,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.2660550753973674,
+     "peak_pitch_deg": 6.173070570564509,
+     "hold_tilt_change_deg": 0.2971496839737126,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 10.078446323780991,
+   "p_min": -1.108247711589729,
+   "t": 99.34000000000043,
+   "n_seq": 4
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71201000,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false,
+    false,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.4436634701604386,
+     "peak_pitch_deg": 4.208815227899804,
+     "hold_tilt_change_deg": 1.2821949775254202,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.2523379008312034,
+     "peak_pitch_deg": 6.509515301111624,
+     "final_err_deg": -1.1884506139662665,
+     "hold_tilt_change_deg": 0.9868012027321303,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.6375080059144604,
+     "peak_pitch_deg": 4.253310579414077,
+     "final_err_deg": -2.3866512708436383,
+     "hold_tilt_change_deg": 0.4035336589487283,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.375379894822527,
+     "peak_pitch_deg": 4.082646024220212,
+     "hold_tilt_change_deg": 0.2898688676268267,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 14.123239853467206,
+   "p_min": 0.6787727685206368,
+   "t": 100.08000000000054,
+   "n_seq": 4
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71201002,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.4277726197039529,
+     "peak_pitch_deg": 3.857028487223446,
+     "hold_tilt_change_deg": 0.16372566050850546,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.32760348859248,
+     "peak_pitch_deg": 4.605357574555551,
+     "final_err_deg": 2.183820229728953,
+     "hold_tilt_change_deg": 0.5789289738520162,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.425457856404878,
+     "peak_pitch_deg": 4.404205618875463,
+     "final_err_deg": -2.648591249246523,
+     "hold_tilt_change_deg": 0.17318924980587969,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3421592002798318,
+     "peak_pitch_deg": 3.7708741399304992,
+     "hold_tilt_change_deg": 0.3721221657139377,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 13.775208968632333,
+   "p_min": 1.0399025478652053,
+   "t": 96.96000000000005,
+   "n_seq": 4
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71201003,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    false,
+    false,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.4693990799237863,
+     "peak_pitch_deg": 6.093636903155073,
+     "hold_tilt_change_deg": 2.0151132439037918,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.3013818756314968,
+     "peak_pitch_deg": 6.540169382005331,
+     "final_err_deg": -0.46324382418863114,
+     "hold_tilt_change_deg": 2.518735015372278,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.9394164382344727,
+     "peak_pitch_deg": 6.368077924925065,
+     "final_err_deg": 1.344768727138657,
+     "hold_tilt_change_deg": 2.0681748275776703,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3878146521894172,
+     "peak_pitch_deg": 5.7129962652714275,
+     "hold_tilt_change_deg": 2.6101893742047957,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 15.334073018328512,
+   "p_min": 1.5666651815116972,
+   "t": 97.2400000000001,
+   "n_seq": 4
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71201004,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.4405220977484886,
+     "peak_pitch_deg": 5.2268769922045974,
+     "hold_tilt_change_deg": 0.17726287790347808,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.3750809256277639,
+     "peak_pitch_deg": 6.103126951255977,
+     "final_err_deg": -0.8750041621332145,
+     "hold_tilt_change_deg": 0.270502444174306,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.0158357247550827,
+     "peak_pitch_deg": 4.324103132403803,
+     "final_err_deg": 1.3951851580247994,
+     "hold_tilt_change_deg": 0.6360549724274756,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3701215921106379,
+     "peak_pitch_deg": 5.251351510970813,
+     "hold_tilt_change_deg": 0.2312085878013354,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 13.404850073213042,
+   "p_min": 2.928797870651007,
+   "t": 97.04000000000006,
+   "n_seq": 4
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71201005,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.4931285312019241,
+     "peak_pitch_deg": 7.751717226522517,
+     "hold_tilt_change_deg": 0.22480628959336424,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.3264610152002334,
+     "peak_pitch_deg": 8.072964862752064,
+     "final_err_deg": -0.4266543717073797,
+     "hold_tilt_change_deg": 0.26569750473482334,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.2540196834716988,
+     "peak_pitch_deg": 7.7760870928036185,
+     "final_err_deg": 0.8300208968630652,
+     "hold_tilt_change_deg": 0.15662940680901571,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.42025048435359635,
+     "peak_pitch_deg": 7.855754979729455,
+     "hold_tilt_change_deg": 0.3510842601779503,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 16.034630325689896,
+   "p_min": 5.581463745733255,
+   "t": 96.94000000000005,
+   "n_seq": 4
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71201006,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": "turn L",
+    "i": 1,
+    "why": "heading miss"
+   },
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.41646550026725426,
+     "peak_pitch_deg": 5.65674502471673,
+     "hold_tilt_change_deg": 0.2553386840419966,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 0.0,
+     "advance_m": 1.30326547400465,
+     "peak_pitch_deg": 6.5377234367139865,
+     "final_err_deg": 6.962422747760551,
+     "hold_tilt_change_deg": 0.29396630827180315,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.2465889018318617,
+     "peak_pitch_deg": 6.200927381832163,
+     "final_err_deg": 0.16652538771128425,
+     "hold_tilt_change_deg": 0.3889846782006254,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.32943283751932373,
+     "peak_pitch_deg": 5.660463106798869,
+     "hold_tilt_change_deg": 0.4185577022168885,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 12.966577873698794,
+   "p_min": -1.097723436713986,
+   "t": 98.00000000000023,
+   "n_seq": 4
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "test": "FULL",
+   "surface": "fric8",
+   "seed": 71202002,
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": 1,
+    "why": "tilt (Pi rule)"
+   },
+   "seg_ok": [
+    false,
+    false
+   ],
+   "n_segs_done": 1,
+   "pi_rule": true,
+   "p_max": 4.313655228881361,
+   "p_min": -9.374328366018586,
+   "t": 1.1000000000000005,
+   "n_seq": 4
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71201007,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "parquet",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.4176884238593074,
+     "peak_pitch_deg": 5.077334851293181,
+     "hold_tilt_change_deg": 0.23659250293578646,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.9425667000187168,
+     "peak_pitch_deg": 4.672329524016321,
+     "final_err_deg": 1.0364828160997157,
+     "hold_tilt_change_deg": 0.4347919496566051,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.294409430472098,
+     "peak_pitch_deg": 6.081566107331271,
+     "final_err_deg": -0.6340101644293237,
+     "hold_tilt_change_deg": 0.23952996294050793,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.3367263507474829,
+     "peak_pitch_deg": 4.878576598671441,
+     "hold_tilt_change_deg": 0.3039565725088979,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 12.136242901642836,
+   "p_min": -0.6415661073312702,
+   "t": 97.9000000000002,
+   "n_seq": 4
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71202000,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "fric8",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.5581610417914487,
+     "peak_pitch_deg": 8.62813258585811,
+     "hold_tilt_change_deg": 1.1106131607289147,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.8881599980779091,
+     "peak_pitch_deg": 6.5640312739321685,
+     "final_err_deg": 0.28391918067742167,
+     "hold_tilt_change_deg": 0.3694959541230026,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.798341330640472,
+     "peak_pitch_deg": 7.305529971764651,
+     "final_err_deg": 1.8360974080958004,
+     "hold_tilt_change_deg": 1.169127636106587,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.45884419697800105,
+     "peak_pitch_deg": 7.561826512351867,
+     "hold_tilt_change_deg": 0.21305837219669077,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 17.558022953778526,
+   "p_min": 5.83092123325428,
+   "t": 98.06000000000023,
+   "n_seq": 4
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71202001,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "fric8",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.5416626090704177,
+     "peak_pitch_deg": 6.235982934977311,
+     "hold_tilt_change_deg": 0.3355628455740179,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.694496661086552,
+     "peak_pitch_deg": 6.431544940509351,
+     "final_err_deg": -1.0206194084259346,
+     "hold_tilt_change_deg": 0.22567944084450645,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.5540927254411534,
+     "peak_pitch_deg": 5.184372350359352,
+     "final_err_deg": 3.11782025777667,
+     "hold_tilt_change_deg": 0.48709705905227957,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.4265255533978533,
+     "peak_pitch_deg": 4.702702915193962,
+     "hold_tilt_change_deg": 0.44563120541445284,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 15.926517976748704,
+   "p_min": 4.7192958294396234,
+   "t": 98.62000000000032,
+   "n_seq": 4
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "test": "FULL",
+   "surface": "fric8",
+   "seed": 71202006,
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": 0,
+    "why": "tilt (Pi rule)"
+   },
+   "seg_ok": [
+    false
+   ],
+   "n_segs_done": 0,
+   "pi_rule": true,
+   "p_max": 4.196077859028999,
+   "p_min": -9.301256425694854,
+   "t": 1.2600000000000007,
+   "n_seq": 4
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "test": "FULL",
+   "surface": "fric8",
+   "seed": 71202004,
+   "completed": 0.0,
+   "strict": 0.0,
+   "first_fail": {
+    "segment": 3,
+    "why": "tilt (Pi rule)"
+   },
+   "seg_ok": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "n_segs_done": 3,
+   "pi_rule": true,
+   "p_max": 12.570067610481873,
+   "p_min": -10.185605935950504,
+   "t": 51.28000000000007,
+   "n_seq": 4
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71202003,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "fric8",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true,
+    false,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.5621467248460055,
+     "peak_pitch_deg": 8.94480598901136,
+     "hold_tilt_change_deg": 0.37351849102840895,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.0289899121730761,
+     "peak_pitch_deg": 11.167197889527687,
+     "final_err_deg": -2.7263703062350824,
+     "hold_tilt_change_deg": 0.8010984390777793,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.7177147483871276,
+     "peak_pitch_deg": 9.128043992170758,
+     "final_err_deg": -0.3327733478925089,
+     "hold_tilt_change_deg": 0.24848685667054635,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.4584661977402833,
+     "peak_pitch_deg": 9.706674215487189,
+     "hold_tilt_change_deg": 0.2647722221401121,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 19.514879102753028,
+   "p_min": 9.088462650114828,
+   "t": 101.12000000000072,
+   "n_seq": 4
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71202005,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "fric8",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "completed": 1.0,
+   "strict": 0.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.46802600030537844,
+     "peak_pitch_deg": 3.8655272858876804,
+     "hold_tilt_change_deg": 0.5489812286550176,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.9716082711475162,
+     "peak_pitch_deg": 5.136020282379115,
+     "final_err_deg": 3.9421956491522403,
+     "hold_tilt_change_deg": 0.3666607736896474,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.9587631983323814,
+     "peak_pitch_deg": 4.791811571891066,
+     "final_err_deg": 4.440939558931471,
+     "hold_tilt_change_deg": 1.2399300873591261,
+     "stop_success": 0.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.38961735482626014,
+     "peak_pitch_deg": 3.8852247890461915,
+     "hold_tilt_change_deg": 0.3281059773896218,
+     "stop_success": 0.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 11.536467998123483,
+   "p_min": 1.882674311323005,
+   "t": 100.60000000000062,
+   "n_seq": 4
+  },
+  {
+   "name": "c6_J1728__LATE_SLOW4",
+   "turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+   "walker_zip": null,
+   "profile": "LATE_SLOW4",
+   "v_turn": 0.025,
+   "seed": 71202007,
+   "placement": null,
+   "grip": null,
+   "order": null,
+   "surface": "fric8",
+   "set": null,
+   "seg_names": [
+    "walk+stop",
+    "turn L",
+    "turn R",
+    "walk-away+stop"
+   ],
+   "seg_ok": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seg_strict": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "completed": 1.0,
+   "strict": 1.0,
+   "first_fail": null,
+   "n_segs_done": 4,
+   "segs": [
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.4900277838676188,
+     "peak_pitch_deg": 4.183586395055324,
+     "hold_tilt_change_deg": 2.801007330222816,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": 90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 1.2295920507624933,
+     "peak_pitch_deg": 4.927897239156513,
+     "final_err_deg": 1.9096691630929636,
+     "hold_tilt_change_deg": 1.4339381924445314,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "turn",
+     "angle": -90.0,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "heading_ok": 1.0,
+     "advance_m": 0.9150003009622176,
+     "peak_pitch_deg": 4.19864971227442,
+     "final_err_deg": 1.4810215940049989,
+     "hold_tilt_change_deg": 2.5789035203669664,
+     "stop_success": 1.0
+    },
+    {
+     "kind": "walkstop",
+     "angle": null,
+     "stop": "",
+     "protective": 0.0,
+     "standing": true,
+     "advance_m": 0.40024421604698035,
+     "peak_pitch_deg": 3.8024765957950395,
+     "hold_tilt_change_deg": 2.2672041789399233,
+     "stop_success": 1.0
+    }
+   ],
+   "test": "FULL",
+   "pi_rule": false,
+   "p_max": 12.213566437615667,
+   "p_min": 0.5121027608434874,
+   "t": 98.86000000000035,
+   "n_seq": 4
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+[PASS] V19 session bundles installed: ['v19_sess_p1508k', 'v19_sess_p6338k', 'v19_sess_t17p50', 'v19_sess_v3late', 'v19_sess_v4m1049k', 'v19_sess_v4m4693k', 'v19_sess_v4m7341k', 'v19_sess_w4000k', 'v19_sess_w6000k', 'v19_sess_wp1000k']
+[PASS] v19_sess_p1508k: residuals replay their test vectors: max 0.0e+00; bundle a6a0e32f352e
+[PASS] v19_sess_p6338k: residuals replay their test vectors: max 0.0e+00; bundle 3e99af0029f6
+[PASS] v19_sess_t17p50: residuals replay their test vectors: max 0.0e+00; bundle 53bdcc331d8c
+[PASS] v19_sess_v3late: residuals replay their test vectors: max 0.0e+00; bundle 9b2047a83c65
+[PASS] v19_sess_v4m1049k: residuals replay their test vectors: max 0.0e+00; bundle ad4f550e9fa1
+[PASS] v19_sess_v4m4693k: residuals replay their test vectors: max 0.0e+00; bundle 4c71f6ae7305
+[PASS] v19_sess_v4m7341k: residuals replay their test vectors: max 0.0e+00; bundle 615881bee70d
+[PASS] v19_sess_w4000k: residuals replay their test vectors: max 0.0e+00; bundle 4c62c3b99021
+[PASS] v19_sess_w6000k: residuals replay their test vectors: max 0.0e+00; bundle 5193ad0c79ba
+[PASS] v19_sess_wp1000k: residuals replay their test vectors: max 0.0e+00; bundle f1541337aa0c
+[PASS] v19_sess_v3late: base / startup / walk residual = v13_cl_clr_3500k files, stop residual = v17_stop_hres_3500k file
+[PASS] before STOP the session walker = the V13 clearance walker (joint targets, 8 s of varied sensors): max |diff| 0.0e+00 rad
+[PASS] STOP from keyboard: latched at the next observation, brake on that tick, standing reached: received 4.5 latched 4.52 standing 5.96 first braking tick t 4.52
+[PASS] STOP from agent: latched at the next observation, brake on that tick, standing reached: received 4.5 latched 4.52 standing 5.96 first braking tick t 4.52
+[PASS] STOP from timer: latched at the next observation, brake on that tick, standing reached: received 4.5 latched 4.52 standing 5.96 first braking tick t 4.52
+[PASS] transition: walk_before_stop_refused: True
+[PASS] transition: turn_while_walking_refused: True
+[PASS] transition: walk_before_standing_refused: True
+[PASS] transition: walk_accepted: True
+[PASS] transition: restart: True
+[PASS] transition: turn_accepted: True
+[PASS] transition: turn_anchor: True
+[PASS] transition: stop_in_turn_refused: True
+[PASS] transition: turn_finished_standing: True
+[PASS] transition: watchdog_err_max_when_following_plan_deg: 0.2503 deg (one tick of plan motion: sensors are read before the clock advances)
+[PASS] transition: walk_after_turn_accepted: True
+[PASS] transition: walk_after_turn_heading: True
+[PASS] transition: watchdog_after_turn_measures_new_heading: True
+[PASS] networks per phase: walk residual walking, stop residual after STOP, turn residual in the turn (K1: also its stop): ['stop', 'turn', 'walk']
+[PASS] launcher (fake rehearsal): keyboard s through a terminal -> STOP received (keyboard): STOP received (keyboard) at t = 4.56 s
+[PASS] launcher: scripted Walk_Forward / Stop / Turn_Right accepted in order (timer): [('Stop_and_Stand', 'keyboard', True), ('Walk_Forward', 'timer', True), ('Stop_and_Stand', 'timer', True), ('Turn_Right', 'timer', True), ('Stop_and_Stand', 'agent', False)]
+[PASS] launcher: agent Stop during the turn reached the same handler and was refused (the turn stops by itself)
+[PASS] launcher: live transitions printed
+[PASS] launcher: session record + outcome in the log (segments, sources, times): #0 walk (session start (Enter 2)): stop by keyboard (operator) at 4.58 s, standing +1.44 s; #1 walk (Walk_Forward (timer)): stop by timer (scripted --script / --stop-at) at 5.5 s, standing +1.44 s; #2 turn_right (Turn_Right (timer)): no stop request (ran to the end of the run)
+[PASS] launcher: per-tick log has segment, phase, planned and measured heading
+[PASS] launcher: run ended normally at the session time: exit 0
+[PASS] Ctrl+C during a session aborts through the normal STOPPED path (exit 1, log written): STOPPED: 
+[PASS] launcher refuses: rehearsal shorter than 5 s: session run 4 s refused: at least 5 s (3 s of walking + a timed STOP)
+[PASS] launcher refuses: --turn with a session walker: V19 session walkers take commands live (keys s / w / l / r, bluebot_command.py) or by --script; --turn / --turn-at / --live-stop are not used with the
+[PASS] launcher refuses: unknown scripted command: --script: unknown command 'Jump' (known: Stop_and_Stand, Walk_Forward, Turn_Left, Turn_Right)
+[PASS] launcher refuses: --script on a walking-only bundle: --script is only for V19 session walkers (v13_cl_clr_3500k is not one)
+
+42/42 passed: ALL SESSION TESTS PASSED

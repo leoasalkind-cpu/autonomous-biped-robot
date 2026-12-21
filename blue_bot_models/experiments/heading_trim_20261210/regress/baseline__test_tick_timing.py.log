@@ -1,0 +1,12 @@
+[PASS] gc_hold: automatic collection off while held
+[PASS] gc_release: restored to enabled, returns the collection result: {'collected_objects': 0, 'ms': 3.4, 'mono': 1515342.3901}
+[PASS] gc_release without a hold: no-op (None)
+[PASS] gc_release keeps collection OFF if it was off before the hold
+[PASS] V13 composite (Clearance): timing rows for all 250 ticks, no GC pass in the loop, GC after the run, bus held 8.14 ms per batch: exit 0, overruns 0, reads/tick 2.03, gc_after_run {'collected_objects': 11, 'ms': 3.2, 'mono': 1515348.591}, TICK TIMING: no late tick; GC passes 0
+[PASS] V13 composite (Straight): timing rows for all 250 ticks, no GC pass in the loop, GC after the run, bus held 8.04 ms per batch: exit 0, overruns 0, reads/tick 2.06, gc_after_run {'collected_objects': 11, 'ms': 3.3, 'mono': 1515354.2191}, TICK TIMING: no late tick; GC passes 0
+[FAIL] V19 session: timing rows for all 250 ticks, no GC pass in the loop, GC after the run, bus held 8.03 ms per batch: exit 0, overruns 0, reads/tick 2.07, gc_after_run {'collected_objects': 275, 'ms': 3.1, 'mono': 1515359.8567}, TICK TIMING: no late tick; GC passes 0
+[PASS] V17 stop: timing rows for all 400 ticks, no GC pass in the loop, GC after the run, bus held 8.07 ms per batch: exit 0, overruns 1, reads/tick 2.05, gc_after_run {'collected_objects': 22, 'ms': 3.5, 'mono': 1515368.5148}, TICK TIMING: 1 late tick(s); GC passes 0: k=20 late 2.0 ms (start +20.5, work 1.5, thread 
+[PASS] V17 turn: timing rows for all 500 ticks, no GC pass in the loop, GC after the run, bus held 8.03 ms per batch: exit 0, overruns 0, reads/tick 2.07, gc_after_run {'collected_objects': 22, 'ms': 3.6, 'mono': 1515379.1636}, TICK TIMING: no late tick; GC passes 0
+[PASS] the real logs/ folder (floor gate input) was not written
+
+9/10 passed: FAILURES

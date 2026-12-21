@@ -28,6 +28,7 @@ for p in (PKG / 'experiments' / 'walk_v10' / 'physical', PKG / 'experiments' / '
 
 R4 = PKG / 'experiments' / 'turn_models' / 'turn_90_v4' / 'runs'
 W19 = PKG / 'experiments' / 'night_v19' / 'runs'
+V192 = PKG / 'experiments' / 'walk_v19_2' / 'runs'
 V3_ZIP = PKG / 'experiments' / 'turn_models' / 'turn_90_v3' / 'runs' / 'v3_20261205' / 'best' / 'ckpt_15418k.zip'
 T17_ZIP = PKG / 'experiments' / 'night_v17' / 'runs' / 'v17_20261205' / 'T_signed' / 'checkpoints' / 'checkpoint_2500k.zip'
 CLR_ZIP = PKG / 'experiments' / 'walk_v13' / 'runs' / 'v13_20261203' / 'CL_clearance' / 'checkpoints' / 'checkpoint_3500k.zip'
@@ -47,6 +48,12 @@ BUNDLES = {
     'v19_sess_w6000k': (W19 / 'w19_20261206' / 'C_L125' / 'checkpoints' / 'checkpoint_6000k.zip', V3_ZIP, LATE, 'comparison: walking child final checkpoint_6000k with the selected turn'),
     'v19_sess_wp1000k': (W19 / 'w19p_lift_20261206' / 'C_L125' / 'checkpoints' / 'checkpoint_1000k.zip', V3_ZIP, LATE,
                          'comparison: walking pilot (lift credit x2) checkpoint_1000k with the selected turn'),
+    # 2026-12-09 overnight V19.2 children (EXPERIMENTAL: missed the promotion rule) = the parent v19_sess_w6000k recipe (V3 turn, LATE, hybrid stop)
+    # with ONLY the walking residual replaced by the DEV-selected checkpoint (copied, byte-identical, in runs/<arm>/best)
+    'v19_2_straiter_4000k': (V192 / 'v192_straiter' / 'best' / 'v19_2_straiter_4000k.zip', V3_ZIP, LATE,
+                             'EXPERIMENTAL V19.2 child (w_sym 0) 4000k of v19_sess_w6000k; stop / standing / restart / turn = the parent bundle'),
+    'v19_2_straiter_sym_3000k': (V192 / 'v192_straiter_sym' / 'best' / 'v19_2_straiter_sym_3000k.zip', V3_ZIP, LATE,
+                                 'EXPERIMENTAL V19.2 child (stance-share symmetry 0.05) 3000k of v19_sess_w6000k; stop / standing / restart / turn = the parent bundle'),
 }
 
 

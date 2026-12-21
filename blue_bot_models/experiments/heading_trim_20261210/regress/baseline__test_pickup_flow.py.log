@@ -1,0 +1,28 @@
+[PASS] A calibration message, then pause 1
+[PASS] A IMU reader created once (calibration at launch) and IMU thread started once, before the calibration message
+[PASS] A pause 1 waits for Enter: no homing, no move frame for 3 s
+[PASS] A no move frame before Enter 1; fresh joint readings (HOMING PLAN) and fresh IMU after Enter 1
+[PASS] A homing verified, then pause 2 holds the crouch until Enter (no static check before it)
+[PASS] A static check after Enter 2, walk, torque off read back, complete
+[PASS] A exactly two Enter prompts, no yes/no questions, no code
+[PASS] A IMU continuous since calibration (logged; longest gap < 250 ms)
+[PASS] A log has calibration, both Enter times and the authorization
+[PASS] B Ctrl+C at pause 1: stopped, never armed, no move frame
+[PASS] C input closed at pause 1: aborted, never armed, no move frame
+[PASS] D IMU stream lost during pause 1: abort with the set-down / recalibrate instruction; nothing moves
+[PASS] E Ctrl+C at pause 2: stopped, torque off read back, no static check, no walking
+[PASS] F input closed at pause 2: stopped, torque off read back, no static check, no walking
+[PASS] G IMU stream lost at pause 2: stopped, torque off read back, no static check, no walking
+[PASS] H static check refuses at 12.1 deg after Enter 2: no walking, torque off
+[PASS] I wrong env value: refused before the calibration message, no pause, no move frame
+[PASS] J continuity monitor detects IMU replaced (with the recalibration instruction)
+[PASS] J continuity monitor detects IMU recalibrated (with the recalibration instruction)
+[PASS] J continuity monitor detects IMU thread_stopped (with the recalibration instruction)
+[PASS] J continuity monitor detects IMU thread_restarted (with the recalibration instruction)
+[PASS] J continuity monitor detects IMU read_errors_300ms (with the recalibration instruction)
+[PASS] J healthy stream passes the monitor
+[PASS] J pause timeout aborts
+[PASS] K rehearsal (no --enable-motion) unchanged: no calibration message, no pause, nothing armed
+[PASS] K --home-only unchanged: no pause, homes and turns torque off
+
+26/26 passed: ALL PICKUP-FLOW TESTS PASSED

@@ -1,0 +1,1942 @@
+{
+ "summary": {
+  "V13_own|0.02": {
+   "label": "V13_own",
+   "cmd_mps": 0.02,
+   "pattern": "V13",
+   "n": 160,
+   "completed": 158,
+   "ci95": [
+    0.9555737384223193,
+    0.9965654008438989
+   ],
+   "by_surface": {
+    "parquet": {
+     "completed": 78,
+     "n": 80,
+     "rate": 0.975,
+     "ci95": [
+      0.9133539994467789,
+      0.9931172511018748
+     ]
+    },
+    "mat": {
+     "completed": 80,
+     "n": 80,
+     "rate": 1.0,
+     "ci95": [
+      0.954180263735425,
+      1.0
+     ]
+    }
+   },
+   "worse_surface": "parquet",
+   "worse_surface_rate": 0.975,
+   "stops": {
+    "heading": 2
+   },
+   "stop_phase": {
+    "launch 0-3 s": 2
+   },
+   "stop_t_med": 2.74,
+   "completed_runs": {
+    "n": 158,
+    "speed_after_ramp_mps_med": 0.09339864395835766,
+    "dist_m_med": 1.330843671591214,
+    "lat_cm_per_m_med": 11.058001661141603,
+    "lat_cm_per_m_p90": 20.65528895779908,
+    "head_end_abs_deg_med": 4.950375910089367,
+    "head_max_abs_deg_med": 7.987436617050992
+   },
+   "failed_runs": {
+    "n": 2,
+    "dist_m_med": 0.1025565767605329,
+    "lat_abs_cm_med": 3.901021146018486,
+    "seconds_med": 2.74
+   },
+   "launch_0_3s": {
+    "tilt_max_med": 9.993178514276543,
+    "tilt_max_p95": 12.50058433062282,
+    "pitch_max_med": 8.028576259995738,
+    "roll_abs_max_med": 7.543757577598507,
+    "rate_fwd_max_med": 40.72032640425597,
+    "dist_3s_mm_med": 211.15532140686383,
+    "t_first_step_med": 0.72,
+    "stops": 2
+   },
+   "sustained": {
+    "tilt_max_med": 10.322615541076107,
+    "lat_abs_max_cm_med": 15.318451835986238,
+    "stops": 0
+   },
+   "gait": {
+    "toe_apex_mm": {
+     "phys_left": 24.152338696116225,
+     "phys_right": 23.488032648646417
+    },
+    "ankle_lift_mm": {
+     "phys_left": 13.198492607383123,
+     "phys_right": 13.385901437806513
+    },
+    "step_mm": {
+     "phys_left": 22.150716568868724,
+     "phys_right": 25.007895854353833
+    },
+    "n_attempts_with_4_steps": 160
+   },
+   "gait_ankle_lift_mean_mm": 13.292197022594818,
+   "gait_step_mean_mm": 23.57930621161128,
+   "retained_vs_min": {
+    "toe_apex": false,
+    "step": true,
+    "ankle_lift": false
+   },
+   "retains_gait": false,
+   "joint_step": {
+    "attempts_with_step_over_0p12": 0,
+    "max_step_deg_med": 5.244542462612884,
+    "max_step_deg_max": 6.42492716538561
+   },
+   "clipping": {
+    "attempts_with_limit_clip": 1,
+    "limit_clip_ticks_total": 1,
+    "ankle_window_clamp_ticks": {
+     "phys_left": 1,
+     "phys_right": 0
+    }
+   },
+   "impacts": {
+    "attempts_over_3bw": 1,
+    "impact_max_bw_med": 2.3838225446025088
+   },
+   "ankle": {
+    "phys_left": {
+     "interval_deg": [
+      -19.68,
+      18.96
+     ],
+     "commanded_min_max_deg": [
+      -19.68,
+      -0.9692485195781215
+     ],
+     "achieved_min_max_deg": [
+      -19.42715480005526,
+      -0.06626840843803901
+     ],
+     "unconstrained_min_max_deg": [
+      -19.902325110308528,
+      -0.9692485195781215
+     ],
+     "attempts_achieved_beyond": 0,
+     "unconstrained_tick_share_beyond": 8.430565859580495e-06
+    },
+    "phys_right": {
+     "interval_deg": [
+      -19.68,
+      18.96
+     ],
+     "commanded_min_max_deg": [
+      -19.600185525796338,
+      -4.603427508945436
+     ],
+     "achieved_min_max_deg": [
+      -20.420360296127903,
+      -3.5011251713800027
+     ],
+     "unconstrained_min_max_deg": [
+      -19.600185525796338,
+      -4.603427508945436
+     ],
+     "attempts_achieved_beyond": 2,
+     "unconstrained_tick_share_beyond": 0.0
+    }
+   }
+  },
+  "V21_R0|0.02": {
+   "label": "V21_R0",
+   "cmd_mps": 0.02,
+   "pattern": "R0",
+   "n": 160,
+   "completed": 0,
+   "ci95": [
+    0.0,
+    0.023447036650032713
+   ],
+   "by_surface": {
+    "parquet": {
+     "completed": 0,
+     "n": 80,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0458197362645751
+     ]
+    },
+    "mat": {
+     "completed": 0,
+     "n": 80,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0458197362645751
+     ]
+    }
+   },
+   "worse_surface": "parquet",
+   "worse_surface_rate": 0.0,
+   "stops": {
+    "target jump > 0.12 rad": 153,
+    "tilt": 4,
+    "gyro": 3
+   },
+   "stop_phase": {
+    "launch 0-3 s": 160
+   },
+   "stop_t_med": 0.62,
+   "completed_runs": {
+    "n": 0,
+    "speed_after_ramp_mps_med": null,
+    "dist_m_med": null,
+    "lat_cm_per_m_med": null,
+    "lat_cm_per_m_p90": null,
+    "head_end_abs_deg_med": null,
+    "head_max_abs_deg_med": null
+   },
+   "failed_runs": {
+    "n": 160,
+    "dist_m_med": 0.014863537306942565,
+    "lat_abs_cm_med": 3.690746222905738,
+    "seconds_med": 0.62
+   },
+   "launch_0_3s": {
+    "tilt_max_med": 10.125230384668518,
+    "tilt_max_p95": 14.57109590246649,
+    "pitch_max_med": 6.667648093858921,
+    "roll_abs_max_med": 7.7722369110430956,
+    "rate_fwd_max_med": 41.75524950634076,
+    "dist_3s_mm_med": null,
+    "t_first_step_med": 0.46,
+    "stops": 160
+   },
+   "sustained": {
+    "tilt_max_med": null,
+    "lat_abs_max_cm_med": null,
+    "stops": 0
+   },
+   "gait": {
+    "toe_apex_mm": {
+     "phys_left": null,
+     "phys_right": null
+    },
+    "ankle_lift_mm": {
+     "phys_left": null,
+     "phys_right": null
+    },
+    "step_mm": {
+     "phys_left": null,
+     "phys_right": null
+    },
+    "n_attempts_with_4_steps": 0
+   },
+   "gait_ankle_lift_mean_mm": null,
+   "gait_step_mean_mm": null,
+   "retained_vs_min": {
+    "toe_apex": false,
+    "step": false,
+    "ankle_lift": false
+   },
+   "retains_gait": false,
+   "joint_step": {
+    "attempts_with_step_over_0p12": 154,
+    "max_step_deg_med": 8.064507359315783,
+    "max_step_deg_max": 9.144625526783908
+   },
+   "clipping": {
+    "attempts_with_limit_clip": 48,
+    "limit_clip_ticks_total": 77,
+    "ankle_window_clamp_ticks": {
+     "phys_left": 4,
+     "phys_right": 73
+    }
+   },
+   "impacts": {
+    "attempts_over_3bw": 19,
+    "impact_max_bw_med": 2.5231349248653165
+   },
+   "ankle": {
+    "phys_left": {
+     "interval_deg": [
+      -19.68,
+      18.96
+     ],
+     "commanded_min_max_deg": [
+      -19.68,
+      -0.8437694028031307
+     ],
+     "achieved_min_max_deg": [
+      -17.28671399354178,
+      1.4186901055679588
+     ],
+     "unconstrained_min_max_deg": [
+      -20.22671680448104,
+      -0.8437694028031307
+     ],
+     "attempts_achieved_beyond": 0,
+     "unconstrained_tick_share_beyond": 0.0007833920877399138
+    },
+    "phys_right": {
+     "interval_deg": [
+      -19.68,
+      18.96
+     ],
+     "commanded_min_max_deg": [
+      -19.68,
+      -1.2655931798639946
+     ],
+     "achieved_min_max_deg": [
+      -21.06548342775272,
+      -0.7155763807736997
+     ],
+     "unconstrained_min_max_deg": [
+      -20.660980972984472,
+      -1.2655931798639946
+     ],
+     "attempts_achieved_beyond": 18,
+     "unconstrained_tick_share_beyond": 0.014296905601253428
+    }
+   }
+  },
+  "V22_rerun|0.02": {
+   "label": "V22_rerun",
+   "cmd_mps": 0.02,
+   "pattern": "R1",
+   "n": 160,
+   "completed": 0,
+   "ci95": [
+    0.0,
+    0.023447036650032713
+   ],
+   "by_surface": {
+    "parquet": {
+     "completed": 0,
+     "n": 80,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0458197362645751
+     ]
+    },
+    "mat": {
+     "completed": 0,
+     "n": 80,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0458197362645751
+     ]
+    }
+   },
+   "worse_surface": "parquet",
+   "worse_surface_rate": 0.0,
+   "stops": {
+    "tilt": 122,
+    "gyro": 38
+   },
+   "stop_phase": {
+    "launch 0-3 s": 160
+   },
+   "stop_t_med": 0.86,
+   "completed_runs": {
+    "n": 0,
+    "speed_after_ramp_mps_med": null,
+    "dist_m_med": null,
+    "lat_cm_per_m_med": null,
+    "lat_cm_per_m_p90": null,
+    "head_end_abs_deg_med": null,
+    "head_max_abs_deg_med": null
+   },
+   "failed_runs": {
+    "n": 160,
+    "dist_m_med": -0.017842707447999276,
+    "lat_abs_cm_med": 1.4956120358732088,
+    "seconds_med": 0.86
+   },
+   "launch_0_3s": {
+    "tilt_max_med": 15.562258612307243,
+    "tilt_max_p95": 16.54472195289387,
+    "pitch_max_med": 8.581296567479816,
+    "roll_abs_max_med": 12.225793313110525,
+    "rate_fwd_max_med": 51.05210371490834,
+    "dist_3s_mm_med": null,
+    "t_first_step_med": 0.76,
+    "stops": 160
+   },
+   "sustained": {
+    "tilt_max_med": null,
+    "lat_abs_max_cm_med": null,
+    "stops": 0
+   },
+   "gait": {
+    "toe_apex_mm": {
+     "phys_left": null,
+     "phys_right": null
+    },
+    "ankle_lift_mm": {
+     "phys_left": null,
+     "phys_right": null
+    },
+    "step_mm": {
+     "phys_left": null,
+     "phys_right": null
+    },
+    "n_attempts_with_4_steps": 0
+   },
+   "gait_ankle_lift_mean_mm": null,
+   "gait_step_mean_mm": null,
+   "retained_vs_min": {
+    "toe_apex": false,
+    "step": false,
+    "ankle_lift": false
+   },
+   "retains_gait": false,
+   "joint_step": {
+    "attempts_with_step_over_0p12": 0,
+    "max_step_deg_med": 4.931261836183211,
+    "max_step_deg_max": 5.7642408898197806
+   },
+   "clipping": {
+    "attempts_with_limit_clip": 0,
+    "limit_clip_ticks_total": 0,
+    "ankle_window_clamp_ticks": {
+     "phys_left": 0,
+     "phys_right": 0
+    }
+   },
+   "impacts": {
+    "attempts_over_3bw": 0,
+    "impact_max_bw_med": 1.573201068621997
+   },
+   "ankle": {
+    "phys_left": {
+     "interval_deg": [
+      -19.68,
+      18.96
+     ],
+     "commanded_min_max_deg": [
+      -18.669052412429696,
+      -1.6458368489915745
+     ],
+     "achieved_min_max_deg": [
+      -17.90252820844657,
+      -2.2373429491976315
+     ],
+     "unconstrained_min_max_deg": [
+      -18.669052412429696,
+      -1.6458368489915745
+     ],
+     "attempts_achieved_beyond": 0,
+     "unconstrained_tick_share_beyond": 0.0
+    },
+    "phys_right": {
+     "interval_deg": [
+      -19.68,
+      18.96
+     ],
+     "commanded_min_max_deg": [
+      -18.533276724239826,
+      -5.255877014320921
+     ],
+     "achieved_min_max_deg": [
+      -19.276611474039225,
+      -4.566159286186594
+     ],
+     "unconstrained_min_max_deg": [
+      -18.533276724239826,
+      -5.255877014320921
+     ],
+     "attempts_achieved_beyond": 0,
+     "unconstrained_tick_share_beyond": 0.0
+    }
+   }
+  },
+  "V23A|0.02": {
+   "label": "V23A",
+   "cmd_mps": 0.02,
+   "pattern": "V23A",
+   "n": 160,
+   "completed": 0,
+   "ci95": [
+    0.0,
+    0.023447036650032713
+   ],
+   "by_surface": {
+    "parquet": {
+     "completed": 0,
+     "n": 80,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0458197362645751
+     ]
+    },
+    "mat": {
+     "completed": 0,
+     "n": 80,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0458197362645751
+     ]
+    }
+   },
+   "worse_surface": "parquet",
+   "worse_surface_rate": 0.0,
+   "stops": {
+    "tilt": 83,
+    "gyro": 77
+   },
+   "stop_phase": {
+    "launch 0-3 s": 160
+   },
+   "stop_t_med": 0.8200000000000001,
+   "completed_runs": {
+    "n": 0,
+    "speed_after_ramp_mps_med": null,
+    "dist_m_med": null,
+    "lat_cm_per_m_med": null,
+    "lat_cm_per_m_p90": null,
+    "head_end_abs_deg_med": null,
+    "head_max_abs_deg_med": null
+   },
+   "failed_runs": {
+    "n": 160,
+    "dist_m_med": -0.011013503621155349,
+    "lat_abs_cm_med": 1.1999486993510387,
+    "seconds_med": 0.8200000000000001
+   },
+   "launch_0_3s": {
+    "tilt_max_med": 15.018263872658588,
+    "tilt_max_p95": 16.415211128832304,
+    "pitch_max_med": 9.284457708748164,
+    "roll_abs_max_med": 11.228038264430932,
+    "rate_fwd_max_med": 52.24465121441223,
+    "dist_3s_mm_med": null,
+    "t_first_step_med": 0.76,
+    "stops": 160
+   },
+   "sustained": {
+    "tilt_max_med": null,
+    "lat_abs_max_cm_med": null,
+    "stops": 0
+   },
+   "gait": {
+    "toe_apex_mm": {
+     "phys_left": null,
+     "phys_right": null
+    },
+    "ankle_lift_mm": {
+     "phys_left": null,
+     "phys_right": null
+    },
+    "step_mm": {
+     "phys_left": null,
+     "phys_right": null
+    },
+    "n_attempts_with_4_steps": 0
+   },
+   "gait_ankle_lift_mean_mm": null,
+   "gait_step_mean_mm": null,
+   "retained_vs_min": {
+    "toe_apex": false,
+    "step": false,
+    "ankle_lift": false
+   },
+   "retains_gait": false,
+   "joint_step": {
+    "attempts_with_step_over_0p12": 0,
+    "max_step_deg_med": 4.888696678966564,
+    "max_step_deg_max": 5.996196769673519
+   },
+   "clipping": {
+    "attempts_with_limit_clip": 0,
+    "limit_clip_ticks_total": 0,
+    "ankle_window_clamp_ticks": {
+     "phys_left": 0,
+     "phys_right": 0
+    }
+   },
+   "impacts": {
+    "attempts_over_3bw": 0,
+    "impact_max_bw_med": 1.3638985491326159
+   },
+   "ankle": {
+    "phys_left": {
+     "interval_deg": [
+      -19.68,
+      18.96
+     ],
+     "commanded_min_max_deg": [
+      -19.154493212712747,
+      -2.3307611933325703
+     ],
+     "achieved_min_max_deg": [
+      -19.593202227391142,
+      -3.09428833738389
+     ],
+     "unconstrained_min_max_deg": [
+      -19.154493212712747,
+      -2.3307611933325703
+     ],
+     "attempts_achieved_beyond": 0,
+     "unconstrained_tick_share_beyond": 0.0
+    },
+    "phys_right": {
+     "interval_deg": [
+      -19.68,
+      18.96
+     ],
+     "commanded_min_max_deg": [
+      -18.11857238671613,
+      -5.356886389684486
+     ],
+     "achieved_min_max_deg": [
+      -19.172994642290735,
+      -2.9644207417922783
+     ],
+     "unconstrained_min_max_deg": [
+      -18.11857238671613,
+      -5.356886389684486
+     ],
+     "attempts_achieved_beyond": 0,
+     "unconstrained_tick_share_beyond": 0.0
+    }
+   }
+  },
+  "V23B|0.02": {
+   "label": "V23B",
+   "cmd_mps": 0.02,
+   "pattern": "V23B",
+   "n": 160,
+   "completed": 0,
+   "ci95": [
+    0.0,
+    0.023447036650032713
+   ],
+   "by_surface": {
+    "parquet": {
+     "completed": 0,
+     "n": 80,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0458197362645751
+     ]
+    },
+    "mat": {
+     "completed": 0,
+     "n": 80,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0458197362645751
+     ]
+    }
+   },
+   "worse_surface": "parquet",
+   "worse_surface_rate": 0.0,
+   "stops": {
+    "tilt": 134,
+    "heading": 7,
+    "gyro": 19
+   },
+   "stop_phase": {
+    "launch 0-3 s": 160
+   },
+   "stop_t_med": 1.08,
+   "completed_runs": {
+    "n": 0,
+    "speed_after_ramp_mps_med": null,
+    "dist_m_med": null,
+    "lat_cm_per_m_med": null,
+    "lat_cm_per_m_p90": null,
+    "head_end_abs_deg_med": null,
+    "head_max_abs_deg_med": null
+   },
+   "failed_runs": {
+    "n": 160,
+    "dist_m_med": 0.019023763633374016,
+    "lat_abs_cm_med": 1.889761505156185,
+    "seconds_med": 1.08
+   },
+   "launch_0_3s": {
+    "tilt_max_med": 15.6011424272582,
+    "tilt_max_p95": 16.9118954546497,
+    "pitch_max_med": 7.058666886873114,
+    "roll_abs_max_med": 9.443011211181277,
+    "rate_fwd_max_med": 47.5932549845011,
+    "dist_3s_mm_med": null,
+    "t_first_step_med": 0.92,
+    "stops": 160
+   },
+   "sustained": {
+    "tilt_max_med": null,
+    "lat_abs_max_cm_med": null,
+    "stops": 0
+   },
+   "gait": {
+    "toe_apex_mm": {
+     "phys_left": null,
+     "phys_right": null
+    },
+    "ankle_lift_mm": {
+     "phys_left": null,
+     "phys_right": null
+    },
+    "step_mm": {
+     "phys_left": null,
+     "phys_right": null
+    },
+    "n_attempts_with_4_steps": 0
+   },
+   "gait_ankle_lift_mean_mm": null,
+   "gait_step_mean_mm": null,
+   "retained_vs_min": {
+    "toe_apex": false,
+    "step": false,
+    "ankle_lift": false
+   },
+   "retains_gait": false,
+   "joint_step": {
+    "attempts_with_step_over_0p12": 0,
+    "max_step_deg_med": 5.232967288748938,
+    "max_step_deg_max": 6.062969847724901
+   },
+   "clipping": {
+    "attempts_with_limit_clip": 132,
+    "limit_clip_ticks_total": 381,
+    "ankle_window_clamp_ticks": {
+     "phys_left": 44,
+     "phys_right": 337
+    }
+   },
+   "impacts": {
+    "attempts_over_3bw": 0,
+    "impact_max_bw_med": 1.6975225442225104
+   },
+   "ankle": {
+    "phys_left": {
+     "interval_deg": [
+      -19.68,
+      18.96
+     ],
+     "commanded_min_max_deg": [
+      -19.68,
+      -1.0421507865079966
+     ],
+     "achieved_min_max_deg": [
+      -18.67995112643057,
+      -1.2305972414496336
+     ],
+     "unconstrained_min_max_deg": [
+      -20.981676355859577,
+      -1.0421507865079966
+     ],
+     "attempts_achieved_beyond": 0,
+     "unconstrained_tick_share_beyond": 0.005001705126747755
+    },
+    "phys_right": {
+     "interval_deg": [
+      -19.68,
+      18.96
+     ],
+     "commanded_min_max_deg": [
+      -19.68,
+      -4.8188602035479455
+     ],
+     "achieved_min_max_deg": [
+      -21.768014541382144,
+      -2.3660898437439544
+     ],
+     "unconstrained_min_max_deg": [
+      -21.25939007567352,
+      -4.8188602035479455
+     ],
+     "attempts_achieved_beyond": 59,
+     "unconstrained_tick_share_beyond": 0.038308514266227126
+    }
+   }
+  },
+  "V23C|0.02": {
+   "label": "V23C",
+   "cmd_mps": 0.02,
+   "pattern": "V23C",
+   "n": 160,
+   "completed": 0,
+   "ci95": [
+    0.0,
+    0.023447036650032713
+   ],
+   "by_surface": {
+    "parquet": {
+     "completed": 0,
+     "n": 80,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0458197362645751
+     ]
+    },
+    "mat": {
+     "completed": 0,
+     "n": 80,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0458197362645751
+     ]
+    }
+   },
+   "worse_surface": "parquet",
+   "worse_surface_rate": 0.0,
+   "stops": {
+    "tilt": 136,
+    "gyro": 22,
+    "heading": 2
+   },
+   "stop_phase": {
+    "launch 0-3 s": 160
+   },
+   "stop_t_med": 0.89,
+   "completed_runs": {
+    "n": 0,
+    "speed_after_ramp_mps_med": null,
+    "dist_m_med": null,
+    "lat_cm_per_m_med": null,
+    "lat_cm_per_m_p90": null,
+    "head_end_abs_deg_med": null,
+    "head_max_abs_deg_med": null
+   },
+   "failed_runs": {
+    "n": 160,
+    "dist_m_med": 0.020714357314050275,
+    "lat_abs_cm_med": 1.5043046275112402,
+    "seconds_med": 0.89
+   },
+   "launch_0_3s": {
+    "tilt_max_med": 15.334976777756584,
+    "tilt_max_p95": 15.990130069642177,
+    "pitch_max_med": 10.475214835629139,
+    "roll_abs_max_med": 13.2602168175036,
+    "rate_fwd_max_med": 72.14599447575927,
+    "dist_3s_mm_med": null,
+    "t_first_step_med": 0.72,
+    "stops": 160
+   },
+   "sustained": {
+    "tilt_max_med": null,
+    "lat_abs_max_cm_med": null,
+    "stops": 0
+   },
+   "gait": {
+    "toe_apex_mm": {
+     "phys_left": 28.604814817307314,
+     "phys_right": 41.42528434836133
+    },
+    "ankle_lift_mm": {
+     "phys_left": 13.556797617585147,
+     "phys_right": 23.239564042436925
+    },
+    "step_mm": {
+     "phys_left": 25.70389748851365,
+     "phys_right": 28.464546400435047
+    },
+    "n_attempts_with_4_steps": 11
+   },
+   "gait_ankle_lift_mean_mm": 18.398180830011036,
+   "gait_step_mean_mm": 27.08422194447435,
+   "retained_vs_min": {
+    "toe_apex": true,
+    "step": true,
+    "ankle_lift": true
+   },
+   "retains_gait": true,
+   "joint_step": {
+    "attempts_with_step_over_0p12": 0,
+    "max_step_deg_med": 4.73631085141516,
+    "max_step_deg_max": 5.905547335821959
+   },
+   "clipping": {
+    "attempts_with_limit_clip": 26,
+    "limit_clip_ticks_total": 58,
+    "ankle_window_clamp_ticks": {
+     "phys_left": 20,
+     "phys_right": 38
+    }
+   },
+   "impacts": {
+    "attempts_over_3bw": 3,
+    "impact_max_bw_med": 1.9422410388023796
+   },
+   "ankle": {
+    "phys_left": {
+     "interval_deg": [
+      -19.68,
+      18.96
+     ],
+     "commanded_min_max_deg": [
+      -19.68,
+      -0.1441713716493939
+     ],
+     "achieved_min_max_deg": [
+      -19.872959218699393,
+      0.6622173672315558
+     ],
+     "unconstrained_min_max_deg": [
+      -22.056651181469984,
+      -0.1441713716493939
+     ],
+     "attempts_achieved_beyond": 3,
+     "unconstrained_tick_share_beyond": 0.002459419576979833
+    },
+    "phys_right": {
+     "interval_deg": [
+      -19.68,
+      18.96
+     ],
+     "commanded_min_max_deg": [
+      -19.68,
+      -2.58281651532785
+     ],
+     "achieved_min_max_deg": [
+      -22.029387887140587,
+      -0.10871862710576109
+     ],
+     "unconstrained_min_max_deg": [
+      -20.404371275168376,
+      -2.58281651532785
+     ],
+     "attempts_achieved_beyond": 32,
+     "unconstrained_tick_share_beyond": 0.004672897196261682
+    }
+   }
+  },
+  "V13_own|0.025": {
+   "label": "V13_own",
+   "cmd_mps": 0.025,
+   "pattern": "V13",
+   "n": 160,
+   "completed": 156,
+   "ci95": [
+    0.9374891497798977,
+    0.990236165402571
+   ],
+   "by_surface": {
+    "parquet": {
+     "completed": 77,
+     "n": 80,
+     "rate": 0.9625,
+     "ci95": [
+      0.8954510802560568,
+      0.9871656636992113
+     ]
+    },
+    "mat": {
+     "completed": 79,
+     "n": 80,
+     "rate": 0.9875,
+     "ci95": [
+      0.9325356757603457,
+      0.9977900813816939
+     ]
+    }
+   },
+   "worse_surface": "parquet",
+   "worse_surface_rate": 0.9625,
+   "stops": {
+    "heading": 3,
+    "gyro": 1
+   },
+   "stop_phase": {
+    "launch 0-3 s": 2,
+    "sustained > 3 s": 2
+   },
+   "stop_t_med": 6.04,
+   "completed_runs": {
+    "n": 156,
+    "speed_after_ramp_mps_med": 0.09596092765759089,
+    "dist_m_med": 1.3564253320019568,
+    "lat_cm_per_m_med": 11.198881598028034,
+    "lat_cm_per_m_p90": 20.48088068888317,
+    "head_end_abs_deg_med": 4.744928317524525,
+    "head_max_abs_deg_med": 8.284543333340634
+   },
+   "failed_runs": {
+    "n": 4,
+    "dist_m_med": 0.43072021141330075,
+    "lat_abs_cm_med": 7.947035179178268,
+    "seconds_med": 6.04
+   },
+   "launch_0_3s": {
+    "tilt_max_med": 9.993178514276543,
+    "tilt_max_p95": 12.501023982073152,
+    "pitch_max_med": 8.028576259995738,
+    "roll_abs_max_med": 7.549868585801091,
+    "rate_fwd_max_med": 40.561941240370544,
+    "dist_3s_mm_med": 212.5991527843059,
+    "t_first_step_med": 0.72,
+    "stops": 2
+   },
+   "sustained": {
+    "tilt_max_med": 10.180026034128906,
+    "lat_abs_max_cm_med": 15.446577623300058,
+    "stops": 2
+   },
+   "gait": {
+    "toe_apex_mm": {
+     "phys_left": 24.063451773692833,
+     "phys_right": 23.574869734147683
+    },
+    "ankle_lift_mm": {
+     "phys_left": 13.173080785722028,
+     "phys_right": 13.400092362716482
+    },
+    "step_mm": {
+     "phys_left": 22.090373704889668,
+     "phys_right": 25.141595790900958
+    },
+    "n_attempts_with_4_steps": 160
+   },
+   "gait_ankle_lift_mean_mm": 13.286586574219255,
+   "gait_step_mean_mm": 23.61598474789531,
+   "retained_vs_min": {
+    "toe_apex": false,
+    "step": true,
+    "ankle_lift": false
+   },
+   "retains_gait": false,
+   "joint_step": {
+    "attempts_with_step_over_0p12": 0,
+    "max_step_deg_med": 5.249093665701963,
+    "max_step_deg_max": 6.492892420536891
+   },
+   "clipping": {
+    "attempts_with_limit_clip": 2,
+    "limit_clip_ticks_total": 2,
+    "ankle_window_clamp_ticks": {
+     "phys_left": 2,
+     "phys_right": 0
+    }
+   },
+   "impacts": {
+    "attempts_over_3bw": 0,
+    "impact_max_bw_med": 2.3985760616581944
+   },
+   "ankle": {
+    "phys_left": {
+     "interval_deg": [
+      -19.68,
+      18.96
+     ],
+     "commanded_min_max_deg": [
+      -19.68,
+      -0.9692485195781215
+     ],
+     "achieved_min_max_deg": [
+      -19.417030879368767,
+      -0.06626840843803901
+     ],
+     "unconstrained_min_max_deg": [
+      -19.80269048327676,
+      -0.9692485195781215
+     ],
+     "attempts_achieved_beyond": 0,
+     "unconstrained_tick_share_beyond": 1.6923766892034828e-05
+    },
+    "phys_right": {
+     "interval_deg": [
+      -19.68,
+      18.96
+     ],
+     "commanded_min_max_deg": [
+      -19.5569435565727,
+      -4.603427508945436
+     ],
+     "achieved_min_max_deg": [
+      -20.420360296127903,
+      -3.5011251713800027
+     ],
+     "unconstrained_min_max_deg": [
+      -19.5569435565727,
+      -4.603427508945436
+     ],
+     "attempts_achieved_beyond": 2,
+     "unconstrained_tick_share_beyond": 0.0
+    }
+   }
+  },
+  "V21_R0|0.025": {
+   "label": "V21_R0",
+   "cmd_mps": 0.025,
+   "pattern": "R0",
+   "n": 160,
+   "completed": 0,
+   "ci95": [
+    0.0,
+    0.023447036650032713
+   ],
+   "by_surface": {
+    "parquet": {
+     "completed": 0,
+     "n": 80,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0458197362645751
+     ]
+    },
+    "mat": {
+     "completed": 0,
+     "n": 80,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0458197362645751
+     ]
+    }
+   },
+   "worse_surface": "parquet",
+   "worse_surface_rate": 0.0,
+   "stops": {
+    "target jump > 0.12 rad": 153,
+    "tilt": 4,
+    "gyro": 3
+   },
+   "stop_phase": {
+    "launch 0-3 s": 160
+   },
+   "stop_t_med": 0.62,
+   "completed_runs": {
+    "n": 0,
+    "speed_after_ramp_mps_med": null,
+    "dist_m_med": null,
+    "lat_cm_per_m_med": null,
+    "lat_cm_per_m_p90": null,
+    "head_end_abs_deg_med": null,
+    "head_max_abs_deg_med": null
+   },
+   "failed_runs": {
+    "n": 160,
+    "dist_m_med": 0.014863537306942565,
+    "lat_abs_cm_med": 3.690746222905738,
+    "seconds_med": 0.62
+   },
+   "launch_0_3s": {
+    "tilt_max_med": 10.125230384668518,
+    "tilt_max_p95": 14.57109590246649,
+    "pitch_max_med": 6.667648093858921,
+    "roll_abs_max_med": 7.7722369110430956,
+    "rate_fwd_max_med": 41.75524950634076,
+    "dist_3s_mm_med": null,
+    "t_first_step_med": 0.46,
+    "stops": 160
+   },
+   "sustained": {
+    "tilt_max_med": null,
+    "lat_abs_max_cm_med": null,
+    "stops": 0
+   },
+   "gait": {
+    "toe_apex_mm": {
+     "phys_left": null,
+     "phys_right": null
+    },
+    "ankle_lift_mm": {
+     "phys_left": null,
+     "phys_right": null
+    },
+    "step_mm": {
+     "phys_left": null,
+     "phys_right": null
+    },
+    "n_attempts_with_4_steps": 0
+   },
+   "gait_ankle_lift_mean_mm": null,
+   "gait_step_mean_mm": null,
+   "retained_vs_min": {
+    "toe_apex": false,
+    "step": false,
+    "ankle_lift": false
+   },
+   "retains_gait": false,
+   "joint_step": {
+    "attempts_with_step_over_0p12": 154,
+    "max_step_deg_med": 8.064507359315783,
+    "max_step_deg_max": 9.144625526783908
+   },
+   "clipping": {
+    "attempts_with_limit_clip": 48,
+    "limit_clip_ticks_total": 77,
+    "ankle_window_clamp_ticks": {
+     "phys_left": 4,
+     "phys_right": 73
+    }
+   },
+   "impacts": {
+    "attempts_over_3bw": 19,
+    "impact_max_bw_med": 2.5231349248653165
+   },
+   "ankle": {
+    "phys_left": {
+     "interval_deg": [
+      -19.68,
+      18.96
+     ],
+     "commanded_min_max_deg": [
+      -19.68,
+      -0.8437694028031307
+     ],
+     "achieved_min_max_deg": [
+      -17.28671399354178,
+      1.4186901055679588
+     ],
+     "unconstrained_min_max_deg": [
+      -20.22671680448104,
+      -0.8437694028031307
+     ],
+     "attempts_achieved_beyond": 0,
+     "unconstrained_tick_share_beyond": 0.0007833920877399138
+    },
+    "phys_right": {
+     "interval_deg": [
+      -19.68,
+      18.96
+     ],
+     "commanded_min_max_deg": [
+      -19.68,
+      -1.2655931798639946
+     ],
+     "achieved_min_max_deg": [
+      -21.06548342775272,
+      -0.7155763807736997
+     ],
+     "unconstrained_min_max_deg": [
+      -20.660980972984472,
+      -1.2655931798639946
+     ],
+     "attempts_achieved_beyond": 18,
+     "unconstrained_tick_share_beyond": 0.014296905601253428
+    }
+   }
+  },
+  "V22_rerun|0.025": {
+   "label": "V22_rerun",
+   "cmd_mps": 0.025,
+   "pattern": "R1",
+   "n": 160,
+   "completed": 0,
+   "ci95": [
+    0.0,
+    0.023447036650032713
+   ],
+   "by_surface": {
+    "parquet": {
+     "completed": 0,
+     "n": 80,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0458197362645751
+     ]
+    },
+    "mat": {
+     "completed": 0,
+     "n": 80,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0458197362645751
+     ]
+    }
+   },
+   "worse_surface": "parquet",
+   "worse_surface_rate": 0.0,
+   "stops": {
+    "tilt": 122,
+    "gyro": 38
+   },
+   "stop_phase": {
+    "launch 0-3 s": 160
+   },
+   "stop_t_med": 0.86,
+   "completed_runs": {
+    "n": 0,
+    "speed_after_ramp_mps_med": null,
+    "dist_m_med": null,
+    "lat_cm_per_m_med": null,
+    "lat_cm_per_m_p90": null,
+    "head_end_abs_deg_med": null,
+    "head_max_abs_deg_med": null
+   },
+   "failed_runs": {
+    "n": 160,
+    "dist_m_med": -0.017842707447999276,
+    "lat_abs_cm_med": 1.4956120358732088,
+    "seconds_med": 0.86
+   },
+   "launch_0_3s": {
+    "tilt_max_med": 15.562258612307243,
+    "tilt_max_p95": 16.54472195289387,
+    "pitch_max_med": 8.581296567479816,
+    "roll_abs_max_med": 12.225793313110525,
+    "rate_fwd_max_med": 51.05210371490834,
+    "dist_3s_mm_med": null,
+    "t_first_step_med": 0.76,
+    "stops": 160
+   },
+   "sustained": {
+    "tilt_max_med": null,
+    "lat_abs_max_cm_med": null,
+    "stops": 0
+   },
+   "gait": {
+    "toe_apex_mm": {
+     "phys_left": null,
+     "phys_right": null
+    },
+    "ankle_lift_mm": {
+     "phys_left": null,
+     "phys_right": null
+    },
+    "step_mm": {
+     "phys_left": null,
+     "phys_right": null
+    },
+    "n_attempts_with_4_steps": 0
+   },
+   "gait_ankle_lift_mean_mm": null,
+   "gait_step_mean_mm": null,
+   "retained_vs_min": {
+    "toe_apex": false,
+    "step": false,
+    "ankle_lift": false
+   },
+   "retains_gait": false,
+   "joint_step": {
+    "attempts_with_step_over_0p12": 0,
+    "max_step_deg_med": 4.931261836183211,
+    "max_step_deg_max": 5.7642408898197806
+   },
+   "clipping": {
+    "attempts_with_limit_clip": 0,
+    "limit_clip_ticks_total": 0,
+    "ankle_window_clamp_ticks": {
+     "phys_left": 0,
+     "phys_right": 0
+    }
+   },
+   "impacts": {
+    "attempts_over_3bw": 0,
+    "impact_max_bw_med": 1.573201068621997
+   },
+   "ankle": {
+    "phys_left": {
+     "interval_deg": [
+      -19.68,
+      18.96
+     ],
+     "commanded_min_max_deg": [
+      -18.669052412429696,
+      -1.6458368489915745
+     ],
+     "achieved_min_max_deg": [
+      -17.90252820844657,
+      -2.2373429491976315
+     ],
+     "unconstrained_min_max_deg": [
+      -18.669052412429696,
+      -1.6458368489915745
+     ],
+     "attempts_achieved_beyond": 0,
+     "unconstrained_tick_share_beyond": 0.0
+    },
+    "phys_right": {
+     "interval_deg": [
+      -19.68,
+      18.96
+     ],
+     "commanded_min_max_deg": [
+      -18.533276724239826,
+      -5.255877014320921
+     ],
+     "achieved_min_max_deg": [
+      -19.276611474039225,
+      -4.566159286186594
+     ],
+     "unconstrained_min_max_deg": [
+      -18.533276724239826,
+      -5.255877014320921
+     ],
+     "attempts_achieved_beyond": 0,
+     "unconstrained_tick_share_beyond": 0.0
+    }
+   }
+  },
+  "V23A|0.025": {
+   "label": "V23A",
+   "cmd_mps": 0.025,
+   "pattern": "V23A",
+   "n": 160,
+   "completed": 0,
+   "ci95": [
+    0.0,
+    0.023447036650032713
+   ],
+   "by_surface": {
+    "parquet": {
+     "completed": 0,
+     "n": 80,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0458197362645751
+     ]
+    },
+    "mat": {
+     "completed": 0,
+     "n": 80,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0458197362645751
+     ]
+    }
+   },
+   "worse_surface": "parquet",
+   "worse_surface_rate": 0.0,
+   "stops": {
+    "tilt": 83,
+    "gyro": 77
+   },
+   "stop_phase": {
+    "launch 0-3 s": 160
+   },
+   "stop_t_med": 0.8200000000000001,
+   "completed_runs": {
+    "n": 0,
+    "speed_after_ramp_mps_med": null,
+    "dist_m_med": null,
+    "lat_cm_per_m_med": null,
+    "lat_cm_per_m_p90": null,
+    "head_end_abs_deg_med": null,
+    "head_max_abs_deg_med": null
+   },
+   "failed_runs": {
+    "n": 160,
+    "dist_m_med": -0.011013503621155349,
+    "lat_abs_cm_med": 1.1999486993510387,
+    "seconds_med": 0.8200000000000001
+   },
+   "launch_0_3s": {
+    "tilt_max_med": 15.018263872658588,
+    "tilt_max_p95": 16.415211128832304,
+    "pitch_max_med": 9.284457708748164,
+    "roll_abs_max_med": 11.228038264430932,
+    "rate_fwd_max_med": 52.24465121441223,
+    "dist_3s_mm_med": null,
+    "t_first_step_med": 0.76,
+    "stops": 160
+   },
+   "sustained": {
+    "tilt_max_med": null,
+    "lat_abs_max_cm_med": null,
+    "stops": 0
+   },
+   "gait": {
+    "toe_apex_mm": {
+     "phys_left": null,
+     "phys_right": null
+    },
+    "ankle_lift_mm": {
+     "phys_left": null,
+     "phys_right": null
+    },
+    "step_mm": {
+     "phys_left": null,
+     "phys_right": null
+    },
+    "n_attempts_with_4_steps": 0
+   },
+   "gait_ankle_lift_mean_mm": null,
+   "gait_step_mean_mm": null,
+   "retained_vs_min": {
+    "toe_apex": false,
+    "step": false,
+    "ankle_lift": false
+   },
+   "retains_gait": false,
+   "joint_step": {
+    "attempts_with_step_over_0p12": 0,
+    "max_step_deg_med": 4.888696678966564,
+    "max_step_deg_max": 5.996196769673519
+   },
+   "clipping": {
+    "attempts_with_limit_clip": 0,
+    "limit_clip_ticks_total": 0,
+    "ankle_window_clamp_ticks": {
+     "phys_left": 0,
+     "phys_right": 0
+    }
+   },
+   "impacts": {
+    "attempts_over_3bw": 0,
+    "impact_max_bw_med": 1.3638985491326159
+   },
+   "ankle": {
+    "phys_left": {
+     "interval_deg": [
+      -19.68,
+      18.96
+     ],
+     "commanded_min_max_deg": [
+      -19.154493212712747,
+      -2.3307611933325703
+     ],
+     "achieved_min_max_deg": [
+      -19.593202227391142,
+      -3.09428833738389
+     ],
+     "unconstrained_min_max_deg": [
+      -19.154493212712747,
+      -2.3307611933325703
+     ],
+     "attempts_achieved_beyond": 0,
+     "unconstrained_tick_share_beyond": 0.0
+    },
+    "phys_right": {
+     "interval_deg": [
+      -19.68,
+      18.96
+     ],
+     "commanded_min_max_deg": [
+      -18.11857238671613,
+      -5.356886389684486
+     ],
+     "achieved_min_max_deg": [
+      -19.172994642290735,
+      -2.9644207417922783
+     ],
+     "unconstrained_min_max_deg": [
+      -18.11857238671613,
+      -5.356886389684486
+     ],
+     "attempts_achieved_beyond": 0,
+     "unconstrained_tick_share_beyond": 0.0
+    }
+   }
+  },
+  "V23B|0.025": {
+   "label": "V23B",
+   "cmd_mps": 0.025,
+   "pattern": "V23B",
+   "n": 160,
+   "completed": 0,
+   "ci95": [
+    0.0,
+    0.023447036650032713
+   ],
+   "by_surface": {
+    "parquet": {
+     "completed": 0,
+     "n": 80,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0458197362645751
+     ]
+    },
+    "mat": {
+     "completed": 0,
+     "n": 80,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0458197362645751
+     ]
+    }
+   },
+   "worse_surface": "parquet",
+   "worse_surface_rate": 0.0,
+   "stops": {
+    "tilt": 134,
+    "heading": 7,
+    "gyro": 19
+   },
+   "stop_phase": {
+    "launch 0-3 s": 160
+   },
+   "stop_t_med": 1.08,
+   "completed_runs": {
+    "n": 0,
+    "speed_after_ramp_mps_med": null,
+    "dist_m_med": null,
+    "lat_cm_per_m_med": null,
+    "lat_cm_per_m_p90": null,
+    "head_end_abs_deg_med": null,
+    "head_max_abs_deg_med": null
+   },
+   "failed_runs": {
+    "n": 160,
+    "dist_m_med": 0.019023763633374016,
+    "lat_abs_cm_med": 1.889761505156185,
+    "seconds_med": 1.08
+   },
+   "launch_0_3s": {
+    "tilt_max_med": 15.6011424272582,
+    "tilt_max_p95": 16.9118954546497,
+    "pitch_max_med": 7.058666886873114,
+    "roll_abs_max_med": 9.443011211181277,
+    "rate_fwd_max_med": 47.5932549845011,
+    "dist_3s_mm_med": null,
+    "t_first_step_med": 0.92,
+    "stops": 160
+   },
+   "sustained": {
+    "tilt_max_med": null,
+    "lat_abs_max_cm_med": null,
+    "stops": 0
+   },
+   "gait": {
+    "toe_apex_mm": {
+     "phys_left": null,
+     "phys_right": null
+    },
+    "ankle_lift_mm": {
+     "phys_left": null,
+     "phys_right": null
+    },
+    "step_mm": {
+     "phys_left": null,
+     "phys_right": null
+    },
+    "n_attempts_with_4_steps": 0
+   },
+   "gait_ankle_lift_mean_mm": null,
+   "gait_step_mean_mm": null,
+   "retained_vs_min": {
+    "toe_apex": false,
+    "step": false,
+    "ankle_lift": false
+   },
+   "retains_gait": false,
+   "joint_step": {
+    "attempts_with_step_over_0p12": 0,
+    "max_step_deg_med": 5.232967288748938,
+    "max_step_deg_max": 6.062969847724901
+   },
+   "clipping": {
+    "attempts_with_limit_clip": 132,
+    "limit_clip_ticks_total": 381,
+    "ankle_window_clamp_ticks": {
+     "phys_left": 44,
+     "phys_right": 337
+    }
+   },
+   "impacts": {
+    "attempts_over_3bw": 0,
+    "impact_max_bw_med": 1.6975225442225104
+   },
+   "ankle": {
+    "phys_left": {
+     "interval_deg": [
+      -19.68,
+      18.96
+     ],
+     "commanded_min_max_deg": [
+      -19.68,
+      -1.0421507865079966
+     ],
+     "achieved_min_max_deg": [
+      -18.67995112643057,
+      -1.2305972414496336
+     ],
+     "unconstrained_min_max_deg": [
+      -20.981676355859577,
+      -1.0421507865079966
+     ],
+     "attempts_achieved_beyond": 0,
+     "unconstrained_tick_share_beyond": 0.005001705126747755
+    },
+    "phys_right": {
+     "interval_deg": [
+      -19.68,
+      18.96
+     ],
+     "commanded_min_max_deg": [
+      -19.68,
+      -4.8188602035479455
+     ],
+     "achieved_min_max_deg": [
+      -21.768014541382144,
+      -2.3660898437439544
+     ],
+     "unconstrained_min_max_deg": [
+      -21.25939007567352,
+      -4.8188602035479455
+     ],
+     "attempts_achieved_beyond": 59,
+     "unconstrained_tick_share_beyond": 0.038308514266227126
+    }
+   }
+  },
+  "V23C|0.025": {
+   "label": "V23C",
+   "cmd_mps": 0.025,
+   "pattern": "V23C",
+   "n": 160,
+   "completed": 0,
+   "ci95": [
+    0.0,
+    0.023447036650032713
+   ],
+   "by_surface": {
+    "parquet": {
+     "completed": 0,
+     "n": 80,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0458197362645751
+     ]
+    },
+    "mat": {
+     "completed": 0,
+     "n": 80,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0458197362645751
+     ]
+    }
+   },
+   "worse_surface": "parquet",
+   "worse_surface_rate": 0.0,
+   "stops": {
+    "tilt": 136,
+    "gyro": 22,
+    "heading": 2
+   },
+   "stop_phase": {
+    "launch 0-3 s": 160
+   },
+   "stop_t_med": 0.89,
+   "completed_runs": {
+    "n": 0,
+    "speed_after_ramp_mps_med": null,
+    "dist_m_med": null,
+    "lat_cm_per_m_med": null,
+    "lat_cm_per_m_p90": null,
+    "head_end_abs_deg_med": null,
+    "head_max_abs_deg_med": null
+   },
+   "failed_runs": {
+    "n": 160,
+    "dist_m_med": 0.020714357314050275,
+    "lat_abs_cm_med": 1.5043046275112402,
+    "seconds_med": 0.89
+   },
+   "launch_0_3s": {
+    "tilt_max_med": 15.334976777756584,
+    "tilt_max_p95": 15.990130069642177,
+    "pitch_max_med": 10.475214835629139,
+    "roll_abs_max_med": 13.2602168175036,
+    "rate_fwd_max_med": 72.14599447575927,
+    "dist_3s_mm_med": null,
+    "t_first_step_med": 0.72,
+    "stops": 160
+   },
+   "sustained": {
+    "tilt_max_med": null,
+    "lat_abs_max_cm_med": null,
+    "stops": 0
+   },
+   "gait": {
+    "toe_apex_mm": {
+     "phys_left": 28.604814817307314,
+     "phys_right": 41.42528434836133
+    },
+    "ankle_lift_mm": {
+     "phys_left": 13.556797617585147,
+     "phys_right": 23.239564042436925
+    },
+    "step_mm": {
+     "phys_left": 25.70389748851365,
+     "phys_right": 28.464546400435047
+    },
+    "n_attempts_with_4_steps": 11
+   },
+   "gait_ankle_lift_mean_mm": 18.398180830011036,
+   "gait_step_mean_mm": 27.08422194447435,
+   "retained_vs_min": {
+    "toe_apex": true,
+    "step": true,
+    "ankle_lift": true
+   },
+   "retains_gait": true,
+   "joint_step": {
+    "attempts_with_step_over_0p12": 0,
+    "max_step_deg_med": 4.73631085141516,
+    "max_step_deg_max": 5.905547335821959
+   },
+   "clipping": {
+    "attempts_with_limit_clip": 26,
+    "limit_clip_ticks_total": 58,
+    "ankle_window_clamp_ticks": {
+     "phys_left": 20,
+     "phys_right": 38
+    }
+   },
+   "impacts": {
+    "attempts_over_3bw": 3,
+    "impact_max_bw_med": 1.9422410388023796
+   },
+   "ankle": {
+    "phys_left": {
+     "interval_deg": [
+      -19.68,
+      18.96
+     ],
+     "commanded_min_max_deg": [
+      -19.68,
+      -0.1441713716493939
+     ],
+     "achieved_min_max_deg": [
+      -19.872959218699393,
+      0.6622173672315558
+     ],
+     "unconstrained_min_max_deg": [
+      -22.056651181469984,
+      -0.1441713716493939
+     ],
+     "attempts_achieved_beyond": 3,
+     "unconstrained_tick_share_beyond": 0.002459419576979833
+    },
+    "phys_right": {
+     "interval_deg": [
+      -19.68,
+      18.96
+     ],
+     "commanded_min_max_deg": [
+      -19.68,
+      -2.58281651532785
+     ],
+     "achieved_min_max_deg": [
+      -22.029387887140587,
+      -0.10871862710576109
+     ],
+     "unconstrained_min_max_deg": [
+      -20.404371275168376,
+      -2.58281651532785
+     ],
+     "attempts_achieved_beyond": 32,
+     "unconstrained_tick_share_beyond": 0.004672897196261682
+    }
+   }
+  }
+ },
+ "conditions": [
+  [
+   "V13_own",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v13/runs/v13_20261203/CL_clearance/checkpoints/checkpoint_3500k.zip",
+   "V13",
+   "0.025"
+  ],
+  [
+   "V21_R0",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v21/runs/v21_20261206/best/v21_48750k.zip",
+   "R0",
+   "0.025"
+  ],
+  [
+   "V22_rerun",
+   "experiments/walk_v22/runs/v22_20261208/best/v22_37000k.zip",
+   "R1",
+   "0.025"
+  ],
+  [
+   "V23A",
+   "experiments/walk_v23/runs/v23_20261208/best_A/v23A_3500k.zip",
+   "{'name': 'V23A', 'period': 1.08, 'swing_frac': 0.45, 'lift_m': 0.038428435374588676, 'crouch_m': 0.009190276760331658, 'ref_amp': 0.891625, 'speed_gain': 1.2647523620846621, 'cadence_steps_per_s': 1.8518518518518516, 'swing_s': 0.48600000000000004, 'stride_scale': 1.0}",
+   "0.025"
+  ],
+  [
+   "V23B",
+   "experiments/walk_v23/runs/v23_20261208/best_B/v23B_10000k.zip",
+   "{'name': 'V23B', 'period': 0.92, 'swing_frac': 0.45, 'lift_m': 0.031, 'crouch_m': 0.009190276760331658, 'ref_amp': 0.891625, 'speed_gain': 1.484709294621125, 'cadence_steps_per_s': 2.1739130434782608, 'swing_s': 0.41400000000000003, 'stride_scale': 1.0}",
+   "0.025"
+  ],
+  [
+   "V23C",
+   "experiments/walk_v23/runs/v23_20261208/best_C/v23C_22500k.zip",
+   "{'name': 'V23C', 'period': 0.84, 'swing_frac': 0.45, 'lift_m': 0.028, 'crouch_m': 0.009190276760331658, 'ref_amp': 0.891625, 'speed_gain': 1.3008881438585098, 'cadence_steps_per_s': 2.380952380952381, 'swing_s': 0.378, 'stride_scale': 0.8}",
+   "0.025"
+  ],
+  [
+   "V13_own",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v13/runs/v13_20261203/CL_clearance/checkpoints/checkpoint_3500k.zip",
+   "V13",
+   "0.02"
+  ],
+  [
+   "V21_R0",
+   "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v21/runs/v21_20261206/best/v21_48750k.zip",
+   "R0",
+   "0.02"
+  ],
+  [
+   "V22_rerun",
+   "experiments/walk_v22/runs/v22_20261208/best/v22_37000k.zip",
+   "R1",
+   "0.02"
+  ],
+  [
+   "V23A",
+   "experiments/walk_v23/runs/v23_20261208/best_A/v23A_3500k.zip",
+   "{'name': 'V23A', 'period': 1.08, 'swing_frac': 0.45, 'lift_m': 0.038428435374588676, 'crouch_m': 0.009190276760331658, 'ref_amp': 0.891625, 'speed_gain': 1.2647523620846621, 'cadence_steps_per_s': 1.8518518518518516, 'swing_s': 0.48600000000000004, 'stride_scale': 1.0}",
+   "0.02"
+  ],
+  [
+   "V23B",
+   "experiments/walk_v23/runs/v23_20261208/best_B/v23B_10000k.zip",
+   "{'name': 'V23B', 'period': 0.92, 'swing_frac': 0.45, 'lift_m': 0.031, 'crouch_m': 0.009190276760331658, 'ref_amp': 0.891625, 'speed_gain': 1.484709294621125, 'cadence_steps_per_s': 2.1739130434782608, 'swing_s': 0.41400000000000003, 'stride_scale': 1.0}",
+   "0.02"
+  ],
+  [
+   "V23C",
+   "experiments/walk_v23/runs/v23_20261208/best_C/v23C_22500k.zip",
+   "{'name': 'V23C', 'period': 0.84, 'swing_frac': 0.45, 'lift_m': 0.028, 'crouch_m': 0.009190276760331658, 'ref_amp': 0.891625, 'speed_gain': 1.3008881438585098, 'cadence_steps_per_s': 2.380952380952381, 'swing_s': 0.378, 'stride_scale': 0.8}",
+   "0.02"
+  ]
+ ],
+ "block": "FINAL",
+ "seeds": 40,
+ "starts_per_condition": 160,
+ "n_tasks": 1920,
+ "wall_min": 3.0,
+ "pi_protections": {
+  "tilt_deg": 15.0,
+  "gyro": 3.0,
+  "heading_deg": 20.0,
+  "lag_deg": 6.0,
+  "lag_s": 0.6,
+  "jump_rad": 0.12
+ },
+ "min_retained": {
+  "toe_apex_mm": {
+   "phys_left": 28.0,
+   "phys_right": 28.0
+  },
+  "step_mm": 22.0,
+  "ankle_lift_mm": 15.0
+ },
+ "built": "2026-12-08 22:18:52"
+}

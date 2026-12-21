@@ -1,0 +1,12 @@
+[PASS] shared deploy_config lift_m is 8.57 mm: 0.008568707491773601
+[PASS] v18_lref13_1000k: effective lift 13 mm (approved override): {'override': {'lift_m': 0.013}, 'effective_lift_m': 0.013, 'shared_lift_m': 0.008568707491773601, 'approved_bundle_sha256': '8e926e29a0cad556fef8fe874cffd2682983789b38d685d4fad69f98a59c929d', 'approval': 'operator 2026-12-05: trained 13 mm swing reference on hardware for this walker only'}
+[PASS] v18_lref13_1000k: deploy_config on disk keeps the shared 8.57 mm
+[PASS] all 35 other composite walkers run the shared 8.57 mm (incl. v13_cl_str_4000k reference): []
+[PASS] refused: value 16 mm: walker v18_lref13_1000k: bundle 5235b0fe99c9 is not the approved bundle 8e926e29a0ca for the reference overrid
+[PASS] refused: extra key period: walker v18_lref13_1000k: reference override of ['period'] refused (only ['lift_m'] may be overridden)
+[PASS] refused: same override, unapproved name: walker v18_other: declares a reference override but is not an approved walker (refused)
+[PASS] refused: bundle hash changed (controller.json note edited): walker v18_lref13_1000k: bundle 3481a81b8dfd is not the approved bundle 8e926e29a0ca for the reference overrid
+[PASS] launcher --fake v18_lref13_1000k: prints and logs the effective lift: controller_lift_m 0.013
+[PASS] launcher --fake v13_cl_str_4000k: prints and logs the effective lift: controller_lift_m 0.008568707491773601
+
+10/10 passed: ALL REFERENCE-OVERRIDE TESTS PASSED

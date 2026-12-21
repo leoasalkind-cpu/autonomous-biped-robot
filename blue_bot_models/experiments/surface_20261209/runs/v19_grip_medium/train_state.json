@@ -1,0 +1,1981 @@
+{
+ "branch": "v19_grip_medium",
+ "family": "v19",
+ "parent": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/night_v19/runs/w19_20261206/C_L125/checkpoints/checkpoint_6000k",
+ "parent_sha256": "47d55dc16d6df01b0ea9861289f97079515541290cb22cb42a73b2556f613fa2",
+ "parent_vecnormalize_sha256": "de47f35a2be122da17ee4ac755cbe8df1fefc669d571218d03eae7acbaca02ac",
+ "shape": {
+  "w_stall": 0.1,
+  "w_scuff": 0.05,
+  "w_margin": 0.05,
+  "early_x": 2.0
+ },
+ "stress_p": 0.0,
+ "conv_jitter_m": [
+  0.015,
+  0.01,
+  0.04
+ ],
+ "training_mass": "1.839 kg (1.76 V7 placement x0.98-1.02 + 79 g converter, position ESTIMATED, jittered)",
+ "train_mix": [
+  [
+   0.4,
+   {
+    "name": "parquet",
+    "mu": [
+     0.4,
+     0.5
+    ],
+    "condim": 3,
+    "torsion": 0.005,
+    "solref_t": 0.02,
+    "solimp_w": 0.001,
+    "margin": 0.0
+   }
+  ],
+  [
+   0.42,
+   {
+    "name": "medium",
+    "mu": [
+     0.5,
+     1.25
+    ],
+    "condim": 3,
+    "torsion": 0.005,
+    "solref_t": 0.02,
+    "solimp_w": 0.001,
+    "margin": 0.0
+   }
+  ],
+  [
+   0.18,
+   {
+    "name": "medium",
+    "mu": [
+     0.5,
+     1.25
+    ],
+    "condim": 4,
+    "torsion": [
+     0.005,
+     0.01
+    ],
+    "solref_t": 0.02,
+    "solimp_w": 0.001,
+    "margin": 0.0
+   }
+  ]
+ ],
+ "ppo": {
+  "lr": 3e-05,
+  "clip": 0.1,
+  "kl": 0.01,
+  "epochs": 10,
+  "rollout": 4096,
+  "batch": 512,
+  "gamma": 0.99,
+  "lambda": 0.95
+ },
+ "started": "2026-12-09 12:36:40",
+ "deadline_unix": 1796845000.376192,
+ "budget_steps": 50000000,
+ "checkpoints": [
+  {
+   "steps": 400002,
+   "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/surface_20261209/runs/v19_grip_medium/checkpoints/c3_400k",
+   "at": "12:47:45",
+   "recent": {
+    "steps": 400002,
+    "at": "12:47:45",
+    "sps": 604.3760252544735,
+    "episodes": 300,
+    "completed": 0.4866666666666667,
+    "stops": {
+     "tilt": 70,
+     "gyro": 36,
+     "heading": 22,
+     "broke": 26
+    },
+    "stall_rate": 0.0,
+    "completed_parquet": 0.4365079365079365,
+    "completed_other_surfaces": 0.5229885057471264,
+    "pi_rule_fault_rate": 0.2866666666666667,
+    "above_adj": {
+     "raw_13": 0.01046666666666667,
+     "raw_14": 0.004600000000000001,
+     "raw_15": 0.0009333333333333334,
+     "adj_13": 0.11760000000000001,
+     "adj_14": 0.049266666666666674,
+     "adj_15": 0.025666666666666667
+    },
+    "dist_m_mean": 0.8893724361606697,
+    "lat_signed_mean": 0.036862813356432336,
+    "lat_abs_mean": 0.09431716064363219,
+    "head_abs_mean": 7.056719889114825,
+    "cost_mean": {
+     "stall": 0.01766666666666667,
+     "scuff": 0.006166666666666667,
+     "margin": 0.09815783862624808
+    },
+    "R_mean": -550.9425050133333,
+    "warmup": false
+   }
+  },
+  {
+   "steps": 800001,
+   "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/surface_20261209/runs/v19_grip_medium/checkpoints/c3_800k",
+   "at": "12:58:53",
+   "recent": {
+    "steps": 800001,
+    "at": "12:58:53",
+    "sps": 601.5592558002757,
+    "episodes": 300,
+    "completed": 0.5066666666666667,
+    "stops": {
+     "tilt": 74,
+     "heading": 23,
+     "broke": 18,
+     "gyro": 33
+    },
+    "stall_rate": 0.0,
+    "completed_parquet": 0.40186915887850466,
+    "completed_other_surfaces": 0.5647668393782384,
+    "pi_rule_fault_rate": 0.32,
+    "above_adj": {
+     "raw_13": 0.007733333333333334,
+     "raw_14": 0.003,
+     "raw_15": 0.0007333333333333333,
+     "adj_13": 0.13793333333333332,
+     "adj_14": 0.04906666666666667,
+     "adj_15": 0.019799999999999998
+    },
+    "dist_m_mean": 0.9142835429422913,
+    "lat_signed_mean": 0.03870718619283651,
+    "lat_abs_mean": 0.08640116254969507,
+    "head_abs_mean": 6.9488440531537465,
+    "cost_mean": {
+     "stall": 0.005666666666666667,
+     "scuff": 0.004000000000000001,
+     "margin": 0.09454244929262329
+    },
+    "R_mean": -487.53939662333323,
+    "warmup": false
+   }
+  },
+  {
+   "steps": 1200000,
+   "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/surface_20261209/runs/v19_grip_medium/checkpoints/c3_1200k",
+   "at": "13:10:12",
+   "recent": {
+    "steps": 1200000,
+    "at": "13:10:12",
+    "sps": 597.4118059442891,
+    "episodes": 300,
+    "completed": 0.43333333333333335,
+    "stops": {
+     "tilt": 90,
+     "gyro": 33,
+     "heading": 32,
+     "broke": 15
+    },
+    "stall_rate": 0.0,
+    "completed_parquet": 0.4396551724137931,
+    "completed_other_surfaces": 0.42934782608695654,
+    "pi_rule_fault_rate": 0.3233333333333333,
+    "above_adj": {
+     "raw_13": 0.008466666666666667,
+     "raw_14": 0.003666666666666667,
+     "raw_15": 0.0010000000000000002,
+     "adj_13": 0.17813333333333334,
+     "adj_14": 0.07,
+     "adj_15": 0.027466666666666667
+    },
+    "dist_m_mean": 0.8972573029743203,
+    "lat_signed_mean": 0.02233371542602899,
+    "lat_abs_mean": 0.08761405361456848,
+    "head_abs_mean": 7.2328934408495416,
+    "cost_mean": {
+     "stall": 0.01133333333333334,
+     "scuff": 0.005,
+     "margin": 0.10871058275462149
+    },
+    "R_mean": -549.1950254100001,
+    "warmup": false
+   }
+  },
+  {
+   "steps": 1600002,
+   "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/surface_20261209/runs/v19_grip_medium/checkpoints/c3_1600k",
+   "at": "13:21:35",
+   "recent": {
+    "steps": 1600002,
+    "at": "13:21:35",
+    "sps": 594.4132307117094,
+    "episodes": 300,
+    "completed": 0.41333333333333333,
+    "stops": {
+     "gyro": 47,
+     "tilt": 76,
+     "broke": 19,
+     "heading": 34
+    },
+    "stall_rate": 0.0,
+    "completed_parquet": 0.415929203539823,
+    "completed_other_surfaces": 0.4117647058823529,
+    "pi_rule_fault_rate": 0.31,
+    "above_adj": {
+     "raw_13": 0.007866666666666666,
+     "raw_14": 0.0035333333333333336,
+     "raw_15": 0.0009333333333333334,
+     "adj_13": 0.10426666666666667,
+     "adj_14": 0.040400000000000005,
+     "adj_15": 0.020133333333333333
+    },
+    "dist_m_mean": 0.8491194665456703,
+    "lat_signed_mean": 0.02863477226327292,
+    "lat_abs_mean": 0.0865520839485708,
+    "head_abs_mean": 8.007867368947236,
+    "cost_mean": {
+     "stall": 0.0006666666666666668,
+     "scuff": 0.0033333333333333335,
+     "margin": 0.09128902985721854
+    },
+    "R_mean": -618.7501458433333,
+    "warmup": false
+   }
+  },
+  {
+   "steps": 2000001,
+   "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/surface_20261209/runs/v19_grip_medium/checkpoints/c3_2000k",
+   "at": "13:32:58",
+   "recent": {
+    "steps": 2000001,
+    "at": "13:32:58",
+    "sps": 592.6587090843805,
+    "episodes": 300,
+    "completed": 0.48,
+    "stops": {
+     "heading": 22,
+     "tilt": 73,
+     "broke": 23,
+     "gyro": 38
+    },
+    "stall_rate": 0.0,
+    "completed_parquet": 0.4065040650406504,
+    "completed_other_surfaces": 0.5310734463276836,
+    "pi_rule_fault_rate": 0.31,
+    "above_adj": {
+     "raw_13": 0.012866666666666667,
+     "raw_14": 0.0054,
+     "raw_15": 0.0013333333333333335,
+     "adj_13": 0.15266666666666664,
+     "adj_14": 0.0614,
+     "adj_15": 0.028466666666666664
+    },
+    "dist_m_mean": 0.898086555916444,
+    "lat_signed_mean": 0.037604389996864926,
+    "lat_abs_mean": 0.09154058955697605,
+    "head_abs_mean": 6.676941069793617,
+    "cost_mean": {
+     "stall": 0.0,
+     "scuff": 0.003499999999999999,
+     "margin": 0.11848525262785303
+    },
+    "R_mean": -549.5934429733334,
+    "warmup": false
+   }
+  },
+  {
+   "steps": 2400000,
+   "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/surface_20261209/runs/v19_grip_medium/checkpoints/c3_2400k",
+   "at": "13:44:18",
+   "recent": {
+    "steps": 2400000,
+    "at": "13:44:18",
+    "sps": 591.8046178743928,
+    "episodes": 300,
+    "completed": 0.5,
+    "stops": {
+     "heading": 21,
+     "tilt": 60,
+     "gyro": 48,
+     "broke": 21
+    },
+    "stall_rate": 0.0,
+    "completed_parquet": 0.47580645161290325,
+    "completed_other_surfaces": 0.5170454545454546,
+    "pi_rule_fault_rate": 0.23666666666666666,
+    "above_adj": {
+     "raw_13": 0.0082,
+     "raw_14": 0.004200000000000001,
+     "raw_15": 0.0007333333333333334,
+     "adj_13": 0.1264,
+     "adj_14": 0.04886666666666667,
+     "adj_15": 0.020466666666666668
+    },
+    "dist_m_mean": 0.9078555136819871,
+    "lat_signed_mean": 0.037159171075577584,
+    "lat_abs_mean": 0.09267013389010877,
+    "head_abs_mean": 6.9295580806920745,
+    "cost_mean": {
+     "stall": 0.01366666666666667,
+     "scuff": 0.003833333333333333,
+     "margin": 0.0899993644988233
+    },
+    "R_mean": -512.2011756033334,
+    "warmup": false
+   }
+  },
+  {
+   "steps": 2800002,
+   "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/surface_20261209/runs/v19_grip_medium/checkpoints/c3_2800k",
+   "at": "13:55:41",
+   "recent": {
+    "steps": 2800002,
+    "at": "13:55:41",
+    "sps": 591.0136389212305,
+    "episodes": 300,
+    "completed": 0.47,
+    "stops": {
+     "heading": 30,
+     "gyro": 28,
+     "broke": 28,
+     "tilt": 73
+    },
+    "stall_rate": 0.0,
+    "completed_parquet": 0.4375,
+    "completed_other_surfaces": 0.48936170212765956,
+    "pi_rule_fault_rate": 0.2733333333333333,
+    "above_adj": {
+     "raw_13": 0.0071333333333333335,
+     "raw_14": 0.0030000000000000005,
+     "raw_15": 0.0003333333333333334,
+     "adj_13": 0.12906666666666666,
+     "adj_14": 0.05393333333333333,
+     "adj_15": 0.021066666666666668
+    },
+    "dist_m_mean": 0.928111783571635,
+    "lat_signed_mean": 0.03184419750468143,
+    "lat_abs_mean": 0.08629315574118103,
+    "head_abs_mean": 7.4708777340832375,
+    "cost_mean": {
+     "stall": 0.01333333333333334,
+     "scuff": 0.0045000000000000005,
+     "margin": 0.08780548205176124
+    },
+    "R_mean": -502.32907051999996,
+    "warmup": false
+   }
+  },
+  {
+   "steps": 3200001,
+   "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/surface_20261209/runs/v19_grip_medium/checkpoints/c3_3200k",
+   "at": "14:07:00",
+   "recent": {
+    "steps": 3200001,
+    "at": "14:07:00",
+    "sps": 590.6809983669235,
+    "episodes": 300,
+    "completed": 0.5433333333333333,
+    "stops": {
+     "heading": 28,
+     "tilt": 62,
+     "gyro": 32,
+     "broke": 15
+    },
+    "stall_rate": 0.0,
+    "completed_parquet": 0.44537815126050423,
+    "completed_other_surfaces": 0.6077348066298343,
+    "pi_rule_fault_rate": 0.26,
+    "above_adj": {
+     "raw_13": 0.009266666666666668,
+     "raw_14": 0.0030000000000000005,
+     "raw_15": 0.0006000000000000001,
+     "adj_13": 0.09033333333333333,
+     "adj_14": 0.041,
+     "adj_15": 0.021066666666666668
+    },
+    "dist_m_mean": 0.9822058980043198,
+    "lat_signed_mean": 0.04021652898749636,
+    "lat_abs_mean": 0.09208827201846617,
+    "head_abs_mean": 7.177822605672741,
+    "cost_mean": {
+     "stall": 0.01766666666666667,
+     "scuff": 0.004833333333333334,
+     "margin": 0.07288738192120486
+    },
+    "R_mean": -401.0721095066667,
+    "warmup": false
+   }
+  },
+  {
+   "steps": 3600000,
+   "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/surface_20261209/runs/v19_grip_medium/checkpoints/c3_3600k",
+   "at": "14:18:21",
+   "recent": {
+    "steps": 3600000,
+    "at": "14:18:21",
+    "sps": 590.3736400728089,
+    "episodes": 300,
+    "completed": 0.5233333333333333,
+    "stops": {
+     "tilt": 59,
+     "broke": 20,
+     "gyro": 36,
+     "heading": 28
+    },
+    "stall_rate": 0.0,
+    "completed_parquet": 0.5041322314049587,
+    "completed_other_surfaces": 0.5363128491620112,
+    "pi_rule_fault_rate": 0.25,
+    "above_adj": {
+     "raw_13": 0.0064,
+     "raw_14": 0.0030666666666666668,
+     "raw_15": 0.0006666666666666668,
+     "adj_13": 0.1138,
+     "adj_14": 0.04046666666666667,
+     "adj_15": 0.015
+    },
+    "dist_m_mean": 0.9372732489503316,
+    "lat_signed_mean": 0.03853351424392357,
+    "lat_abs_mean": 0.08736762129321832,
+    "head_abs_mean": 6.777371454300679,
+    "cost_mean": {
+     "stall": 0.0,
+     "scuff": 0.006500000000000001,
+     "margin": 0.10131765567623865
+    },
+    "R_mean": -491.78550614,
+    "warmup": false
+   }
+  },
+  {
+   "steps": 4000002,
+   "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/surface_20261209/runs/v19_grip_medium/checkpoints/c3_4000k",
+   "at": "14:31:17",
+   "recent": {
+    "steps": 4000002,
+    "at": "14:31:17",
+    "sps": 581.9327113172612,
+    "episodes": 300,
+    "completed": 0.5066666666666667,
+    "stops": {
+     "gyro": 39,
+     "broke": 18,
+     "tilt": 63,
+     "heading": 28
+    },
+    "stall_rate": 0.0,
+    "completed_parquet": 0.48739495798319327,
+    "completed_other_surfaces": 0.5193370165745856,
+    "pi_rule_fault_rate": 0.25333333333333335,
+    "above_adj": {
+     "raw_13": 0.006999999999999998,
+     "raw_14": 0.0030000000000000005,
+     "raw_15": 0.0007333333333333334,
+     "adj_13": 0.07553333333333334,
+     "adj_14": 0.02673333333333333,
+     "adj_15": 0.013933333333333332
+    },
+    "dist_m_mean": 0.9875583659635976,
+    "lat_signed_mean": 0.04200189385306171,
+    "lat_abs_mean": 0.09010449974520202,
+    "head_abs_mean": 7.415158033069223,
+    "cost_mean": {
+     "stall": 0.012666666666666672,
+     "scuff": 0.006,
+     "margin": 0.08427093526069299
+    },
+    "R_mean": -441.44425581999997,
+    "warmup": false
+   }
+  }
+ ],
+ "history": [
+  {
+   "steps": 100002,
+   "at": "12:39:27",
+   "sps": 609.1666728749253,
+   "episodes": 194,
+   "completed": 0.4381443298969072,
+   "stops": {
+    "broke": 17,
+    "gyro": 29,
+    "tilt": 44,
+    "heading": 19
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.4044943820224719,
+   "completed_other_surfaces": 0.4666666666666667,
+   "pi_rule_fault_rate": 0.23711340206185566,
+   "above_adj": {
+    "raw_13": 0.009896907216494845,
+    "raw_14": 0.00443298969072165,
+    "raw_15": 0.0016494845360824743,
+    "adj_13": 0.17061855670103093,
+    "adj_14": 0.06010309278350515,
+    "adj_15": 0.027113402061855668
+   },
+   "dist_m_mean": 0.8599478256971013,
+   "lat_signed_mean": 0.02982246523712638,
+   "lat_abs_mean": 0.09059661414789746,
+   "head_abs_mean": 7.306579205326523,
+   "cost_mean": {
+    "stall": 0.0077319587628865965,
+    "scuff": 0.0036082474226804126,
+    "margin": 0.09227343370593227
+   },
+   "R_mean": -575.520969613402,
+   "warmup": true
+  },
+  {
+   "steps": 200001,
+   "at": "12:42:12",
+   "sps": 607.6446390021215,
+   "episodes": 300,
+   "completed": 0.4666666666666667,
+   "stops": {
+    "tilt": 66,
+    "gyro": 40,
+    "heading": 25,
+    "broke": 29
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.415929203539823,
+   "completed_other_surfaces": 0.49732620320855614,
+   "pi_rule_fault_rate": 0.25666666666666665,
+   "above_adj": {
+    "raw_13": 0.009866666666666666,
+    "raw_14": 0.004333333333333333,
+    "raw_15": 0.0012,
+    "adj_13": 0.16920000000000002,
+    "adj_14": 0.0682,
+    "adj_15": 0.030133333333333335
+   },
+   "dist_m_mean": 0.9013008876804652,
+   "lat_signed_mean": 0.02950526051116541,
+   "lat_abs_mean": 0.08603805666488175,
+   "head_abs_mean": 6.963546108793501,
+   "cost_mean": {
+    "stall": 0.004333333333333333,
+    "scuff": 0.0035,
+    "margin": 0.08585591466464815
+   },
+   "R_mean": -517.5760860066666,
+   "warmup": false
+  },
+  {
+   "steps": 300000,
+   "at": "12:44:59",
+   "sps": 604.8979600984334,
+   "episodes": 300,
+   "completed": 0.47,
+   "stops": {
+    "broke": 23,
+    "gyro": 35,
+    "tilt": 85,
+    "heading": 16
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.44660194174757284,
+   "completed_other_surfaces": 0.48223350253807107,
+   "pi_rule_fault_rate": 0.30666666666666664,
+   "above_adj": {
+    "raw_13": 0.010599999999999998,
+    "raw_14": 0.0044666666666666665,
+    "raw_15": 0.0011333333333333334,
+    "adj_13": 0.12780000000000002,
+    "adj_14": 0.05426666666666667,
+    "adj_15": 0.0264
+   },
+   "dist_m_mean": 0.9038184287077339,
+   "lat_signed_mean": 0.028451032536872606,
+   "lat_abs_mean": 0.08409450225400138,
+   "head_abs_mean": 6.55713976390505,
+   "cost_mean": {
+    "stall": 0.0013333333333333335,
+    "scuff": 0.0041666666666666675,
+    "margin": 0.09277575334758764
+   },
+   "R_mean": -499.5552588533334,
+   "warmup": false
+  },
+  {
+   "steps": 400002,
+   "at": "12:47:45",
+   "sps": 604.3760252544735,
+   "episodes": 300,
+   "completed": 0.4866666666666667,
+   "stops": {
+    "tilt": 70,
+    "gyro": 36,
+    "heading": 22,
+    "broke": 26
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.4365079365079365,
+   "completed_other_surfaces": 0.5229885057471264,
+   "pi_rule_fault_rate": 0.2866666666666667,
+   "above_adj": {
+    "raw_13": 0.01046666666666667,
+    "raw_14": 0.004600000000000001,
+    "raw_15": 0.0009333333333333334,
+    "adj_13": 0.11760000000000001,
+    "adj_14": 0.049266666666666674,
+    "adj_15": 0.025666666666666667
+   },
+   "dist_m_mean": 0.8893724361606697,
+   "lat_signed_mean": 0.036862813356432336,
+   "lat_abs_mean": 0.09431716064363219,
+   "head_abs_mean": 7.056719889114825,
+   "cost_mean": {
+    "stall": 0.01766666666666667,
+    "scuff": 0.006166666666666667,
+    "margin": 0.09815783862624808
+   },
+   "R_mean": -550.9425050133333,
+   "warmup": false
+  },
+  {
+   "steps": 500001,
+   "at": "12:50:32",
+   "sps": 602.9741300969328,
+   "episodes": 300,
+   "completed": 0.51,
+   "stops": {
+    "gyro": 46,
+    "tilt": 59,
+    "heading": 21,
+    "broke": 21
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.44881889763779526,
+   "completed_other_surfaces": 0.5549132947976878,
+   "pi_rule_fault_rate": 0.24333333333333335,
+   "above_adj": {
+    "raw_13": 0.011066666666666667,
+    "raw_14": 0.0048000000000000004,
+    "raw_15": 0.0012,
+    "adj_13": 0.15666666666666665,
+    "adj_14": 0.066,
+    "adj_15": 0.030666666666666672
+   },
+   "dist_m_mean": 0.8935245510790011,
+   "lat_signed_mean": 0.030707254863031348,
+   "lat_abs_mean": 0.09020292829062809,
+   "head_abs_mean": 7.557513043113446,
+   "cost_mean": {
+    "stall": 0.031000000000000007,
+    "scuff": 0.005666666666666667,
+    "margin": 0.1002122558534865
+   },
+   "R_mean": -543.6643286,
+   "warmup": false
+  },
+  {
+   "steps": 600000,
+   "at": "12:53:18",
+   "sps": 602.800314721165,
+   "episodes": 300,
+   "completed": 0.5233333333333333,
+   "stops": {
+    "tilt": 59,
+    "broke": 22,
+    "gyro": 37,
+    "heading": 25
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.52,
+   "completed_other_surfaces": 0.5257142857142857,
+   "pi_rule_fault_rate": 0.21,
+   "above_adj": {
+    "raw_13": 0.012266666666666665,
+    "raw_14": 0.004333333333333333,
+    "raw_15": 0.0007333333333333334,
+    "adj_13": 0.1926,
+    "adj_14": 0.08606666666666667,
+    "adj_15": 0.034800000000000005
+   },
+   "dist_m_mean": 0.9291388395331333,
+   "lat_signed_mean": 0.02591155866169044,
+   "lat_abs_mean": 0.09313045488454968,
+   "head_abs_mean": 7.034848928851707,
+   "cost_mean": {
+    "stall": 0.011333333333333338,
+    "scuff": 0.0055,
+    "margin": 0.10035836985135947
+   },
+   "R_mean": -497.20755161999995,
+   "warmup": false
+  },
+  {
+   "steps": 700002,
+   "at": "12:56:05",
+   "sps": 602.4144442398364,
+   "episodes": 300,
+   "completed": 0.5333333333333333,
+   "stops": {
+    "heading": 24,
+    "tilt": 67,
+    "gyro": 29,
+    "broke": 20
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.4645669291338583,
+   "completed_other_surfaces": 0.5838150289017341,
+   "pi_rule_fault_rate": 0.2633333333333333,
+   "above_adj": {
+    "raw_13": 0.009333333333333334,
+    "raw_14": 0.0034000000000000002,
+    "raw_15": 0.0006666666666666668,
+    "adj_13": 0.12966666666666668,
+    "adj_14": 0.04793333333333333,
+    "adj_15": 0.02233333333333333
+   },
+   "dist_m_mean": 0.9537859978636474,
+   "lat_signed_mean": 0.03482309643914709,
+   "lat_abs_mean": 0.09404977083662525,
+   "head_abs_mean": 6.74368268547073,
+   "cost_mean": {
+    "stall": 0.006666666666666667,
+    "scuff": 0.004666666666666666,
+    "margin": 0.0945787465541797
+   },
+   "R_mean": -455.1680957833333,
+   "warmup": false
+  },
+  {
+   "steps": 800001,
+   "at": "12:58:53",
+   "sps": 601.5592558002757,
+   "episodes": 300,
+   "completed": 0.5066666666666667,
+   "stops": {
+    "tilt": 74,
+    "heading": 23,
+    "broke": 18,
+    "gyro": 33
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.40186915887850466,
+   "completed_other_surfaces": 0.5647668393782384,
+   "pi_rule_fault_rate": 0.32,
+   "above_adj": {
+    "raw_13": 0.007733333333333334,
+    "raw_14": 0.003,
+    "raw_15": 0.0007333333333333333,
+    "adj_13": 0.13793333333333332,
+    "adj_14": 0.04906666666666667,
+    "adj_15": 0.019799999999999998
+   },
+   "dist_m_mean": 0.9142835429422913,
+   "lat_signed_mean": 0.03870718619283651,
+   "lat_abs_mean": 0.08640116254969507,
+   "head_abs_mean": 6.9488440531537465,
+   "cost_mean": {
+    "stall": 0.005666666666666667,
+    "scuff": 0.004000000000000001,
+    "margin": 0.09454244929262329
+   },
+   "R_mean": -487.53939662333323,
+   "warmup": false
+  },
+  {
+   "steps": 900000,
+   "at": "13:01:42",
+   "sps": 600.5109915147461,
+   "episodes": 300,
+   "completed": 0.49333333333333335,
+   "stops": {
+    "gyro": 42,
+    "tilt": 73,
+    "heading": 25,
+    "broke": 12
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.4017857142857143,
+   "completed_other_surfaces": 0.5478723404255319,
+   "pi_rule_fault_rate": 0.29,
+   "above_adj": {
+    "raw_13": 0.008666666666666666,
+    "raw_14": 0.004200000000000001,
+    "raw_15": 0.0009333333333333334,
+    "adj_13": 0.14886666666666665,
+    "adj_14": 0.06353333333333334,
+    "adj_15": 0.02613333333333333
+   },
+   "dist_m_mean": 0.9008360160970087,
+   "lat_signed_mean": 0.03187793972714864,
+   "lat_abs_mean": 0.08703457855064968,
+   "head_abs_mean": 7.477415648169145,
+   "cost_mean": {
+    "stall": 0.002,
+    "scuff": 0.003666666666666667,
+    "margin": 0.09140974041050136
+   },
+   "R_mean": -509.3293318799999,
+   "warmup": false
+  },
+  {
+   "steps": 1000002,
+   "at": "13:04:32",
+   "sps": 599.2080388058134,
+   "episodes": 300,
+   "completed": 0.4866666666666667,
+   "stops": {
+    "gyro": 38,
+    "tilt": 71,
+    "heading": 22,
+    "broke": 23
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.4117647058823529,
+   "completed_other_surfaces": 0.5359116022099447,
+   "pi_rule_fault_rate": 0.26666666666666666,
+   "above_adj": {
+    "raw_13": 0.008466666666666667,
+    "raw_14": 0.004333333333333333,
+    "raw_15": 0.0012666666666666666,
+    "adj_13": 0.13006666666666666,
+    "adj_14": 0.0606,
+    "adj_15": 0.026866666666666667
+   },
+   "dist_m_mean": 0.9373757990181705,
+   "lat_signed_mean": 0.032327709920000204,
+   "lat_abs_mean": 0.09567372195695012,
+   "head_abs_mean": 7.405651268568445,
+   "cost_mean": {
+    "stall": 0.002,
+    "scuff": 0.004833333333333334,
+    "margin": 0.09420651878941433
+   },
+   "R_mean": -490.15985993,
+   "warmup": false
+  },
+  {
+   "steps": 1100001,
+   "at": "13:07:22",
+   "sps": 597.9687708385909,
+   "episodes": 300,
+   "completed": 0.47333333333333333,
+   "stops": {
+    "tilt": 74,
+    "heading": 26,
+    "gyro": 36,
+    "broke": 22
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.4690265486725664,
+   "completed_other_surfaces": 0.47593582887700536,
+   "pi_rule_fault_rate": 0.2733333333333333,
+   "above_adj": {
+    "raw_13": 0.006333333333333333,
+    "raw_14": 0.0031999999999999997,
+    "raw_15": 0.0012,
+    "adj_13": 0.12560000000000002,
+    "adj_14": 0.04866666666666667,
+    "adj_15": 0.020266666666666665
+   },
+   "dist_m_mean": 0.9078768406926353,
+   "lat_signed_mean": 0.031158097688765773,
+   "lat_abs_mean": 0.09435551525555458,
+   "head_abs_mean": 7.189982311283414,
+   "cost_mean": {
+    "stall": 0.0016666666666666668,
+    "scuff": 0.006000000000000001,
+    "margin": 0.08555789137135318
+   },
+   "R_mean": -532.33092695,
+   "warmup": false
+  },
+  {
+   "steps": 1200000,
+   "at": "13:10:12",
+   "sps": 597.4118059442891,
+   "episodes": 300,
+   "completed": 0.43333333333333335,
+   "stops": {
+    "tilt": 90,
+    "gyro": 33,
+    "heading": 32,
+    "broke": 15
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.4396551724137931,
+   "completed_other_surfaces": 0.42934782608695654,
+   "pi_rule_fault_rate": 0.3233333333333333,
+   "above_adj": {
+    "raw_13": 0.008466666666666667,
+    "raw_14": 0.003666666666666667,
+    "raw_15": 0.0010000000000000002,
+    "adj_13": 0.17813333333333334,
+    "adj_14": 0.07,
+    "adj_15": 0.027466666666666667
+   },
+   "dist_m_mean": 0.8972573029743203,
+   "lat_signed_mean": 0.02233371542602899,
+   "lat_abs_mean": 0.08761405361456848,
+   "head_abs_mean": 7.2328934408495416,
+   "cost_mean": {
+    "stall": 0.01133333333333334,
+    "scuff": 0.005,
+    "margin": 0.10871058275462149
+   },
+   "R_mean": -549.1950254100001,
+   "warmup": false
+  },
+  {
+   "steps": 1300002,
+   "at": "13:13:01",
+   "sps": 596.7265395545477,
+   "episodes": 300,
+   "completed": 0.43666666666666665,
+   "stops": {
+    "tilt": 85,
+    "heading": 35,
+    "broke": 17,
+    "gyro": 32
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.3925233644859813,
+   "completed_other_surfaces": 0.46113989637305697,
+   "pi_rule_fault_rate": 0.32666666666666666,
+   "above_adj": {
+    "raw_13": 0.008133333333333334,
+    "raw_14": 0.004,
+    "raw_15": 0.0008666666666666667,
+    "adj_13": 0.17513333333333334,
+    "adj_14": 0.06626666666666668,
+    "adj_15": 0.0258
+   },
+   "dist_m_mean": 0.8747267379419461,
+   "lat_signed_mean": 0.029539799394369057,
+   "lat_abs_mean": 0.08819538490418806,
+   "head_abs_mean": 7.438455835119994,
+   "cost_mean": {
+    "stall": 0.028333333333333346,
+    "scuff": 0.005833333333333334,
+    "margin": 0.09648093323552949
+   },
+   "R_mean": -573.40293618,
+   "warmup": false
+  },
+  {
+   "steps": 1400001,
+   "at": "13:15:52",
+   "sps": 595.9996575337574,
+   "episodes": 300,
+   "completed": 0.43,
+   "stops": {
+    "heading": 36,
+    "gyro": 34,
+    "tilt": 83,
+    "broke": 18
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.3805309734513274,
+   "completed_other_surfaces": 0.45989304812834225,
+   "pi_rule_fault_rate": 0.31666666666666665,
+   "above_adj": {
+    "raw_13": 0.008799999999999999,
+    "raw_14": 0.004266666666666668,
+    "raw_15": 0.0008,
+    "adj_13": 0.14073333333333332,
+    "adj_14": 0.05533333333333334,
+    "adj_15": 0.022600000000000002
+   },
+   "dist_m_mean": 0.8831051535450136,
+   "lat_signed_mean": 0.03197385371005761,
+   "lat_abs_mean": 0.08842945787562753,
+   "head_abs_mean": 7.918107918916584,
+   "cost_mean": {
+    "stall": 0.021000000000000008,
+    "scuff": 0.007666666666666666,
+    "margin": 0.09888300186843012
+   },
+   "R_mean": -574.3009645766666,
+   "warmup": false
+  },
+  {
+   "steps": 1500000,
+   "at": "13:18:45",
+   "sps": 594.8646455625559,
+   "episodes": 300,
+   "completed": 0.44333333333333336,
+   "stops": {
+    "gyro": 38,
+    "heading": 32,
+    "tilt": 82,
+    "broke": 15
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.40869565217391307,
+   "completed_other_surfaces": 0.4648648648648649,
+   "pi_rule_fault_rate": 0.30333333333333334,
+   "above_adj": {
+    "raw_13": 0.008333333333333335,
+    "raw_14": 0.004266666666666668,
+    "raw_15": 0.0009333333333333334,
+    "adj_13": 0.11166666666666666,
+    "adj_14": 0.0444,
+    "adj_15": 0.02033333333333333
+   },
+   "dist_m_mean": 0.8875372252031315,
+   "lat_signed_mean": 0.03602127052694388,
+   "lat_abs_mean": 0.0928500966052182,
+   "head_abs_mean": 7.733974415328639,
+   "cost_mean": {
+    "stall": 0.005,
+    "scuff": 0.004,
+    "margin": 0.10263875079752927
+   },
+   "R_mean": -547.5928771766667,
+   "warmup": false
+  },
+  {
+   "steps": 1600002,
+   "at": "13:21:35",
+   "sps": 594.4132307117094,
+   "episodes": 300,
+   "completed": 0.41333333333333333,
+   "stops": {
+    "gyro": 47,
+    "tilt": 76,
+    "broke": 19,
+    "heading": 34
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.415929203539823,
+   "completed_other_surfaces": 0.4117647058823529,
+   "pi_rule_fault_rate": 0.31,
+   "above_adj": {
+    "raw_13": 0.007866666666666666,
+    "raw_14": 0.0035333333333333336,
+    "raw_15": 0.0009333333333333334,
+    "adj_13": 0.10426666666666667,
+    "adj_14": 0.040400000000000005,
+    "adj_15": 0.020133333333333333
+   },
+   "dist_m_mean": 0.8491194665456703,
+   "lat_signed_mean": 0.02863477226327292,
+   "lat_abs_mean": 0.0865520839485708,
+   "head_abs_mean": 8.007867368947236,
+   "cost_mean": {
+    "stall": 0.0006666666666666668,
+    "scuff": 0.0033333333333333335,
+    "margin": 0.09128902985721854
+   },
+   "R_mean": -618.7501458433333,
+   "warmup": false
+  },
+  {
+   "steps": 1700001,
+   "at": "13:24:25",
+   "sps": 594.0037899861076,
+   "episodes": 300,
+   "completed": 0.43666666666666665,
+   "stops": {
+    "broke": 21,
+    "gyro": 43,
+    "heading": 26,
+    "tilt": 79
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.45217391304347826,
+   "completed_other_surfaces": 0.42702702702702705,
+   "pi_rule_fault_rate": 0.29,
+   "above_adj": {
+    "raw_13": 0.01,
+    "raw_14": 0.0038000000000000004,
+    "raw_15": 0.0008666666666666667,
+    "adj_13": 0.11353333333333335,
+    "adj_14": 0.0436,
+    "adj_15": 0.021
+   },
+   "dist_m_mean": 0.8585024030501741,
+   "lat_signed_mean": 0.03901825897383437,
+   "lat_abs_mean": 0.09079284820396324,
+   "head_abs_mean": 7.213531151815616,
+   "cost_mean": {
+    "stall": 0.0016666666666666668,
+    "scuff": 0.003833333333333333,
+    "margin": 0.09621645879218263
+   },
+   "R_mean": -585.6794463566667,
+   "warmup": false
+  },
+  {
+   "steps": 1800000,
+   "at": "13:27:16",
+   "sps": 593.5471500711402,
+   "episodes": 300,
+   "completed": 0.49333333333333335,
+   "stops": {
+    "tilt": 72,
+    "gyro": 35,
+    "heading": 21,
+    "broke": 24
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.46774193548387094,
+   "completed_other_surfaces": 0.5113636363636364,
+   "pi_rule_fault_rate": 0.28,
+   "above_adj": {
+    "raw_13": 0.007933333333333332,
+    "raw_14": 0.0037333333333333337,
+    "raw_15": 0.0008666666666666667,
+    "adj_13": 0.0898,
+    "adj_14": 0.03386666666666667,
+    "adj_15": 0.015733333333333335
+   },
+   "dist_m_mean": 0.9132557044815445,
+   "lat_signed_mean": 0.03862107352411815,
+   "lat_abs_mean": 0.09904261779887921,
+   "head_abs_mean": 6.492658031529448,
+   "cost_mean": {
+    "stall": 0.0010000000000000002,
+    "scuff": 0.003500000000000001,
+    "margin": 0.07929578894392961
+   },
+   "R_mean": -493.2843525433333,
+   "warmup": false
+  },
+  {
+   "steps": 1900002,
+   "at": "13:30:08",
+   "sps": 592.8309740900883,
+   "episodes": 300,
+   "completed": 0.4766666666666667,
+   "stops": {
+    "heading": 25,
+    "broke": 18,
+    "gyro": 41,
+    "tilt": 73
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.4365079365079365,
+   "completed_other_surfaces": 0.5057471264367817,
+   "pi_rule_fault_rate": 0.32,
+   "above_adj": {
+    "raw_13": 0.0096,
+    "raw_14": 0.004266666666666667,
+    "raw_15": 0.0008666666666666667,
+    "adj_13": 0.1226,
+    "adj_14": 0.049,
+    "adj_15": 0.022333333333333337
+   },
+   "dist_m_mean": 0.9065974508606236,
+   "lat_signed_mean": 0.037452038607480385,
+   "lat_abs_mean": 0.0895208120827494,
+   "head_abs_mean": 6.925252837975269,
+   "cost_mean": {
+    "stall": 0.01233333333333334,
+    "scuff": 0.004166666666666667,
+    "margin": 0.09181673247445672
+   },
+   "R_mean": -520.41446264,
+   "warmup": false
+  },
+  {
+   "steps": 2000001,
+   "at": "13:32:58",
+   "sps": 592.6587090843805,
+   "episodes": 300,
+   "completed": 0.48,
+   "stops": {
+    "heading": 22,
+    "tilt": 73,
+    "broke": 23,
+    "gyro": 38
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.4065040650406504,
+   "completed_other_surfaces": 0.5310734463276836,
+   "pi_rule_fault_rate": 0.31,
+   "above_adj": {
+    "raw_13": 0.012866666666666667,
+    "raw_14": 0.0054,
+    "raw_15": 0.0013333333333333335,
+    "adj_13": 0.15266666666666664,
+    "adj_14": 0.0614,
+    "adj_15": 0.028466666666666664
+   },
+   "dist_m_mean": 0.898086555916444,
+   "lat_signed_mean": 0.037604389996864926,
+   "lat_abs_mean": 0.09154058955697605,
+   "head_abs_mean": 6.676941069793617,
+   "cost_mean": {
+    "stall": 0.0,
+    "scuff": 0.003499999999999999,
+    "margin": 0.11848525262785303
+   },
+   "R_mean": -549.5934429733334,
+   "warmup": false
+  },
+  {
+   "steps": 2100000,
+   "at": "13:35:48",
+   "sps": 592.3554504674581,
+   "episodes": 300,
+   "completed": 0.4,
+   "stops": {
+    "broke": 31,
+    "tilt": 83,
+    "gyro": 41,
+    "heading": 25
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.35185185185185186,
+   "completed_other_surfaces": 0.4270833333333333,
+   "pi_rule_fault_rate": 0.32,
+   "above_adj": {
+    "raw_13": 0.010533333333333334,
+    "raw_14": 0.0034000000000000002,
+    "raw_15": 0.0008666666666666667,
+    "adj_13": 0.09906666666666666,
+    "adj_14": 0.043333333333333335,
+    "adj_15": 0.022733333333333335
+   },
+   "dist_m_mean": 0.8568684014257955,
+   "lat_signed_mean": 0.04154722431750225,
+   "lat_abs_mean": 0.08315963855901656,
+   "head_abs_mean": 7.4005611533302185,
+   "cost_mean": {
+    "stall": 0.006333333333333335,
+    "scuff": 0.004000000000000001,
+    "margin": 0.1102433244104384
+   },
+   "R_mean": -595.5820446666665,
+   "warmup": false
+  },
+  {
+   "steps": 2200002,
+   "at": "13:38:39",
+   "sps": 592.0255562107452,
+   "episodes": 300,
+   "completed": 0.44666666666666666,
+   "stops": {
+    "heading": 24,
+    "broke": 34,
+    "gyro": 47,
+    "tilt": 61
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.3739130434782609,
+   "completed_other_surfaces": 0.4918918918918919,
+   "pi_rule_fault_rate": 0.29,
+   "above_adj": {
+    "raw_13": 0.0062,
+    "raw_14": 0.002533333333333333,
+    "raw_15": 0.0010666666666666667,
+    "adj_13": 0.15093333333333334,
+    "adj_14": 0.061000000000000006,
+    "adj_15": 0.021466666666666665
+   },
+   "dist_m_mean": 0.8690574139210004,
+   "lat_signed_mean": 0.03865868198025003,
+   "lat_abs_mean": 0.08754234230650693,
+   "head_abs_mean": 7.294664122910123,
+   "cost_mean": {
+    "stall": 0.0026666666666666666,
+    "scuff": 0.0055,
+    "margin": 0.10322709575586703
+   },
+   "R_mean": -572.3172140300001,
+   "warmup": false
+  },
+  {
+   "steps": 2300001,
+   "at": "13:41:28",
+   "sps": 591.9360157635812,
+   "episodes": 300,
+   "completed": 0.44666666666666666,
+   "stops": {
+    "broke": 31,
+    "gyro": 44,
+    "tilt": 70,
+    "heading": 21
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.4,
+   "completed_other_surfaces": 0.48,
+   "pi_rule_fault_rate": 0.2833333333333333,
+   "above_adj": {
+    "raw_13": 0.005866666666666667,
+    "raw_14": 0.0023333333333333335,
+    "raw_15": 0.0006666666666666668,
+    "adj_13": 0.1276,
+    "adj_14": 0.0484,
+    "adj_15": 0.0182
+   },
+   "dist_m_mean": 0.8768020928150918,
+   "lat_signed_mean": 0.04111415501066473,
+   "lat_abs_mean": 0.08978801329731757,
+   "head_abs_mean": 6.990597596602555,
+   "cost_mean": {
+    "stall": 0.0,
+    "scuff": 0.004166666666666667,
+    "margin": 0.10278143608746831
+   },
+   "R_mean": -563.8697332833333,
+   "warmup": false
+  },
+  {
+   "steps": 2400000,
+   "at": "13:44:18",
+   "sps": 591.8046178743928,
+   "episodes": 300,
+   "completed": 0.5,
+   "stops": {
+    "heading": 21,
+    "tilt": 60,
+    "gyro": 48,
+    "broke": 21
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.47580645161290325,
+   "completed_other_surfaces": 0.5170454545454546,
+   "pi_rule_fault_rate": 0.23666666666666666,
+   "above_adj": {
+    "raw_13": 0.0082,
+    "raw_14": 0.004200000000000001,
+    "raw_15": 0.0007333333333333334,
+    "adj_13": 0.1264,
+    "adj_14": 0.04886666666666667,
+    "adj_15": 0.020466666666666668
+   },
+   "dist_m_mean": 0.9078555136819871,
+   "lat_signed_mean": 0.037159171075577584,
+   "lat_abs_mean": 0.09267013389010877,
+   "head_abs_mean": 6.9295580806920745,
+   "cost_mean": {
+    "stall": 0.01366666666666667,
+    "scuff": 0.003833333333333333,
+    "margin": 0.0899993644988233
+   },
+   "R_mean": -512.2011756033334,
+   "warmup": false
+  },
+  {
+   "steps": 2500002,
+   "at": "13:47:10",
+   "sps": 591.4668863683953,
+   "episodes": 300,
+   "completed": 0.42333333333333334,
+   "stops": {
+    "heading": 26,
+    "broke": 35,
+    "gyro": 46,
+    "tilt": 66
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.3178294573643411,
+   "completed_other_surfaces": 0.5029239766081871,
+   "pi_rule_fault_rate": 0.27666666666666667,
+   "above_adj": {
+    "raw_13": 0.009733333333333333,
+    "raw_14": 0.004600000000000001,
+    "raw_15": 0.0006,
+    "adj_13": 0.13579999999999998,
+    "adj_14": 0.058333333333333334,
+    "adj_15": 0.022866666666666664
+   },
+   "dist_m_mean": 0.8278888763180294,
+   "lat_signed_mean": 0.03612428132949962,
+   "lat_abs_mean": 0.08651826988258948,
+   "head_abs_mean": 6.830132653258359,
+   "cost_mean": {
+    "stall": 0.02166666666666667,
+    "scuff": 0.004333333333333333,
+    "margin": 0.10285748100307499
+   },
+   "R_mean": -633.9101104933333,
+   "warmup": false
+  },
+  {
+   "steps": 2600001,
+   "at": "13:49:59",
+   "sps": 591.457978507287,
+   "episodes": 300,
+   "completed": 0.44,
+   "stops": {
+    "gyro": 40,
+    "broke": 34,
+    "heading": 27,
+    "tilt": 67
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.325,
+   "completed_other_surfaces": 0.5166666666666667,
+   "pi_rule_fault_rate": 0.25666666666666665,
+   "above_adj": {
+    "raw_13": 0.007933333333333332,
+    "raw_14": 0.003866666666666667,
+    "raw_15": 0.0005333333333333334,
+    "adj_13": 0.114,
+    "adj_14": 0.04493333333333333,
+    "adj_15": 0.018799999999999997
+   },
+   "dist_m_mean": 0.8609236029088637,
+   "lat_signed_mean": 0.04954463343419788,
+   "lat_abs_mean": 0.09521383015644823,
+   "head_abs_mean": 6.995943278639983,
+   "cost_mean": {
+    "stall": 0.009666666666666667,
+    "scuff": 0.0033333333333333335,
+    "margin": 0.0853112420370569
+   },
+   "R_mean": -594.35487344,
+   "warmup": false
+  },
+  {
+   "steps": 2700000,
+   "at": "13:52:50",
+   "sps": 591.2183662228774,
+   "episodes": 300,
+   "completed": 0.47,
+   "stops": {
+    "broke": 28,
+    "gyro": 44,
+    "heading": 23,
+    "tilt": 64
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.39090909090909093,
+   "completed_other_surfaces": 0.5157894736842106,
+   "pi_rule_fault_rate": 0.25666666666666665,
+   "above_adj": {
+    "raw_13": 0.006533333333333333,
+    "raw_14": 0.002866666666666667,
+    "raw_15": 0.0003333333333333334,
+    "adj_13": 0.13353333333333334,
+    "adj_14": 0.05926666666666667,
+    "adj_15": 0.023399999999999997
+   },
+   "dist_m_mean": 0.9021322123412654,
+   "lat_signed_mean": 0.04027661687909711,
+   "lat_abs_mean": 0.09363547309904123,
+   "head_abs_mean": 6.76927695710204,
+   "cost_mean": {
+    "stall": 0.003333333333333333,
+    "scuff": 0.004166666666666667,
+    "margin": 0.08599948878199404
+   },
+   "R_mean": -537.8430252433334,
+   "warmup": false
+  },
+  {
+   "steps": 2800002,
+   "at": "13:55:41",
+   "sps": 591.0136389212305,
+   "episodes": 300,
+   "completed": 0.47,
+   "stops": {
+    "heading": 30,
+    "gyro": 28,
+    "broke": 28,
+    "tilt": 73
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.4375,
+   "completed_other_surfaces": 0.48936170212765956,
+   "pi_rule_fault_rate": 0.2733333333333333,
+   "above_adj": {
+    "raw_13": 0.0071333333333333335,
+    "raw_14": 0.0030000000000000005,
+    "raw_15": 0.0003333333333333334,
+    "adj_13": 0.12906666666666666,
+    "adj_14": 0.05393333333333333,
+    "adj_15": 0.021066666666666668
+   },
+   "dist_m_mean": 0.928111783571635,
+   "lat_signed_mean": 0.03184419750468143,
+   "lat_abs_mean": 0.08629315574118103,
+   "head_abs_mean": 7.4708777340832375,
+   "cost_mean": {
+    "stall": 0.01333333333333334,
+    "scuff": 0.0045000000000000005,
+    "margin": 0.08780548205176124
+   },
+   "R_mean": -502.32907051999996,
+   "warmup": false
+  },
+  {
+   "steps": 2900001,
+   "at": "13:58:30",
+   "sps": 590.9657863126431,
+   "episodes": 300,
+   "completed": 0.49333333333333335,
+   "stops": {
+    "gyro": 31,
+    "tilt": 71,
+    "broke": 21,
+    "heading": 29
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.5,
+   "completed_other_surfaces": 0.4885057471264368,
+   "pi_rule_fault_rate": 0.2733333333333333,
+   "above_adj": {
+    "raw_13": 0.007466666666666666,
+    "raw_14": 0.0035333333333333336,
+    "raw_15": 0.0009333333333333334,
+    "adj_13": 0.11633333333333336,
+    "adj_14": 0.04226666666666667,
+    "adj_15": 0.017333333333333333
+   },
+   "dist_m_mean": 0.9317123320376315,
+   "lat_signed_mean": 0.04255563368506143,
+   "lat_abs_mean": 0.09143838281190031,
+   "head_abs_mean": 7.392911187402172,
+   "cost_mean": {
+    "stall": 0.0010000000000000002,
+    "scuff": 0.005,
+    "margin": 0.08809888151285977
+   },
+   "R_mean": -486.2021437566667,
+   "warmup": false
+  },
+  {
+   "steps": 3000000,
+   "at": "14:01:19",
+   "sps": 590.9915863868732,
+   "episodes": 300,
+   "completed": 0.4766666666666667,
+   "stops": {
+    "heading": 24,
+    "tilt": 72,
+    "broke": 23,
+    "gyro": 38
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.4214876033057851,
+   "completed_other_surfaces": 0.5139664804469274,
+   "pi_rule_fault_rate": 0.26666666666666666,
+   "above_adj": {
+    "raw_13": 0.009933333333333332,
+    "raw_14": 0.004933333333333333,
+    "raw_15": 0.0010666666666666667,
+    "adj_13": 0.13653333333333337,
+    "adj_14": 0.0522,
+    "adj_15": 0.02206666666666667
+   },
+   "dist_m_mean": 0.9154302226041682,
+   "lat_signed_mean": 0.036083630367748004,
+   "lat_abs_mean": 0.08929217455210901,
+   "head_abs_mean": 7.24244967441885,
+   "cost_mean": {
+    "stall": 0.0010000000000000002,
+    "scuff": 0.003833333333333334,
+    "margin": 0.10187184556636908
+   },
+   "R_mean": -513.6617718800001,
+   "warmup": false
+  },
+  {
+   "steps": 3100002,
+   "at": "14:04:09",
+   "sps": 590.9209735951534,
+   "episodes": 300,
+   "completed": 0.5166666666666667,
+   "stops": {
+    "tilt": 64,
+    "gyro": 31,
+    "heading": 30,
+    "broke": 20
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.4344262295081967,
+   "completed_other_surfaces": 0.5730337078651685,
+   "pi_rule_fault_rate": 0.26666666666666666,
+   "above_adj": {
+    "raw_13": 0.008400000000000001,
+    "raw_14": 0.0037333333333333337,
+    "raw_15": 0.0006666666666666668,
+    "adj_13": 0.08839999999999999,
+    "adj_14": 0.03506666666666666,
+    "adj_15": 0.016999999999999998
+   },
+   "dist_m_mean": 0.9705705604640164,
+   "lat_signed_mean": 0.041788891208209396,
+   "lat_abs_mean": 0.09103357344287612,
+   "head_abs_mean": 7.1554553813572515,
+   "cost_mean": {
+    "stall": 0.0006666666666666668,
+    "scuff": 0.003666666666666667,
+    "margin": 0.07269140362365559
+   },
+   "R_mean": -427.0163194766667,
+   "warmup": false
+  },
+  {
+   "steps": 3200001,
+   "at": "14:07:00",
+   "sps": 590.6809983669235,
+   "episodes": 300,
+   "completed": 0.5433333333333333,
+   "stops": {
+    "heading": 28,
+    "tilt": 62,
+    "gyro": 32,
+    "broke": 15
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.44537815126050423,
+   "completed_other_surfaces": 0.6077348066298343,
+   "pi_rule_fault_rate": 0.26,
+   "above_adj": {
+    "raw_13": 0.009266666666666668,
+    "raw_14": 0.0030000000000000005,
+    "raw_15": 0.0006000000000000001,
+    "adj_13": 0.09033333333333333,
+    "adj_14": 0.041,
+    "adj_15": 0.021066666666666668
+   },
+   "dist_m_mean": 0.9822058980043198,
+   "lat_signed_mean": 0.04021652898749636,
+   "lat_abs_mean": 0.09208827201846617,
+   "head_abs_mean": 7.177822605672741,
+   "cost_mean": {
+    "stall": 0.01766666666666667,
+    "scuff": 0.004833333333333334,
+    "margin": 0.07288738192120486
+   },
+   "R_mean": -401.0721095066667,
+   "warmup": false
+  },
+  {
+   "steps": 3300000,
+   "at": "14:09:50",
+   "sps": 590.6317392161415,
+   "episodes": 300,
+   "completed": 0.5033333333333333,
+   "stops": {
+    "gyro": 32,
+    "broke": 24,
+    "tilt": 69,
+    "heading": 24
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.4126984126984127,
+   "completed_other_surfaces": 0.5689655172413793,
+   "pi_rule_fault_rate": 0.2733333333333333,
+   "above_adj": {
+    "raw_13": 0.0114,
+    "raw_14": 0.0037333333333333337,
+    "raw_15": 0.0002666666666666667,
+    "adj_13": 0.11253333333333335,
+    "adj_14": 0.052333333333333336,
+    "adj_15": 0.02426666666666667
+   },
+   "dist_m_mean": 0.9206472175923568,
+   "lat_signed_mean": 0.033376521345807764,
+   "lat_abs_mean": 0.08644607337229372,
+   "head_abs_mean": 6.938651727494669,
+   "cost_mean": {
+    "stall": 0.014000000000000004,
+    "scuff": 0.0033333333333333335,
+    "margin": 0.08436103440415615
+   },
+   "R_mean": -495.42104278666665,
+   "warmup": false
+  },
+  {
+   "steps": 3400002,
+   "at": "14:12:41",
+   "sps": 590.4600518824026,
+   "episodes": 300,
+   "completed": 0.53,
+   "stops": {
+    "tilt": 65,
+    "heading": 30,
+    "gyro": 26,
+    "broke": 20
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.4626865671641791,
+   "completed_other_surfaces": 0.5843373493975904,
+   "pi_rule_fault_rate": 0.2633333333333333,
+   "above_adj": {
+    "raw_13": 0.010933333333333335,
+    "raw_14": 0.0033333333333333335,
+    "raw_15": 0.00039999999999999996,
+    "adj_13": 0.1,
+    "adj_14": 0.0464,
+    "adj_15": 0.023266666666666665
+   },
+   "dist_m_mean": 0.9458588054068775,
+   "lat_signed_mean": 0.04260038099589328,
+   "lat_abs_mean": 0.09201206797425247,
+   "head_abs_mean": 7.0092225931478,
+   "cost_mean": {
+    "stall": 0.010666666666666668,
+    "scuff": 0.005500000000000001,
+    "margin": 0.09307228207066108
+   },
+   "R_mean": -462.6695092166667,
+   "warmup": false
+  },
+  {
+   "steps": 3500001,
+   "at": "14:15:31",
+   "sps": 590.400645004464,
+   "episodes": 300,
+   "completed": 0.5533333333333333,
+   "stops": {
+    "tilt": 62,
+    "heading": 32,
+    "gyro": 25,
+    "broke": 15
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.5398230088495575,
+   "completed_other_surfaces": 0.5614973262032086,
+   "pi_rule_fault_rate": 0.25333333333333335,
+   "above_adj": {
+    "raw_13": 0.006866666666666667,
+    "raw_14": 0.0029333333333333334,
+    "raw_15": 0.0005333333333333334,
+    "adj_13": 0.09040000000000001,
+    "adj_14": 0.036000000000000004,
+    "adj_15": 0.01746666666666667
+   },
+   "dist_m_mean": 0.9749042370460927,
+   "lat_signed_mean": 0.04361812255492445,
+   "lat_abs_mean": 0.09648075733552254,
+   "head_abs_mean": 7.050391522164222,
+   "cost_mean": {
+    "stall": 0.007000000000000002,
+    "scuff": 0.008,
+    "margin": 0.08288923831624026
+   },
+   "R_mean": -416.69561893,
+   "warmup": false
+  },
+  {
+   "steps": 3600000,
+   "at": "14:18:21",
+   "sps": 590.3736400728089,
+   "episodes": 300,
+   "completed": 0.5233333333333333,
+   "stops": {
+    "tilt": 59,
+    "broke": 20,
+    "gyro": 36,
+    "heading": 28
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.5041322314049587,
+   "completed_other_surfaces": 0.5363128491620112,
+   "pi_rule_fault_rate": 0.25,
+   "above_adj": {
+    "raw_13": 0.0064,
+    "raw_14": 0.0030666666666666668,
+    "raw_15": 0.0006666666666666668,
+    "adj_13": 0.1138,
+    "adj_14": 0.04046666666666667,
+    "adj_15": 0.015
+   },
+   "dist_m_mean": 0.9372732489503316,
+   "lat_signed_mean": 0.03853351424392357,
+   "lat_abs_mean": 0.08736762129321832,
+   "head_abs_mean": 6.777371454300679,
+   "cost_mean": {
+    "stall": 0.0,
+    "scuff": 0.006500000000000001,
+    "margin": 0.10131765567623865
+   },
+   "R_mean": -491.78550614,
+   "warmup": false
+  },
+  {
+   "steps": 3700002,
+   "at": "14:21:37",
+   "sps": 587.8605554403525,
+   "episodes": 300,
+   "completed": 0.4866666666666667,
+   "stops": {
+    "tilt": 65,
+    "gyro": 41,
+    "heading": 31,
+    "broke": 17
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.4789915966386555,
+   "completed_other_surfaces": 0.49171270718232046,
+   "pi_rule_fault_rate": 0.27666666666666667,
+   "above_adj": {
+    "raw_13": 0.006066666666666667,
+    "raw_14": 0.0026,
+    "raw_15": 0.0006,
+    "adj_13": 0.11386666666666669,
+    "adj_14": 0.0446,
+    "adj_15": 0.0176
+   },
+   "dist_m_mean": 0.8839425135383393,
+   "lat_signed_mean": 0.03780052811592691,
+   "lat_abs_mean": 0.0793857980427148,
+   "head_abs_mean": 7.079093100099114,
+   "cost_mean": {
+    "stall": 0.003,
+    "scuff": 0.004833333333333334,
+    "margin": 0.10333627676592061
+   },
+   "R_mean": -559.3706376700001,
+   "warmup": false
+  },
+  {
+   "steps": 3800001,
+   "at": "14:24:49",
+   "sps": 585.8598141292134,
+   "episodes": 300,
+   "completed": 0.51,
+   "stops": {
+    "tilt": 77,
+    "broke": 13,
+    "gyro": 39,
+    "heading": 18
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.4827586206896552,
+   "completed_other_surfaces": 0.5271739130434783,
+   "pi_rule_fault_rate": 0.2966666666666667,
+   "above_adj": {
+    "raw_13": 0.0074666666666666675,
+    "raw_14": 0.0036000000000000003,
+    "raw_15": 0.0009333333333333334,
+    "adj_13": 0.12040000000000002,
+    "adj_14": 0.04926666666666667,
+    "adj_15": 0.020266666666666665
+   },
+   "dist_m_mean": 0.9510829684413602,
+   "lat_signed_mean": 0.026732734323575792,
+   "lat_abs_mean": 0.08492577237688108,
+   "head_abs_mean": 6.45870926513899,
+   "cost_mean": {
+    "stall": 0.014666666666666672,
+    "scuff": 0.0045000000000000005,
+    "margin": 0.09596937453323028
+   },
+   "R_mean": -483.7764741133333,
+   "warmup": false
+  },
+  {
+   "steps": 3900000,
+   "at": "14:28:17",
+   "sps": 582.6394770345066,
+   "episodes": 300,
+   "completed": 0.5533333333333333,
+   "stops": {
+    "gyro": 33,
+    "tilt": 67,
+    "broke": 14,
+    "heading": 20
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.5043478260869565,
+   "completed_other_surfaces": 0.5837837837837838,
+   "pi_rule_fault_rate": 0.2833333333333333,
+   "above_adj": {
+    "raw_13": 0.006866666666666667,
+    "raw_14": 0.003466666666666667,
+    "raw_15": 0.0009333333333333334,
+    "adj_13": 0.07553333333333334,
+    "adj_14": 0.0312,
+    "adj_15": 0.013733333333333334
+   },
+   "dist_m_mean": 0.9919050412965146,
+   "lat_signed_mean": 0.039604932168121554,
+   "lat_abs_mean": 0.09195205477580365,
+   "head_abs_mean": 6.592498820688909,
+   "cost_mean": {
+    "stall": 0.02766666666666668,
+    "scuff": 0.0045000000000000005,
+    "margin": 0.07974254170453801
+   },
+   "R_mean": -416.2251333666667,
+   "warmup": false
+  },
+  {
+   "steps": 4000002,
+   "at": "14:31:17",
+   "sps": 581.9327113172612,
+   "episodes": 300,
+   "completed": 0.5066666666666667,
+   "stops": {
+    "gyro": 39,
+    "broke": 18,
+    "tilt": 63,
+    "heading": 28
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.48739495798319327,
+   "completed_other_surfaces": 0.5193370165745856,
+   "pi_rule_fault_rate": 0.25333333333333335,
+   "above_adj": {
+    "raw_13": 0.006999999999999998,
+    "raw_14": 0.0030000000000000005,
+    "raw_15": 0.0007333333333333334,
+    "adj_13": 0.07553333333333334,
+    "adj_14": 0.02673333333333333,
+    "adj_15": 0.013933333333333332
+   },
+   "dist_m_mean": 0.9875583659635976,
+   "lat_signed_mean": 0.04200189385306171,
+   "lat_abs_mean": 0.09010449974520202,
+   "head_abs_mean": 7.415158033069223,
+   "cost_mean": {
+    "stall": 0.012666666666666672,
+    "scuff": 0.006,
+    "margin": 0.08427093526069299
+   },
+   "R_mean": -441.44425581999997,
+   "warmup": false
+  },
+  {
+   "steps": 4100001,
+   "at": "14:34:09",
+   "sps": 581.9100617787575,
+   "episodes": 300,
+   "completed": 0.46,
+   "stops": {
+    "tilt": 62,
+    "broke": 23,
+    "heading": 29,
+    "gyro": 48
+   },
+   "stall_rate": 0.0,
+   "completed_parquet": 0.4496124031007752,
+   "completed_other_surfaces": 0.4678362573099415,
+   "pi_rule_fault_rate": 0.25,
+   "above_adj": {
+    "raw_13": 0.005600000000000001,
+    "raw_14": 0.002666666666666667,
+    "raw_15": 0.0008666666666666667,
+    "adj_13": 0.12906666666666666,
+    "adj_14": 0.0402,
+    "adj_15": 0.016999999999999998
+   },
+   "dist_m_mean": 0.94269798720301,
+   "lat_signed_mean": 0.035117747414551266,
+   "lat_abs_mean": 0.09039389654949898,
+   "head_abs_mean": 7.426622493463062,
+   "cost_mean": {
+    "stall": 0.004,
+    "scuff": 0.0051666666666666675,
+    "margin": 0.09633961728292573
+   },
+   "R_mean": -507.68942485333343,
+   "warmup": false
+  }
+ ],
+ "resumes": [],
+ "updated": "2026-12-09 14:36:40",
+ "pid": 45871,
+ "final": {
+  "steps": 4186701,
+  "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/surface_20261209/runs/v19_grip_medium/final/c3_final_4186k"
+ },
+ "done": true
+}

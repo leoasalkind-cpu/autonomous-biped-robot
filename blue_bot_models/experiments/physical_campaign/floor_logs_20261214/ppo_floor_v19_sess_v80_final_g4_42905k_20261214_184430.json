@@ -1,0 +1,128 @@
+{
+ "mode": "ppo_floor",
+ "cycles": [],
+ "events": [
+  {
+   "event": "STOPPED",
+   "reason": "floor trial refused: prerequisites not met (ppo_rehearsal_v19_sess_v80_final_g4_42905k_20261214_183016.json: gate FAIL)"
+  }
+ ],
+ "started": "2026-12-14T18:44:28",
+ "fake": false,
+ "windows_counts": {
+  "8": [
+   299,
+   613
+  ],
+  "7": [
+   122,
+   696
+  ],
+  "6": [
+   540,
+   804
+  ],
+  "5": [
+   551,
+   712
+  ],
+  "4": [
+   328,
+   642
+  ],
+  "3": [
+   141,
+   715
+  ],
+  "2": [
+   439,
+   703
+  ],
+  "1": [
+   412,
+   573
+  ]
+ },
+ "args": {
+  "walker": "v19_sess_v80_final_g4_42905k",
+  "cover": "both",
+  "mass_kg": 1.839,
+  "trial_note": "rug, continuous 30 s",
+  "seconds": 30.0,
+  "floor_seconds": 30.0,
+  "command": 0.025,
+  "stop_at": null,
+  "script": null,
+  "live_stop": false,
+  "turn": null,
+  "turn_at": null,
+  "heading_trim_deg": 0.0,
+  "heading_trim_ramp_s": 5.0,
+  "enable_motion": true,
+  "floor": true,
+  "floor_speed": 0.025,
+  "speed_dps": 15.0,
+  "recover": false,
+  "estimator": "extrap",
+  "home_only": false,
+  "hold_for_lowering": true,
+  "fake": false,
+  "fake_blocked": null,
+  "fake_txn_ms": 4.0,
+  "fake_limp": false,
+  "fake_dead_servo": null,
+  "fake_dead_at": 3.0,
+  "fake_stdin": false,
+  "dashboard_session": null,
+  "fake_static_tilt_deg": null
+ },
+ "policy": {
+  "walker": "v19_sess_v80_final_g4_42905k",
+  "source_run": "experiments/turn_models/turn_90_v3/runs/v3_20261205/best/ckpt_15418k.zip",
+  "selection": "12-14 v80 V80 final g4_42905k 42.91M walk residual (V80 precise fast walker: V60.2 g1_2162k trained to a robot-equivalent pitch of 10 deg (extreme cost outside 9-11), foot lift never below V60.2 (no upper limit), speed target +20 % every 3 h) with the v19_sess_v3late recipe: V17 hybrid stop + V3 turn, LATE",
+  "model_sha256": "7b804a1121f4e8880c6cf28bc03f90871af325685425101a517bf58d2ae3ff60",
+  "actor_sha256": "6492b51cb4cd322620c1debbb704a01c15d11d740f74f5effac4f0ccb7fa8ede",
+  "operating_mps": 0.025,
+  "trained_speeds": "V8 stack: 'pi' episodes 0 -> 0.025 m/s at 0.010 m/s^2 (Pi floor profile) + native 0.065 m/s",
+  "command_accel_mps2": 0.01,
+  "yaw_source": "gyro"
+ },
+ "reference": {
+  "override": null,
+  "effective_lift_m": 0.008568707491773601,
+  "shared_lift_m": 0.008568707491773601
+ },
+ "trial": {
+  "cover": "both",
+  "mass_kg": 1.839,
+  "note": "rug, continuous 30 s",
+  "command_mps": 0.025,
+  "seconds": 30.0,
+  "stop_at_s": null,
+  "turn": null,
+  "turn_at_s": null,
+  "heading_trim_deg": 0.0,
+  "heading_trim_ramp_s": 5.0
+ },
+ "tilt_rule": {
+  "base_deg": 15.0,
+  "forward_deg": 20.0,
+  "cap_deg": 20.0,
+  "formula": "boundary = base + (forward - base) * max(g_x,0)^2/(g_x^2+g_y^2), min cap; fault if tilt > boundary"
+ },
+ "floor_prerequisites": {
+  "rule": "latest rehearsal of this walker (name + actor sha256) passed its gate; suspended run optional",
+  "required": [
+   "ppo_rehearsal_v19_sess_v80_final_g4_42905k_20261214_183016.json: gate FAIL"
+  ],
+  "informational": "suspended (optional): none run",
+  "eligible": false
+ },
+ "summary": {},
+ "stop_reason": "floor trial refused: prerequisites not met (ppo_rehearsal_v19_sess_v80_final_g4_42905k_20261214_183016.json: gate FAIL)",
+ "ticks": [],
+ "commands_sent": {
+  "writes": 0,
+  "armed": false
+ }
+}

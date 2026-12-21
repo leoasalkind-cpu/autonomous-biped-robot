@@ -1,0 +1,22 @@
+[PASS] 1 floor_limits.json: max_tilt_deg 15.0, max_forward_tilt_deg 15.5
+[PASS] 1 standing / start / static checks and the other floor watchdogs unchanged
+[PASS] 2 pure forward: 15.49 passes, 15.51 stops, boundary 15.5
+[PASS] 2 pure forward: 15.0 .. 15.5 no longer stops (old uniform rule stopped at 15.0)
+[PASS] 3 pure roll left: 14.99 passes, 15.01 stops
+[PASS] 3 pure roll right: 14.99 passes, 15.01 stops
+[PASS] 4 backward pitch: 14.99 passes, 15.01 stops
+[PASS] 4 backward diagonals (+-135 deg): boundary 15.0
+[PASS] 5 diagonal 45 deg forward: boundary 15.25 (15.24 passes, 15.26 stops)
+[PASS] 5 right-side diagonal mirrors the left (-45 deg)
+[PASS] 5 roll consumes the forward margin: boundary falls monotonically 15.5 -> 15.0 from forward to sideways
+[PASS] 6 boundary within [15.0, 15.5] in every direction (cap 15.5)
+[PASS] 6 nothing above 15.5 total passes, in any direction
+[PASS] 6 upright: no fault, boundary 15.0
+[PASS] 7 refused: forward above the 15.5 cap
+[PASS] 7 refused: forward below base
+[PASS] 7 refused: base above cap
+[PASS] 7 old floor_limits without max_forward_tilt_deg = the old uniform rule
+[PASS] 7 invalid gravity (zero / NaN) is a fault
+[PASS] 7 pitch / roll signs: forward lean -> pitch +, right side down -> roll +
+
+20/20 passed: ALL TILT-RULE TESTS PASSED

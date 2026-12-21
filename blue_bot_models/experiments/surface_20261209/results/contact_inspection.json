@@ -1,0 +1,125 @@
+{
+ "opt": {
+  "cone": 0,
+  "impratio": 1.0,
+  "timestep_s": 0.001,
+  "noslip_iterations": 0
+ },
+ "geoms": {
+  "ground": {
+   "condim": 3,
+   "friction (slide, torsion m, roll m)": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref (timeconst s, damping ratio)": [
+    0.02,
+    1.0
+   ],
+   "solimp (dmin, dmax, width m, mid, power)": [
+    0.9,
+    0.95,
+    0.001,
+    0.5,
+    2.0
+   ],
+   "margin_m": 0.0
+  },
+  "right_foot_sole": {
+   "condim": 3,
+   "friction (slide, torsion m, roll m)": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref (timeconst s, damping ratio)": [
+    0.02,
+    1.0
+   ],
+   "solimp (dmin, dmax, width m, mid, power)": [
+    0.9,
+    0.95,
+    0.001,
+    0.5,
+    2.0
+   ],
+   "margin_m": 0.0
+  },
+  "right_foot_shoe": {
+   "condim": 3,
+   "friction (slide, torsion m, roll m)": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref (timeconst s, damping ratio)": [
+    0.02,
+    1.0
+   ],
+   "solimp (dmin, dmax, width m, mid, power)": [
+    0.9,
+    0.95,
+    0.001,
+    0.5,
+    2.0
+   ],
+   "margin_m": 0.0
+  },
+  "left_foot_sole": {
+   "condim": 3,
+   "friction (slide, torsion m, roll m)": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref (timeconst s, damping ratio)": [
+    0.02,
+    1.0
+   ],
+   "solimp (dmin, dmax, width m, mid, power)": [
+    0.9,
+    0.95,
+    0.001,
+    0.5,
+    2.0
+   ],
+   "margin_m": 0.0
+  },
+  "left_foot_shoe": {
+   "condim": 3,
+   "friction (slide, torsion m, roll m)": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref (timeconst s, damping ratio)": [
+    0.02,
+    1.0
+   ],
+   "solimp (dmin, dmax, width m, mid, power)": [
+    0.9,
+    0.95,
+    0.001,
+    0.5,
+    2.0
+   ],
+   "margin_m": 0.0
+  }
+ },
+ "surfaces_before": {
+  "parquet_mu": [
+   0.4,
+   0.5
+  ],
+  "mat_mu": [
+   0.725,
+   1.2
+  ],
+  "training_mu": [
+   0.5,
+   1.2
+  ]
+ },
+ "note": "condim 3 = sliding friction only; torsional (m) and rolling coefficients are inactive at condim 3. Contact uses the larger coefficient of the pair."
+}

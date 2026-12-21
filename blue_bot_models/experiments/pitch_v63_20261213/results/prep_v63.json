@@ -1,0 +1,296 @@
+{
+ "bundles": {
+  "v63_1_pitch_10": {
+   "name": "v19_sess_v63_1_pitch_10_5200k",
+   "how": "selected (beat V60.2 in selection)",
+   "bundle_sha256": "80d7845ab4032d8deb2d31f2ea570cb01791a7bccb195247550c9792b947d28d",
+   "open_loop_max_action_diff": 2.800112448575476e-07,
+   "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/pitch_v63_20261213/runs/v63_1_pitch_10/checkpoints/g0_5200k",
+   "dst": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v13/physical/pi_controller_ism330/artifacts/walkers/v19_sess_v63_1_pitch_10_5200k",
+   "pi_install": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/pitch_v63_20261213/pi_install/v19_sess_v63_1_pitch_10_5200k"
+  },
+  "v63_2_pitch_11": {
+   "name": "v19_sess_v63_2_pitch_11_5427k",
+   "how": "selected (beat V60.2 in selection)",
+   "bundle_sha256": "75936f9406e24ec58e2423dd3396d3f44353e948965cb2fb522f8b8f69c4c82b",
+   "open_loop_max_action_diff": 3.194006028550689e-07,
+   "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/pitch_v63_20261213/runs/v63_2_pitch_11/checkpoints/g0_5427k",
+   "dst": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v13/physical/pi_controller_ism330/artifacts/walkers/v19_sess_v63_2_pitch_11_5427k",
+   "pi_install": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/pitch_v63_20261213/pi_install/v19_sess_v63_2_pitch_11_5427k"
+  }
+ },
+ "started": "2026-12-13 03:29:58",
+ "launch": {
+  "rug": {
+   "V63.1 (g0_5200k)": {
+    "nominal": {
+     "n": 32,
+     "launch5_ok": 29,
+     "walk_ok": 29,
+     "stop_standing": 29,
+     "hold1_ok": 28,
+     "restart_reached": 29,
+     "restart_ok": 29,
+     "restart_ok_given_reached": "29/29",
+     "sequence_ok": 28,
+     "errors": 0
+    }
+   },
+   "V63.2 (g0_5427k)": {
+    "nominal": {
+     "n": 32,
+     "launch5_ok": 29,
+     "walk_ok": 29,
+     "stop_standing": 29,
+     "hold1_ok": 28,
+     "restart_reached": 29,
+     "restart_ok": 28,
+     "restart_ok_given_reached": "28/29",
+     "sequence_ok": 27,
+     "errors": 0
+    }
+   },
+   "V60.2 parent g1_2162k": {
+    "nominal": {
+     "n": 32,
+     "launch5_ok": 30,
+     "walk_ok": 30,
+     "stop_standing": 30,
+     "hold1_ok": 29,
+     "restart_reached": 30,
+     "restart_ok": 29,
+     "restart_ok_given_reached": "29/30",
+     "sequence_ok": 28,
+     "errors": 0
+    }
+   },
+   "V62.1 g0_6858k": {
+    "nominal": {
+     "n": 32,
+     "launch5_ok": 29,
+     "walk_ok": 29,
+     "stop_standing": 29,
+     "hold1_ok": 28,
+     "restart_reached": 29,
+     "restart_ok": 28,
+     "restart_ok_given_reached": "28/29",
+     "sequence_ok": 27,
+     "errors": 0
+    }
+   },
+   "V62.2 g1_5036k": {
+    "nominal": {
+     "n": 32,
+     "launch5_ok": 28,
+     "walk_ok": 28,
+     "stop_standing": 28,
+     "hold1_ok": 27,
+     "restart_reached": 28,
+     "restart_ok": 27,
+     "restart_ok_given_reached": "27/28",
+     "sequence_ok": 25,
+     "errors": 0
+    }
+   }
+  },
+  "parquet": {
+   "V63.1 (g0_5200k)": {
+    "nominal": {
+     "n": 32,
+     "launch5_ok": 30,
+     "walk_ok": 29,
+     "stop_standing": 27,
+     "hold1_ok": 27,
+     "restart_reached": 29,
+     "restart_ok": 27,
+     "sequence_ok": 26,
+     "restart_ok_given_reached": "27/29",
+     "first_stops": [
+      "gyro",
+      "heading"
+     ],
+     "restart_stops": [
+      "gyro",
+      "tilt (Pi rule)"
+     ]
+    },
+    "weakR": {
+     "n": 32,
+     "launch5_ok": 28,
+     "walk_ok": 27,
+     "stop_standing": 27,
+     "hold1_ok": 27,
+     "restart_reached": 27,
+     "restart_ok": 26,
+     "sequence_ok": 25,
+     "restart_ok_given_reached": "26/27",
+     "first_stops": [
+      "heading",
+      "tilt (Pi rule)"
+     ],
+     "restart_stops": [
+      "gyro"
+     ]
+    }
+   },
+   "V63.2 (g0_5427k)": {
+    "nominal": {
+     "n": 32,
+     "launch5_ok": 29,
+     "walk_ok": 27,
+     "stop_standing": 26,
+     "hold1_ok": 26,
+     "restart_reached": 27,
+     "restart_ok": 26,
+     "sequence_ok": 26,
+     "restart_ok_given_reached": "26/27",
+     "first_stops": [
+      "broke",
+      "gyro",
+      "heading"
+     ],
+     "restart_stops": [
+      "tilt (Pi rule)"
+     ]
+    },
+    "weakR": {
+     "n": 32,
+     "launch5_ok": 29,
+     "walk_ok": 28,
+     "stop_standing": 28,
+     "hold1_ok": 28,
+     "restart_reached": 28,
+     "restart_ok": 27,
+     "sequence_ok": 27,
+     "restart_ok_given_reached": "27/28",
+     "first_stops": [
+      "gyro",
+      "heading",
+      "tilt (Pi rule)"
+     ],
+     "restart_stops": [
+      "heading"
+     ]
+    }
+   },
+   "V60.2 parent g1_2162k": {
+    "nominal": {
+     "n": 32,
+     "launch5_ok": 30,
+     "walk_ok": 30,
+     "stop_standing": 28,
+     "hold1_ok": 28,
+     "restart_reached": 30,
+     "restart_ok": 28,
+     "sequence_ok": 27,
+     "restart_ok_given_reached": "28/30",
+     "first_stops": [
+      "gyro",
+      "tilt (Pi rule)"
+     ],
+     "restart_stops": [
+      "tilt (Pi rule)"
+     ]
+    },
+    "weakR": {
+     "n": 32,
+     "launch5_ok": 28,
+     "walk_ok": 27,
+     "stop_standing": 27,
+     "hold1_ok": 27,
+     "restart_reached": 27,
+     "restart_ok": 26,
+     "sequence_ok": 26,
+     "restart_ok_given_reached": "26/27",
+     "first_stops": [
+      "heading",
+      "tilt (Pi rule)"
+     ],
+     "restart_stops": [
+      "heading"
+     ]
+    }
+   },
+   "V62.1 g0_6858k": {
+    "nominal": {
+     "n": 32,
+     "launch5_ok": 31,
+     "walk_ok": 30,
+     "stop_standing": 29,
+     "hold1_ok": 29,
+     "restart_reached": 30,
+     "restart_ok": 29,
+     "sequence_ok": 29,
+     "restart_ok_given_reached": "29/30",
+     "first_stops": [
+      "gyro",
+      "heading"
+     ],
+     "restart_stops": [
+      "tilt (Pi rule)"
+     ]
+    },
+    "weakR": {
+     "n": 32,
+     "launch5_ok": 27,
+     "walk_ok": 26,
+     "stop_standing": 26,
+     "hold1_ok": 26,
+     "restart_reached": 26,
+     "restart_ok": 26,
+     "sequence_ok": 26,
+     "restart_ok_given_reached": "26/26",
+     "first_stops": [
+      "gyro",
+      "heading",
+      "tilt (Pi rule)"
+     ],
+     "restart_stops": []
+    }
+   },
+   "V62.2 g1_5036k": {
+    "nominal": {
+     "n": 32,
+     "launch5_ok": 29,
+     "walk_ok": 29,
+     "stop_standing": 28,
+     "hold1_ok": 28,
+     "restart_reached": 28,
+     "restart_ok": 28,
+     "sequence_ok": 27,
+     "restart_ok_given_reached": "28/28",
+     "first_stops": [
+      "heading",
+      "tilt (Pi rule)"
+     ],
+     "restart_stops": []
+    },
+    "weakR": {
+     "n": 32,
+     "launch5_ok": 29,
+     "walk_ok": 29,
+     "stop_standing": 29,
+     "hold1_ok": 29,
+     "restart_reached": 29,
+     "restart_ok": 28,
+     "sequence_ok": 27,
+     "restart_ok_given_reached": "28/29",
+     "first_stops": [
+      "heading",
+      "tilt (Pi rule)"
+     ],
+     "restart_stops": [
+      "heading"
+     ]
+    }
+   }
+  }
+ },
+ "plots": [
+  "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/pitch_v63_20261213/plots/training_v63.png",
+  "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/pitch_v63_20261213/plots/final_v63.png"
+ ],
+ "minutes": 4.9,
+ "desktop_zip": "/Users/leosalkind/Desktop/BlueBot_v63_pitch_clearance_20261213.zip",
+ "desktop_zip_sha256": "a1156a085c911e33f58b13b04189f24f8509817011c695164f827efd86b18f71"
+}

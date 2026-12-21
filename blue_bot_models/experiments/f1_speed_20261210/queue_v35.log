@@ -1,0 +1,19 @@
+2026-12-10 21:06:58 queue start: ['v35', 'v32.2', 'v34'], deadline 2026-12-11 04:00; checks so far {"v35": [{"k": 13600, "m": 15.59835194816081, "nominal": 5.673740794281793, "weakR": 15.59835194816081}], "v32.2": [{"k": 13600, "m": 20.828313380078633, "nominal": 4.347248082687265, "weakR": 20.828313380078633}], "v34": [{"k": 13600, "m": 15.344211604712793, "nominal": 5.817419045645398, "weakR": 15.344211604712793}]}
+2026-12-10 21:07:07 stop v32.2: runner 46719, trainer 46724 exited; final ln_final_14306k (steps 14306210)
+2026-12-10 21:07:10 stop v34: runner 46717, trainer 46726 exited; final ln_final_14297k (steps 14297600)
+2026-12-10 21:07:10 start v35: already running
+2026-12-10 21:11:56 stop v35: runner 46718, trainer 46725 exited; final ln_final_14527k (steps 14527840)
+2026-12-10 21:12:01 queue start: ['v36', 'v32.2', 'v34', 'v35'], deadline 2026-12-11 04:00; checks so far {"v35": [{"k": 13600, "m": 15.59835194816081, "nominal": 5.673740794281793, "weakR": 15.59835194816081}], "v32.2": [{"k": 13600, "m": 20.828313380078633, "nominal": 4.347248082687265, "weakR": 20.828313380078633}], "v34": [{"k": 13600, "m": 15.344211604712793, "nominal": 5.817419045645398, "weakR": 15.344211604712793}], "v36": []}
+2026-12-10 21:12:01 stop v32.2: runner None, no trainer running
+2026-12-10 21:12:01 stop v34: runner None, no trainer running
+2026-12-10 21:12:01 stop v35: runner None, no trainer running
+2026-12-10 21:12:01 start v36: runner 53557 (resumes from its newest checkpoint, steps 14500000)
+2026-12-10 21:28:37 v36 check 15.6M: drift nominal 4.3 / weakR 13.4 cm per m, completed [20, 18], >13 deg [1.76, 1.0775] (steps now 15600000)
+2026-12-10 21:32:04 stop v36: runner 53557, trainer 53558 exited; final ln_final_15954k (steps 15954010)
+2026-12-10 21:32:04 queue start: ['v37', 'v36', 'v32.2', 'v34', 'v35'], deadline 2026-12-11 04:00; checks so far {"v35": [{"k": 13600, "m": 15.59835194816081, "nominal": 5.673740794281793, "weakR": 15.59835194816081}], "v32.2": [{"k": 13600, "m": 20.828313380078633, "nominal": 4.347248082687265, "weakR": 20.828313380078633}], "v34": [{"k": 13600, "m": 15.344211604712793, "nominal": 5.817419045645398, "weakR": 15.344211604712793}], "v36": [{"k": 15600, "m": 13.405920861497039, "nominal": 4.305768944094644, "weakR": 13.405920861497039, "completed": [20, 18], "above13": [1.76, 1.0775]}], "v37": []}
+2026-12-10 21:32:04 stop v36: runner None, no trainer running
+2026-12-10 21:32:04 stop v32.2: runner None, no trainer running
+2026-12-10 21:32:04 stop v34: runner None, no trainer running
+2026-12-10 21:32:04 stop v35: runner None, no trainer running
+2026-12-10 21:32:04 start v37: runner 55535 (resumes from its newest checkpoint, steps 15900000)
+2026-12-10 21:57:41 v37 check 17.6M: drift nominal 4.4 / weakR 14.3 cm per m, completed [19, 20], >13 deg [1.671875, 1.05875] (steps now 17600000)

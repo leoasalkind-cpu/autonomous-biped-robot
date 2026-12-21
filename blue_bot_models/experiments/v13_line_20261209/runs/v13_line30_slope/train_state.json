@@ -1,0 +1,125 @@
+{
+ "arm": "v13_line30_slope",
+ "family": "v13",
+ "mode": "slope",
+ "weights": {
+  "ws": 0.1000424707032625
+ },
+ "walk_seconds": 30.0,
+ "cap_cm": 10.0,
+ "near_cm": 1.0,
+ "mix": [
+  [
+   0.55,
+   "parquet"
+  ],
+  [
+   0.15,
+   "medium"
+  ],
+  [
+   0.3,
+   "rug"
+  ]
+ ],
+ "parent": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v13/runs/v13_20261203/CL_straight/checkpoints/checkpoint_4000k",
+ "parent_sha256": "e5bf6d770b7505978b36c56533d5872923efe883871a948ff58bdc1e0406b3ed",
+ "parent_vecnormalize_sha256": "452863f49b54281a2ba9b556b85e7e70599af5809b3d4d984c1641f067ec808d",
+ "training_mass": "1.839 kg (1.76 V7 placement x0.98-1.02 + 79 g converter, position ESTIMATED, jittered)",
+ "ppo": {
+  "lr": 3e-05,
+  "clip": 0.1,
+  "kl": 0.01,
+  "epochs": 10,
+  "rollout": 4096,
+  "batch": 512,
+  "gamma": 0.99,
+  "lambda": 0.95
+ },
+ "started": "2026-12-09 19:53:00",
+ "deadline_unix": 1796871180.581202,
+ "budget_steps": 100000000,
+ "checkpoints": [],
+ "history": [
+  {
+   "steps": 100000,
+   "at": "19:55:05",
+   "sps": 830.67323931248,
+   "episodes": 75,
+   "completed": 0.8,
+   "stops": {
+    "tilt": 5,
+    "broke": 5,
+    "gyro": 4,
+    "heading": 1
+   },
+   "completed_by_surface": {
+    "medium": 1.0,
+    "parquet": 0.7,
+    "rug": 0.875
+   },
+   "cyc_cm_mean": 10.149449911909771,
+   "cyc_cm_median": 7.456267869814873,
+   "lat_end_abs_cm": 19.68883752055249,
+   "head_abs_deg": 5.589369040123284,
+   "dist_m_mean": 1.59194452068234,
+   "slope_deg_mean": 9.770344258794461,
+   "head_cyc_deg_mean": 3.4132449621545327,
+   "speed_mps_completed": 0.06208736043158966,
+   "line_cost_mean": {
+    "pow": 0.0,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -398.04363291016375
+   },
+   "R_mean": -1389.3183195102604,
+   "warmup": true
+  },
+  {
+   "steps": 200000,
+   "at": "19:57:06",
+   "sps": 825.7755466496061,
+   "episodes": 156,
+   "completed": 0.7756410256410257,
+   "stops": {
+    "tilt": 14,
+    "broke": 9,
+    "gyro": 5,
+    "heading": 7
+   },
+   "completed_by_surface": {
+    "medium": 0.92,
+    "parquet": 0.7108433734939759,
+    "rug": 0.8125
+   },
+   "cyc_cm_mean": 9.126570842504709,
+   "cyc_cm_median": 7.3092771237523095,
+   "lat_end_abs_cm": 17.834138891240954,
+   "head_abs_deg": 6.012142057633016,
+   "dist_m_mean": 1.5935997693307975,
+   "slope_deg_mean": 9.555562374668046,
+   "head_cyc_deg_mean": 3.531687916404452,
+   "speed_mps_completed": 0.06405951480540314,
+   "line_cost_mean": {
+    "pow": 0.0,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -354.5433315236251
+   },
+   "R_mean": -1411.8100465410669,
+   "warmup": false
+  }
+ ],
+ "resumes": [],
+ "updated": "2026-12-09 19:57:47",
+ "pid": 52731,
+ "final": {
+  "steps": 233415,
+  "stem": "experiments/v13_line_20261209/runs/v13_line30_slope/final/ln_final_233k"
+ },
+ "done": false
+}

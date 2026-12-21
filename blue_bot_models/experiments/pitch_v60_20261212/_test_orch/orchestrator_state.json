@@ -1,0 +1,746 @@
+{
+ "t0": 1797102893.820193,
+ "t0_str": "2026-12-12 14:14:53",
+ "arms": {
+  "v60_2_pitch_8_13": {
+   "gen": 1,
+   "incumbent": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/pitch_v60_20261212/_test_orch/runs/v60_2_pitch_8_13/checkpoints/g1_40k",
+   "status": "final",
+   "pid": null,
+   "started_once": true,
+   "resume": "start",
+   "events": [
+    {
+     "at": "14:14:53",
+     "event": "start",
+     "gen": 0,
+     "from": "start",
+     "pid": 15129
+    },
+    {
+     "at": "14:17:02",
+     "event": "stop",
+     "why": "rollback after round 1"
+    },
+    {
+     "at": "14:17:02",
+     "event": "start",
+     "gen": 1,
+     "from": "start",
+     "pid": 15384
+    }
+   ],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "14:17:00",
+     "candidate": "g0_24k",
+     "cand_steps": 24576,
+     "score_cand": -50.16858338805419,
+     "score_inc": -50.16858338805419,
+     "decision": "rollback",
+     "cand": {
+      "n": 4,
+      "good": 0.0,
+      "completed": 0.75,
+      "tilt_viol": 1.0,
+      "tilt_max_med": 14.74698559423804,
+      "dist_m": 2.378552441187103,
+      "drift_cm_per_m": 10.10447987022586,
+      "above13_s": 5.68,
+      "lift_mm": 4.426080162536708,
+      "step_mm": 12.727829549991883,
+      "stops": {
+       "tilt (Pi rule)": 1
+      },
+      "pitch_mean": 11.013499556566046,
+      "speed_mps": 0.07928508137290342,
+      "band": [
+       8.0,
+       13.0
+      ],
+      "band_err": 0.3745148059473493,
+      "in_band": 0.75
+     },
+     "inc": {
+      "n": 4,
+      "good": 0.0,
+      "completed": 0.75,
+      "tilt_viol": 1.0,
+      "tilt_max_med": 14.74698559423804,
+      "dist_m": 2.378552441187103,
+      "drift_cm_per_m": 10.10447987022586,
+      "above13_s": 5.68,
+      "lift_mm": 4.426080162536708,
+      "step_mm": 12.727829549991883,
+      "stops": {
+       "tilt (Pi rule)": 1
+      },
+      "pitch_mean": 11.013499556566046,
+      "speed_mps": 0.07928508137290342,
+      "band": [
+       8.0,
+       13.0
+      ],
+      "band_err": 0.3745148059473493,
+      "in_band": 0.75
+     },
+     "dev_deg": null
+    },
+    {
+     "round": 2,
+     "at": "14:18:20",
+     "candidate": "g1_16k",
+     "cand_steps": 16384,
+     "score_cand": -92.00004207456521,
+     "score_inc": -92.00004207456521,
+     "decision": "promote",
+     "cand": {
+      "n": 4,
+      "good": 0.0,
+      "completed": 0.5,
+      "tilt_viol": 0.75,
+      "tilt_max_med": 13.6442778950409,
+      "dist_m": 1.1485090060188963,
+      "drift_cm_per_m": 34.3584898227244,
+      "above13_s": 0.03,
+      "lift_mm": 5.025372599623534,
+      "step_mm": 9.413132967659283,
+      "stops": {
+       "heading": 2
+      },
+      "pitch_mean": 8.513843750502152,
+      "speed_mps": 0.038283633533963204,
+      "band": [
+       8.0,
+       13.0
+      ],
+      "band_err": 0.5985132134754174,
+      "in_band": 0.5
+     },
+     "inc": {
+      "n": 4,
+      "good": 0.0,
+      "completed": 0.5,
+      "tilt_viol": 0.75,
+      "tilt_max_med": 13.6442778950409,
+      "dist_m": 1.1485090060188963,
+      "drift_cm_per_m": 34.3584898227244,
+      "above13_s": 0.03,
+      "lift_mm": 5.025372599623534,
+      "step_mm": 9.413132967659283,
+      "stops": {
+       "heading": 2
+      },
+      "pitch_mean": 8.513843750502152,
+      "speed_mps": 0.038283633533963204,
+      "band": [
+       8.0,
+       13.0
+      ],
+      "band_err": 0.5985132134754174,
+      "in_band": 0.5
+     },
+     "dev_deg": null
+    },
+    {
+     "round": 3,
+     "at": "14:19:51",
+     "candidate": "g1_40k",
+     "cand_steps": 40376,
+     "score_cand": 89.18324253989846,
+     "score_inc": 89.18324253989846,
+     "decision": "promote",
+     "cand": {
+      "n": 4,
+      "good": 1.0,
+      "completed": 1.0,
+      "tilt_viol": 0.0,
+      "tilt_max_med": 10.561098057817686,
+      "dist_m": 1.9614205293981046,
+      "drift_cm_per_m": 4.712803797820998,
+      "above13_s": 0.0,
+      "lift_mm": 7.260811641079538,
+      "step_mm": 12.094331452815052,
+      "stops": {},
+      "pitch_mean": 5.89946448415594,
+      "speed_mps": 0.06538068431327015,
+      "band": [
+       8.0,
+       13.0
+      ],
+      "band_err": 2.1005355158440597,
+      "in_band": 0.0
+     },
+     "inc": {
+      "n": 4,
+      "good": 1.0,
+      "completed": 1.0,
+      "tilt_viol": 0.0,
+      "tilt_max_med": 10.561098057817686,
+      "dist_m": 1.9614205293981049,
+      "drift_cm_per_m": 4.712803797820998,
+      "above13_s": 0.0,
+      "lift_mm": 7.260811641079537,
+      "step_mm": 12.094331452815052,
+      "stops": {},
+      "pitch_mean": 5.89946448415594,
+      "speed_mps": 0.06538068431327015,
+      "band": [
+       8.0,
+       13.0
+      ],
+      "band_err": 2.1005355158440597,
+      "in_band": 0.0
+     },
+     "dev_deg": null
+    }
+   ]
+  },
+  "v60_3_pitch_10_13": {
+   "gen": 0,
+   "incumbent": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/pitch_v60_20261212/_test_orch/runs/v60_3_pitch_10_13/checkpoints/g0_70k",
+   "status": "final",
+   "pid": null,
+   "started_once": true,
+   "resume": "start",
+   "events": [
+    {
+     "at": "14:14:53",
+     "event": "start",
+     "gen": 0,
+     "from": "start",
+     "pid": 15130
+    }
+   ],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "14:17:00",
+     "candidate": "g0_24k",
+     "cand_steps": 24576,
+     "score_cand": -52.550981431076025,
+     "score_inc": -52.550981431076025,
+     "decision": "promote",
+     "cand": {
+      "n": 4,
+      "good": 0.0,
+      "completed": 0.75,
+      "tilt_viol": 1.0,
+      "tilt_max_med": 14.74698559423804,
+      "dist_m": 2.378552441187103,
+      "drift_cm_per_m": 10.10447987022586,
+      "above13_s": 5.68,
+      "lift_mm": 4.426080162536708,
+      "step_mm": 12.727829549991883,
+      "stops": {
+       "tilt (Pi rule)": 1
+      },
+      "pitch_mean": 11.013499556566046,
+      "speed_mps": 0.07928508137290342,
+      "band": [
+       10.0,
+       13.0
+      ],
+      "band_err": 0.6127546102495334,
+      "in_band": 0.25
+     },
+     "inc": {
+      "n": 4,
+      "good": 0.0,
+      "completed": 0.75,
+      "tilt_viol": 1.0,
+      "tilt_max_med": 14.74698559423804,
+      "dist_m": 2.378552441187103,
+      "drift_cm_per_m": 10.10447987022586,
+      "above13_s": 5.68,
+      "lift_mm": 4.426080162536708,
+      "step_mm": 12.727829549991883,
+      "stops": {
+       "tilt (Pi rule)": 1
+      },
+      "pitch_mean": 11.013499556566046,
+      "speed_mps": 0.07928508137290342,
+      "band": [
+       10.0,
+       13.0
+      ],
+      "band_err": 0.6127546102495334,
+      "in_band": 0.25
+     },
+     "dev_deg": null
+    },
+    {
+     "round": 2,
+     "at": "14:18:20",
+     "candidate": "g0_40k",
+     "cand_steps": 40960,
+     "score_cand": -102.00004207456521,
+     "score_inc": -102.00004207456521,
+     "decision": "promote",
+     "cand": {
+      "n": 4,
+      "good": 0.0,
+      "completed": 0.5,
+      "tilt_viol": 0.75,
+      "tilt_max_med": 13.6442778950409,
+      "dist_m": 1.1485090060188963,
+      "drift_cm_per_m": 34.3584898227244,
+      "above13_s": 0.03,
+      "lift_mm": 5.025372599623534,
+      "step_mm": 9.413132967659283,
+      "stops": {
+       "heading": 2
+      },
+      "pitch_mean": 8.513843750502152,
+      "speed_mps": 0.038283633533963204,
+      "band": [
+       10.0,
+       13.0
+      ],
+      "band_err": 1.5985132134754174,
+      "in_band": 0.5
+     },
+     "inc": {
+      "n": 4,
+      "good": 0.0,
+      "completed": 0.5,
+      "tilt_viol": 0.75,
+      "tilt_max_med": 13.6442778950409,
+      "dist_m": 1.1485090060188963,
+      "drift_cm_per_m": 34.3584898227244,
+      "above13_s": 0.03,
+      "lift_mm": 5.025372599623534,
+      "step_mm": 9.413132967659283,
+      "stops": {
+       "heading": 2
+      },
+      "pitch_mean": 8.513843750502152,
+      "speed_mps": 0.038283633533963204,
+      "band": [
+       10.0,
+       13.0
+      ],
+      "band_err": 1.5985132134754174,
+      "in_band": 0.5
+     },
+     "dev_deg": null
+    },
+    {
+     "round": 3,
+     "at": "14:19:51",
+     "candidate": "g0_70k",
+     "cand_steps": 70030,
+     "score_cand": 70.10365681277487,
+     "score_inc": 69.18324253989844,
+     "decision": "promote",
+     "cand": {
+      "n": 4,
+      "good": 1.0,
+      "completed": 1.0,
+      "tilt_viol": 0.0,
+      "tilt_max_med": 10.39362209241013,
+      "dist_m": 1.9558872775713803,
+      "drift_cm_per_m": 4.520761583906904,
+      "above13_s": 0.0,
+      "lift_mm": 7.364649495662729,
+      "step_mm": 12.532545174024605,
+      "stops": {},
+      "pitch_mean": 5.958630720487486,
+      "speed_mps": 0.06519624258571267,
+      "band": [
+       10.0,
+       13.0
+      ],
+      "band_err": 4.041369279512513,
+      "in_band": 0.0
+     },
+     "inc": {
+      "n": 4,
+      "good": 1.0,
+      "completed": 1.0,
+      "tilt_viol": 0.0,
+      "tilt_max_med": 10.561098057817686,
+      "dist_m": 1.9614205293981046,
+      "drift_cm_per_m": 4.712803797820998,
+      "above13_s": 0.0,
+      "lift_mm": 7.260811641079537,
+      "step_mm": 12.094331452815052,
+      "stops": {},
+      "pitch_mean": 5.899464484155939,
+      "speed_mps": 0.06538068431327015,
+      "band": [
+       10.0,
+       13.0
+      ],
+      "band_err": 4.100535515844061,
+      "in_band": 0.0
+     },
+     "dev_deg": 0.06163434724348901
+    }
+   ]
+  },
+  "v60_5_pitch_8_13": {
+   "gen": 0,
+   "incumbent": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/pitch_v60_20261212/_test_orch/runs/v60_5_pitch_8_13/checkpoints/g0_69k",
+   "status": "final",
+   "pid": null,
+   "started_once": true,
+   "resume": "start",
+   "events": [
+    {
+     "at": "14:14:53",
+     "event": "start",
+     "gen": 0,
+     "from": "start",
+     "pid": 15131
+    }
+   ],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "14:17:00",
+     "candidate": "g0_24k",
+     "cand_steps": 24576,
+     "score_cand": -25.483181358722373,
+     "score_inc": -25.483181358722373,
+     "decision": "promote",
+     "cand": {
+      "n": 4,
+      "good": 0.0,
+      "completed": 1.0,
+      "tilt_viol": 1.0,
+      "tilt_max_med": 15.932943166015367,
+      "dist_m": 2.934580671261216,
+      "drift_cm_per_m": 2.4144940356672655,
+      "above13_s": 5.260000000000001,
+      "lift_mm": 3.1663010485614294,
+      "step_mm": 19.510866796889637,
+      "stops": {},
+      "pitch_mean": 11.79439058901681,
+      "speed_mps": 0.09781935570870721,
+      "band": [
+       8.0,
+       13.0
+      ],
+      "band_err": 0.0,
+      "in_band": 1.0
+     },
+     "inc": {
+      "n": 4,
+      "good": 0.0,
+      "completed": 1.0,
+      "tilt_viol": 1.0,
+      "tilt_max_med": 15.932943166015367,
+      "dist_m": 2.934580671261216,
+      "drift_cm_per_m": 2.4144940356672655,
+      "above13_s": 5.260000000000001,
+      "lift_mm": 3.1663010485614294,
+      "step_mm": 19.510866796889637,
+      "stops": {},
+      "pitch_mean": 11.79439058901681,
+      "speed_mps": 0.09781935570870721,
+      "band": [
+       8.0,
+       13.0
+      ],
+      "band_err": 0.0,
+      "in_band": 1.0
+     },
+     "dev_deg": null
+    },
+    {
+     "round": 2,
+     "at": "14:18:20",
+     "candidate": "g0_40k",
+     "cand_steps": 40960,
+     "score_cand": -32.620377066183195,
+     "score_inc": -32.620377066183195,
+     "decision": "promote",
+     "cand": {
+      "n": 4,
+      "good": 0.0,
+      "completed": 0.75,
+      "tilt_viol": 1.0,
+      "tilt_max_med": 15.28563535881899,
+      "dist_m": 2.532717315880549,
+      "drift_cm_per_m": 3.973775112494342,
+      "above13_s": 1.145,
+      "lift_mm": 3.7192212671762697,
+      "step_mm": 15.612065589902066,
+      "stops": {
+       "tilt (Pi rule)": 1
+      },
+      "pitch_mean": 10.164701657128452,
+      "speed_mps": 0.08442391052935165,
+      "band": [
+       8.0,
+       13.0
+      ],
+      "band_err": 0.0,
+      "in_band": 1.0
+     },
+     "inc": {
+      "n": 4,
+      "good": 0.0,
+      "completed": 0.75,
+      "tilt_viol": 1.0,
+      "tilt_max_med": 15.28563535881899,
+      "dist_m": 2.532717315880549,
+      "drift_cm_per_m": 3.973775112494342,
+      "above13_s": 1.145,
+      "lift_mm": 3.7192212671762697,
+      "step_mm": 15.612065589902066,
+      "stops": {
+       "tilt (Pi rule)": 1
+      },
+      "pitch_mean": 10.164701657128452,
+      "speed_mps": 0.08442391052935164,
+      "band": [
+       8.0,
+       13.0
+      ],
+      "band_err": 0.0,
+      "in_band": 1.0
+     },
+     "dev_deg": null
+    },
+    {
+     "round": 3,
+     "at": "14:19:51",
+     "candidate": "g0_69k",
+     "cand_steps": 69230,
+     "score_cand": 84.33612037370108,
+     "score_inc": 84.11780998280456,
+     "decision": "promote",
+     "cand": {
+      "n": 4,
+      "good": 0.75,
+      "completed": 1.0,
+      "tilt_viol": 0.25,
+      "tilt_max_med": 11.794241397791215,
+      "dist_m": 3.399350710519802,
+      "drift_cm_per_m": 4.812680443728947,
+      "above13_s": 0.035,
+      "lift_mm": 4.905576472608683,
+      "step_mm": 17.790809083366334,
+      "stops": {},
+      "pitch_mean": 8.366309740117178,
+      "speed_mps": 0.11331169035066008,
+      "band": [
+       8.0,
+       13.0
+      ],
+      "band_err": 0.2532025844039052,
+      "in_band": 0.25
+     },
+     "inc": {
+      "n": 4,
+      "good": 0.75,
+      "completed": 1.0,
+      "tilt_viol": 0.25,
+      "tilt_max_med": 11.991453330470087,
+      "dist_m": 3.3828807773512097,
+      "drift_cm_per_m": 4.806313172053283,
+      "above13_s": 0.03,
+      "lift_mm": 4.854259359110858,
+      "step_mm": 18.282451991049264,
+      "stops": {},
+      "pitch_mean": 8.357807397629676,
+      "speed_mps": 0.11276269257837365,
+      "band": [
+       8.0,
+       13.0
+      ],
+      "band_err": 0.2598371446600982,
+      "in_band": 0.25
+     },
+     "dev_deg": 0.0
+    }
+   ]
+  },
+  "v60_6_pitch_10_13": {
+   "gen": 0,
+   "incumbent": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/pitch_v60_20261212/_test_orch/runs/v60_6_pitch_10_13/checkpoints/g0_69k",
+   "status": "final",
+   "pid": null,
+   "started_once": true,
+   "resume": "start",
+   "events": [
+    {
+     "at": "14:14:53",
+     "event": "start",
+     "gen": 0,
+     "from": "start",
+     "pid": 15132
+    }
+   ],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "14:17:00",
+     "candidate": "g0_24k",
+     "cand_steps": 24576,
+     "score_cand": -25.660850115783028,
+     "score_inc": -25.660850115783028,
+     "decision": "promote",
+     "cand": {
+      "n": 4,
+      "good": 0.0,
+      "completed": 1.0,
+      "tilt_viol": 1.0,
+      "tilt_max_med": 15.932943166015367,
+      "dist_m": 2.934580671261216,
+      "drift_cm_per_m": 2.4144940356672655,
+      "above13_s": 5.260000000000001,
+      "lift_mm": 3.1663010485614294,
+      "step_mm": 19.510866796889637,
+      "stops": {},
+      "pitch_mean": 11.79439058901681,
+      "speed_mps": 0.09781935570870721,
+      "band": [
+       10.0,
+       13.0
+      ],
+      "band_err": 0.017766875706065388,
+      "in_band": 0.75
+     },
+     "inc": {
+      "n": 4,
+      "good": 0.0,
+      "completed": 1.0,
+      "tilt_viol": 1.0,
+      "tilt_max_med": 15.932943166015367,
+      "dist_m": 2.934580671261216,
+      "drift_cm_per_m": 2.4144940356672655,
+      "above13_s": 5.260000000000001,
+      "lift_mm": 3.1663010485614294,
+      "step_mm": 19.510866796889637,
+      "stops": {},
+      "pitch_mean": 11.79439058901681,
+      "speed_mps": 0.09781935570870721,
+      "band": [
+       10.0,
+       13.0
+      ],
+      "band_err": 0.017766875706065388,
+      "in_band": 0.75
+     },
+     "dev_deg": null
+    },
+    {
+     "round": 2,
+     "at": "14:18:20",
+     "candidate": "g0_40k",
+     "cand_steps": 40960,
+     "score_cand": -39.149917552579865,
+     "score_inc": -39.149917552579865,
+     "decision": "promote",
+     "cand": {
+      "n": 4,
+      "good": 0.0,
+      "completed": 0.75,
+      "tilt_viol": 1.0,
+      "tilt_max_med": 15.28563535881899,
+      "dist_m": 2.532717315880549,
+      "drift_cm_per_m": 3.973775112494342,
+      "above13_s": 1.145,
+      "lift_mm": 3.7192212671762697,
+      "step_mm": 15.612065589902066,
+      "stops": {
+       "tilt (Pi rule)": 1
+      },
+      "pitch_mean": 10.164701657128452,
+      "speed_mps": 0.08442391052935165,
+      "band": [
+       10.0,
+       13.0
+      ],
+      "band_err": 0.6529540486396668,
+      "in_band": 0.5
+     },
+     "inc": {
+      "n": 4,
+      "good": 0.0,
+      "completed": 0.75,
+      "tilt_viol": 1.0,
+      "tilt_max_med": 15.28563535881899,
+      "dist_m": 2.532717315880549,
+      "drift_cm_per_m": 3.973775112494342,
+      "above13_s": 1.145,
+      "lift_mm": 3.7192212671762697,
+      "step_mm": 15.612065589902066,
+      "stops": {
+       "tilt (Pi rule)": 1
+      },
+      "pitch_mean": 10.164701657128452,
+      "speed_mps": 0.08442391052935165,
+      "band": [
+       10.0,
+       13.0
+      ],
+      "band_err": 0.6529540486396668,
+      "in_band": 0.5
+     },
+     "dev_deg": null
+    },
+    {
+     "round": 3,
+     "at": "14:19:51",
+     "candidate": "g0_69k",
+     "cand_steps": 69746,
+     "score_cand": 69.77567214711375,
+     "score_inc": 69.11780998280456,
+     "decision": "promote",
+     "cand": {
+      "n": 4,
+      "good": 0.75,
+      "completed": 1.0,
+      "tilt_viol": 0.25,
+      "tilt_max_med": 11.830285315722755,
+      "dist_m": 3.3711768870861905,
+      "drift_cm_per_m": 4.693142030791464,
+      "above13_s": 0.045,
+      "lift_mm": 4.848209674462089,
+      "step_mm": 17.98389344923533,
+      "stops": {},
+      "pitch_mean": 8.421978090331436,
+      "speed_mps": 0.11237256290287301,
+      "band": [
+       10.0,
+       13.0
+      ],
+      "band_err": 1.7049812662165225,
+      "in_band": 0.25
+     },
+     "inc": {
+      "n": 4,
+      "good": 0.75,
+      "completed": 1.0,
+      "tilt_viol": 0.25,
+      "tilt_max_med": 11.991453330470087,
+      "dist_m": 3.38288077735121,
+      "drift_cm_per_m": 4.806313172053283,
+      "above13_s": 0.03,
+      "lift_mm": 4.854259359110857,
+      "step_mm": 18.282451991049264,
+      "stops": {},
+      "pitch_mean": 8.357807397629676,
+      "speed_mps": 0.11276269257837367,
+      "band": [
+       10.0,
+       13.0
+      ],
+      "band_err": 1.7598371446600982,
+      "in_band": 0.25
+     },
+     "dev_deg": 0.0
+    }
+   ]
+  }
+ },
+ "round": 2,
+ "phase": "done",
+ "deadline": 1797103163.688294,
+ "controller_pid": 15127
+}

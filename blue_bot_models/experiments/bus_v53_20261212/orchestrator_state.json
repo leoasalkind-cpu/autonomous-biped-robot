@@ -1,0 +1,466 @@
+{
+ "t0": 1797132241.9419851,
+ "t0_str": "2026-12-12 22:24:01",
+ "arms": {
+  "v53_one_controller": {
+   "gen": 1,
+   "incumbent": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/bus_v53_20261212/runs/v53_one_controller/checkpoints/g1_4560k",
+   "status": "final",
+   "pid": null,
+   "started_once": true,
+   "resume": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/bus_v53_20261212/runs/v53_one_controller/checkpoints/g0_3200k",
+   "events": [
+    {
+     "at": "22:24:01",
+     "event": "start",
+     "gen": 0,
+     "from": "start",
+     "pid": 37041
+    },
+    {
+     "at": "23:57:11",
+     "event": "stop",
+     "why": "rollback after round 3"
+    },
+    {
+     "at": "23:57:11",
+     "event": "start",
+     "gen": 1,
+     "from": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/bus_v53_20261212/runs/v53_one_controller/checkpoints/g0_3200k",
+     "pid": 39807
+    }
+   ],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "22:56:30",
+     "candidate": "g0_1600k",
+     "cand_steps": 1600000,
+     "incumbent_was": "g0_1600k",
+     "wd": 5.0,
+     "foot_line_deg": 5.239924968633723,
+     "score_cand": 36.059259255415974,
+     "score_inc": 32.72941456653248,
+     "decision": "promote",
+     "cand": {
+      "n": 80,
+      "good": 0.5125,
+      "completed": 0.8375,
+      "tilt_viol": 0.3375,
+      "tilt_max_med": 12.104332489131982,
+      "dist_m": 2.275312710828161,
+      "drift_cm_per_m": 10.534433926432815,
+      "above13_s": 2.455,
+      "lift_mm": 8.960377505053186,
+      "step_mm": 17.288587291720482,
+      "stops": {
+       "tilt (Pi rule)": 10,
+       "heading": 3
+      }
+     },
+     "inc": {
+      "n": 80,
+      "good": 0.525,
+      "completed": 0.8625,
+      "tilt_viol": 0.3625,
+      "tilt_max_med": 12.04548832942303,
+      "dist_m": 2.2363618320413465,
+      "drift_cm_per_m": 12.00460187694049,
+      "above13_s": 2.93725,
+      "lift_mm": 8.183175353878216,
+      "step_mm": 15.98325933365344,
+      "stops": {
+       "tilt (Pi rule)": 7,
+       "heading": 2,
+       "ended": 2
+      }
+     },
+     "dev_deg": 1.6967094631572435
+    },
+    {
+     "round": 2,
+     "at": "23:27:20",
+     "candidate": "g0_3200k",
+     "cand_steps": 3200000,
+     "incumbent_was": "g0_3200k",
+     "wd": 5.0,
+     "foot_line_deg": 4.510187104079313,
+     "score_cand": 39.9883825373617,
+     "score_inc": 39.0047557833157,
+     "decision": "promote",
+     "cand": {
+      "n": 80,
+      "good": 0.525,
+      "completed": 0.8875,
+      "tilt_viol": 0.45,
+      "tilt_max_med": 12.632533068417912,
+      "dist_m": 2.604893564348931,
+      "drift_cm_per_m": 8.030276553063798,
+      "above13_s": 0.35250000000000004,
+      "lift_mm": 10.688755178723794,
+      "step_mm": 20.428290392719816,
+      "stops": {
+       "ended": 1,
+       "target jump > 0.12 rad": 1,
+       "gyro": 1,
+       "heading": 4,
+       "tilt (Pi rule)": 2
+      }
+     },
+     "inc": {
+      "n": 80,
+      "good": 0.525,
+      "completed": 0.9625,
+      "tilt_viol": 0.475,
+      "tilt_max_med": 12.625297841251857,
+      "dist_m": 2.7042585308388447,
+      "drift_cm_per_m": 8.393914762536376,
+      "above13_s": 0.41899999999999993,
+      "lift_mm": 10.190969489452264,
+      "step_mm": 20.294206026273013,
+      "stops": {
+       "ended": 1,
+       "heading": 1,
+       "tilt (Pi rule)": 1
+      }
+     },
+     "dev_deg": 2.160864359715569
+    },
+    {
+     "round": 3,
+     "at": "23:57:09",
+     "candidate": "g0_4600k",
+     "cand_steps": 4600000,
+     "incumbent_was": "g0_3200k",
+     "wd": 4.0,
+     "foot_line_deg": 3.6186039476171747,
+     "score_cand": 22.416200040973095,
+     "score_inc": 37.446168055941904,
+     "decision": "rollback",
+     "cand": {
+      "n": 80,
+      "good": 0.3875,
+      "completed": 0.725,
+      "tilt_viol": 0.4875,
+      "tilt_max_med": 12.91015581470905,
+      "dist_m": 2.310474108508599,
+      "drift_cm_per_m": 7.5317705220564495,
+      "above13_s": 1.3395,
+      "lift_mm": 9.619295253430833,
+      "step_mm": 20.04851380867992,
+      "stops": {
+       "tilt (Pi rule)": 9,
+       "heading": 8,
+       "gyro": 1,
+       "ended": 3,
+       "stale servo (Pi 120 ms)": 1
+      }
+     },
+     "inc": {
+      "n": 80,
+      "good": 0.475,
+      "completed": 0.8125,
+      "tilt_viol": 0.425,
+      "tilt_max_med": 12.436120006197843,
+      "dist_m": 2.3907662190538668,
+      "drift_cm_per_m": 6.355747067298386,
+      "above13_s": 1.4412500000000001,
+      "lift_mm": 9.559603811403415,
+      "step_mm": 19.593149255895657,
+      "stops": {
+       "tilt (Pi rule)": 8,
+       "ended": 1,
+       "heading": 5,
+       "stale servo (Pi 120 ms)": 1
+      }
+     },
+     "dev_deg": 2.727430739163095
+    },
+    {
+     "round": 4,
+     "at": "00:27:53",
+     "candidate": "g1_4560k",
+     "cand_steps": 4560920,
+     "incumbent_was": "g1_4560k",
+     "wd": 4.0,
+     "foot_line_deg": 4.441225312462566,
+     "score_cand": 35.75457577138407,
+     "score_inc": 32.44655631418662,
+     "decision": "promote",
+     "cand": {
+      "n": 80,
+      "good": 0.4625,
+      "completed": 0.825,
+      "tilt_viol": 0.4625,
+      "tilt_max_med": 12.704525415155237,
+      "dist_m": 2.5315581559651825,
+      "drift_cm_per_m": 6.343002894133884,
+      "above13_s": 0.7985000000000001,
+      "lift_mm": 9.626382238695555,
+      "step_mm": 20.31160976108231,
+      "stops": {
+       "tilt (Pi rule)": 9,
+       "gyro": 1,
+       "heading": 3,
+       "ended": 1
+      }
+     },
+     "inc": {
+      "n": 80,
+      "good": 0.45,
+      "completed": 0.825,
+      "tilt_viol": 0.4375,
+      "tilt_max_med": 12.524806263242073,
+      "dist_m": 2.4362125186690435,
+      "drift_cm_per_m": 7.520284436251904,
+      "above13_s": 1.0627499999999999,
+      "lift_mm": 9.723116039152208,
+      "step_mm": 19.696040496114488,
+      "stops": {
+       "tilt (Pi rule)": 8,
+       "gyro": 1,
+       "ended": 3,
+       "heading": 2
+      }
+     },
+     "dev_deg": 2.586512677445772
+    }
+   ]
+  },
+  "v53_two_controllers": {
+   "gen": 2,
+   "incumbent": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/bus_v53_20261212/runs/v53_two_controllers/checkpoints/g2_1357k",
+   "status": "final",
+   "pid": null,
+   "started_once": true,
+   "resume": "start",
+   "events": [
+    {
+     "at": "22:24:01",
+     "event": "start",
+     "gen": 0,
+     "from": "start",
+     "pid": 37042
+    },
+    {
+     "at": "23:27:22",
+     "event": "stop",
+     "why": "rollback after round 2"
+    },
+    {
+     "at": "23:27:22",
+     "event": "start",
+     "gen": 1,
+     "from": "start",
+     "pid": 38529
+    },
+    {
+     "at": "23:57:13",
+     "event": "stop",
+     "why": "rollback after round 3"
+    },
+    {
+     "at": "23:57:13",
+     "event": "start",
+     "gen": 2,
+     "from": "start",
+     "pid": 39825
+    }
+   ],
+   "rounds": [
+    {
+     "round": 1,
+     "at": "22:56:30",
+     "candidate": "g0_1600k",
+     "cand_steps": 1600000,
+     "incumbent_was": "start (v52_lock_off g2_2187k)",
+     "wd": 5.0,
+     "foot_line_deg": 5.8921013104542155,
+     "score_cand": 30.740191869574815,
+     "score_inc": 35.269472466909136,
+     "decision": "keep",
+     "cand": {
+      "n": 80,
+      "good": 0.4375,
+      "completed": 0.775,
+      "tilt_viol": 0.3625,
+      "tilt_max_med": 12.325443464257152,
+      "dist_m": 2.024671426218179,
+      "drift_cm_per_m": 7.5657611963034865,
+      "above13_s": 4.070749999999999,
+      "lift_mm": 7.284356877629433,
+      "step_mm": 15.038613234787457,
+      "stops": {
+       "tilt (Pi rule)": 11,
+       "heading": 6,
+       "gyro": 1
+      }
+     },
+     "inc": {
+      "n": 80,
+      "good": 0.4875,
+      "completed": 0.7875,
+      "tilt_viol": 0.3125,
+      "tilt_max_med": 11.963851286427538,
+      "dist_m": 1.9778890462779173,
+      "drift_cm_per_m": 8.81720899793502,
+      "above13_s": 2.4939999999999998,
+      "lift_mm": 7.397253633985253,
+      "step_mm": 14.189182842122316,
+      "stops": {
+       "tilt (Pi rule)": 11,
+       "heading": 5,
+       "gyro": 1
+      }
+     },
+     "dev_deg": 1.637806525404862
+    },
+    {
+     "round": 2,
+     "at": "23:27:20",
+     "candidate": "g0_3200k",
+     "cand_steps": 3200000,
+     "incumbent_was": "start (v52_lock_off g2_2187k)",
+     "wd": 5.0,
+     "foot_line_deg": 4.118917538133504,
+     "score_cand": 35.43691394678791,
+     "score_inc": 48.79956845039018,
+     "decision": "rollback",
+     "cand": {
+      "n": 80,
+      "good": 0.4625,
+      "completed": 0.9125,
+      "tilt_viol": 0.5125,
+      "tilt_max_med": 13.174352817151135,
+      "dist_m": 2.6932635556023543,
+      "drift_cm_per_m": 6.060360804617816,
+      "above13_s": 2.72075,
+      "lift_mm": 8.31939325755375,
+      "step_mm": 19.942847069334213,
+      "stops": {
+       "tilt (Pi rule)": 4,
+       "heading": 1,
+       "ended": 2
+      }
+     },
+     "inc": {
+      "n": 80,
+      "good": 0.6,
+      "completed": 0.975,
+      "tilt_viol": 0.3875,
+      "tilt_max_med": 11.961144666831698,
+      "dist_m": 2.5032669155721443,
+      "drift_cm_per_m": 8.429050352665623,
+      "above13_s": 0.5255000000000001,
+      "lift_mm": 8.554395216869917,
+      "step_mm": 18.096683853748562,
+      "stops": {
+       "ended": 1,
+       "gyro": 1
+      }
+     },
+     "dev_deg": 2.3024252863080927
+    },
+    {
+     "round": 3,
+     "at": "23:57:09",
+     "candidate": "g1_1400k",
+     "cand_steps": 1400000,
+     "incumbent_was": "start (v52_lock_off g2_2187k)",
+     "wd": 5.0,
+     "foot_line_deg": 5.8708268038451585,
+     "score_cand": 31.422734637468977,
+     "score_inc": 42.1453152905985,
+     "decision": "rollback",
+     "cand": {
+      "n": 80,
+      "good": 0.45,
+      "completed": 0.8,
+      "tilt_viol": 0.4375,
+      "tilt_max_med": 12.284211399185681,
+      "dist_m": 2.142481057920926,
+      "drift_cm_per_m": 6.563537970870142,
+      "above13_s": 2.13825,
+      "lift_mm": 7.501514273430458,
+      "step_mm": 17.09680531355191,
+      "stops": {
+       "tilt (Pi rule)": 9,
+       "ended": 1,
+       "gyro": 2,
+       "heading": 4
+      }
+     },
+     "inc": {
+      "n": 80,
+      "good": 0.525,
+      "completed": 0.8375,
+      "tilt_viol": 0.3625,
+      "tilt_max_med": 11.892826755678211,
+      "dist_m": 2.2009198934244814,
+      "drift_cm_per_m": 7.119441821823155,
+      "above13_s": 2.2895000000000003,
+      "lift_mm": 7.652427812639546,
+      "step_mm": 17.199789371597422,
+      "stops": {
+       "tilt (Pi rule)": 6,
+       "ended": 1,
+       "heading": 5,
+       "gyro": 1
+      }
+     },
+     "dev_deg": 1.3557128958343785
+    },
+    {
+     "round": 4,
+     "at": "00:27:53",
+     "candidate": "g2_1357k",
+     "cand_steps": 1357620,
+     "incumbent_was": "g2_1357k",
+     "wd": 5.0,
+     "foot_line_deg": 5.311936136226136,
+     "score_cand": 44.86612999010363,
+     "score_inc": 43.100082364235504,
+     "decision": "promote",
+     "cand": {
+      "n": 80,
+      "good": 0.5375,
+      "completed": 0.8875,
+      "tilt_viol": 0.375,
+      "tilt_max_med": 12.186619471818391,
+      "dist_m": 2.3569532432976077,
+      "drift_cm_per_m": 6.8517012214362225,
+      "above13_s": 1.4075,
+      "lift_mm": 7.98522134357925,
+      "step_mm": 17.59561830378421,
+      "stops": {
+       "tilt (Pi rule)": 7,
+       "gyro": 1,
+       "ended": 1
+      }
+     },
+     "inc": {
+      "n": 80,
+      "good": 0.55,
+      "completed": 0.8875,
+      "tilt_viol": 0.3875,
+      "tilt_max_med": 12.458479661619204,
+      "dist_m": 2.239877602883298,
+      "drift_cm_per_m": 7.461846832298738,
+      "above13_s": 1.28975,
+      "lift_mm": 7.8459872084923985,
+      "step_mm": 16.733292223537944,
+      "stops": {
+       "tilt (Pi rule)": 7,
+       "gyro": 2
+      }
+     },
+     "dev_deg": 1.3797242390985731
+    }
+   ]
+  }
+ },
+ "round": 3,
+ "phase": "done",
+ "deadline": 1797139441.8591008,
+ "controller_pid": 37040
+}

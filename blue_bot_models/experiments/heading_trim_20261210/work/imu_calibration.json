@@ -1,0 +1,223 @@
+{
+  "method": "z from upright (5 s hold); forward azimuth = circular mean of all measured lean directions (forward and left, every attempt) about the measured up, relative to an exact 180 deg flip of the previous frame; y = z x x",
+  "leans": [
+    {
+      "pose": "forward",
+      "strict": false,
+      "tilt_deg": 29.6,
+      "azimuth_vs_flip_deg": -10.23
+    },
+    {
+      "pose": "left",
+      "strict": false,
+      "tilt_deg": 41.71,
+      "azimuth_vs_flip_deg": 6.63
+    },
+    {
+      "pose": "forward",
+      "strict": true,
+      "tilt_deg": 24.95,
+      "azimuth_vs_flip_deg": 12.03
+    },
+    {
+      "pose": "left",
+      "strict": true,
+      "tilt_deg": 18.11,
+      "azimuth_vs_flip_deg": -8.66
+    }
+  ],
+  "azimuth_mean_deg": -0.06,
+  "azimuth_sd_deg": 11.08,
+  "azimuth_sem_deg": 5.54,
+  "det": 0.9999993713802657,
+  "orthonormal_err": 6.286197342664224e-07,
+  "sensor_to_robot": [
+    [
+      -0.9999626948350403,
+      0.00019207302590211852,
+      -0.008635510723945508
+    ],
+    [
+      0.00036265239633306206,
+      -0.9979372976334343,
+      -0.06419026293436961
+    ],
+    [
+      -0.00863,
+      -0.064191,
+      0.9979
+    ]
+  ],
+  "change_vs_old_deg": 179.97,
+  "change_axis_old_robot_frame": [
+    -0.022,
+    0.014,
+    -1.0
+  ],
+  "nearest_axis_mapping": {
+    "robot x (forward)": "-x",
+    "robot y (left)": "-y",
+    "robot z (up)": "+z"
+  },
+  "residual_from_nearest_axes_deg": 3.71,
+  "board_tilt_from_sensor_z_deg": 3.71,
+  "imu_calibrate_fit_single_lean": {
+    "sensor_to_robot": [
+      [
+        -0.9776904123915283,
+        -0.20890701970072914,
+        -0.021893255524074198
+      ],
+      [
+        0.20987366492470347,
+        -0.9758262013206789,
+        -0.060956057681807306
+      ],
+      [
+        -0.00863,
+        -0.064191,
+        0.9979
+      ]
+    ],
+    "left_alignment": {
+      "along_y": 0.9238228305768902,
+      "along_x": 0.3489585126895752
+    },
+    "problems": [],
+    "differs_from_combined_deg": 12.09,
+    "why_not_used": "uses only the latest forward lean for x; the hand leans scatter +-10 deg in azimuth"
+  },
+  "corrected_gravity": {
+    "forward": [
+      0.4862,
+      -0.0872,
+      -0.8695
+    ],
+    "left": [
+      -0.0775,
+      0.6609,
+      -0.7465
+    ],
+    "forward_strict": [
+      0.4125,
+      0.0884,
+      -0.9067
+    ],
+    "left_strict": [
+      0.0465,
+      0.3074,
+      -0.9504
+    ],
+    "upright": [
+      0.0,
+      0.0,
+      -1.0
+    ]
+  },
+  "poses": {
+    "upright": {
+      "down": [
+        0.00863,
+        0.064191,
+        -0.9979
+      ],
+      "spread_deg": 0.21,
+      "gyro_rms_dps": 0.24,
+      "n": 1050,
+      "seconds": 5.0,
+      "tilt_from_upright_deg": null,
+      "old_calibration_gravity_robot": [
+        -0.0436,
+        0.0276,
+        -0.9987
+      ],
+      "old_calibration_pitch_roll_deg": [
+        -2.5,
+        -1.58
+      ],
+      "startup": {
+        "chip_rate_hz_measured": 220.8,
+        "bias_dps": [
+          0.293,
+          -0.589,
+          -0.156
+        ],
+        "accel_norm_g": 1.0243,
+        "samples": 222
+      },
+      "time": "2026-12-09 00:59:40",
+      "rejects": {}
+    },
+    "forward": {
+      "down": [
+        -0.404591,
+        -0.029922,
+        -0.914008
+      ],
+      "spread_deg": 1.97,
+      "gyro_rms_dps": 2.48,
+      "n": 192,
+      "seconds": 3.0,
+      "tilt_from_upright_deg": 24.95,
+      "old_calibration_gravity_robot": [
+        -0.4517,
+        -0.0634,
+        -0.8899
+      ],
+      "old_calibration_pitch_roll_deg": [
+        -26.91,
+        4.08
+      ],
+      "startup": {
+        "chip_rate_hz_measured": 220.8,
+        "bias_dps": [
+          0.546,
+          -0.539,
+          -0.152
+        ],
+        "accel_norm_g": 1.014,
+        "samples": 222
+      },
+      "time": "2026-12-09 01:02:17",
+      "rejects": {},
+      "strict": true
+    },
+    "left": {
+      "down": [
+        -0.038168,
+        -0.245757,
+        -0.96858
+      ],
+      "spread_deg": 0.87,
+      "gyro_rms_dps": 2.99,
+      "n": 199,
+      "seconds": 3.0,
+      "tilt_from_upright_deg": 18.11,
+      "old_calibration_gravity_robot": [
+        -0.0882,
+        -0.2811,
+        -0.9556
+      ],
+      "old_calibration_pitch_roll_deg": [
+        -5.28,
+        16.39
+      ],
+      "startup": {
+        "chip_rate_hz_measured": 220.8,
+        "bias_dps": [
+          0.459,
+          -0.448,
+          0.244
+        ],
+        "accel_norm_g": 1.0276,
+        "samples": 222
+      },
+      "time": "2026-12-09 01:03:06",
+      "rejects": {},
+      "strict": true
+    }
+  },
+  "created": "2026-12-09T01:03:45",
+  "reader": "walker ISM330Reader (complementary-filter gravity), held() stillness rules",
+  "note": "fixed mounting rotation; not re-zeroed during walking"
+}

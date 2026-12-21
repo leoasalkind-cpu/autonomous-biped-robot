@@ -1,0 +1,1297 @@
+{
+ "cycle": 2,
+ "spec": {
+  "cycle": 2,
+  "idea": "L: R recipe + backward-fall floor + drag penalty 10x lighter; R: continue from c1 ckpt_584k; S: slippery / extreme floors",
+  "hours": 1.0,
+  "ckpt_min": 15.0,
+  "profile": "LATE_SLOW",
+  "v_turn": 0.025,
+  "base_turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v3/runs/v3_20261205/best/ckpt_15418k.zip",
+  "base_stop": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/night_v17/runs/v17_20261205/S_hybrid_res/checkpoints/checkpoint_3500k.zip",
+  "tracks": {
+   "L": {
+    "run": "c2_L_plan_backfloor",
+    "n_envs": 3,
+    "idea": "left only from V3: plan tracking x3 (as R), backward floor P_LO 5 k_lo 1.0, drag k 0.05 (was 0.5)",
+    "config": {
+     "tag": "C2L",
+     "kind": "turn",
+     "direction": 1.0,
+     "parent_zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v3/runs/v3_20261205/best/ckpt_15418k.zip",
+     "profile": "LATE_SLOW",
+     "v_turn": 0.025,
+     "train_overrides": {
+      "reward": {
+       "w_head_hold": 0.4,
+       "head_free_deg": 1.0,
+       "head_full_deg": 5.0
+      },
+      "train": {
+       "p_90": 1.0,
+       "p_noturn": 0.0,
+       "angle_deg": [
+        90.0,
+        90.0
+       ]
+      }
+     },
+     "stop_reward": {
+      "w_slip": 0.8,
+      "slip_free_mmps": 1.0,
+      "slip_full_mmps": 15.0,
+      "w_speed": 1.0,
+      "speed_full": 0.015
+     },
+     "rew4": {
+      "w_plan": 1.0,
+      "plan_free_deg": 2.0,
+      "plan_full_deg": 15.0,
+      "near_deg": 20.0,
+      "w_over": 0.6,
+      "over_free_deg": 1.0,
+      "over_full_deg": 8.0,
+      "w_spin": 0.4,
+      "spin_free_dps": 4.0,
+      "spin_full_dps": 20.0,
+      "w_reach": 30.0,
+      "reach_deg": 3.0,
+      "reach_rate_dps": 5.0,
+      "w_partial": 100.0,
+      "partial_deg": 10.0,
+      "w_in5": 0.3
+     },
+     "train_spec": {
+      "p": {
+       "rest_turn": 0.9,
+       "walk_turn": 0.1
+      },
+      "p_away_after_turn": 0.0
+     },
+     "seed": 6620,
+     "p_rug": 0.6,
+     "p_level": 0.25,
+     "extra": {
+      "P_LO": 5.0,
+      "k_lo": 1.0,
+      "k_drag": 0.05
+     },
+     "w_extra": 1.0,
+     "warmup": 51200
+    }
+   },
+   "R": {
+    "run": "c2_R_cont584",
+    "n_envs": 3,
+    "idea": "right: continue c1 ckpt_584k, same recipe",
+    "config": {
+     "tag": "C2R",
+     "kind": "turn",
+     "direction": -1.0,
+     "parent_zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c1_R_plan_rug/checkpoints/ckpt_584k.zip",
+     "profile": "LATE_SLOW",
+     "v_turn": 0.025,
+     "train_overrides": {
+      "reward": {
+       "w_head_hold": 0.4,
+       "head_free_deg": 1.0,
+       "head_full_deg": 5.0
+      },
+      "train": {
+       "p_90": 1.0,
+       "p_noturn": 0.0,
+       "angle_deg": [
+        90.0,
+        90.0
+       ]
+      }
+     },
+     "stop_reward": {
+      "w_slip": 0.8,
+      "slip_free_mmps": 1.0,
+      "slip_full_mmps": 15.0,
+      "w_speed": 1.0,
+      "speed_full": 0.015
+     },
+     "rew4": {
+      "w_plan": 1.0,
+      "plan_free_deg": 2.0,
+      "plan_full_deg": 15.0,
+      "near_deg": 20.0,
+      "w_over": 0.6,
+      "over_free_deg": 1.0,
+      "over_full_deg": 8.0,
+      "w_spin": 0.4,
+      "spin_free_dps": 4.0,
+      "spin_full_dps": 20.0,
+      "w_reach": 30.0,
+      "reach_deg": 3.0,
+      "reach_rate_dps": 5.0,
+      "w_partial": 100.0,
+      "partial_deg": 10.0,
+      "w_in5": 0.3
+     },
+     "train_spec": {
+      "p": {
+       "rest_turn": 0.9,
+       "walk_turn": 0.1
+      },
+      "p_away_after_turn": 0.0
+     },
+     "seed": 6621,
+     "p_rug": 0.6,
+     "p_level": 0.25,
+     "extra": {},
+     "w_extra": 1.0,
+     "warmup": 10240
+    }
+   },
+   "S": {
+    "run": "c2_S_hardfloor",
+    "n_envs": 3,
+    "idea": "stop on slippery + extreme floors: 45 % rug, 45 % friction levels 0/1/2/9/10, drag k 0.1; judged on rug / fric2 / fric10",
+    "config": {
+     "tag": "C2S",
+     "kind": "stop",
+     "parent_zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/night_v17/runs/v17_20261205/S_hybrid_res/checkpoints/checkpoint_3500k.zip",
+     "profile": "LATE_SLOW",
+     "v_turn": 0.025,
+     "stop_reward": {
+      "w_slip": 0.8,
+      "slip_free_mmps": 1.0,
+      "slip_full_mmps": 15.0,
+      "w_speed": 1.0,
+      "speed_full": 0.015
+     },
+     "stop_spec": {
+      "t_stop": [
+       3.0,
+       12.0
+      ],
+      "p_restart": 0.6,
+      "t_stop2": [
+       2.6,
+       6.0
+      ]
+     },
+     "seed": 6622,
+     "p_rug": 0.45,
+     "p_level": 0.45,
+     "extra": {
+      "k_drag": 0.1
+     },
+     "w_extra": 1.0,
+     "warmup": 51200,
+     "levels": [
+      0,
+      1,
+      2,
+      9,
+      10
+     ]
+    },
+    "eval_surfaces": {
+     "rug": 16,
+     "fric2": 12,
+     "fric10": 12
+    }
+   }
+  },
+  "decided": "cycle 1: R gained (0.634 -> 0.707, ckpt_584k) -> continue it unchanged. L no gain; evidence: 12/40 L failures are BACKWARD Pi-rule tilts (p_min -9..-11 robot-eq), the drag term was ~-1600/episode (dominates the return) -> L switches to R's plan tracking, a stronger backward floor (P_LO 5, k_lo 1.0) and k_drag 0.05. S saturated on rug/parquet/fric8 (0.99) but 0.83 fric2 / 0.88 fric10 -> S trains and is judged on slippery + extreme floors."
+ },
+ "summary": {
+  "L|ckpt_200k": {
+   "L": {
+    "all": {
+     "n": 40,
+     "ok": 0.475,
+     "reached_turn": 0.9,
+     "ok_given_reached": 0.5277777777777778,
+     "pi_rule": 0.225,
+     "p_max_med": 12.354590388464096,
+     "p_min_med": 2.47303394945561,
+     "fails": {
+      "turn L:heading": 10,
+      "2:tilt (Pi rule)": 5,
+      "1:tilt (Pi rule)": 4,
+      "walk+stop:heading": 1,
+      "walk+stop:hold": 1
+     }
+    },
+    "fric8": {
+     "n": 8,
+     "ok": 0.5,
+     "reached_turn": 1.0,
+     "ok_given_reached": 0.5,
+     "pi_rule": 0.5,
+     "p_max_med": 11.887133243534658,
+     "p_min_med": -4.231212223354541,
+     "fails": {
+      "2:tilt (Pi rule)": 3,
+      "1:tilt (Pi rule)": 1
+     }
+    },
+    "parquet": {
+     "n": 8,
+     "ok": 1.0,
+     "reached_turn": 1.0,
+     "ok_given_reached": 1.0,
+     "pi_rule": 0.0,
+     "p_max_med": 14.458742445480846,
+     "p_min_med": 2.7550112407149103,
+     "fails": {}
+    },
+    "rug": {
+     "n": 24,
+     "ok": 0.2916666666666667,
+     "reached_turn": 0.8333333333333334,
+     "ok_given_reached": 0.35,
+     "pi_rule": 0.20833333333333334,
+     "p_max_med": 11.76617989537305,
+     "p_min_med": 2.49751161624847,
+     "fails": {
+      "turn L:heading": 10,
+      "1:tilt (Pi rule)": 3,
+      "2:tilt (Pi rule)": 2,
+      "walk+stop:heading": 1,
+      "walk+stop:hold": 1
+     }
+    },
+    "errors": 0
+   }
+  },
+  "L|ckpt_367k": {
+   "L": {
+    "all": {
+     "n": 40,
+     "ok": 0.475,
+     "reached_turn": 0.9,
+     "ok_given_reached": 0.5277777777777778,
+     "pi_rule": 0.2,
+     "p_max_med": 12.184151897098097,
+     "p_min_med": 2.494608980370483,
+     "fails": {
+      "turn L:heading": 11,
+      "1:tilt (Pi rule)": 5,
+      "2:tilt (Pi rule)": 3,
+      "walk+stop:heading": 1,
+      "walk+stop:hold": 1
+     }
+    },
+    "fric8": {
+     "n": 8,
+     "ok": 0.5,
+     "reached_turn": 1.0,
+     "ok_given_reached": 0.5,
+     "pi_rule": 0.375,
+     "p_max_med": 11.797863566240725,
+     "p_min_med": 0.5048382923272365,
+     "fails": {
+      "1:tilt (Pi rule)": 2,
+      "turn L:heading": 1,
+      "2:tilt (Pi rule)": 1
+     }
+    },
+    "parquet": {
+     "n": 8,
+     "ok": 1.0,
+     "reached_turn": 1.0,
+     "ok_given_reached": 1.0,
+     "pi_rule": 0.0,
+     "p_max_med": 14.129713413149876,
+     "p_min_med": 2.7408320984629806,
+     "fails": {}
+    },
+    "rug": {
+     "n": 24,
+     "ok": 0.2916666666666667,
+     "reached_turn": 0.8333333333333334,
+     "ok_given_reached": 0.35,
+     "pi_rule": 0.20833333333333334,
+     "p_max_med": 11.683186614485212,
+     "p_min_med": 2.632100600988964,
+     "fails": {
+      "turn L:heading": 10,
+      "1:tilt (Pi rule)": 3,
+      "2:tilt (Pi rule)": 2,
+      "walk+stop:heading": 1,
+      "walk+stop:hold": 1
+     }
+    },
+    "errors": 0
+   }
+  },
+  "L|ckpt_543k": {
+   "L": {
+    "all": {
+     "n": 40,
+     "ok": 0.425,
+     "reached_turn": 0.9,
+     "ok_given_reached": 0.4722222222222222,
+     "pi_rule": 0.225,
+     "p_max_med": 12.025819712905953,
+     "p_min_med": 2.1313841831241866,
+     "fails": {
+      "turn L:heading": 10,
+      "2:tilt (Pi rule)": 5,
+      "1:tilt (Pi rule)": 4,
+      "turn L:heading miss": 2,
+      "walk+stop:heading": 1,
+      "walk+stop:hold": 1
+     }
+    },
+    "fric8": {
+     "n": 8,
+     "ok": 0.5,
+     "reached_turn": 1.0,
+     "ok_given_reached": 0.5,
+     "pi_rule": 0.5,
+     "p_max_med": 11.699101054552399,
+     "p_min_med": -4.228711088405776,
+     "fails": {
+      "2:tilt (Pi rule)": 3,
+      "1:tilt (Pi rule)": 1
+     }
+    },
+    "parquet": {
+     "n": 8,
+     "ok": 0.875,
+     "reached_turn": 1.0,
+     "ok_given_reached": 0.875,
+     "pi_rule": 0.0,
+     "p_max_med": 14.212587676781034,
+     "p_min_med": 2.391193509031588,
+     "fails": {
+      "turn L:heading miss": 1
+     }
+    },
+    "rug": {
+     "n": 24,
+     "ok": 0.25,
+     "reached_turn": 0.8333333333333334,
+     "ok_given_reached": 0.3,
+     "pi_rule": 0.20833333333333334,
+     "p_max_med": 11.811733693626866,
+     "p_min_med": 2.4220020416192893,
+     "fails": {
+      "turn L:heading": 10,
+      "1:tilt (Pi rule)": 3,
+      "2:tilt (Pi rule)": 2,
+      "walk+stop:heading": 1,
+      "turn L:heading miss": 1,
+      "walk+stop:hold": 1
+     }
+    },
+    "errors": 0
+   }
+  },
+  "L|ckpt_921k": {
+   "L": {
+    "all": {
+     "n": 80,
+     "ok": 0.45,
+     "reached_turn": 0.9,
+     "ok_given_reached": 0.5,
+     "pi_rule": 0.225,
+     "p_max_med": 12.130741392778937,
+     "p_min_med": 2.054145007142672,
+     "fails": {
+      "turn L:heading": 16,
+      "2:tilt (Pi rule)": 10,
+      "1:tilt (Pi rule)": 8,
+      "turn L:heading miss": 4,
+      "walk+stop:heading": 2,
+      "walk+stop:hold": 2,
+      "turn L:broke": 2
+     }
+    },
+    "fric8": {
+     "n": 16,
+     "ok": 0.5,
+     "reached_turn": 1.0,
+     "ok_given_reached": 0.5,
+     "pi_rule": 0.5,
+     "p_max_med": 11.646626585096527,
+     "p_min_med": -4.25506021669543,
+     "fails": {
+      "2:tilt (Pi rule)": 6,
+      "1:tilt (Pi rule)": 2
+     }
+    },
+    "parquet": {
+     "n": 16,
+     "ok": 0.75,
+     "reached_turn": 1.0,
+     "ok_given_reached": 0.75,
+     "pi_rule": 0.0,
+     "p_max_med": 14.272318663095522,
+     "p_min_med": 2.380515315636335,
+     "fails": {
+      "turn L:broke": 2,
+      "turn L:heading miss": 2
+     }
+    },
+    "rug": {
+     "n": 48,
+     "ok": 0.3333333333333333,
+     "reached_turn": 0.8333333333333334,
+     "ok_given_reached": 0.4,
+     "pi_rule": 0.20833333333333334,
+     "p_max_med": 11.911937830052771,
+     "p_min_med": 2.325127005892762,
+     "fails": {
+      "turn L:heading": 16,
+      "1:tilt (Pi rule)": 6,
+      "2:tilt (Pi rule)": 4,
+      "walk+stop:heading": 2,
+      "turn L:heading miss": 2,
+      "walk+stop:hold": 2
+     }
+    },
+    "errors": 0
+   }
+  },
+  "L|parent": {
+   "L": {
+    "all": {
+     "n": 40,
+     "ok": 0.475,
+     "reached_turn": 0.9,
+     "ok_given_reached": 0.5277777777777778,
+     "pi_rule": 0.225,
+     "p_max_med": 12.06697609745009,
+     "p_min_med": 2.3237964526375334,
+     "fails": {
+      "turn L:heading": 10,
+      "1:tilt (Pi rule)": 5,
+      "2:tilt (Pi rule)": 4,
+      "walk+stop:heading": 1,
+      "walk+stop:hold": 1
+     }
+    },
+    "fric8": {
+     "n": 8,
+     "ok": 0.5,
+     "reached_turn": 1.0,
+     "ok_given_reached": 0.5,
+     "pi_rule": 0.5,
+     "p_max_med": 11.802279425981347,
+     "p_min_med": -4.174194280338213,
+     "fails": {
+      "2:tilt (Pi rule)": 3,
+      "1:tilt (Pi rule)": 1
+     }
+    },
+    "parquet": {
+     "n": 8,
+     "ok": 1.0,
+     "reached_turn": 1.0,
+     "ok_given_reached": 1.0,
+     "pi_rule": 0.0,
+     "p_max_med": 14.42783184914903,
+     "p_min_med": 2.6799571655917322,
+     "fails": {}
+    },
+    "rug": {
+     "n": 24,
+     "ok": 0.2916666666666667,
+     "reached_turn": 0.8333333333333334,
+     "ok_given_reached": 0.35,
+     "pi_rule": 0.20833333333333334,
+     "p_max_med": 11.767742943869521,
+     "p_min_med": 2.4220020416192893,
+     "fails": {
+      "turn L:heading": 10,
+      "1:tilt (Pi rule)": 4,
+      "walk+stop:heading": 1,
+      "walk+stop:hold": 1,
+      "2:tilt (Pi rule)": 1
+     }
+    },
+    "errors": 0
+   }
+  },
+  "R|ckpt_195k": {
+   "R": {
+    "all": {
+     "n": 40,
+     "ok": 0.525,
+     "reached_turn": 0.975,
+     "ok_given_reached": 0.5128205128205128,
+     "pi_rule": 0.125,
+     "p_max_med": 13.96167835800631,
+     "p_min_med": 4.350910806951303,
+     "fails": {
+      "turn R:heading": 13,
+      "2:tilt (Pi rule)": 3,
+      "1:tilt (Pi rule)": 2,
+      "walk+stop:hold": 1,
+      "turn R:heading miss": 1
+     }
+    },
+    "fric8": {
+     "n": 8,
+     "ok": 0.5,
+     "reached_turn": 1.0,
+     "ok_given_reached": 0.5,
+     "pi_rule": 0.375,
+     "p_max_med": 13.929843600659401,
+     "p_min_med": 3.0232625294338438,
+     "fails": {
+      "1:tilt (Pi rule)": 2,
+      "2:tilt (Pi rule)": 1,
+      "turn R:heading": 1
+     }
+    },
+    "parquet": {
+     "n": 8,
+     "ok": 0.75,
+     "reached_turn": 1.0,
+     "ok_given_reached": 0.75,
+     "pi_rule": 0.125,
+     "p_max_med": 14.251047717548083,
+     "p_min_med": 4.291866094667634,
+     "fails": {
+      "2:tilt (Pi rule)": 1,
+      "turn R:heading": 1
+     }
+    },
+    "rug": {
+     "n": 24,
+     "ok": 0.4583333333333333,
+     "reached_turn": 0.9583333333333334,
+     "ok_given_reached": 0.43478260869565216,
+     "pi_rule": 0.041666666666666664,
+     "p_max_med": 13.908015290660465,
+     "p_min_med": 4.5776849684689935,
+     "fails": {
+      "turn R:heading": 11,
+      "2:tilt (Pi rule)": 1,
+      "walk+stop:hold": 1,
+      "turn R:heading miss": 1
+     }
+    },
+    "errors": 0
+   }
+  },
+  "R|ckpt_365k": {
+   "R": {
+    "all": {
+     "n": 40,
+     "ok": 0.525,
+     "reached_turn": 0.975,
+     "ok_given_reached": 0.5384615384615384,
+     "pi_rule": 0.125,
+     "p_max_med": 14.206108297206827,
+     "p_min_med": 4.513318813478207,
+     "fails": {
+      "turn R:heading": 11,
+      "2:tilt (Pi rule)": 4,
+      "turn R:heading miss": 2,
+      "turn R:gyro": 1,
+      "1:tilt (Pi rule)": 1
+     }
+    },
+    "fric8": {
+     "n": 8,
+     "ok": 0.625,
+     "reached_turn": 1.0,
+     "ok_given_reached": 0.625,
+     "pi_rule": 0.375,
+     "p_max_med": 13.898006343562068,
+     "p_min_med": 4.287890608676433,
+     "fails": {
+      "2:tilt (Pi rule)": 2,
+      "1:tilt (Pi rule)": 1
+     }
+    },
+    "parquet": {
+     "n": 8,
+     "ok": 0.75,
+     "reached_turn": 1.0,
+     "ok_given_reached": 0.75,
+     "pi_rule": 0.0,
+     "p_max_med": 14.478970042984725,
+     "p_min_med": 3.471665667968005,
+     "fails": {
+      "turn R:gyro": 1,
+      "turn R:heading miss": 1
+     }
+    },
+    "rug": {
+     "n": 24,
+     "ok": 0.4166666666666667,
+     "reached_turn": 0.9583333333333334,
+     "ok_given_reached": 0.43478260869565216,
+     "pi_rule": 0.08333333333333333,
+     "p_max_med": 14.063943009123808,
+     "p_min_med": 4.790518332338115,
+     "fails": {
+      "turn R:heading": 11,
+      "2:tilt (Pi rule)": 2,
+      "turn R:heading miss": 1
+     }
+    },
+    "errors": 0
+   }
+  },
+  "R|ckpt_536k": {
+   "R": {
+    "all": {
+     "n": 40,
+     "ok": 0.525,
+     "reached_turn": 0.975,
+     "ok_given_reached": 0.5128205128205128,
+     "pi_rule": 0.15,
+     "p_max_med": 14.222310862780624,
+     "p_min_med": 4.491276516290281,
+     "fails": {
+      "turn R:heading": 11,
+      "2:tilt (Pi rule)": 4,
+      "turn R:heading miss": 2,
+      "1:tilt (Pi rule)": 2,
+      "walk+stop:hold": 1
+     }
+    },
+    "fric8": {
+     "n": 8,
+     "ok": 0.625,
+     "reached_turn": 1.0,
+     "ok_given_reached": 0.625,
+     "pi_rule": 0.375,
+     "p_max_med": 13.926959589094945,
+     "p_min_med": 4.271019007761366,
+     "fails": {
+      "2:tilt (Pi rule)": 2,
+      "1:tilt (Pi rule)": 1
+     }
+    },
+    "parquet": {
+     "n": 8,
+     "ok": 0.5,
+     "reached_turn": 1.0,
+     "ok_given_reached": 0.5,
+     "pi_rule": 0.25,
+     "p_max_med": 14.505143083175602,
+     "p_min_med": 2.801050632479157,
+     "fails": {
+      "2:tilt (Pi rule)": 1,
+      "turn R:heading": 1,
+      "turn R:heading miss": 1,
+      "1:tilt (Pi rule)": 1
+     }
+    },
+    "rug": {
+     "n": 24,
+     "ok": 0.5,
+     "reached_turn": 0.9583333333333334,
+     "ok_given_reached": 0.4782608695652174,
+     "pi_rule": 0.041666666666666664,
+     "p_max_med": 14.360498413212932,
+     "p_min_med": 4.837985474057504,
+     "fails": {
+      "turn R:heading": 10,
+      "2:tilt (Pi rule)": 1,
+      "walk+stop:hold": 1,
+      "turn R:heading miss": 1
+     }
+    },
+    "errors": 0
+   }
+  },
+  "R|ckpt_915k": {
+   "R": {
+    "all": {
+     "n": 40,
+     "ok": 0.525,
+     "reached_turn": 0.975,
+     "ok_given_reached": 0.5384615384615384,
+     "pi_rule": 0.175,
+     "p_max_med": 14.117764620983083,
+     "p_min_med": 4.582103060951573,
+     "fails": {
+      "turn R:heading": 10,
+      "2:tilt (Pi rule)": 6,
+      "turn R:heading miss": 2,
+      "1:tilt (Pi rule)": 1
+     }
+    },
+    "fric8": {
+     "n": 8,
+     "ok": 0.625,
+     "reached_turn": 1.0,
+     "ok_given_reached": 0.625,
+     "pi_rule": 0.25,
+     "p_max_med": 13.8514796395591,
+     "p_min_med": 4.340872613891699,
+     "fails": {
+      "2:tilt (Pi rule)": 2,
+      "turn R:heading miss": 1
+     }
+    },
+    "parquet": {
+     "n": 8,
+     "ok": 0.5,
+     "reached_turn": 1.0,
+     "ok_given_reached": 0.5,
+     "pi_rule": 0.375,
+     "p_max_med": 14.466551427157256,
+     "p_min_med": 2.801050632479157,
+     "fails": {
+      "2:tilt (Pi rule)": 2,
+      "turn R:heading miss": 1,
+      "1:tilt (Pi rule)": 1
+     }
+    },
+    "rug": {
+     "n": 24,
+     "ok": 0.5,
+     "reached_turn": 0.9583333333333334,
+     "ok_given_reached": 0.5217391304347826,
+     "pi_rule": 0.08333333333333333,
+     "p_max_med": 14.01943197819457,
+     "p_min_med": 4.725960778906065,
+     "fails": {
+      "turn R:heading": 10,
+      "2:tilt (Pi rule)": 2
+     }
+    },
+    "errors": 0
+   }
+  },
+  "R|parent": {
+   "R": {
+    "all": {
+     "n": 40,
+     "ok": 0.475,
+     "reached_turn": 0.975,
+     "ok_given_reached": 0.48717948717948717,
+     "pi_rule": 0.125,
+     "p_max_med": 13.88732990336206,
+     "p_min_med": 4.467625399136652,
+     "fails": {
+      "turn R:heading": 13,
+      "2:tilt (Pi rule)": 4,
+      "turn R:heading miss": 2,
+      "walk+stop:hold": 1,
+      "1:tilt (Pi rule)": 1
+     }
+    },
+    "fric8": {
+     "n": 8,
+     "ok": 0.625,
+     "reached_turn": 1.0,
+     "ok_given_reached": 0.625,
+     "pi_rule": 0.375,
+     "p_max_med": 13.88732990336206,
+     "p_min_med": 4.236183701169059,
+     "fails": {
+      "2:tilt (Pi rule)": 2,
+      "1:tilt (Pi rule)": 1
+     }
+    },
+    "parquet": {
+     "n": 8,
+     "ok": 0.75,
+     "reached_turn": 1.0,
+     "ok_given_reached": 0.75,
+     "pi_rule": 0.125,
+     "p_max_med": 13.988555563044747,
+     "p_min_med": 4.291866094667634,
+     "fails": {
+      "2:tilt (Pi rule)": 1,
+      "turn R:heading": 1
+     }
+    },
+    "rug": {
+     "n": 24,
+     "ok": 0.3333333333333333,
+     "reached_turn": 0.9583333333333334,
+     "ok_given_reached": 0.34782608695652173,
+     "pi_rule": 0.041666666666666664,
+     "p_max_med": 13.822421633509132,
+     "p_min_med": 4.745572209219814,
+     "fails": {
+      "turn R:heading": 12,
+      "turn R:heading miss": 2,
+      "2:tilt (Pi rule)": 1,
+      "walk+stop:hold": 1
+     }
+    },
+    "errors": 0
+   }
+  },
+  "S|ckpt_163k": {
+   "S": {
+    "all": {
+     "n": 40,
+     "ok": 0.9625,
+     "both": 0.95,
+     "pi_rule": 0.025,
+     "p_max_med": 13.791592883552843,
+     "p_min_med": 3.7124024808939624,
+     "fails": {
+      "walk+stop:hold": 1,
+      "1:tilt (Pi rule)": 1
+     }
+    },
+    "fric10": {
+     "n": 12,
+     "ok": 1.0,
+     "both": 1.0,
+     "pi_rule": 0.0,
+     "p_max_med": 12.569500676071536,
+     "p_min_med": 4.298790703956009,
+     "fails": {}
+    },
+    "fric2": {
+     "n": 12,
+     "ok": 0.9583333333333334,
+     "both": 0.9166666666666666,
+     "pi_rule": 0.08333333333333333,
+     "p_max_med": 15.043937141331599,
+     "p_min_med": 4.631852344671227,
+     "fails": {
+      "1:tilt (Pi rule)": 1
+     }
+    },
+    "rug": {
+     "n": 16,
+     "ok": 0.9375,
+     "both": 0.9375,
+     "pi_rule": 0.0,
+     "p_max_med": 12.722655107051214,
+     "p_min_med": 3.19987246865736,
+     "fails": {
+      "walk+stop:hold": 1
+     }
+    },
+    "errors": 0
+   }
+  },
+  "S|ckpt_299k": {
+   "S": {
+    "all": {
+     "n": 40,
+     "ok": 0.975,
+     "both": 0.975,
+     "pi_rule": 0.0,
+     "p_max_med": 13.678443787147286,
+     "p_min_med": 3.702232697022385,
+     "fails": {
+      "walk+stop:hold": 1
+     }
+    },
+    "fric10": {
+     "n": 12,
+     "ok": 1.0,
+     "both": 1.0,
+     "pi_rule": 0.0,
+     "p_max_med": 12.562149882228438,
+     "p_min_med": 4.226566475796137,
+     "fails": {}
+    },
+    "fric2": {
+     "n": 12,
+     "ok": 1.0,
+     "both": 1.0,
+     "pi_rule": 0.0,
+     "p_max_med": 14.864193779383218,
+     "p_min_med": 4.631852344671227,
+     "fails": {}
+    },
+    "rug": {
+     "n": 16,
+     "ok": 0.9375,
+     "both": 0.9375,
+     "pi_rule": 0.0,
+     "p_max_med": 12.729024475930299,
+     "p_min_med": 3.1897026847857832,
+     "fails": {
+      "walk+stop:hold": 1
+     }
+    },
+    "errors": 0
+   }
+  },
+  "S|ckpt_423k": {
+   "S": {
+    "all": {
+     "n": 40,
+     "ok": 0.975,
+     "both": 0.975,
+     "pi_rule": 0.0,
+     "p_max_med": 13.76127832825995,
+     "p_min_med": 3.683835310471536,
+     "fails": {
+      "walk+stop:hold": 1
+     }
+    },
+    "fric10": {
+     "n": 12,
+     "ok": 1.0,
+     "both": 1.0,
+     "pi_rule": 0.0,
+     "p_max_med": 12.539186120778643,
+     "p_min_med": 4.295689913904221,
+     "fails": {}
+    },
+    "fric2": {
+     "n": 12,
+     "ok": 1.0,
+     "both": 1.0,
+     "pi_rule": 0.0,
+     "p_max_med": 15.436858729036649,
+     "p_min_med": 4.631852344671227,
+     "fails": {}
+    },
+    "rug": {
+     "n": 16,
+     "ok": 0.9375,
+     "both": 0.9375,
+     "pi_rule": 0.0,
+     "p_max_med": 12.677217192881766,
+     "p_min_med": 3.171305298234934,
+     "fails": {
+      "walk+stop:hold": 1
+     }
+    },
+    "errors": 0
+   }
+  },
+  "S|ckpt_700k": {
+   "S": {
+    "all": {
+     "n": 80,
+     "ok": 0.975,
+     "both": 0.975,
+     "pi_rule": 0.0,
+     "p_max_med": 13.731061576857261,
+     "p_min_med": 3.717645738292395,
+     "fails": {
+      "walk+stop:hold": 2
+     }
+    },
+    "fric10": {
+     "n": 24,
+     "ok": 1.0,
+     "both": 1.0,
+     "pi_rule": 0.0,
+     "p_max_med": 12.508969369375954,
+     "p_min_med": 4.393483966420277,
+     "fails": {}
+    },
+    "fric2": {
+     "n": 24,
+     "ok": 1.0,
+     "both": 1.0,
+     "pi_rule": 0.0,
+     "p_max_med": 14.864193779383218,
+     "p_min_med": 4.631852344671227,
+     "fails": {}
+    },
+    "rug": {
+     "n": 32,
+     "ok": 0.9375,
+     "both": 0.9375,
+     "pi_rule": 0.0,
+     "p_max_med": 12.665404381798808,
+     "p_min_med": 3.2051157260557925,
+     "fails": {
+      "walk+stop:hold": 2
+     }
+    },
+    "errors": 0
+   }
+  },
+  "S|parent": {
+   "S": {
+    "all": {
+     "n": 40,
+     "ok": 0.9625,
+     "both": 0.95,
+     "pi_rule": 0.0,
+     "p_max_med": 13.68639328341264,
+     "p_min_med": 3.7136083958272765,
+     "fails": {
+      "walk+stop:hold": 1,
+      "walk-away+stop:broke": 1
+     }
+    },
+    "fric10": {
+     "n": 12,
+     "ok": 1.0,
+     "both": 1.0,
+     "pi_rule": 0.0,
+     "p_max_med": 12.570099378493792,
+     "p_min_med": 4.307109891508482,
+     "fails": {}
+    },
+    "fric2": {
+     "n": 12,
+     "ok": 0.9583333333333334,
+     "both": 0.9166666666666666,
+     "pi_rule": 0.0,
+     "p_max_med": 14.864193779383218,
+     "p_min_med": 4.631852344671227,
+     "fails": {
+      "walk-away+stop:broke": 1
+     }
+    },
+    "rug": {
+     "n": 16,
+     "ok": 0.9375,
+     "both": 0.9375,
+     "pi_rule": 0.0,
+     "p_max_med": 12.737980453372753,
+     "p_min_med": 3.2010783835906746,
+     "fails": {
+      "walk+stop:hold": 1
+     }
+    },
+    "errors": 0
+   }
+  }
+ },
+ "best": {
+  "L": {
+   "name": "ckpt_367k",
+   "zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c2_L_plan_backfloor/checkpoints/ckpt_367k.zip",
+   "score": 0.5188333333333334,
+   "parent_score": 0.5185833333333334,
+   "scores": {
+    "parent": 0.5185833333333334,
+    "ckpt_200k": 0.5185833333333334,
+    "ckpt_367k": 0.5188333333333334,
+    "ckpt_543k": 0.4665,
+    "ckpt_921k": 0.47691666666666666
+   }
+  },
+  "R": {
+   "name": "ckpt_365k",
+   "zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c2_R_cont584/checkpoints/ckpt_365k.zip",
+   "score": 0.5508333333333334,
+   "parent_score": 0.5091666666666667,
+   "scores": {
+    "parent": 0.5091666666666667,
+    "ckpt_195k": 0.5404166666666667,
+    "ckpt_365k": 0.5508333333333334,
+    "ckpt_536k": 0.52975,
+    "ckpt_915k": 0.5295
+   }
+  },
+  "S": {
+   "name": "ckpt_299k",
+   "zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c2_S_hardfloor/checkpoints/ckpt_299k.zip",
+   "score": 0.96875,
+   "parent_score": 0.9583333333333334,
+   "scores": {
+    "parent": 0.9583333333333334,
+    "ckpt_163k": 0.9580833333333334,
+    "ckpt_299k": 0.96875,
+    "ckpt_423k": 0.96875,
+    "ckpt_700k": 0.96875
+   }
+  }
+ },
+ "full": {
+  "best L turn + best stop": {
+   "FULL": {
+    "all": {
+     "n": 32,
+     "ok": 0.40625,
+     "strict": 0.28125,
+     "p_max_med": 13.866490612723913,
+     "fails": {
+      "2:tilt (Pi rule)": 6,
+      "turn L:heading": 5,
+      "turn R:heading": 5,
+      "1:tilt (Pi rule)": 2,
+      "walk+stop:hold": 1
+     }
+    },
+    "fric8": {
+     "n": 8,
+     "ok": 0.25,
+     "strict": 0.125,
+     "p_max_med": 12.0102451886038,
+     "fails": {
+      "2:tilt (Pi rule)": 3,
+      "1:tilt (Pi rule)": 2,
+      "turn R:heading": 1
+     }
+    },
+    "parquet": {
+     "n": 8,
+     "ok": 1.0,
+     "strict": 0.75,
+     "p_max_med": 16.64153997425537,
+     "fails": {}
+    },
+    "rug": {
+     "n": 16,
+     "ok": 0.1875,
+     "strict": 0.125,
+     "p_max_med": 13.149075064503002,
+     "fails": {
+      "turn L:heading": 5,
+      "turn R:heading": 4,
+      "2:tilt (Pi rule)": 3,
+      "walk+stop:hold": 1
+     }
+    },
+    "errors": 0
+   }
+  },
+  "best R turn + best stop": {
+   "FULL": {
+    "all": {
+     "n": 32,
+     "ok": 0.46875,
+     "strict": 0.3125,
+     "p_max_med": 14.429440571385317,
+     "fails": {
+      "2:tilt (Pi rule)": 7,
+      "turn L:heading": 6,
+      "1:tilt (Pi rule)": 1,
+      "turn R:heading": 1,
+      "walk+stop:hold": 1,
+      "turn L:heading miss": 1
+     }
+    },
+    "fric8": {
+     "n": 8,
+     "ok": 0.375,
+     "strict": 0.25,
+     "p_max_med": 12.392947430076308,
+     "fails": {
+      "2:tilt (Pi rule)": 5
+     }
+    },
+    "parquet": {
+     "n": 8,
+     "ok": 0.875,
+     "strict": 0.625,
+     "p_max_med": 16.7309810228799,
+     "fails": {
+      "turn L:heading miss": 1
+     }
+    },
+    "rug": {
+     "n": 16,
+     "ok": 0.3125,
+     "strict": 0.1875,
+     "p_max_med": 13.425593499140493,
+     "fails": {
+      "turn L:heading": 6,
+      "2:tilt (Pi rule)": 2,
+      "1:tilt (Pi rule)": 1,
+      "turn R:heading": 1,
+      "walk+stop:hold": 1
+     }
+    },
+    "errors": 0
+   }
+  },
+  "parent turn + best stop": {
+   "FULL": {
+    "all": {
+     "n": 32,
+     "ok": 0.40625,
+     "strict": 0.3125,
+     "p_max_med": 14.00198776755498,
+     "fails": {
+      "2:tilt (Pi rule)": 7,
+      "turn L:heading": 5,
+      "turn R:heading": 4,
+      "1:tilt (Pi rule)": 2,
+      "walk+stop:hold": 1
+     }
+    },
+    "fric8": {
+     "n": 8,
+     "ok": 0.25,
+     "strict": 0.25,
+     "p_max_med": 12.09854571362108,
+     "fails": {
+      "2:tilt (Pi rule)": 4,
+      "1:tilt (Pi rule)": 1,
+      "turn R:heading": 1
+     }
+    },
+    "parquet": {
+     "n": 8,
+     "ok": 1.0,
+     "strict": 0.75,
+     "p_max_med": 16.647225363649945,
+     "fails": {}
+    },
+    "rug": {
+     "n": 16,
+     "ok": 0.1875,
+     "strict": 0.125,
+     "p_max_med": 13.279107347893918,
+     "fails": {
+      "turn L:heading": 5,
+      "2:tilt (Pi rule)": 3,
+      "turn R:heading": 3,
+      "1:tilt (Pi rule)": 1,
+      "walk+stop:hold": 1
+     }
+    },
+    "errors": 0
+   }
+  },
+  "parent turn + parent stop": {
+   "FULL": {
+    "all": {
+     "n": 32,
+     "ok": 0.40625,
+     "strict": 0.3125,
+     "p_max_med": 13.938555750080628,
+     "fails": {
+      "2:tilt (Pi rule)": 6,
+      "turn L:heading": 5,
+      "turn R:heading": 4,
+      "1:tilt (Pi rule)": 3,
+      "walk+stop:hold": 1
+     }
+    },
+    "fric8": {
+     "n": 8,
+     "ok": 0.25,
+     "strict": 0.25,
+     "p_max_med": 12.040879889873263,
+     "fails": {
+      "2:tilt (Pi rule)": 3,
+      "1:tilt (Pi rule)": 2,
+      "turn R:heading": 1
+     }
+    },
+    "parquet": {
+     "n": 8,
+     "ok": 1.0,
+     "strict": 0.75,
+     "p_max_med": 16.59435952447145,
+     "fails": {}
+    },
+    "rug": {
+     "n": 16,
+     "ok": 0.1875,
+     "strict": 0.125,
+     "p_max_med": 13.252813962310045,
+     "fails": {
+      "turn L:heading": 5,
+      "2:tilt (Pi rule)": 3,
+      "turn R:heading": 3,
+      "1:tilt (Pi rule)": 1,
+      "walk+stop:hold": 1
+     }
+    },
+    "errors": 0
+   }
+  }
+ },
+ "finished": "2026-12-13 03:56:41",
+ "train_minutes": 60.5
+}

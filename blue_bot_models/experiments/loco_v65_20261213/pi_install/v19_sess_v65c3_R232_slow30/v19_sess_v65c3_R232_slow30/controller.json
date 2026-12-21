@@ -1,0 +1,71 @@
+{
+ "type": "v19_session",
+ "name": "v19_sess_v65c3_R232_slow30",
+ "doc": "V65 cycle 3 R track (right only from R365, lr 1e-4 (3.3x: are the 1-h updates too small?)); selected: score 0.624 vs parent 0.592. V60.2 walk; LATE_SLOW4 profile, 0.025 m/s",
+ "k_startup": 1.0,
+ "k8": 0.5,
+ "window_s": [
+  1.5,
+  2.5
+ ],
+ "inputs": "walk residual 116; stop residual 121 = 116 + 5 stop inputs; turn residual 125 = 116 + 5 stop + 4 turn inputs",
+ "walk_v_cmd": 0.025,
+ "stop": {
+  "brake_decel": 0.5,
+  "fade_s": 0.45,
+  "blend_s": 0.4,
+  "stand_kd_pitch": 0.02,
+  "stand_limit": 0.3,
+  "settle_gyro": 0.1,
+  "settle_qd": 0.3,
+  "settle_avg_s": 0.5,
+  "settle_hold_s": 0.5,
+  "k_learn_stand": 0.3
+ },
+ "handoff": {
+  "kind": "delay",
+  "delay_s": 0.8,
+  "handoff_s": 0.3,
+  "k_post": 0.15
+ },
+ "turn": {
+  "turn_rate_dps": 3.0,
+  "lead_deg": 10.0,
+  "min_rate_dps": 1.2000000000000002,
+  "extra_s": 2.0,
+  "v_cmd": 0.025,
+  "profile": {
+   "kind": "late",
+   "T1": 18.0,
+   "T2": 12.0,
+   "slow_deg": 25.0
+  },
+  "profile_name": "LATE_SLOW4",
+  "profile_T_s": 30.0
+ },
+ "finish": {
+  "win_s": 0.5,
+  "tol_deg": 2.0,
+  "rate_dps": 5.0,
+  "bias_deg": 0.0,
+  "hold_s": 0.1,
+  "kp": 0.5,
+  "ki": 0.5,
+  "clamp_deg": 8.0
+ },
+ "turn_stop_policy": "turn",
+ "sources": {
+  "walk": {
+   "zip": "experiments/pitch_v60_20261212/runs/v60_2_pitch_8_13/checkpoints/g1_2162k.zip",
+   "sha256": "c813b117d5f9502f294897157c5b6fd80f13bc0cc4f68a86434a7b250e8af309"
+  },
+  "turn": {
+   "zip": "experiments/loco_v65_20261213/runs/c3_R_lr1e4/checkpoints/ckpt_232k.zip",
+   "sha256": "0464471ebbab1b4c98c7cf4a2484a35625bbb515facad84ac98c91197b10a93d"
+  },
+  "stop": {
+   "zip": "experiments/night_v17/runs/v17_20261205/S_hybrid_res/checkpoints/checkpoint_3500k.zip",
+   "sha256": "37310a42d998937dd0459dd57142242e3d2d1ccce16895df0bd6504cfb9dcd80"
+  }
+ }
+}

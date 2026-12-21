@@ -1,0 +1,3257 @@
+{
+ "arm": "v13_line30p_slope_pos",
+ "family": "v13",
+ "mode": "slope_pos",
+ "weights": {
+  "w": 0.1000424707032625,
+  "ws": 0.1000424707032625
+ },
+ "walk_seconds": 30.0,
+ "pitch": {
+  "offset_deg": 3.2,
+  "free_deg": 12.0,
+  "k": 0.134,
+  "power": 2,
+  "report_deg": 13.0
+ },
+ "cap_cm": 10.0,
+ "near_cm": 1.0,
+ "mix": [
+  [
+   0.55,
+   "parquet"
+  ],
+  [
+   0.15,
+   "medium"
+  ],
+  [
+   0.3,
+   "rug"
+  ]
+ ],
+ "parent": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v13/runs/v13_20261203/CL_straight/checkpoints/checkpoint_4000k",
+ "parent_sha256": "e5bf6d770b7505978b36c56533d5872923efe883871a948ff58bdc1e0406b3ed",
+ "parent_vecnormalize_sha256": "452863f49b54281a2ba9b556b85e7e70599af5809b3d4d984c1641f067ec808d",
+ "training_mass": "1.839 kg (1.76 V7 placement x0.98-1.02 + 79 g converter, position ESTIMATED, jittered)",
+ "ppo": {
+  "lr": 3e-05,
+  "clip": 0.1,
+  "kl": 0.01,
+  "epochs": 10,
+  "rollout": 4096,
+  "batch": 512,
+  "gamma": 0.99,
+  "lambda": 0.95
+ },
+ "started": "2026-12-09 20:02:12",
+ "deadline_unix": 1796871732.802621,
+ "budget_steps": 100000000,
+ "checkpoints": [
+  {
+   "steps": 400000,
+   "stem": "experiments/v13_line_20261209/runs/v13_line30p_slope_pos/checkpoints/ln_400k",
+   "at": "20:10:39",
+   "recent": {
+    "steps": 400000,
+    "at": "20:10:38",
+    "sps": 795.423462846904,
+    "episodes": 297,
+    "completed": 0.8316498316498316,
+    "stops": {
+     "tilt": 24,
+     "broke": 14,
+     "gyro": 4,
+     "heading": 8
+    },
+    "completed_by_surface": {
+     "medium": 0.94,
+     "parquet": 0.7682926829268293,
+     "rug": 0.891566265060241
+    },
+    "cyc_cm_mean": 8.858518209847617,
+    "cyc_cm_median": 7.508518039551526,
+    "lat_end_abs_cm": 17.70028188948169,
+    "head_abs_deg": 6.141697689324231,
+    "dist_m_mean": 1.7495154206092616,
+    "above13_s_mean": 1.696228956228956,
+    "walks_above13_frac": 0.4175084175084175,
+    "pitch_est_max_mean": 12.469914441041793,
+    "pitch_cost_mean": -51.919289744099466,
+    "slope_deg_mean": 8.373324304888875,
+    "head_cyc_deg_mean": 3.9656152386859507,
+    "speed_mps_completed": 0.06609765835932682,
+    "line_cost_mean": {
+     "pow": -254.20722325571398,
+     "away": 0.0,
+     "stay": 0.0,
+     "near": 0.0,
+     "head": 0.0,
+     "slope": -349.8602606981401
+    },
+    "R_mean": -1551.3646841669347,
+    "warmup": false
+   }
+  },
+  {
+   "steps": 800000,
+   "stem": "experiments/v13_line_20261209/runs/v13_line30p_slope_pos/checkpoints/ln_800k",
+   "at": "20:19:41",
+   "recent": {
+    "steps": 800000,
+    "at": "20:19:41",
+    "sps": 765.0971708301722,
+    "episodes": 300,
+    "completed": 0.7566666666666667,
+    "stops": {
+     "tilt": 23,
+     "broke": 27,
+     "heading": 17,
+     "gyro": 6
+    },
+    "completed_by_surface": {
+     "medium": 0.8857142857142857,
+     "parquet": 0.7005649717514124,
+     "rug": 0.8181818181818182
+    },
+    "cyc_cm_mean": 9.0398863496184,
+    "cyc_cm_median": 6.968444999918823,
+    "lat_end_abs_cm": 18.024089810502627,
+    "head_abs_deg": 6.317354877941054,
+    "dist_m_mean": 1.5522952654607685,
+    "above13_s_mean": 1.4895333333333334,
+    "walks_above13_frac": 0.32666666666666666,
+    "pitch_est_max_mean": 11.668731267221558,
+    "pitch_cost_mean": -44.40677483555502,
+    "slope_deg_mean": 9.919107673029256,
+    "head_cyc_deg_mean": 4.056588208620114,
+    "speed_mps_completed": 0.06235963125775011,
+    "line_cost_mean": {
+     "pow": -244.53632564180995,
+     "away": 0.0,
+     "stay": 0.0,
+     "near": 0.0,
+     "head": 0.0,
+     "slope": -369.53209891871387
+    },
+    "R_mean": -1729.126445285939,
+    "warmup": false
+   }
+  },
+  {
+   "steps": 1200000,
+   "stem": "experiments/v13_line_20261209/runs/v13_line30p_slope_pos/checkpoints/ln_1200k",
+   "at": "20:27:36",
+   "recent": {
+    "steps": 1200000,
+    "at": "20:27:36",
+    "sps": 789.5193433485243,
+    "episodes": 300,
+    "completed": 0.8033333333333333,
+    "stops": {
+     "heading": 21,
+     "tilt": 22,
+     "broke": 11,
+     "gyro": 5
+    },
+    "completed_by_surface": {
+     "medium": 0.8653846153846154,
+     "parquet": 0.7639751552795031,
+     "rug": 0.8390804597701149
+    },
+    "cyc_cm_mean": 9.100444615260157,
+    "cyc_cm_median": 6.948960182598141,
+    "lat_end_abs_cm": 18.433178159062404,
+    "head_abs_deg": 6.306315893327888,
+    "dist_m_mean": 1.7567786045357487,
+    "above13_s_mean": 1.3154000000000001,
+    "walks_above13_frac": 0.37,
+    "pitch_est_max_mean": 11.630685731982169,
+    "pitch_cost_mean": -38.77053611891704,
+    "slope_deg_mean": 8.555227900254252,
+    "head_cyc_deg_mean": 3.955635990361515,
+    "speed_mps_completed": 0.06780313406194112,
+    "line_cost_mean": {
+     "pow": -254.92640432937856,
+     "away": 0.0,
+     "stay": 0.0,
+     "near": 0.0,
+     "head": 0.0,
+     "slope": -336.1429063393518
+    },
+    "R_mean": -1533.1581973031425,
+    "warmup": false
+   }
+  },
+  {
+   "steps": 1600000,
+   "stem": "experiments/v13_line_20261209/runs/v13_line30p_slope_pos/checkpoints/ln_1600k",
+   "at": "20:35:08",
+   "recent": {
+    "steps": 1600000,
+    "at": "20:35:08",
+    "sps": 811.064246522352,
+    "episodes": 300,
+    "completed": 0.7933333333333333,
+    "stops": {
+     "tilt": 19,
+     "heading": 16,
+     "broke": 24,
+     "gyro": 3
+    },
+    "completed_by_surface": {
+     "medium": 0.8275862068965517,
+     "parquet": 0.756578947368421,
+     "rug": 0.8333333333333334
+    },
+    "cyc_cm_mean": 8.862354126518465,
+    "cyc_cm_median": 5.808115660255199,
+    "lat_end_abs_cm": 17.705617885177066,
+    "head_abs_deg": 5.989015701678197,
+    "dist_m_mean": 1.747500322475475,
+    "above13_s_mean": 1.6496666666666666,
+    "walks_above13_frac": 0.37,
+    "pitch_est_max_mean": 11.773024076869799,
+    "pitch_cost_mean": -49.3791904939003,
+    "slope_deg_mean": 8.090131267322828,
+    "head_cyc_deg_mean": 3.573668924094728,
+    "speed_mps_completed": 0.06856220628377445,
+    "line_cost_mean": {
+     "pow": -231.83172494597665,
+     "away": 0.0,
+     "stay": 0.0,
+     "near": 0.0,
+     "head": 0.0,
+     "slope": -320.81148870224115
+    },
+    "R_mean": -1531.8345990258476,
+    "warmup": false
+   }
+  },
+  {
+   "steps": 2000000,
+   "stem": "experiments/v13_line_20261209/runs/v13_line30p_slope_pos/checkpoints/ln_2000k",
+   "at": "20:42:40",
+   "recent": {
+    "steps": 2000000,
+    "at": "20:42:40",
+    "sps": 825.0413291084985,
+    "episodes": 300,
+    "completed": 0.7866666666666666,
+    "stops": {
+     "broke": 15,
+     "heading": 19,
+     "tilt": 18,
+     "gyro": 12
+    },
+    "completed_by_surface": {
+     "medium": 0.8372093023255814,
+     "parquet": 0.7727272727272727,
+     "rug": 0.7864077669902912
+    },
+    "cyc_cm_mean": 9.038563325967752,
+    "cyc_cm_median": 6.855267630370395,
+    "lat_end_abs_cm": 18.081894782928323,
+    "head_abs_deg": 6.521020124608373,
+    "dist_m_mean": 1.6760195199390222,
+    "above13_s_mean": 1.0708,
+    "walks_above13_frac": 0.2966666666666667,
+    "pitch_est_max_mean": 11.195166788060998,
+    "pitch_cost_mean": -30.77890506876986,
+    "slope_deg_mean": 8.252204607347561,
+    "head_cyc_deg_mean": 4.208901739970547,
+    "speed_mps_completed": 0.06622621541244608,
+    "line_cost_mean": {
+     "pow": -246.83182360832706,
+     "away": 0.0,
+     "stay": 0.0,
+     "near": 0.0,
+     "head": 0.0,
+     "slope": -338.63375734161013
+    },
+    "R_mean": -1622.315346776973,
+    "warmup": false
+   }
+  },
+  {
+   "steps": 2400000,
+   "stem": "experiments/v13_line_20261209/runs/v13_line30p_slope_pos/checkpoints/ln_2400k",
+   "at": "20:49:49",
+   "recent": {
+    "steps": 2400000,
+    "at": "20:49:49",
+    "sps": 841.0567912217524,
+    "episodes": 300,
+    "completed": 0.7466666666666667,
+    "stops": {
+     "tilt": 24,
+     "gyro": 13,
+     "broke": 24,
+     "heading": 15
+    },
+    "completed_by_surface": {
+     "medium": 0.8163265306122449,
+     "parquet": 0.6783625730994152,
+     "rug": 0.85
+    },
+    "cyc_cm_mean": 9.083562772606875,
+    "cyc_cm_median": 6.361271952591802,
+    "lat_end_abs_cm": 18.017964363327252,
+    "head_abs_deg": 5.903970854591824,
+    "dist_m_mean": 1.7281278389894912,
+    "above13_s_mean": 1.2712,
+    "walks_above13_frac": 0.38666666666666666,
+    "pitch_est_max_mean": 11.643694972873542,
+    "pitch_cost_mean": -35.605426114836455,
+    "slope_deg_mean": 8.009595952092933,
+    "head_cyc_deg_mean": 3.7600343113440617,
+    "speed_mps_completed": 0.07113903542934576,
+    "line_cost_mean": {
+     "pow": -234.63567106538025,
+     "away": 0.0,
+     "stay": 0.0,
+     "near": 0.0,
+     "head": 0.0,
+     "slope": -297.4708277412342
+    },
+    "R_mean": -1628.3209739337217,
+    "warmup": false
+   }
+  },
+  {
+   "steps": 2800000,
+   "stem": "experiments/v13_line_20261209/runs/v13_line30p_slope_pos/checkpoints/ln_2800k",
+   "at": "20:57:21",
+   "recent": {
+    "steps": 2800000,
+    "at": "20:57:21",
+    "sps": 847.2119979557253,
+    "episodes": 300,
+    "completed": 0.7966666666666666,
+    "stops": {
+     "broke": 20,
+     "tilt": 21,
+     "heading": 11,
+     "gyro": 9
+    },
+    "completed_by_surface": {
+     "medium": 0.7674418604651163,
+     "parquet": 0.7333333333333333,
+     "rug": 0.9239130434782609
+    },
+    "cyc_cm_mean": 9.333916978881815,
+    "cyc_cm_median": 7.49767025635037,
+    "lat_end_abs_cm": 18.49634829114409,
+    "head_abs_deg": 5.7306947873320295,
+    "dist_m_mean": 1.8109210208208688,
+    "above13_s_mean": 1.5050666666666666,
+    "walks_above13_frac": 0.38333333333333336,
+    "pitch_est_max_mean": 11.967025070040508,
+    "pitch_cost_mean": -44.406273340592655,
+    "slope_deg_mean": 7.747731820377344,
+    "head_cyc_deg_mean": 3.8861286055511974,
+    "speed_mps_completed": 0.0703882711900306,
+    "line_cost_mean": {
+     "pow": -261.4683580747034,
+     "away": 0.0,
+     "stay": 0.0,
+     "near": 0.0,
+     "head": 0.0,
+     "slope": -309.9648684480234
+    },
+    "R_mean": -1540.9243815290552,
+    "warmup": false
+   }
+  },
+  {
+   "steps": 3200000,
+   "stem": "experiments/v13_line_20261209/runs/v13_line30p_slope_pos/checkpoints/ln_3200k",
+   "at": "21:04:29",
+   "recent": {
+    "steps": 3200000,
+    "at": "21:04:29",
+    "sps": 857.1065782069921,
+    "episodes": 300,
+    "completed": 0.7266666666666667,
+    "stops": {
+     "tilt": 26,
+     "gyro": 11,
+     "heading": 20,
+     "broke": 25
+    },
+    "completed_by_surface": {
+     "medium": 0.8043478260869565,
+     "parquet": 0.7085714285714285,
+     "rug": 0.7215189873417721
+    },
+    "cyc_cm_mean": 9.154916270685272,
+    "cyc_cm_median": 6.38490391860555,
+    "lat_end_abs_cm": 18.315597381726338,
+    "head_abs_deg": 6.27548259834615,
+    "dist_m_mean": 1.742872714944541,
+    "above13_s_mean": 1.2107333333333334,
+    "walks_above13_frac": 0.3566666666666667,
+    "pitch_est_max_mean": 11.586586789660979,
+    "pitch_cost_mean": -33.286782112657065,
+    "slope_deg_mean": 8.219224080327857,
+    "head_cyc_deg_mean": 3.9344341746147347,
+    "speed_mps_completed": 0.07238463802636892,
+    "line_cost_mean": {
+     "pow": -237.5045090601087,
+     "away": 0.0,
+     "stay": 0.0,
+     "near": 0.0,
+     "head": 0.0,
+     "slope": -302.5751891043545
+    },
+    "R_mean": -1643.0436935604919,
+    "warmup": false
+   }
+  },
+  {
+   "steps": 3600000,
+   "stem": "experiments/v13_line_20261209/runs/v13_line30p_slope_pos/checkpoints/ln_3600k",
+   "at": "21:11:49",
+   "recent": {
+    "steps": 3600000,
+    "at": "21:11:49",
+    "sps": 862.5829837943121,
+    "episodes": 300,
+    "completed": 0.7966666666666666,
+    "stops": {
+     "tilt": 17,
+     "broke": 19,
+     "heading": 14,
+     "gyro": 11
+    },
+    "completed_by_surface": {
+     "medium": 0.7959183673469388,
+     "parquet": 0.7784431137724551,
+     "rug": 0.8333333333333334
+    },
+    "cyc_cm_mean": 9.71163444365966,
+    "cyc_cm_median": 7.803688190460461,
+    "lat_end_abs_cm": 19.543077407384153,
+    "head_abs_deg": 6.0974900918437305,
+    "dist_m_mean": 1.845080965236292,
+    "above13_s_mean": 1.2982666666666667,
+    "walks_above13_frac": 0.36333333333333334,
+    "pitch_est_max_mean": 11.424437028125682,
+    "pitch_cost_mean": -34.11109610410617,
+    "slope_deg_mean": 7.902304304734922,
+    "head_cyc_deg_mean": 4.333281626488862,
+    "speed_mps_completed": 0.07187874345658608,
+    "line_cost_mean": {
+     "pow": -263.928121199623,
+     "away": 0.0,
+     "stay": 0.0,
+     "near": 0.0,
+     "head": 0.0,
+     "slope": -315.93732926318893
+    },
+    "R_mean": -1559.0918091060798,
+    "warmup": false
+   }
+  },
+  {
+   "steps": 4000000,
+   "stem": "experiments/v13_line_20261209/runs/v13_line30p_slope_pos/checkpoints/ln_4000k",
+   "at": "21:18:54",
+   "recent": {
+    "steps": 4000000,
+    "at": "21:18:54",
+    "sps": 869.8503241157587,
+    "episodes": 300,
+    "completed": 0.7666666666666667,
+    "stops": {
+     "tilt": 21,
+     "heading": 17,
+     "broke": 18,
+     "gyro": 14
+    },
+    "completed_by_surface": {
+     "medium": 0.7692307692307693,
+     "parquet": 0.754601226993865,
+     "rug": 0.7857142857142857
+    },
+    "cyc_cm_mean": 8.938050128929909,
+    "cyc_cm_median": 6.699543729181411,
+    "lat_end_abs_cm": 17.405485159327085,
+    "head_abs_deg": 6.624674005823905,
+    "dist_m_mean": 1.7189670392469278,
+    "above13_s_mean": 1.1500666666666668,
+    "walks_above13_frac": 0.35333333333333333,
+    "pitch_est_max_mean": 11.243460482639016,
+    "pitch_cost_mean": -33.927877792838096,
+    "slope_deg_mean": 7.611773271191862,
+    "head_cyc_deg_mean": 4.401581840365898,
+    "speed_mps_completed": 0.06956035430382801,
+    "line_cost_mean": {
+     "pow": -241.30812819222987,
+     "away": 0.0,
+     "stay": 0.0,
+     "near": 0.0,
+     "head": 0.0,
+     "slope": -298.0867298262487
+    },
+    "R_mean": -1609.2958260385972,
+    "warmup": false
+   }
+  },
+  {
+   "steps": 4400000,
+   "stem": "experiments/v13_line_20261209/runs/v13_line30p_slope_pos/checkpoints/ln_4400k",
+   "at": "21:26:01",
+   "recent": {
+    "steps": 4400000,
+    "at": "21:26:01",
+    "sps": 875.5512030183259,
+    "episodes": 300,
+    "completed": 0.77,
+    "stops": {
+     "gyro": 12,
+     "heading": 17,
+     "tilt": 24,
+     "broke": 16
+    },
+    "completed_by_surface": {
+     "medium": 0.7647058823529411,
+     "parquet": 0.7261146496815286,
+     "rug": 0.8478260869565217
+    },
+    "cyc_cm_mean": 8.470649589925904,
+    "cyc_cm_median": 6.871149611097383,
+    "lat_end_abs_cm": 16.6338853553087,
+    "head_abs_deg": 6.452998092628209,
+    "dist_m_mean": 1.7198933644790584,
+    "above13_s_mean": 1.2181333333333335,
+    "walks_above13_frac": 0.33666666666666667,
+    "pitch_est_max_mean": 11.52248536824816,
+    "pitch_cost_mean": -39.31489408248595,
+    "slope_deg_mean": 7.621548074308025,
+    "head_cyc_deg_mean": 4.3427772792206705,
+    "speed_mps_completed": 0.06965272285954793,
+    "line_cost_mean": {
+     "pow": -236.9916246133123,
+     "away": 0.0,
+     "stay": 0.0,
+     "near": 0.0,
+     "head": 0.0,
+     "slope": -281.5590121683171
+    },
+    "R_mean": -1589.511786217786,
+    "warmup": false
+   }
+  },
+  {
+   "steps": 4800000,
+   "stem": "experiments/v13_line_20261209/runs/v13_line30p_slope_pos/checkpoints/ln_4800k",
+   "at": "21:33:07",
+   "recent": {
+    "steps": 4800000,
+    "at": "21:33:07",
+    "sps": 880.5812271340054,
+    "episodes": 300,
+    "completed": 0.7833333333333333,
+    "stops": {
+     "gyro": 10,
+     "tilt": 18,
+     "broke": 22,
+     "heading": 15
+    },
+    "completed_by_surface": {
+     "medium": 0.9534883720930233,
+     "parquet": 0.6956521739130435,
+     "rug": 0.8541666666666666
+    },
+    "cyc_cm_mean": 8.84753036746674,
+    "cyc_cm_median": 6.301684711237197,
+    "lat_end_abs_cm": 17.789165651819594,
+    "head_abs_deg": 6.191572008860961,
+    "dist_m_mean": 1.8189544492767584,
+    "above13_s_mean": 1.5956666666666668,
+    "walks_above13_frac": 0.33666666666666667,
+    "pitch_est_max_mean": 11.826798840153304,
+    "pitch_cost_mean": -55.22587074939924,
+    "slope_deg_mean": 8.094562285439055,
+    "head_cyc_deg_mean": 4.156292488857586,
+    "speed_mps_completed": 0.07148931368359596,
+    "line_cost_mean": {
+     "pow": -237.91938198642262,
+     "away": 0.0,
+     "stay": 0.0,
+     "near": 0.0,
+     "head": 0.0,
+     "slope": -307.28999975251503
+    },
+    "R_mean": -1517.5047590775137,
+    "warmup": false
+   }
+  },
+  {
+   "steps": 5200000,
+   "stem": "experiments/v13_line_20261209/runs/v13_line30p_slope_pos/checkpoints/ln_5200k",
+   "at": "21:40:10",
+   "recent": {
+    "steps": 5200000,
+    "at": "21:40:10",
+    "sps": 885.1713685759805,
+    "episodes": 300,
+    "completed": 0.7466666666666667,
+    "stops": {
+     "broke": 26,
+     "heading": 24,
+     "gyro": 9,
+     "tilt": 17
+    },
+    "completed_by_surface": {
+     "medium": 0.7619047619047619,
+     "parquet": 0.6842105263157895,
+     "rug": 0.8620689655172413
+    },
+    "cyc_cm_mean": 8.947666761174156,
+    "cyc_cm_median": 6.589269451707115,
+    "lat_end_abs_cm": 18.118774450183945,
+    "head_abs_deg": 6.7820237074721,
+    "dist_m_mean": 1.7944875883737041,
+    "above13_s_mean": 1.2462,
+    "walks_above13_frac": 0.3466666666666667,
+    "pitch_est_max_mean": 11.659192426265736,
+    "pitch_cost_mean": -34.772849194865614,
+    "slope_deg_mean": 8.163027058720823,
+    "head_cyc_deg_mean": 4.149662643333195,
+    "speed_mps_completed": 0.07283067820399672,
+    "line_cost_mean": {
+     "pow": -239.157109952656,
+     "away": 0.0,
+     "stay": 0.0,
+     "near": 0.0,
+     "head": 0.0,
+     "slope": -296.1566454118495
+    },
+    "R_mean": -1557.3043895443855,
+    "warmup": false
+   }
+  },
+  {
+   "steps": 5600000,
+   "stem": "experiments/v13_line_20261209/runs/v13_line30p_slope_pos/checkpoints/ln_5600k",
+   "at": "21:47:22",
+   "recent": {
+    "steps": 5600000,
+    "at": "21:47:22",
+    "sps": 887.9892078472266,
+    "episodes": 300,
+    "completed": 0.8,
+    "stops": {
+     "broke": 22,
+     "tilt": 17,
+     "gyro": 8,
+     "heading": 13
+    },
+    "completed_by_surface": {
+     "medium": 0.8378378378378378,
+     "parquet": 0.7329192546583851,
+     "rug": 0.8921568627450981
+    },
+    "cyc_cm_mean": 7.9684902933815005,
+    "cyc_cm_median": 6.060290288676359,
+    "lat_end_abs_cm": 15.931131938434415,
+    "head_abs_deg": 6.498475448942575,
+    "dist_m_mean": 1.8728079322428364,
+    "above13_s_mean": 1.2941333333333334,
+    "walks_above13_frac": 0.32,
+    "pitch_est_max_mean": 11.205949132688856,
+    "pitch_cost_mean": -35.88290381091989,
+    "slope_deg_mean": 6.882411195564885,
+    "head_cyc_deg_mean": 4.267219848753099,
+    "speed_mps_completed": 0.07370941017817553,
+    "line_cost_mean": {
+     "pow": -232.8367898577994,
+     "away": 0.0,
+     "stay": 0.0,
+     "near": 0.0,
+     "head": 0.0,
+     "slope": -243.24041988761883
+    },
+    "R_mean": -1444.6042484588486,
+    "warmup": false
+   }
+  },
+  {
+   "steps": 6000000,
+   "stem": "experiments/v13_line_20261209/runs/v13_line30p_slope_pos/checkpoints/ln_6000k",
+   "at": "21:55:12",
+   "recent": {
+    "steps": 6000000,
+    "at": "21:55:12",
+    "sps": 885.4308362663953,
+    "episodes": 300,
+    "completed": 0.7366666666666667,
+    "stops": {
+     "broke": 21,
+     "heading": 17,
+     "tilt": 18,
+     "gyro": 23
+    },
+    "completed_by_surface": {
+     "medium": 0.7777777777777778,
+     "parquet": 0.6875,
+     "rug": 0.8023255813953488
+    },
+    "cyc_cm_mean": 8.671456976877893,
+    "cyc_cm_median": 6.454129803915401,
+    "lat_end_abs_cm": 17.033671956520788,
+    "head_abs_deg": 6.318962926001188,
+    "dist_m_mean": 1.8267057678082248,
+    "above13_s_mean": 1.5624,
+    "walks_above13_frac": 0.34,
+    "pitch_est_max_mean": 11.349707747492655,
+    "pitch_cost_mean": -52.17701795953386,
+    "slope_deg_mean": 7.036363536829588,
+    "head_cyc_deg_mean": 4.175577359684683,
+    "speed_mps_completed": 0.07657857364796933,
+    "line_cost_mean": {
+     "pow": -233.67997778641657,
+     "away": 0.0,
+     "stay": 0.0,
+     "near": 0.0,
+     "head": 0.0,
+     "slope": -253.91197457657802
+    },
+    "R_mean": -1606.1169151016752,
+    "warmup": false
+   }
+  }
+ ],
+ "history": [
+  {
+   "steps": 100000,
+   "at": "20:04:14",
+   "sps": 848.0815856982997,
+   "episodes": 77,
+   "completed": 0.7922077922077922,
+   "stops": {
+    "tilt": 10,
+    "broke": 3,
+    "gyro": 1,
+    "heading": 2
+   },
+   "completed_by_surface": {
+    "medium": 0.9,
+    "parquet": 0.7272727272727273,
+    "rug": 0.8695652173913043
+   },
+   "cyc_cm_mean": 8.046259425857995,
+   "cyc_cm_median": 5.736691008763753,
+   "lat_end_abs_cm": 15.775077772501678,
+   "head_abs_deg": 5.8695503753527065,
+   "dist_m_mean": 1.6760270267366144,
+   "above13_s_mean": 1.3329870129870132,
+   "walks_above13_frac": 0.45454545454545453,
+   "pitch_est_max_mean": 12.667101983173966,
+   "pitch_cost_mean": -41.23441993070486,
+   "slope_deg_mean": 7.5106840905672225,
+   "head_cyc_deg_mean": 3.7492888846807393,
+   "speed_mps_completed": 0.0669480518112631,
+   "line_cost_mean": {
+    "pow": -225.7564438948844,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -308.0165547190567
+   },
+   "R_mean": -1583.4380195529225,
+   "warmup": true
+  },
+  {
+   "steps": 200000,
+   "at": "20:06:20",
+   "sps": 818.9778730462963,
+   "episodes": 151,
+   "completed": 0.8211920529801324,
+   "stops": {
+    "tilt": 17,
+    "broke": 5,
+    "gyro": 1,
+    "heading": 4
+   },
+   "completed_by_surface": {
+    "medium": 0.9310344827586207,
+    "parquet": 0.7738095238095238,
+    "rug": 0.8421052631578947
+   },
+   "cyc_cm_mean": 8.712143340576617,
+   "cyc_cm_median": 7.059876896064459,
+   "lat_end_abs_cm": 17.178963443213092,
+   "head_abs_deg": 6.252145574115789,
+   "dist_m_mean": 1.734914228712873,
+   "above13_s_mean": 1.7418543046357615,
+   "walks_above13_frac": 0.44370860927152317,
+   "pitch_est_max_mean": 12.507609114889275,
+   "pitch_cost_mean": -54.47740736874994,
+   "slope_deg_mean": 7.91074500521595,
+   "head_cyc_deg_mean": 3.8055301339280247,
+   "speed_mps_completed": 0.06685682618250931,
+   "line_cost_mean": {
+    "pow": -246.18645790011706,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -336.5020605701937
+   },
+   "R_mean": -1573.6197338042125,
+   "warmup": false
+  },
+  {
+   "steps": 300000,
+   "at": "20:08:25",
+   "sps": 811.5044870991418,
+   "episodes": 219,
+   "completed": 0.8538812785388128,
+   "stops": {
+    "tilt": 19,
+    "broke": 6,
+    "gyro": 2,
+    "heading": 5
+   },
+   "completed_by_surface": {
+    "medium": 0.9473684210526315,
+    "parquet": 0.8050847457627118,
+    "rug": 0.8888888888888888
+   },
+   "cyc_cm_mean": 8.719571104381766,
+   "cyc_cm_median": 7.303165544715534,
+   "lat_end_abs_cm": 17.361664879994553,
+   "head_abs_deg": 6.2175014188446065,
+   "dist_m_mean": 1.7749593336666156,
+   "above13_s_mean": 1.732511415525114,
+   "walks_above13_frac": 0.4292237442922374,
+   "pitch_est_max_mean": 12.606166332061852,
+   "pitch_cost_mean": -53.91511729328631,
+   "slope_deg_mean": 7.92083074328582,
+   "head_cyc_deg_mean": 3.9897802591150793,
+   "speed_mps_completed": 0.06616938041712911,
+   "line_cost_mean": {
+    "pow": -251.13479519617226,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -348.8848849790107
+   },
+   "R_mean": -1509.6906303698431,
+   "warmup": false
+  },
+  {
+   "steps": 400000,
+   "at": "20:10:38",
+   "sps": 795.423462846904,
+   "episodes": 297,
+   "completed": 0.8316498316498316,
+   "stops": {
+    "tilt": 24,
+    "broke": 14,
+    "gyro": 4,
+    "heading": 8
+   },
+   "completed_by_surface": {
+    "medium": 0.94,
+    "parquet": 0.7682926829268293,
+    "rug": 0.891566265060241
+   },
+   "cyc_cm_mean": 8.858518209847617,
+   "cyc_cm_median": 7.508518039551526,
+   "lat_end_abs_cm": 17.70028188948169,
+   "head_abs_deg": 6.141697689324231,
+   "dist_m_mean": 1.7495154206092616,
+   "above13_s_mean": 1.696228956228956,
+   "walks_above13_frac": 0.4175084175084175,
+   "pitch_est_max_mean": 12.469914441041793,
+   "pitch_cost_mean": -51.919289744099466,
+   "slope_deg_mean": 8.373324304888875,
+   "head_cyc_deg_mean": 3.9656152386859507,
+   "speed_mps_completed": 0.06609765835932682,
+   "line_cost_mean": {
+    "pow": -254.20722325571398,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -349.8602606981401
+   },
+   "R_mean": -1551.3646841669347,
+   "warmup": false
+  },
+  {
+   "steps": 500000,
+   "at": "20:13:00",
+   "sps": 775.5445084332247,
+   "episodes": 300,
+   "completed": 0.8133333333333334,
+   "stops": {
+    "heading": 10,
+    "tilt": 22,
+    "broke": 20,
+    "gyro": 4
+   },
+   "completed_by_surface": {
+    "medium": 0.9565217391304348,
+    "parquet": 0.757396449704142,
+    "rug": 0.8470588235294118
+   },
+   "cyc_cm_mean": 9.009379259501609,
+   "cyc_cm_median": 7.348532401067352,
+   "lat_end_abs_cm": 18.139364633097646,
+   "head_abs_deg": 6.175917548584442,
+   "dist_m_mean": 1.7282380243518385,
+   "above13_s_mean": 1.8923333333333334,
+   "walks_above13_frac": 0.41,
+   "pitch_est_max_mean": 12.331300356029033,
+   "pitch_cost_mean": -58.05582473979478,
+   "slope_deg_mean": 8.980024597961089,
+   "head_cyc_deg_mean": 4.012544467459322,
+   "speed_mps_completed": 0.06583793972471871,
+   "line_cost_mean": {
+    "pow": -254.03576629769444,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -359.61078734893374
+   },
+   "R_mean": -1593.4525756872245,
+   "warmup": false
+  },
+  {
+   "steps": 600000,
+   "at": "20:15:28",
+   "sps": 757.0284746613644,
+   "episodes": 300,
+   "completed": 0.7833333333333333,
+   "stops": {
+    "tilt": 26,
+    "broke": 24,
+    "gyro": 4,
+    "heading": 11
+   },
+   "completed_by_surface": {
+    "medium": 0.9210526315789473,
+    "parquet": 0.7176470588235294,
+    "rug": 0.8478260869565217
+   },
+   "cyc_cm_mean": 9.210351137879927,
+   "cyc_cm_median": 7.238823599295719,
+   "lat_end_abs_cm": 18.603539316086778,
+   "head_abs_deg": 6.081311413549664,
+   "dist_m_mean": 1.6436507764670834,
+   "above13_s_mean": 1.7748666666666668,
+   "walks_above13_frac": 0.39,
+   "pitch_est_max_mean": 12.26148114722249,
+   "pitch_cost_mean": -52.87202168246563,
+   "slope_deg_mean": 9.983282588639945,
+   "head_cyc_deg_mean": 3.998839256389956,
+   "speed_mps_completed": 0.06388197161619452,
+   "line_cost_mean": {
+    "pow": -256.6047417542714,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -378.36564341784873
+   },
+   "R_mean": -1694.1572108395205,
+   "warmup": false
+  },
+  {
+   "steps": 700000,
+   "at": "20:17:37",
+   "sps": 760.095947166222,
+   "episodes": 300,
+   "completed": 0.7466666666666667,
+   "stops": {
+    "broke": 29,
+    "tilt": 27,
+    "gyro": 6,
+    "heading": 14
+   },
+   "completed_by_surface": {
+    "medium": 0.918918918918919,
+    "parquet": 0.6726190476190477,
+    "rug": 0.8105263157894737
+   },
+   "cyc_cm_mean": 9.151071112768383,
+   "cyc_cm_median": 7.201313927808316,
+   "lat_end_abs_cm": 18.38078840865372,
+   "head_abs_deg": 6.188964260829931,
+   "dist_m_mean": 1.5567614741066025,
+   "above13_s_mean": 1.6638,
+   "walks_above13_frac": 0.3566666666666667,
+   "pitch_est_max_mean": 11.830878293794422,
+   "pitch_cost_mean": -49.83868668415689,
+   "slope_deg_mean": 10.393679532661942,
+   "head_cyc_deg_mean": 4.016218468178387,
+   "speed_mps_completed": 0.06254577762451431,
+   "line_cost_mean": {
+    "pow": -251.36190908163806,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -375.7645076918376
+   },
+   "R_mean": -1766.6636479269418,
+   "warmup": false
+  },
+  {
+   "steps": 800000,
+   "at": "20:19:41",
+   "sps": 765.0971708301722,
+   "episodes": 300,
+   "completed": 0.7566666666666667,
+   "stops": {
+    "tilt": 23,
+    "broke": 27,
+    "heading": 17,
+    "gyro": 6
+   },
+   "completed_by_surface": {
+    "medium": 0.8857142857142857,
+    "parquet": 0.7005649717514124,
+    "rug": 0.8181818181818182
+   },
+   "cyc_cm_mean": 9.0398863496184,
+   "cyc_cm_median": 6.968444999918823,
+   "lat_end_abs_cm": 18.024089810502627,
+   "head_abs_deg": 6.317354877941054,
+   "dist_m_mean": 1.5522952654607685,
+   "above13_s_mean": 1.4895333333333334,
+   "walks_above13_frac": 0.32666666666666666,
+   "pitch_est_max_mean": 11.668731267221558,
+   "pitch_cost_mean": -44.40677483555502,
+   "slope_deg_mean": 9.919107673029256,
+   "head_cyc_deg_mean": 4.056588208620114,
+   "speed_mps_completed": 0.06235963125775011,
+   "line_cost_mean": {
+    "pow": -244.53632564180995,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -369.53209891871387
+   },
+   "R_mean": -1729.126445285939,
+   "warmup": false
+  },
+  {
+   "steps": 900000,
+   "at": "20:21:47",
+   "sps": 768.4871239313968,
+   "episodes": 300,
+   "completed": 0.7766666666666666,
+   "stops": {
+    "tilt": 22,
+    "broke": 20,
+    "heading": 19,
+    "gyro": 6
+   },
+   "completed_by_surface": {
+    "medium": 0.875,
+    "parquet": 0.7283236994219653,
+    "rug": 0.8275862068965517
+   },
+   "cyc_cm_mean": 9.016725370741266,
+   "cyc_cm_median": 6.920304638989606,
+   "lat_end_abs_cm": 17.798668546731705,
+   "head_abs_deg": 6.328694511416123,
+   "dist_m_mean": 1.5905740046511843,
+   "above13_s_mean": 1.2447333333333335,
+   "walks_above13_frac": 0.34,
+   "pitch_est_max_mean": 11.66973519715194,
+   "pitch_cost_mean": -35.61582219738326,
+   "slope_deg_mean": 9.402095962562324,
+   "head_cyc_deg_mean": 4.150944241582002,
+   "speed_mps_completed": 0.06298956844057658,
+   "line_cost_mean": {
+    "pow": -250.61169019143233,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -358.7020683109635
+   },
+   "R_mean": -1670.6712773846725,
+   "warmup": false
+  },
+  {
+   "steps": 1000000,
+   "at": "20:23:41",
+   "sps": 777.6814768414182,
+   "episodes": 300,
+   "completed": 0.7966666666666666,
+   "stops": {
+    "tilt": 16,
+    "heading": 22,
+    "gyro": 6,
+    "broke": 17
+   },
+   "completed_by_surface": {
+    "medium": 0.9333333333333333,
+    "parquet": 0.7515151515151515,
+    "rug": 0.8111111111111111
+   },
+   "cyc_cm_mean": 8.79959712525565,
+   "cyc_cm_median": 6.9162796994879345,
+   "lat_end_abs_cm": 17.522000579543146,
+   "head_abs_deg": 6.270195805654352,
+   "dist_m_mean": 1.6702569383654815,
+   "above13_s_mean": 1.3110666666666668,
+   "walks_above13_frac": 0.3333333333333333,
+   "pitch_est_max_mean": 11.404302057300507,
+   "pitch_cost_mean": -38.94990890369736,
+   "slope_deg_mean": 8.442671824031569,
+   "head_cyc_deg_mean": 4.197235815245009,
+   "speed_mps_completed": 0.06520287374595202,
+   "line_cost_mean": {
+    "pow": -248.16728762744503,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -336.38645353469093
+   },
+   "R_mean": -1573.87710774413,
+   "warmup": false
+  },
+  {
+   "steps": 1100000,
+   "at": "20:25:39",
+   "sps": 783.9415118453068,
+   "episodes": 300,
+   "completed": 0.79,
+   "stops": {
+    "broke": 17,
+    "heading": 22,
+    "gyro": 6,
+    "tilt": 18
+   },
+   "completed_by_surface": {
+    "medium": 0.8627450980392157,
+    "parquet": 0.7409638554216867,
+    "rug": 0.8433734939759037
+   },
+   "cyc_cm_mean": 8.87991043941926,
+   "cyc_cm_median": 6.9162796994879345,
+   "lat_end_abs_cm": 17.807042479478895,
+   "head_abs_deg": 6.365678018862754,
+   "dist_m_mean": 1.7245992368455305,
+   "above13_s_mean": 1.2859333333333332,
+   "walks_above13_frac": 0.3433333333333333,
+   "pitch_est_max_mean": 11.550694815888418,
+   "pitch_cost_mean": -38.12662060547686,
+   "slope_deg_mean": 8.080644052218991,
+   "head_cyc_deg_mean": 4.141490416353387,
+   "speed_mps_completed": 0.06742323560397236,
+   "line_cost_mean": {
+    "pow": -246.3734556444352,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -323.33347763038034
+   },
+   "R_mean": -1542.3595073031975,
+   "warmup": false
+  },
+  {
+   "steps": 1200000,
+   "at": "20:27:36",
+   "sps": 789.5193433485243,
+   "episodes": 300,
+   "completed": 0.8033333333333333,
+   "stops": {
+    "heading": 21,
+    "tilt": 22,
+    "broke": 11,
+    "gyro": 5
+   },
+   "completed_by_surface": {
+    "medium": 0.8653846153846154,
+    "parquet": 0.7639751552795031,
+    "rug": 0.8390804597701149
+   },
+   "cyc_cm_mean": 9.100444615260157,
+   "cyc_cm_median": 6.948960182598141,
+   "lat_end_abs_cm": 18.433178159062404,
+   "head_abs_deg": 6.306315893327888,
+   "dist_m_mean": 1.7567786045357487,
+   "above13_s_mean": 1.3154000000000001,
+   "walks_above13_frac": 0.37,
+   "pitch_est_max_mean": 11.630685731982169,
+   "pitch_cost_mean": -38.77053611891704,
+   "slope_deg_mean": 8.555227900254252,
+   "head_cyc_deg_mean": 3.955635990361515,
+   "speed_mps_completed": 0.06780313406194112,
+   "line_cost_mean": {
+    "pow": -254.92640432937856,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -336.1429063393518
+   },
+   "R_mean": -1533.1581973031425,
+   "warmup": false
+  },
+  {
+   "steps": 1300000,
+   "at": "20:29:36",
+   "sps": 792.3979448885582,
+   "episodes": 300,
+   "completed": 0.81,
+   "stops": {
+    "tilt": 19,
+    "broke": 12,
+    "heading": 21,
+    "gyro": 5
+   },
+   "completed_by_surface": {
+    "medium": 0.875,
+    "parquet": 0.7702702702702703,
+    "rug": 0.8295454545454546
+   },
+   "cyc_cm_mean": 9.333118170101253,
+   "cyc_cm_median": 7.079669824907411,
+   "lat_end_abs_cm": 19.016857151868027,
+   "head_abs_deg": 6.266929659712276,
+   "dist_m_mean": 1.762949833183878,
+   "above13_s_mean": 1.3890666666666667,
+   "walks_above13_frac": 0.33666666666666667,
+   "pitch_est_max_mean": 11.529873708217401,
+   "pitch_cost_mean": -41.43456994180353,
+   "slope_deg_mean": 8.807095342872532,
+   "head_cyc_deg_mean": 3.829723866697914,
+   "speed_mps_completed": 0.06811202000009384,
+   "line_cost_mean": {
+    "pow": -255.34001616368963,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -348.209757369356
+   },
+   "R_mean": -1546.529008206768,
+   "warmup": false
+  },
+  {
+   "steps": 1400000,
+   "at": "20:31:26",
+   "sps": 799.9189334736511,
+   "episodes": 300,
+   "completed": 0.8033333333333333,
+   "stops": {
+    "heading": 15,
+    "gyro": 5,
+    "tilt": 22,
+    "broke": 17
+   },
+   "completed_by_surface": {
+    "medium": 0.8596491228070176,
+    "parquet": 0.7654320987654321,
+    "rug": 0.8395061728395061
+   },
+   "cyc_cm_mean": 9.246121654019431,
+   "cyc_cm_median": 6.572775059612839,
+   "lat_end_abs_cm": 18.65888404429043,
+   "head_abs_deg": 5.890023687673341,
+   "dist_m_mean": 1.7607389567332417,
+   "above13_s_mean": 1.4636666666666667,
+   "walks_above13_frac": 0.35,
+   "pitch_est_max_mean": 11.649449124781597,
+   "pitch_cost_mean": -44.80379954272718,
+   "slope_deg_mean": 8.59999913852726,
+   "head_cyc_deg_mean": 3.6309983531690717,
+   "speed_mps_completed": 0.0679718414436799,
+   "line_cost_mean": {
+    "pow": -244.70627988631682,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -346.5906716910552
+   },
+   "R_mean": -1534.225230637461,
+   "warmup": false
+  },
+  {
+   "steps": 1500000,
+   "at": "20:33:17",
+   "sps": 806.0136741187011,
+   "episodes": 300,
+   "completed": 0.8166666666666667,
+   "stops": {
+    "gyro": 3,
+    "tilt": 21,
+    "heading": 15,
+    "broke": 16
+   },
+   "completed_by_surface": {
+    "medium": 0.8823529411764706,
+    "parquet": 0.7987804878048781,
+    "rug": 0.8117647058823529
+   },
+   "cyc_cm_mean": 9.292181920043777,
+   "cyc_cm_median": 6.176244084674283,
+   "lat_end_abs_cm": 18.72424942689698,
+   "head_abs_deg": 5.961045672886142,
+   "dist_m_mean": 1.7835975900003518,
+   "above13_s_mean": 1.5514666666666668,
+   "walks_above13_frac": 0.37333333333333335,
+   "pitch_est_max_mean": 11.708682010547307,
+   "pitch_cost_mean": -46.53595880927642,
+   "slope_deg_mean": 8.41771180160498,
+   "head_cyc_deg_mean": 3.5970940555465107,
+   "speed_mps_completed": 0.0690033051647999,
+   "line_cost_mean": {
+    "pow": -241.52754453006318,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -339.8538076312061
+   },
+   "R_mean": -1525.6581327539125,
+   "warmup": false
+  },
+  {
+   "steps": 1600000,
+   "at": "20:35:08",
+   "sps": 811.064246522352,
+   "episodes": 300,
+   "completed": 0.7933333333333333,
+   "stops": {
+    "tilt": 19,
+    "heading": 16,
+    "broke": 24,
+    "gyro": 3
+   },
+   "completed_by_surface": {
+    "medium": 0.8275862068965517,
+    "parquet": 0.756578947368421,
+    "rug": 0.8333333333333334
+   },
+   "cyc_cm_mean": 8.862354126518465,
+   "cyc_cm_median": 5.808115660255199,
+   "lat_end_abs_cm": 17.705617885177066,
+   "head_abs_deg": 5.989015701678197,
+   "dist_m_mean": 1.747500322475475,
+   "above13_s_mean": 1.6496666666666666,
+   "walks_above13_frac": 0.37,
+   "pitch_est_max_mean": 11.773024076869799,
+   "pitch_cost_mean": -49.3791904939003,
+   "slope_deg_mean": 8.090131267322828,
+   "head_cyc_deg_mean": 3.573668924094728,
+   "speed_mps_completed": 0.06856220628377445,
+   "line_cost_mean": {
+    "pow": -231.83172494597665,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -320.81148870224115
+   },
+   "R_mean": -1531.8345990258476,
+   "warmup": false
+  },
+  {
+   "steps": 1700000,
+   "at": "20:37:00",
+   "sps": 815.5790725421762,
+   "episodes": 300,
+   "completed": 0.7866666666666666,
+   "stops": {
+    "broke": 22,
+    "tilt": 22,
+    "heading": 16,
+    "gyro": 4
+   },
+   "completed_by_surface": {
+    "medium": 0.7959183673469388,
+    "parquet": 0.7615894039735099,
+    "rug": 0.82
+   },
+   "cyc_cm_mean": 8.701160221709218,
+   "cyc_cm_median": 6.01944767825325,
+   "lat_end_abs_cm": 17.298342805040164,
+   "head_abs_deg": 6.3458754208333445,
+   "dist_m_mean": 1.7259944260503395,
+   "above13_s_mean": 1.5196666666666665,
+   "walks_above13_frac": 0.35333333333333333,
+   "pitch_est_max_mean": 11.691645089752239,
+   "pitch_cost_mean": -45.09017484553459,
+   "slope_deg_mean": 7.957141812458024,
+   "head_cyc_deg_mean": 3.7890711494653018,
+   "speed_mps_completed": 0.0681217444151583,
+   "line_cost_mean": {
+    "pow": -235.2332503980744,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -314.34771561598586
+   },
+   "R_mean": -1540.42920533497,
+   "warmup": false
+  },
+  {
+   "steps": 1800000,
+   "at": "20:39:05",
+   "sps": 814.8307121207056,
+   "episodes": 300,
+   "completed": 0.7933333333333333,
+   "stops": {
+    "broke": 18,
+    "heading": 18,
+    "tilt": 18,
+    "gyro": 8
+   },
+   "completed_by_surface": {
+    "medium": 0.75,
+    "parquet": 0.7588652482269503,
+    "rug": 0.8598130841121495
+   },
+   "cyc_cm_mean": 8.828501957614014,
+   "cyc_cm_median": 6.781095744338229,
+   "lat_end_abs_cm": 17.581984852390896,
+   "head_abs_deg": 6.485791052270761,
+   "dist_m_mean": 1.690329310651201,
+   "above13_s_mean": 1.2315333333333334,
+   "walks_above13_frac": 0.33,
+   "pitch_est_max_mean": 11.551545985668167,
+   "pitch_cost_mean": -35.9303921300942,
+   "slope_deg_mean": 8.255566613777152,
+   "head_cyc_deg_mean": 3.9473996020540314,
+   "speed_mps_completed": 0.06633584097566635,
+   "line_cost_mean": {
+    "pow": -245.62903180324477,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -322.63982059945613
+   },
+   "R_mean": -1571.5781582615482,
+   "warmup": false
+  },
+  {
+   "steps": 1900000,
+   "at": "20:40:53",
+   "sps": 819.9416266654736,
+   "episodes": 300,
+   "completed": 0.7866666666666666,
+   "stops": {
+    "tilt": 17,
+    "heading": 19,
+    "broke": 17,
+    "gyro": 11
+   },
+   "completed_by_surface": {
+    "medium": 0.7346938775510204,
+    "parquet": 0.7793103448275862,
+    "rug": 0.8207547169811321
+   },
+   "cyc_cm_mean": 8.485902093013314,
+   "cyc_cm_median": 6.625317859011863,
+   "lat_end_abs_cm": 16.919554081567615,
+   "head_abs_deg": 6.381281655389426,
+   "dist_m_mean": 1.653076559592761,
+   "above13_s_mean": 1.1081333333333334,
+   "walks_above13_frac": 0.29333333333333333,
+   "pitch_est_max_mean": 11.285108433475528,
+   "pitch_cost_mean": -32.706758127630344,
+   "slope_deg_mean": 8.378231588378597,
+   "head_cyc_deg_mean": 4.168196419778979,
+   "speed_mps_completed": 0.06508432768920289,
+   "line_cost_mean": {
+    "pow": -237.85126611922013,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -328.3448521347
+   },
+   "R_mean": -1593.206993644094,
+   "warmup": false
+  },
+  {
+   "steps": 2000000,
+   "at": "20:42:40",
+   "sps": 825.0413291084985,
+   "episodes": 300,
+   "completed": 0.7866666666666666,
+   "stops": {
+    "broke": 15,
+    "heading": 19,
+    "tilt": 18,
+    "gyro": 12
+   },
+   "completed_by_surface": {
+    "medium": 0.8372093023255814,
+    "parquet": 0.7727272727272727,
+    "rug": 0.7864077669902912
+   },
+   "cyc_cm_mean": 9.038563325967752,
+   "cyc_cm_median": 6.855267630370395,
+   "lat_end_abs_cm": 18.081894782928323,
+   "head_abs_deg": 6.521020124608373,
+   "dist_m_mean": 1.6760195199390222,
+   "above13_s_mean": 1.0708,
+   "walks_above13_frac": 0.2966666666666667,
+   "pitch_est_max_mean": 11.195166788060998,
+   "pitch_cost_mean": -30.77890506876986,
+   "slope_deg_mean": 8.252204607347561,
+   "head_cyc_deg_mean": 4.208901739970547,
+   "speed_mps_completed": 0.06622621541244608,
+   "line_cost_mean": {
+    "pow": -246.83182360832706,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -338.63375734161013
+   },
+   "R_mean": -1622.315346776973,
+   "warmup": false
+  },
+  {
+   "steps": 2100000,
+   "at": "20:44:27",
+   "sps": 829.6558666124313,
+   "episodes": 300,
+   "completed": 0.7533333333333333,
+   "stops": {
+    "heading": 18,
+    "gyro": 14,
+    "broke": 21,
+    "tilt": 21
+   },
+   "completed_by_surface": {
+    "medium": 0.7727272727272727,
+    "parquet": 0.7352941176470589,
+    "rug": 0.7790697674418605
+   },
+   "cyc_cm_mean": 9.189381773880978,
+   "cyc_cm_median": 6.4060383728073,
+   "lat_end_abs_cm": 18.24739011502925,
+   "head_abs_deg": 6.004671283624316,
+   "dist_m_mean": 1.6491668736730853,
+   "above13_s_mean": 1.0162,
+   "walks_above13_frac": 0.31333333333333335,
+   "pitch_est_max_mean": 11.080941020712807,
+   "pitch_cost_mean": -28.672530348492884,
+   "slope_deg_mean": 8.179048395041642,
+   "head_cyc_deg_mean": 4.021536208279465,
+   "speed_mps_completed": 0.06757117644325678,
+   "line_cost_mean": {
+    "pow": -240.8042857044702,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -319.6300329207919
+   },
+   "R_mean": -1694.8703293631118,
+   "warmup": false
+  },
+  {
+   "steps": 2200000,
+   "at": "20:46:14",
+   "sps": 833.9397693347859,
+   "episodes": 300,
+   "completed": 0.7666666666666667,
+   "stops": {
+    "broke": 23,
+    "tilt": 18,
+    "gyro": 12,
+    "heading": 17
+   },
+   "completed_by_surface": {
+    "medium": 0.7727272727272727,
+    "parquet": 0.7261904761904762,
+    "rug": 0.8409090909090909
+   },
+   "cyc_cm_mean": 9.54933381421736,
+   "cyc_cm_median": 6.290479956704907,
+   "lat_end_abs_cm": 19.064682487362344,
+   "head_abs_deg": 6.05505883454674,
+   "dist_m_mean": 1.693721150691286,
+   "above13_s_mean": 1.3231333333333335,
+   "walks_above13_frac": 0.33666666666666667,
+   "pitch_est_max_mean": 11.400896239487297,
+   "pitch_cost_mean": -36.47407898099459,
+   "slope_deg_mean": 8.196950332909513,
+   "head_cyc_deg_mean": 3.9638697047262874,
+   "speed_mps_completed": 0.06870634975886275,
+   "line_cost_mean": {
+    "pow": -242.7657985350835,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -327.29993367447605
+   },
+   "R_mean": -1654.99100376883,
+   "warmup": false
+  },
+  {
+   "steps": 2300000,
+   "at": "20:48:00",
+   "sps": 837.946111650255,
+   "episodes": 300,
+   "completed": 0.75,
+   "stops": {
+    "heading": 15,
+    "broke": 29,
+    "gyro": 12,
+    "tilt": 19
+   },
+   "completed_by_surface": {
+    "medium": 0.8043478260869565,
+    "parquet": 0.7011494252873564,
+    "rug": 0.825
+   },
+   "cyc_cm_mean": 10.112669641851502,
+   "cyc_cm_median": 7.1251402577710525,
+   "lat_end_abs_cm": 20.161650533861504,
+   "head_abs_deg": 6.100794925527041,
+   "dist_m_mean": 1.7161370964830867,
+   "above13_s_mean": 1.1796,
+   "walks_above13_frac": 0.36333333333333334,
+   "pitch_est_max_mean": 11.5725448512958,
+   "pitch_cost_mean": -32.15843533503947,
+   "slope_deg_mean": 8.507865596713462,
+   "head_cyc_deg_mean": 3.788058001422795,
+   "speed_mps_completed": 0.07010671518144033,
+   "line_cost_mean": {
+    "pow": -252.7421877109501,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -334.2683898463914
+   },
+   "R_mean": -1688.5845954525498,
+   "warmup": false
+  },
+  {
+   "steps": 2400000,
+   "at": "20:49:49",
+   "sps": 841.0567912217524,
+   "episodes": 300,
+   "completed": 0.7466666666666667,
+   "stops": {
+    "tilt": 24,
+    "gyro": 13,
+    "broke": 24,
+    "heading": 15
+   },
+   "completed_by_surface": {
+    "medium": 0.8163265306122449,
+    "parquet": 0.6783625730994152,
+    "rug": 0.85
+   },
+   "cyc_cm_mean": 9.083562772606875,
+   "cyc_cm_median": 6.361271952591802,
+   "lat_end_abs_cm": 18.017964363327252,
+   "head_abs_deg": 5.903970854591824,
+   "dist_m_mean": 1.7281278389894912,
+   "above13_s_mean": 1.2712,
+   "walks_above13_frac": 0.38666666666666666,
+   "pitch_est_max_mean": 11.643694972873542,
+   "pitch_cost_mean": -35.605426114836455,
+   "slope_deg_mean": 8.009595952092933,
+   "head_cyc_deg_mean": 3.7600343113440617,
+   "speed_mps_completed": 0.07113903542934576,
+   "line_cost_mean": {
+    "pow": -234.63567106538025,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -297.4708277412342
+   },
+   "R_mean": -1628.3209739337217,
+   "warmup": false
+  },
+  {
+   "steps": 2500000,
+   "at": "20:51:56",
+   "sps": 838.9431335435487,
+   "episodes": 300,
+   "completed": 0.76,
+   "stops": {
+    "broke": 26,
+    "gyro": 10,
+    "tilt": 23,
+    "heading": 13
+   },
+   "completed_by_surface": {
+    "medium": 0.8163265306122449,
+    "parquet": 0.7034883720930233,
+    "rug": 0.8481012658227848
+   },
+   "cyc_cm_mean": 9.345452282695152,
+   "cyc_cm_median": 6.561446965016481,
+   "lat_end_abs_cm": 18.640750195857084,
+   "head_abs_deg": 5.804264853960878,
+   "dist_m_mean": 1.7842027681913153,
+   "above13_s_mean": 1.4192666666666667,
+   "walks_above13_frac": 0.3933333333333333,
+   "pitch_est_max_mean": 11.929486724195439,
+   "pitch_cost_mean": -41.33428613967275,
+   "slope_deg_mean": 7.8881041830582905,
+   "head_cyc_deg_mean": 3.7813444080504968,
+   "speed_mps_completed": 0.07139825896755254,
+   "line_cost_mean": {
+    "pow": -245.55421792297557,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -309.8989837851565
+   },
+   "R_mean": -1586.7730176835228,
+   "warmup": false
+  },
+  {
+   "steps": 2600000,
+   "at": "20:53:48",
+   "sps": 840.9069749964647,
+   "episodes": 300,
+   "completed": 0.7733333333333333,
+   "stops": {
+    "tilt": 26,
+    "broke": 24,
+    "heading": 12,
+    "gyro": 6
+   },
+   "completed_by_surface": {
+    "medium": 0.8235294117647058,
+    "parquet": 0.7125748502994012,
+    "rug": 0.8658536585365854
+   },
+   "cyc_cm_mean": 9.052057230324625,
+   "cyc_cm_median": 6.637022221945161,
+   "lat_end_abs_cm": 17.967504107641172,
+   "head_abs_deg": 5.5961735941661646,
+   "dist_m_mean": 1.8065552492362509,
+   "above13_s_mean": 1.4222666666666668,
+   "walks_above13_frac": 0.41,
+   "pitch_est_max_mean": 12.007492588161785,
+   "pitch_cost_mean": -43.97302014939636,
+   "slope_deg_mean": 7.706296690116435,
+   "head_cyc_deg_mean": 3.797681107854967,
+   "speed_mps_completed": 0.07119320630786401,
+   "line_cost_mean": {
+    "pow": -244.88161336851098,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -302.26196223415917
+   },
+   "R_mean": -1540.0067655177293,
+   "warmup": false
+  },
+  {
+   "steps": 2700000,
+   "at": "20:55:34",
+   "sps": 844.0620315960581,
+   "episodes": 300,
+   "completed": 0.7933333333333333,
+   "stops": {
+    "heading": 10,
+    "broke": 19,
+    "tilt": 26,
+    "gyro": 7
+   },
+   "completed_by_surface": {
+    "medium": 0.8,
+    "parquet": 0.7305389221556886,
+    "rug": 0.9090909090909091
+   },
+   "cyc_cm_mean": 9.141658273059091,
+   "cyc_cm_median": 7.402910500280928,
+   "lat_end_abs_cm": 18.253184555632266,
+   "head_abs_deg": 5.361668907433454,
+   "dist_m_mean": 1.8252382203712114,
+   "above13_s_mean": 1.5473333333333332,
+   "walks_above13_frac": 0.36666666666666664,
+   "pitch_est_max_mean": 11.909924570209595,
+   "pitch_cost_mean": -48.38187385963709,
+   "slope_deg_mean": 7.606976185334228,
+   "head_cyc_deg_mean": 3.7948313843056263,
+   "speed_mps_completed": 0.07113137461850452,
+   "line_cost_mean": {
+    "pow": -256.331228677229,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -302.11765243778274
+   },
+   "R_mean": -1519.1609563772365,
+   "warmup": false
+  },
+  {
+   "steps": 2800000,
+   "at": "20:57:21",
+   "sps": 847.2119979557253,
+   "episodes": 300,
+   "completed": 0.7966666666666666,
+   "stops": {
+    "broke": 20,
+    "tilt": 21,
+    "heading": 11,
+    "gyro": 9
+   },
+   "completed_by_surface": {
+    "medium": 0.7674418604651163,
+    "parquet": 0.7333333333333333,
+    "rug": 0.9239130434782609
+   },
+   "cyc_cm_mean": 9.333916978881815,
+   "cyc_cm_median": 7.49767025635037,
+   "lat_end_abs_cm": 18.49634829114409,
+   "head_abs_deg": 5.7306947873320295,
+   "dist_m_mean": 1.8109210208208688,
+   "above13_s_mean": 1.5050666666666666,
+   "walks_above13_frac": 0.38333333333333336,
+   "pitch_est_max_mean": 11.967025070040508,
+   "pitch_cost_mean": -44.406273340592655,
+   "slope_deg_mean": 7.747731820377344,
+   "head_cyc_deg_mean": 3.8861286055511974,
+   "speed_mps_completed": 0.0703882711900306,
+   "line_cost_mean": {
+    "pow": -261.4683580747034,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -309.9648684480234
+   },
+   "R_mean": -1540.9243815290552,
+   "warmup": false
+  },
+  {
+   "steps": 2900000,
+   "at": "20:59:10",
+   "sps": 849.3403177982289,
+   "episodes": 300,
+   "completed": 0.7866666666666666,
+   "stops": {
+    "broke": 20,
+    "tilt": 21,
+    "heading": 13,
+    "gyro": 10
+   },
+   "completed_by_surface": {
+    "medium": 0.85,
+    "parquet": 0.7159763313609467,
+    "rug": 0.8901098901098901
+   },
+   "cyc_cm_mean": 9.133012488818627,
+   "cyc_cm_median": 6.7394089346761685,
+   "lat_end_abs_cm": 18.024755442167613,
+   "head_abs_deg": 5.713018604329857,
+   "dist_m_mean": 1.798012096569959,
+   "above13_s_mean": 1.6444,
+   "walks_above13_frac": 0.4066666666666667,
+   "pitch_est_max_mean": 11.940120781078651,
+   "pitch_cost_mean": -46.602344767945674,
+   "slope_deg_mean": 7.6377503211600155,
+   "head_cyc_deg_mean": 3.894943005906765,
+   "speed_mps_completed": 0.07103644460252573,
+   "line_cost_mean": {
+    "pow": -249.6079740440259,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -300.1320662184706
+   },
+   "R_mean": -1559.1336291144194,
+   "warmup": false
+  },
+  {
+   "steps": 3000000,
+   "at": "21:00:56",
+   "sps": 852.1725880548158,
+   "episodes": 300,
+   "completed": 0.7466666666666667,
+   "stops": {
+    "heading": 18,
+    "broke": 23,
+    "tilt": 24,
+    "gyro": 11
+   },
+   "completed_by_surface": {
+    "medium": 0.85,
+    "parquet": 0.6666666666666666,
+    "rug": 0.8539325842696629
+   },
+   "cyc_cm_mean": 8.861169602596952,
+   "cyc_cm_median": 6.281422192204047,
+   "lat_end_abs_cm": 17.499720743549474,
+   "head_abs_deg": 5.976577384522576,
+   "dist_m_mean": 1.7351893705037913,
+   "above13_s_mean": 1.5714,
+   "walks_above13_frac": 0.41,
+   "pitch_est_max_mean": 11.972399840142895,
+   "pitch_cost_mean": -44.09598298966437,
+   "slope_deg_mean": 7.6941431492651455,
+   "head_cyc_deg_mean": 3.960521564644306,
+   "speed_mps_completed": 0.07059521297721794,
+   "line_cost_mean": {
+    "pow": -237.1883571555334,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -300.26091881862675
+   },
+   "R_mean": -1641.71320457635,
+   "warmup": false
+  },
+  {
+   "steps": 3100000,
+   "at": "21:02:44",
+   "sps": 854.4812377075712,
+   "episodes": 300,
+   "completed": 0.7433333333333333,
+   "stops": {
+    "gyro": 12,
+    "tilt": 21,
+    "heading": 18,
+    "broke": 26
+   },
+   "completed_by_surface": {
+    "medium": 0.782608695652174,
+    "parquet": 0.6882352941176471,
+    "rug": 0.8333333333333334
+   },
+   "cyc_cm_mean": 8.81495799196629,
+   "cyc_cm_median": 5.880936163449057,
+   "lat_end_abs_cm": 17.40206079782154,
+   "head_abs_deg": 6.047417103440072,
+   "dist_m_mean": 1.7394335599815214,
+   "above13_s_mean": 1.4845333333333335,
+   "walks_above13_frac": 0.38666666666666666,
+   "pitch_est_max_mean": 11.795038545354858,
+   "pitch_cost_mean": -40.21908655940638,
+   "slope_deg_mean": 7.862953609309186,
+   "head_cyc_deg_mean": 4.043271258598745,
+   "speed_mps_completed": 0.07111283980231375,
+   "line_cost_mean": {
+    "pow": -231.79498702117795,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -294.1962765199916
+   },
+   "R_mean": -1621.3242722492184,
+   "warmup": false
+  },
+  {
+   "steps": 3200000,
+   "at": "21:04:29",
+   "sps": 857.1065782069921,
+   "episodes": 300,
+   "completed": 0.7266666666666667,
+   "stops": {
+    "tilt": 26,
+    "gyro": 11,
+    "heading": 20,
+    "broke": 25
+   },
+   "completed_by_surface": {
+    "medium": 0.8043478260869565,
+    "parquet": 0.7085714285714285,
+    "rug": 0.7215189873417721
+   },
+   "cyc_cm_mean": 9.154916270685272,
+   "cyc_cm_median": 6.38490391860555,
+   "lat_end_abs_cm": 18.315597381726338,
+   "head_abs_deg": 6.27548259834615,
+   "dist_m_mean": 1.742872714944541,
+   "above13_s_mean": 1.2107333333333334,
+   "walks_above13_frac": 0.3566666666666667,
+   "pitch_est_max_mean": 11.586586789660979,
+   "pitch_cost_mean": -33.286782112657065,
+   "slope_deg_mean": 8.219224080327857,
+   "head_cyc_deg_mean": 3.9344341746147347,
+   "speed_mps_completed": 0.07238463802636892,
+   "line_cost_mean": {
+    "pow": -237.5045090601087,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -302.5751891043545
+   },
+   "R_mean": -1643.0436935604919,
+   "warmup": false
+  },
+  {
+   "steps": 3300000,
+   "at": "21:06:16",
+   "sps": 859.3096627309234,
+   "episodes": 300,
+   "completed": 0.7333333333333333,
+   "stops": {
+    "broke": 25,
+    "heading": 19,
+    "tilt": 25,
+    "gyro": 11
+   },
+   "completed_by_surface": {
+    "medium": 0.7678571428571429,
+    "parquet": 0.7235294117647059,
+    "rug": 0.7297297297297297
+   },
+   "cyc_cm_mean": 9.130107901655872,
+   "cyc_cm_median": 6.714048090601234,
+   "lat_end_abs_cm": 18.3061432861261,
+   "head_abs_deg": 6.250051641506104,
+   "dist_m_mean": 1.7708088596985856,
+   "above13_s_mean": 1.1802,
+   "walks_above13_frac": 0.32666666666666666,
+   "pitch_est_max_mean": 11.385159324744693,
+   "pitch_cost_mean": -33.83808913175935,
+   "slope_deg_mean": 8.100518460468534,
+   "head_cyc_deg_mean": 3.912006918856919,
+   "speed_mps_completed": 0.07309208461389238,
+   "line_cost_mean": {
+    "pow": -242.50013797971516,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -294.64027507758396
+   },
+   "R_mean": -1605.2603058719642,
+   "warmup": false
+  },
+  {
+   "steps": 3400000,
+   "at": "21:08:09",
+   "sps": 860.0808661497276,
+   "episodes": 300,
+   "completed": 0.7833333333333333,
+   "stops": {
+    "tilt": 20,
+    "gyro": 10,
+    "broke": 19,
+    "heading": 16
+   },
+   "completed_by_surface": {
+    "medium": 0.7407407407407407,
+    "parquet": 0.7865853658536586,
+    "rug": 0.8048780487804879
+   },
+   "cyc_cm_mean": 9.341826902170483,
+   "cyc_cm_median": 7.419029276062968,
+   "lat_end_abs_cm": 18.76815477774271,
+   "head_abs_deg": 6.227612044313155,
+   "dist_m_mean": 1.8318791007204949,
+   "above13_s_mean": 1.2148666666666668,
+   "walks_above13_frac": 0.3466666666666667,
+   "pitch_est_max_mean": 11.318594491805786,
+   "pitch_cost_mean": -32.34702270347079,
+   "slope_deg_mean": 7.9698413435811135,
+   "head_cyc_deg_mean": 4.145016513882249,
+   "speed_mps_completed": 0.07252689689704285,
+   "line_cost_mean": {
+    "pow": -255.34297596315295,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -301.85666916451737
+   },
+   "R_mean": -1539.8608354721175,
+   "warmup": false
+  },
+  {
+   "steps": 3500000,
+   "at": "21:10:00",
+   "sps": 861.1030689473175,
+   "episodes": 300,
+   "completed": 0.78,
+   "stops": {
+    "tilt": 22,
+    "heading": 16,
+    "broke": 18,
+    "gyro": 10
+   },
+   "completed_by_surface": {
+    "medium": 0.8333333333333334,
+    "parquet": 0.7575757575757576,
+    "rug": 0.7901234567901234
+   },
+   "cyc_cm_mean": 9.196397693636442,
+   "cyc_cm_median": 7.046209781831237,
+   "lat_end_abs_cm": 18.612157204159814,
+   "head_abs_deg": 6.406246402286682,
+   "dist_m_mean": 1.8398807880041703,
+   "above13_s_mean": 1.3397333333333334,
+   "walks_above13_frac": 0.38333333333333336,
+   "pitch_est_max_mean": 11.426487244284418,
+   "pitch_cost_mean": -36.73887985635159,
+   "slope_deg_mean": 7.948646936637004,
+   "head_cyc_deg_mean": 4.170633943206728,
+   "speed_mps_completed": 0.07277880417844332,
+   "line_cost_mean": {
+    "pow": -250.55518197113807,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -297.60347507210685
+   },
+   "R_mean": -1539.2721240231297,
+   "warmup": false
+  },
+  {
+   "steps": 3600000,
+   "at": "21:11:49",
+   "sps": 862.5829837943121,
+   "episodes": 300,
+   "completed": 0.7966666666666666,
+   "stops": {
+    "tilt": 17,
+    "broke": 19,
+    "heading": 14,
+    "gyro": 11
+   },
+   "completed_by_surface": {
+    "medium": 0.7959183673469388,
+    "parquet": 0.7784431137724551,
+    "rug": 0.8333333333333334
+   },
+   "cyc_cm_mean": 9.71163444365966,
+   "cyc_cm_median": 7.803688190460461,
+   "lat_end_abs_cm": 19.543077407384153,
+   "head_abs_deg": 6.0974900918437305,
+   "dist_m_mean": 1.845080965236292,
+   "above13_s_mean": 1.2982666666666667,
+   "walks_above13_frac": 0.36333333333333334,
+   "pitch_est_max_mean": 11.424437028125682,
+   "pitch_cost_mean": -34.11109610410617,
+   "slope_deg_mean": 7.902304304734922,
+   "head_cyc_deg_mean": 4.333281626488862,
+   "speed_mps_completed": 0.07187874345658608,
+   "line_cost_mean": {
+    "pow": -263.928121199623,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -315.93732926318893
+   },
+   "R_mean": -1559.0918091060798,
+   "warmup": false
+  },
+  {
+   "steps": 3700000,
+   "at": "21:13:36",
+   "sps": 864.4808980900461,
+   "episodes": 300,
+   "completed": 0.7466666666666667,
+   "stops": {
+    "tilt": 26,
+    "heading": 15,
+    "broke": 18,
+    "gyro": 17
+   },
+   "completed_by_surface": {
+    "medium": 0.725,
+    "parquet": 0.7272727272727273,
+    "rug": 0.7894736842105263
+   },
+   "cyc_cm_mean": 8.917410490050598,
+   "cyc_cm_median": 6.814313565156385,
+   "lat_end_abs_cm": 17.668632226416225,
+   "head_abs_deg": 6.294966730818155,
+   "dist_m_mean": 1.7079785509749537,
+   "above13_s_mean": 1.1606,
+   "walks_above13_frac": 0.35,
+   "pitch_est_max_mean": 11.06412151404052,
+   "pitch_cost_mean": -32.407169906516195,
+   "slope_deg_mean": 8.095056333056197,
+   "head_cyc_deg_mean": 4.474575890222112,
+   "speed_mps_completed": 0.06992458535541958,
+   "line_cost_mean": {
+    "pow": -242.2446534483873,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -300.0375565270156
+   },
+   "R_mean": -1676.4085685540122,
+   "warmup": false
+  },
+  {
+   "steps": 3800000,
+   "at": "21:15:21",
+   "sps": 866.4299642723086,
+   "episodes": 300,
+   "completed": 0.73,
+   "stops": {
+    "tilt": 29,
+    "heading": 15,
+    "gyro": 17,
+    "broke": 20
+   },
+   "completed_by_surface": {
+    "medium": 0.717948717948718,
+    "parquet": 0.718562874251497,
+    "rug": 0.7553191489361702
+   },
+   "cyc_cm_mean": 9.478858739902298,
+   "cyc_cm_median": 6.814313565156385,
+   "lat_end_abs_cm": 18.664901006009053,
+   "head_abs_deg": 6.31694102788789,
+   "dist_m_mean": 1.6767957950846883,
+   "above13_s_mean": 0.9967333333333332,
+   "walks_above13_frac": 0.31,
+   "pitch_est_max_mean": 10.904136385732278,
+   "pitch_cost_mean": -29.433943832495594,
+   "slope_deg_mean": 8.132661953541701,
+   "head_cyc_deg_mean": 4.469237225489201,
+   "speed_mps_completed": 0.06938196845839428,
+   "line_cost_mean": {
+    "pow": -248.03518794753336,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -313.44760736871746
+   },
+   "R_mean": -1722.004184827827,
+   "warmup": false
+  },
+  {
+   "steps": 3900000,
+   "at": "21:17:07",
+   "sps": 868.2466280073534,
+   "episodes": 300,
+   "completed": 0.75,
+   "stops": {
+    "heading": 15,
+    "gyro": 15,
+    "tilt": 26,
+    "broke": 19
+   },
+   "completed_by_surface": {
+    "medium": 0.6904761904761905,
+    "parquet": 0.7469135802469136,
+    "rug": 0.78125
+   },
+   "cyc_cm_mean": 8.78238682999637,
+   "cyc_cm_median": 6.049578401373198,
+   "lat_end_abs_cm": 17.127931636542122,
+   "head_abs_deg": 6.232150199191984,
+   "dist_m_mean": 1.6650945203962046,
+   "above13_s_mean": 0.9617333333333334,
+   "walks_above13_frac": 0.31666666666666665,
+   "pitch_est_max_mean": 10.89173273835339,
+   "pitch_cost_mean": -29.169764992342202,
+   "slope_deg_mean": 7.710301889087531,
+   "head_cyc_deg_mean": 4.459854927561827,
+   "speed_mps_completed": 0.06825989945105325,
+   "line_cost_mean": {
+    "pow": -233.73379715656696,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -297.3350662849231
+   },
+   "R_mean": -1658.6732710140777,
+   "warmup": false
+  },
+  {
+   "steps": 4000000,
+   "at": "21:18:54",
+   "sps": 869.8503241157587,
+   "episodes": 300,
+   "completed": 0.7666666666666667,
+   "stops": {
+    "tilt": 21,
+    "heading": 17,
+    "broke": 18,
+    "gyro": 14
+   },
+   "completed_by_surface": {
+    "medium": 0.7692307692307693,
+    "parquet": 0.754601226993865,
+    "rug": 0.7857142857142857
+   },
+   "cyc_cm_mean": 8.938050128929909,
+   "cyc_cm_median": 6.699543729181411,
+   "lat_end_abs_cm": 17.405485159327085,
+   "head_abs_deg": 6.624674005823905,
+   "dist_m_mean": 1.7189670392469278,
+   "above13_s_mean": 1.1500666666666668,
+   "walks_above13_frac": 0.35333333333333333,
+   "pitch_est_max_mean": 11.243460482639016,
+   "pitch_cost_mean": -33.927877792838096,
+   "slope_deg_mean": 7.611773271191862,
+   "head_cyc_deg_mean": 4.401581840365898,
+   "speed_mps_completed": 0.06956035430382801,
+   "line_cost_mean": {
+    "pow": -241.30812819222987,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -298.0867298262487
+   },
+   "R_mean": -1609.2958260385972,
+   "warmup": false
+  },
+  {
+   "steps": 4100000,
+   "at": "21:20:41",
+   "sps": 871.2858015799254,
+   "episodes": 300,
+   "completed": 0.79,
+   "stops": {
+    "tilt": 19,
+    "heading": 16,
+    "broke": 16,
+    "gyro": 12
+   },
+   "completed_by_surface": {
+    "medium": 0.8125,
+    "parquet": 0.7741935483870968,
+    "rug": 0.8041237113402062
+   },
+   "cyc_cm_mean": 9.271200834311482,
+   "cyc_cm_median": 7.219287088037691,
+   "lat_end_abs_cm": 18.215710377435943,
+   "head_abs_deg": 6.738355928188352,
+   "dist_m_mean": 1.7814239853234282,
+   "above13_s_mean": 1.3185333333333331,
+   "walks_above13_frac": 0.35,
+   "pitch_est_max_mean": 11.518603430095816,
+   "pitch_cost_mean": -38.86103826980123,
+   "slope_deg_mean": 7.423005629545764,
+   "head_cyc_deg_mean": 4.403031138620839,
+   "speed_mps_completed": 0.07064460105027606,
+   "line_cost_mean": {
+    "pow": -254.40558823571112,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -303.5704839471671
+   },
+   "R_mean": -1572.9623934915494,
+   "warmup": false
+  },
+  {
+   "steps": 4200000,
+   "at": "21:22:27",
+   "sps": 872.952664879139,
+   "episodes": 300,
+   "completed": 0.8,
+   "stops": {
+    "tilt": 18,
+    "gyro": 13,
+    "broke": 14,
+    "heading": 15
+   },
+   "completed_by_surface": {
+    "medium": 0.7777777777777778,
+    "parquet": 0.7839506172839507,
+    "rug": 0.8387096774193549
+   },
+   "cyc_cm_mean": 9.337382962703652,
+   "cyc_cm_median": 8.324313409309347,
+   "lat_end_abs_cm": 18.22115427109624,
+   "head_abs_deg": 6.591566768106327,
+   "dist_m_mean": 1.7683281943534719,
+   "above13_s_mean": 1.5254,
+   "walks_above13_frac": 0.36333333333333334,
+   "pitch_est_max_mean": 11.791842647366773,
+   "pitch_cost_mean": -45.48784228842818,
+   "slope_deg_mean": 7.781452522098856,
+   "head_cyc_deg_mean": 4.272826085328255,
+   "speed_mps_completed": 0.06944908517606664,
+   "line_cost_mean": {
+    "pow": -259.303654765281,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -313.393238245688
+   },
+   "R_mean": -1585.2579247867836,
+   "warmup": false
+  },
+  {
+   "steps": 4300000,
+   "at": "21:24:15",
+   "sps": 874.0684111424011,
+   "episodes": 300,
+   "completed": 0.77,
+   "stops": {
+    "gyro": 12,
+    "heading": 18,
+    "broke": 16,
+    "tilt": 23
+   },
+   "completed_by_surface": {
+    "medium": 0.7708333333333334,
+    "parquet": 0.7204968944099379,
+    "rug": 0.8571428571428571
+   },
+   "cyc_cm_mean": 8.75959864574777,
+   "cyc_cm_median": 7.221130441396881,
+   "lat_end_abs_cm": 17.12598480738647,
+   "head_abs_deg": 6.577428440061023,
+   "dist_m_mean": 1.7119134380432792,
+   "above13_s_mean": 1.0978666666666668,
+   "walks_above13_frac": 0.3466666666666667,
+   "pitch_est_max_mean": 11.554836066239975,
+   "pitch_cost_mean": -32.59645356897878,
+   "slope_deg_mean": 7.788934701738378,
+   "head_cyc_deg_mean": 4.240172178175423,
+   "speed_mps_completed": 0.0695791783295867,
+   "line_cost_mean": {
+    "pow": -243.7065955273837,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -294.889154751475
+   },
+   "R_mean": -1623.2299196942558,
+   "warmup": false
+  },
+  {
+   "steps": 4400000,
+   "at": "21:26:01",
+   "sps": 875.5512030183259,
+   "episodes": 300,
+   "completed": 0.77,
+   "stops": {
+    "gyro": 12,
+    "heading": 17,
+    "tilt": 24,
+    "broke": 16
+   },
+   "completed_by_surface": {
+    "medium": 0.7647058823529411,
+    "parquet": 0.7261146496815286,
+    "rug": 0.8478260869565217
+   },
+   "cyc_cm_mean": 8.470649589925904,
+   "cyc_cm_median": 6.871149611097383,
+   "lat_end_abs_cm": 16.6338853553087,
+   "head_abs_deg": 6.452998092628209,
+   "dist_m_mean": 1.7198933644790584,
+   "above13_s_mean": 1.2181333333333335,
+   "walks_above13_frac": 0.33666666666666667,
+   "pitch_est_max_mean": 11.52248536824816,
+   "pitch_cost_mean": -39.31489408248595,
+   "slope_deg_mean": 7.621548074308025,
+   "head_cyc_deg_mean": 4.3427772792206705,
+   "speed_mps_completed": 0.06965272285954793,
+   "line_cost_mean": {
+    "pow": -236.9916246133123,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -281.5590121683171
+   },
+   "R_mean": -1589.511786217786,
+   "warmup": false
+  },
+  {
+   "steps": 4500000,
+   "at": "21:27:47",
+   "sps": 876.8937593333596,
+   "episodes": 300,
+   "completed": 0.78,
+   "stops": {
+    "tilt": 20,
+    "gyro": 11,
+    "heading": 18,
+    "broke": 17
+   },
+   "completed_by_surface": {
+    "medium": 0.7857142857142857,
+    "parquet": 0.7300613496932515,
+    "rug": 0.8631578947368421
+   },
+   "cyc_cm_mean": 8.645131236378434,
+   "cyc_cm_median": 6.824025763374328,
+   "lat_end_abs_cm": 16.840473322150526,
+   "head_abs_deg": 6.599996421196925,
+   "dist_m_mean": 1.7332778808123446,
+   "above13_s_mean": 1.1099333333333334,
+   "walks_above13_frac": 0.33,
+   "pitch_est_max_mean": 11.442859208925519,
+   "pitch_cost_mean": -35.15666500712867,
+   "slope_deg_mean": 7.687905857930712,
+   "head_cyc_deg_mean": 4.449904069250913,
+   "speed_mps_completed": 0.0697288663633496,
+   "line_cost_mean": {
+    "pow": -239.82746543591773,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -286.4606387107313
+   },
+   "R_mean": -1581.7195147969726,
+   "warmup": false
+  },
+  {
+   "steps": 4600000,
+   "at": "21:29:34",
+   "sps": 878.1009956639,
+   "episodes": 300,
+   "completed": 0.7766666666666666,
+   "stops": {
+    "tilt": 20,
+    "broke": 21,
+    "heading": 15,
+    "gyro": 11
+   },
+   "completed_by_surface": {
+    "medium": 0.8478260869565217,
+    "parquet": 0.6993865030674846,
+    "rug": 0.8791208791208791
+   },
+   "cyc_cm_mean": 8.319318174400781,
+   "cyc_cm_median": 6.486289924708893,
+   "lat_end_abs_cm": 16.58603808524645,
+   "head_abs_deg": 6.384697883479917,
+   "dist_m_mean": 1.7336208850489156,
+   "above13_s_mean": 1.1673333333333336,
+   "walks_above13_frac": 0.31333333333333335,
+   "pitch_est_max_mean": 11.465439510603755,
+   "pitch_cost_mean": -40.089000065027555,
+   "slope_deg_mean": 7.8796779257146685,
+   "head_cyc_deg_mean": 4.398693405499303,
+   "speed_mps_completed": 0.06974409230870546,
+   "line_cost_mean": {
+    "pow": -234.92390743780527,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -281.0353581310996
+   },
+   "R_mean": -1566.6719323012942,
+   "warmup": false
+  },
+  {
+   "steps": 4700000,
+   "at": "21:31:20",
+   "sps": 879.4970592590831,
+   "episodes": 300,
+   "completed": 0.7833333333333333,
+   "stops": {
+    "gyro": 10,
+    "broke": 21,
+    "tilt": 17,
+    "heading": 17
+   },
+   "completed_by_surface": {
+    "medium": 0.9285714285714286,
+    "parquet": 0.7025316455696202,
+    "rug": 0.85
+   },
+   "cyc_cm_mean": 8.879372661335143,
+   "cyc_cm_median": 6.812131767511089,
+   "lat_end_abs_cm": 17.63749876556101,
+   "head_abs_deg": 6.360060332029757,
+   "dist_m_mean": 1.788265133528865,
+   "above13_s_mean": 1.3070000000000002,
+   "walks_above13_frac": 0.31,
+   "pitch_est_max_mean": 11.641910341698106,
+   "pitch_cost_mean": -43.95545800529597,
+   "slope_deg_mean": 7.86148790824362,
+   "head_cyc_deg_mean": 4.384900170016863,
+   "speed_mps_completed": 0.07059840374999042,
+   "line_cost_mean": {
+    "pow": -243.94348802727384,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -300.23885274727644
+   },
+   "R_mean": -1530.7856332728704,
+   "warmup": false
+  },
+  {
+   "steps": 4800000,
+   "at": "21:33:07",
+   "sps": 880.5812271340054,
+   "episodes": 300,
+   "completed": 0.7833333333333333,
+   "stops": {
+    "gyro": 10,
+    "tilt": 18,
+    "broke": 22,
+    "heading": 15
+   },
+   "completed_by_surface": {
+    "medium": 0.9534883720930233,
+    "parquet": 0.6956521739130435,
+    "rug": 0.8541666666666666
+   },
+   "cyc_cm_mean": 8.84753036746674,
+   "cyc_cm_median": 6.301684711237197,
+   "lat_end_abs_cm": 17.789165651819594,
+   "head_abs_deg": 6.191572008860961,
+   "dist_m_mean": 1.8189544492767584,
+   "above13_s_mean": 1.5956666666666668,
+   "walks_above13_frac": 0.33666666666666667,
+   "pitch_est_max_mean": 11.826798840153304,
+   "pitch_cost_mean": -55.22587074939924,
+   "slope_deg_mean": 8.094562285439055,
+   "head_cyc_deg_mean": 4.156292488857586,
+   "speed_mps_completed": 0.07148931368359596,
+   "line_cost_mean": {
+    "pow": -237.91938198642262,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -307.28999975251503
+   },
+   "R_mean": -1517.5047590775137,
+   "warmup": false
+  },
+  {
+   "steps": 4900000,
+   "at": "21:34:52",
+   "sps": 881.8237042735632,
+   "episodes": 300,
+   "completed": 0.7866666666666666,
+   "stops": {
+    "gyro": 10,
+    "broke": 21,
+    "tilt": 15,
+    "heading": 18
+   },
+   "completed_by_surface": {
+    "medium": 0.9347826086956522,
+    "parquet": 0.6993865030674846,
+    "rug": 0.8681318681318682
+   },
+   "cyc_cm_mean": 9.086226951936148,
+   "cyc_cm_median": 6.493313262264444,
+   "lat_end_abs_cm": 18.3712165118219,
+   "head_abs_deg": 6.146068964336866,
+   "dist_m_mean": 1.8803723312272769,
+   "above13_s_mean": 1.741466666666667,
+   "walks_above13_frac": 0.35,
+   "pitch_est_max_mean": 11.871483872181718,
+   "pitch_cost_mean": -59.35645096090809,
+   "slope_deg_mean": 8.129910089424902,
+   "head_cyc_deg_mean": 4.0595958327064965,
+   "speed_mps_completed": 0.07274604522239769,
+   "line_cost_mean": {
+    "pow": -244.14561957218433,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -311.12735488850205
+   },
+   "R_mean": -1473.6214313086232,
+   "warmup": false
+  },
+  {
+   "steps": 5000000,
+   "at": "21:36:39",
+   "sps": 882.8898554538246,
+   "episodes": 300,
+   "completed": 0.7533333333333333,
+   "stops": {
+    "heading": 20,
+    "gyro": 12,
+    "broke": 26,
+    "tilt": 16
+   },
+   "completed_by_surface": {
+    "medium": 0.8780487804878049,
+    "parquet": 0.6687116564417178,
+    "rug": 0.84375
+   },
+   "cyc_cm_mean": 9.20963525306107,
+   "cyc_cm_median": 6.7847636914628495,
+   "lat_end_abs_cm": 18.533741182394593,
+   "head_abs_deg": 6.15141285004799,
+   "dist_m_mean": 1.8298784702165691,
+   "above13_s_mean": 1.5030666666666666,
+   "walks_above13_frac": 0.35,
+   "pitch_est_max_mean": 11.82516419736851,
+   "pitch_cost_mean": -50.35993459536505,
+   "slope_deg_mean": 8.035914061095685,
+   "head_cyc_deg_mean": 4.046474300357705,
+   "speed_mps_completed": 0.07344568798385955,
+   "line_cost_mean": {
+    "pow": -244.96768789747304,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -313.108232589436
+   },
+   "R_mean": -1562.6254310436461,
+   "warmup": false
+  },
+  {
+   "steps": 5100000,
+   "at": "21:38:24",
+   "sps": 884.063400619838,
+   "episodes": 300,
+   "completed": 0.7433333333333333,
+   "stops": {
+    "gyro": 12,
+    "heading": 19,
+    "tilt": 19,
+    "broke": 27
+   },
+   "completed_by_surface": {
+    "medium": 0.7906976744186046,
+    "parquet": 0.6666666666666666,
+    "rug": 0.8586956521739131
+   },
+   "cyc_cm_mean": 8.747320758788723,
+   "cyc_cm_median": 6.319269668854901,
+   "lat_end_abs_cm": 17.77469288873762,
+   "head_abs_deg": 6.381687491794416,
+   "dist_m_mean": 1.7837411534416734,
+   "above13_s_mean": 1.4562666666666666,
+   "walks_above13_frac": 0.35333333333333333,
+   "pitch_est_max_mean": 11.668548013514172,
+   "pitch_cost_mean": -45.696982520190446,
+   "slope_deg_mean": 8.353000661903172,
+   "head_cyc_deg_mean": 4.03931449151295,
+   "speed_mps_completed": 0.0731864642880935,
+   "line_cost_mean": {
+    "pow": -235.59154027784717,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -290.7372124238652
+   },
+   "R_mean": -1596.4643244017718,
+   "warmup": false
+  },
+  {
+   "steps": 5200000,
+   "at": "21:40:10",
+   "sps": 885.1713685759805,
+   "episodes": 300,
+   "completed": 0.7466666666666667,
+   "stops": {
+    "broke": 26,
+    "heading": 24,
+    "gyro": 9,
+    "tilt": 17
+   },
+   "completed_by_surface": {
+    "medium": 0.7619047619047619,
+    "parquet": 0.6842105263157895,
+    "rug": 0.8620689655172413
+   },
+   "cyc_cm_mean": 8.947666761174156,
+   "cyc_cm_median": 6.589269451707115,
+   "lat_end_abs_cm": 18.118774450183945,
+   "head_abs_deg": 6.7820237074721,
+   "dist_m_mean": 1.7944875883737041,
+   "above13_s_mean": 1.2462,
+   "walks_above13_frac": 0.3466666666666667,
+   "pitch_est_max_mean": 11.659192426265736,
+   "pitch_cost_mean": -34.772849194865614,
+   "slope_deg_mean": 8.163027058720823,
+   "head_cyc_deg_mean": 4.149662643333195,
+   "speed_mps_completed": 0.07283067820399672,
+   "line_cost_mean": {
+    "pow": -239.157109952656,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -296.1566454118495
+   },
+   "R_mean": -1557.3043895443855,
+   "warmup": false
+  },
+  {
+   "steps": 5300000,
+   "at": "21:41:56",
+   "sps": 886.200129315166,
+   "episodes": 300,
+   "completed": 0.7433333333333333,
+   "stops": {
+    "broke": 32,
+    "tilt": 19,
+    "gyro": 11,
+    "heading": 15
+   },
+   "completed_by_surface": {
+    "medium": 0.6764705882352942,
+    "parquet": 0.6759776536312849,
+    "rug": 0.9080459770114943
+   },
+   "cyc_cm_mean": 8.746029325377776,
+   "cyc_cm_median": 6.47646435217465,
+   "lat_end_abs_cm": 17.630991258440446,
+   "head_abs_deg": 6.288908723535501,
+   "dist_m_mean": 1.7947713620451131,
+   "above13_s_mean": 1.4109333333333332,
+   "walks_above13_frac": 0.3466666666666667,
+   "pitch_est_max_mean": 11.643788817074274,
+   "pitch_cost_mean": -40.312503313857185,
+   "slope_deg_mean": 7.745373838534741,
+   "head_cyc_deg_mean": 4.013467632549628,
+   "speed_mps_completed": 0.07284959547041364,
+   "line_cost_mean": {
+    "pow": -230.49454837377968,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -276.8780811877241
+   },
+   "R_mean": -1533.4297778725088,
+   "warmup": false
+  },
+  {
+   "steps": 5400000,
+   "at": "21:43:41",
+   "sps": 887.3453580196558,
+   "episodes": 300,
+   "completed": 0.7866666666666666,
+   "stops": {
+    "gyro": 7,
+    "tilt": 17,
+    "heading": 18,
+    "broke": 22
+   },
+   "completed_by_surface": {
+    "medium": 0.7878787878787878,
+    "parquet": 0.7309941520467836,
+    "rug": 0.8854166666666666
+   },
+   "cyc_cm_mean": 8.494537989322415,
+   "cyc_cm_median": 6.186923996754967,
+   "lat_end_abs_cm": 17.11075021189387,
+   "head_abs_deg": 6.51817870762686,
+   "dist_m_mean": 1.8501550124792239,
+   "above13_s_mean": 1.4082666666666668,
+   "walks_above13_frac": 0.31333333333333335,
+   "pitch_est_max_mean": 11.279344738858242,
+   "pitch_cost_mean": -38.883731332471676,
+   "slope_deg_mean": 7.395003708619286,
+   "head_cyc_deg_mean": 4.191340897839825,
+   "speed_mps_completed": 0.07261492967951319,
+   "line_cost_mean": {
+    "pow": -231.65237565010932,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -267.2175301856754
+   },
+   "R_mean": -1444.1647056747395,
+   "warmup": false
+  },
+  {
+   "steps": 5500000,
+   "at": "21:45:27",
+   "sps": 888.2627435564677,
+   "episodes": 300,
+   "completed": 0.7866666666666666,
+   "stops": {
+    "tilt": 15,
+    "broke": 22,
+    "heading": 18,
+    "gyro": 9
+   },
+   "completed_by_surface": {
+    "medium": 0.7878787878787878,
+    "parquet": 0.7321428571428571,
+    "rug": 0.8787878787878788
+   },
+   "cyc_cm_mean": 8.246028075979817,
+   "cyc_cm_median": 5.716530496118885,
+   "lat_end_abs_cm": 16.462615396196732,
+   "head_abs_deg": 6.6746251317567555,
+   "dist_m_mean": 1.8586052794808612,
+   "above13_s_mean": 1.4111999999999998,
+   "walks_above13_frac": 0.31,
+   "pitch_est_max_mean": 11.203449336051854,
+   "pitch_cost_mean": -38.4534611411392,
+   "slope_deg_mean": 7.0725892412756,
+   "head_cyc_deg_mean": 4.327467647569111,
+   "speed_mps_completed": 0.07309026166612667,
+   "line_cost_mean": {
+    "pow": -228.74314656785174,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -257.84508780806675
+   },
+   "R_mean": -1448.3361954251436,
+   "warmup": false
+  },
+  {
+   "steps": 5600000,
+   "at": "21:47:22",
+   "sps": 887.9892078472266,
+   "episodes": 300,
+   "completed": 0.8,
+   "stops": {
+    "broke": 22,
+    "tilt": 17,
+    "gyro": 8,
+    "heading": 13
+   },
+   "completed_by_surface": {
+    "medium": 0.8378378378378378,
+    "parquet": 0.7329192546583851,
+    "rug": 0.8921568627450981
+   },
+   "cyc_cm_mean": 7.9684902933815005,
+   "cyc_cm_median": 6.060290288676359,
+   "lat_end_abs_cm": 15.931131938434415,
+   "head_abs_deg": 6.498475448942575,
+   "dist_m_mean": 1.8728079322428364,
+   "above13_s_mean": 1.2941333333333334,
+   "walks_above13_frac": 0.32,
+   "pitch_est_max_mean": 11.205949132688856,
+   "pitch_cost_mean": -35.88290381091989,
+   "slope_deg_mean": 6.882411195564885,
+   "head_cyc_deg_mean": 4.267219848753099,
+   "speed_mps_completed": 0.07370941017817553,
+   "line_cost_mean": {
+    "pow": -232.8367898577994,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -243.24041988761883
+   },
+   "R_mean": -1444.6042484588486,
+   "warmup": false
+  },
+  {
+   "steps": 5700000,
+   "at": "21:49:19",
+   "sps": 887.359777392395,
+   "episodes": 300,
+   "completed": 0.8,
+   "stops": {
+    "broke": 21,
+    "heading": 16,
+    "tilt": 13,
+    "gyro": 10
+   },
+   "completed_by_surface": {
+    "medium": 0.875,
+    "parquet": 0.7305389221556886,
+    "rug": 0.8924731182795699
+   },
+   "cyc_cm_mean": 7.978174967511303,
+   "cyc_cm_median": 5.944661981914741,
+   "lat_end_abs_cm": 15.814670848456908,
+   "head_abs_deg": 6.772194813748376,
+   "dist_m_mean": 1.8640978709846445,
+   "above13_s_mean": 1.3688666666666667,
+   "walks_above13_frac": 0.3333333333333333,
+   "pitch_est_max_mean": 11.279918490352703,
+   "pitch_cost_mean": -40.151571226414745,
+   "slope_deg_mean": 7.054197702988366,
+   "head_cyc_deg_mean": 4.263860712144615,
+   "speed_mps_completed": 0.07440557591936067,
+   "line_cost_mean": {
+    "pow": -232.84242705284996,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -243.54278773947686
+   },
+   "R_mean": -1491.52119753724,
+   "warmup": false
+  },
+  {
+   "steps": 5800000,
+   "at": "21:51:14",
+   "sps": 887.0844099205925,
+   "episodes": 300,
+   "completed": 0.77,
+   "stops": {
+    "broke": 23,
+    "gyro": 15,
+    "tilt": 13,
+    "heading": 18
+   },
+   "completed_by_surface": {
+    "medium": 0.7659574468085106,
+    "parquet": 0.7295597484276729,
+    "rug": 0.8404255319148937
+   },
+   "cyc_cm_mean": 8.5765048828345,
+   "cyc_cm_median": 6.4015772878340576,
+   "lat_end_abs_cm": 16.86680469203963,
+   "head_abs_deg": 6.994598731228861,
+   "dist_m_mean": 1.8618682821516328,
+   "above13_s_mean": 1.4211333333333334,
+   "walks_above13_frac": 0.3433333333333333,
+   "pitch_est_max_mean": 11.353074917687842,
+   "pitch_cost_mean": -44.029645040118815,
+   "slope_deg_mean": 7.243353390512457,
+   "head_cyc_deg_mean": 4.39549536478178,
+   "speed_mps_completed": 0.07542603636366464,
+   "line_cost_mean": {
+    "pow": -238.5222259919451,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -264.0736974250603
+   },
+   "R_mean": -1556.8105449047994,
+   "warmup": false
+  },
+  {
+   "steps": 5900000,
+   "at": "21:53:15",
+   "sps": 885.9041866120847,
+   "episodes": 300,
+   "completed": 0.7466666666666667,
+   "stops": {
+    "tilt": 15,
+    "broke": 22,
+    "heading": 20,
+    "gyro": 19
+   },
+   "completed_by_surface": {
+    "medium": 0.7959183673469388,
+    "parquet": 0.7012195121951219,
+    "rug": 0.8045977011494253
+   },
+   "cyc_cm_mean": 8.483068580137102,
+   "cyc_cm_median": 6.231023265536273,
+   "lat_end_abs_cm": 16.620086040901604,
+   "head_abs_deg": 6.772216434680193,
+   "dist_m_mean": 1.836604456528259,
+   "above13_s_mean": 1.4602,
+   "walks_above13_frac": 0.3466666666666667,
+   "pitch_est_max_mean": 11.3386198443675,
+   "pitch_cost_mean": -47.51072794474077,
+   "slope_deg_mean": 7.098827239578564,
+   "head_cyc_deg_mean": 4.256405797148559,
+   "speed_mps_completed": 0.07576314263633023,
+   "line_cost_mean": {
+    "pow": -234.5433823261861,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -260.5570271694059
+   },
+   "R_mean": -1590.7456651339237,
+   "warmup": false
+  },
+  {
+   "steps": 6000000,
+   "at": "21:55:12",
+   "sps": 885.4308362663953,
+   "episodes": 300,
+   "completed": 0.7366666666666667,
+   "stops": {
+    "broke": 21,
+    "heading": 17,
+    "tilt": 18,
+    "gyro": 23
+   },
+   "completed_by_surface": {
+    "medium": 0.7777777777777778,
+    "parquet": 0.6875,
+    "rug": 0.8023255813953488
+   },
+   "cyc_cm_mean": 8.671456976877893,
+   "cyc_cm_median": 6.454129803915401,
+   "lat_end_abs_cm": 17.033671956520788,
+   "head_abs_deg": 6.318962926001188,
+   "dist_m_mean": 1.8267057678082248,
+   "above13_s_mean": 1.5624,
+   "walks_above13_frac": 0.34,
+   "pitch_est_max_mean": 11.349707747492655,
+   "pitch_cost_mean": -52.17701795953386,
+   "slope_deg_mean": 7.036363536829588,
+   "head_cyc_deg_mean": 4.175577359684683,
+   "speed_mps_completed": 0.07657857364796933,
+   "line_cost_mean": {
+    "pow": -233.67997778641657,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -253.91197457657802
+   },
+   "R_mean": -1606.1169151016752,
+   "warmup": false
+  },
+  {
+   "steps": 6100000,
+   "at": "21:57:01",
+   "sps": 885.8746113499756,
+   "episodes": 300,
+   "completed": 0.7366666666666667,
+   "stops": {
+    "broke": 23,
+    "heading": 15,
+    "gyro": 20,
+    "tilt": 21
+   },
+   "completed_by_surface": {
+    "medium": 0.8043478260869565,
+    "parquet": 0.6728395061728395,
+    "rug": 0.8152173913043478
+   },
+   "cyc_cm_mean": 9.027608117160876,
+   "cyc_cm_median": 6.658366964640435,
+   "lat_end_abs_cm": 17.809505842567162,
+   "head_abs_deg": 6.208998584044781,
+   "dist_m_mean": 1.806201380288027,
+   "above13_s_mean": 1.1412666666666667,
+   "walks_above13_frac": 0.3233333333333333,
+   "pitch_est_max_mean": 11.270900949223199,
+   "pitch_cost_mean": -33.91042335885849,
+   "slope_deg_mean": 7.0719478474621855,
+   "head_cyc_deg_mean": 4.208525808350611,
+   "speed_mps_completed": 0.07534588556809606,
+   "line_cost_mean": {
+    "pow": -236.63589276192488,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -267.2013432934617
+   },
+   "R_mean": -1605.8398760357832,
+   "warmup": false
+  },
+  {
+   "steps": 6200000,
+   "at": "21:59:13",
+   "sps": 883.4703770003714,
+   "episodes": 300,
+   "completed": 0.7633333333333333,
+   "stops": {
+    "heading": 10,
+    "broke": 23,
+    "gyro": 18,
+    "tilt": 20
+   },
+   "completed_by_surface": {
+    "medium": 0.825,
+    "parquet": 0.6964285714285714,
+    "rug": 0.8586956521739131
+   },
+   "cyc_cm_mean": 9.503926818386395,
+   "cyc_cm_median": 6.8184433858533975,
+   "lat_end_abs_cm": 18.93783839396934,
+   "head_abs_deg": 5.970868981620682,
+   "dist_m_mean": 1.8444128480948112,
+   "above13_s_mean": 1.2502000000000002,
+   "walks_above13_frac": 0.34,
+   "pitch_est_max_mean": 11.584154879168924,
+   "pitch_cost_mean": -37.62410465029876,
+   "slope_deg_mean": 7.250079312386298,
+   "head_cyc_deg_mean": 4.175633592470901,
+   "speed_mps_completed": 0.0745458607200224,
+   "line_cost_mean": {
+    "pow": -247.58469846913025,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -288.68268045899435
+   },
+   "R_mean": -1581.6822068700346,
+   "warmup": false
+  },
+  {
+   "steps": 6300000,
+   "at": "22:01:23",
+   "sps": 881.3912010648299,
+   "episodes": 300,
+   "completed": 0.7566666666666667,
+   "stops": {
+    "tilt": 26,
+    "gyro": 13,
+    "broke": 26,
+    "heading": 8
+   },
+   "completed_by_surface": {
+    "medium": 0.7894736842105263,
+    "parquet": 0.6918238993710691,
+    "rug": 0.8446601941747572
+   },
+   "cyc_cm_mean": 9.048193171218688,
+   "cyc_cm_median": 6.25963129720312,
+   "lat_end_abs_cm": 18.01939559329545,
+   "head_abs_deg": 5.936250102011448,
+   "dist_m_mean": 1.8135789383969514,
+   "above13_s_mean": 1.0109333333333332,
+   "walks_above13_frac": 0.36666666666666664,
+   "pitch_est_max_mean": 11.525461487007114,
+   "pitch_cost_mean": -28.92832027050932,
+   "slope_deg_mean": 7.119028903731554,
+   "head_cyc_deg_mean": 4.1762527891015875,
+   "speed_mps_completed": 0.07447222356457792,
+   "line_cost_mean": {
+    "pow": -235.36068016529705,
+    "away": 0.0,
+    "stay": 0.0,
+    "near": 0.0,
+    "head": 0.0,
+    "slope": -279.6086641589114
+   },
+   "R_mean": -1592.4242127365153,
+   "warmup": false
+  }
+ ],
+ "resumes": [],
+ "updated": "2026-12-09 22:02:12",
+ "pid": 53872,
+ "final": {
+  "steps": 6341440,
+  "stem": "experiments/v13_line_20261209/runs/v13_line30p_slope_pos/final/ln_final_6341k"
+ },
+ "done": true
+}

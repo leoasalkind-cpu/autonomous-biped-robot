@@ -1,0 +1,61 @@
+{
+ "tag": "C5L",
+ "kind": "turn",
+ "direction": 1.0,
+ "parent_zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c4_L_noshape_slow30/checkpoints/ckpt_1490k.zip",
+ "profile": "LATE_SLOW4",
+ "v_turn": 0.025,
+ "train_overrides": {
+  "reward": {
+   "w_head_hold": 0.4,
+   "head_free_deg": 1.0,
+   "head_full_deg": 5.0
+  },
+  "train": {
+   "p_90": 1.0,
+   "p_noturn": 0.0,
+   "angle_deg": [
+    90.0,
+    90.0
+   ]
+  }
+ },
+ "stop_reward": {
+  "w_slip": 0.8,
+  "slip_free_mmps": 1.0,
+  "slip_full_mmps": 15.0,
+  "w_speed": 1.0,
+  "speed_full": 0.015
+ },
+ "rew4": {
+  "w_plan": 1.0,
+  "plan_free_deg": 2.0,
+  "plan_full_deg": 15.0,
+  "near_deg": 20.0,
+  "w_over": 0.6,
+  "over_free_deg": 1.0,
+  "over_full_deg": 8.0,
+  "w_spin": 0.4,
+  "spin_free_dps": 4.0,
+  "spin_full_dps": 20.0,
+  "w_reach": 30.0,
+  "reach_deg": 3.0,
+  "reach_rate_dps": 5.0,
+  "w_partial": 100.0,
+  "partial_deg": 10.0,
+  "w_in5": 0.3
+ },
+ "train_spec": {
+  "p": {
+   "rest_turn": 0.9,
+   "walk_turn": 0.1
+  },
+  "p_away_after_turn": 0.0
+ },
+ "seed": 6650,
+ "p_rug": 0.6,
+ "p_level": 0.25,
+ "extra": {},
+ "w_extra": 0.0,
+ "warmup": 10240
+}

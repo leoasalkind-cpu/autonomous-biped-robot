@@ -1,0 +1,15 @@
+{"final": "g1_48k"}
+Traceback (most recent call last):
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/friction_v50_20261212/train_v50.py", line 269, in <module>
+    main()
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/friction_v50_20261212/train_v50.py", line 265, in main
+    venv.close()
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/stable_baselines3/common/vec_env/base_vec_env.py", line 402, in close
+    return self.venv.close()
+           ^^^^^^^^^^^^^^^^^
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/stable_baselines3/common/vec_env/subproc_vec_env.py", line 157, in close
+    remote.recv()
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/connection.py", line 251, in recv
+    return _ForkingPickler.loads(buf.getbuffer())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+EOFError: Ran out of input

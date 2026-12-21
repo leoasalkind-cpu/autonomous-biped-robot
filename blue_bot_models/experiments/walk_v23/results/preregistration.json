@@ -1,0 +1,142 @@
+{
+ "plan": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v23/PLAN_V23.md",
+ "parents": {
+  "A": {
+   "parent": "experiments/walk_v22/runs/v22_20261208/train/final/v22_final_39155k.zip",
+   "sha256": "50efefb24797b4470d992639886e96040998cf8976e85eb6c94e0b5b5c912a9c",
+   "cur0": 0.5
+  },
+  "B": {
+   "parent": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v21/runs/v21_20261206/best/v21_48750k.zip",
+   "sha256": "7d63e5f3d609b014ed4a58ae8676a875d4c46e743664ddd33bafba786d98264a",
+   "cur0": 0.0
+  },
+  "C": {
+   "parent": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v21/runs/v21_20261206/best/v21_48750k.zip",
+   "sha256": "7d63e5f3d609b014ed4a58ae8676a875d4c46e743664ddd33bafba786d98264a",
+   "cur0": 0.0
+  }
+ },
+ "arms": {
+  "A": {
+   "desc": "finish the V22 road: V21 height (38 mm), fastest Pi-feasible timing at that height",
+   "target": {
+    "name": "V23A",
+    "period": 1.08,
+    "swing_frac": 0.45,
+    "lift_m": 0.038428435374588676,
+    "crouch_m": 0.009190276760331658,
+    "ref_amp": 0.891625,
+    "speed_gain": 1.2647523620846621,
+    "cadence_steps_per_s": 1.8518518518518516,
+    "swing_s": 0.48600000000000004,
+    "stride_scale": 1.0
+   },
+   "parent": "v22_rerun_final",
+   "cur0": "v22_rerun_final",
+   "train_cmds": [
+    [
+     0.025,
+     0.7
+    ],
+    [
+     0.02,
+     0.3
+    ]
+   ],
+   "primary_cmd": 0.025,
+   "up_complete": 0.5,
+   "floor_mm": 28.0,
+   "rw_mult": {},
+   "rw_mult_from_c": 1.0
+  },
+  "B": {
+   "desc": "meet in the middle: 31 mm reference lift, 0.92 s period (2.17 steps / s)",
+   "target": {
+    "name": "V23B",
+    "period": 0.92,
+    "swing_frac": 0.45,
+    "lift_m": 0.031,
+    "crouch_m": 0.009190276760331658,
+    "ref_amp": 0.891625,
+    "speed_gain": 1.484709294621125,
+    "cadence_steps_per_s": 2.1739130434782608,
+    "swing_s": 0.41400000000000003,
+    "stride_scale": 1.0
+   },
+   "parent": "v21_best",
+   "cur0": 0.0,
+   "train_cmds": [
+    [
+     0.025,
+     1.0
+    ]
+   ],
+   "primary_cmd": 0.025,
+   "up_complete": 0.6,
+   "floor_mm": 28.0,
+   "rw_mult": {
+    "w_lat": 1.5,
+    "w_head": 1.5
+   },
+   "rw_mult_from_c": 0.5
+  },
+  "C": {
+   "desc": "slow and steady: 28 mm reference lift, 0.84 s period, 0.02 m/s, stride x0.8, balance / straightness x2",
+   "target": {
+    "name": "V23C",
+    "period": 0.84,
+    "swing_frac": 0.45,
+    "lift_m": 0.028,
+    "crouch_m": 0.009190276760331658,
+    "ref_amp": 0.891625,
+    "speed_gain": 1.3008881438585098,
+    "cadence_steps_per_s": 2.380952380952381,
+    "swing_s": 0.378,
+    "stride_scale": 0.8
+   },
+   "parent": "v21_best",
+   "cur0": 0.0,
+   "train_cmds": [
+    [
+     0.02,
+     1.0
+    ]
+   ],
+   "primary_cmd": 0.02,
+   "up_complete": 0.6,
+   "floor_mm": 28.0,
+   "rw_mult": {
+    "w_lat": 2.0,
+    "w_head": 2.0,
+    "w_tilt": 2.0
+   },
+   "rw_mult_from_c": 0.0
+  }
+ },
+ "acceptance (pre-registered before training)": {
+  "toe_apex_worse_foot_mm": 28.0,
+  "ankle_lift_mean_mm": 15.0,
+  "step_mean_mm": 22.0
+ },
+ "pi_protections": {
+  "tilt_deg": 15.0,
+  "gyro": 3.0,
+  "heading_deg": 20.0,
+  "lag_deg": 6.0,
+  "lag_s": 0.6,
+  "jump_rad": 0.12
+ },
+ "seeds": {
+  "DEV": 24100000,
+  "TRAIN": 24300000,
+  "FINAL": 24500000
+ },
+ "cmds": [
+  0.025,
+  0.02
+ ],
+ "kg": 1.76,
+ "seconds": 15.0,
+ "written": "2026-12-08 13:15:26"
+}

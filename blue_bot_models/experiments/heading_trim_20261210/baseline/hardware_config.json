@@ -1,0 +1,62 @@
+{
+  "servo_bus": {
+    "port": "/dev/serial/by-path/platform-fd500000.pcie-pci-0000:01:00.0-usb-0:1.3:1.0-port0",
+    "baud": 115200,
+    "timeout_s": 0.02,
+    "flush_after_write": false,
+    "note": "stable by-path of the servo adapter on USB 1.3; USB 1.4 is the LiDAR; never /dev/ttyUSB*"
+  },
+  "imu": {
+    "driver": "ism330dhcx_spi",
+    "spi_device": "/dev/spidev0.0",
+    "sensor_to_robot": [
+      [
+        -0.9999626948350403,
+        0.00019207302590211852,
+        -0.008635510723945508
+      ],
+      [
+        0.00036265239633306206,
+        -0.9979372976334343,
+        -0.06419026293436961
+      ],
+      [
+        -0.00863,
+        -0.064191,
+        0.9979
+      ]
+    ],
+    "gyro_units": "rad/s",
+    "heading_units": "deg",
+    "yaw_sign": -1,
+    "frame_verified": true,
+    "note": "BNO055 (I2C 0x28) removed. sensor_to_robot rows = robot x (forward), y (left), z (up) in sensor axes.",
+    "calibration_file": "imu_calibration.json",
+    "calibrated": "2026-12-09T01:03:45",
+    "previous_calibration": {
+      "backup": "/home/leo/bluebot_walk_v13_ism330/backup_20261209_005234_pre_imu_recal/hardware_config.json",
+      "verification": {
+        "date": "2026-12-04",
+        "tool": "~/v13_imu/imu_frame_check.py (log ~/v13_imu/imu_frame_check.jsonl)",
+        "upright": "gravity_robot [0,0,-1]; up = sensor +z, board 3.66 deg off level (absorbed in sensor_to_robot)",
+        "nose_down": "gravity [+0.73,+0.04,-0.69] PASS",
+        "left_side_down": "gravity [-0.06,+0.85,-0.53] PASS",
+        "turn_left": "+169 deg for a >180 deg left turn (sign PASS); taped 90 deg read 85.1 deg, accepted by operator as hand alignment",
+        "tilt_15deg": "latched at 15.4 deg PASS",
+        "freshness": "max gap 14.8 ms over 60 s (limit 50 ms)"
+      }
+    },
+    "verification": {
+      "date": "2026-12-09",
+      "tool": "3 held poses with the walker ISM330 read path; z from upright (imu_calibrate method), forward azimuth = mean of 4 measured leans (sd 11.1, sem 5.5 deg); imu_calibrate.fit single-lean result not used (state logs/imu_recal_20261209.json, imu_calibration.json)",
+      "mount_change_vs_previous": "179.97 deg about old-frame axis [-0.022, 0.014, -1.0] (180 deg flip about up); board 3.71 deg off level, mostly sideways",
+      "upright": "gravity [-0.0144, 0.0346, -0.9993] tilt 2.15 deg PASS",
+      "nose_down": "gravity [0.6452, -0.0487, -0.7624] pitch +40.2 PASS",
+      "nose_up": "gravity [-0.792, 0.1178, -0.599] pitch -52.9 PASS",
+      "left_side_down": "gravity [-0.0789, 0.7289, -0.68] roll -47.0 PASS",
+      "turn_left": "yaw +51.8 deg (gyro about up +53.4) PASS",
+      "walker_read_path_checks": "PASS (pass 1 of 2)",
+      "dashboard_checks": "PASS (pass 2 of 2, hub body_tilt after restart): upright pitch +4.6 roll -1.4; forward pitch +22.2 roll +0.4; backward pitch -21.2 roll -3.7; left pitch +6.9 roll -18.5"
+    }
+  }
+}

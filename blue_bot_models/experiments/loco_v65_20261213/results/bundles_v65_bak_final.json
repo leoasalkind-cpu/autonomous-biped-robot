@@ -1,0 +1,2420 @@
+{
+ "v19_sess_v65q_v602_v3_slowturn": {
+  "track": "Q",
+  "cycle": 0,
+  "what": "quick win, no training: deployed V3 turn network + V17 stop with the slower LATE_SLOW turn profile (65 deg in 10 s, last 25 deg over 8 s) and 0.025 m/s during the turn",
+  "turn": "V3 ckpt_15418k",
+  "stop": "V17 S_hybrid_res 3500k",
+  "sim": {
+   "L": {
+    "all": 0.45,
+    "fric8": 0.38,
+    "parquet": 0.88,
+    "rug": 0.33,
+    "pi_rule": 0.3,
+    "fails": {
+     "turn L:heading": 9,
+     "2:tilt (Pi rule)": 6,
+     "1:tilt (Pi rule)": 5,
+     "walk+stop:hold": 1,
+     "0:tilt (Pi rule)": 1
+    }
+   },
+   "R": {
+    "all": 0.6,
+    "fric8": 0.75,
+    "parquet": 0.88,
+    "rug": 0.46,
+    "pi_rule": 0.1,
+    "fails": {
+     "turn R:heading": 11,
+     "1:tilt (Pi rule)": 2,
+     "2:tilt (Pi rule)": 2,
+     "walk+stop:hold": 1,
+     "turn R:heading miss": 1
+    }
+   },
+   "S": {
+    "all": 0.99,
+    "fric8": 1.0,
+    "parquet": 1.0,
+    "rug": 0.98,
+    "pi_rule": 0.0,
+    "fails": {
+     "walk+stop:no advance": 1
+    }
+   },
+   "FULL": {
+    "all": 0.41,
+    "fric8": 0.38,
+    "parquet": 0.62,
+    "rug": 0.31,
+    "pi_rule": 0.0,
+    "fails": {
+     "turn L:heading": 9,
+     "2:tilt (Pi rule)": 4,
+     "turn R:heading": 2,
+     "3:tilt (Pi rule)": 2,
+     "turn L:heading miss": 1,
+     "1:tilt (Pi rule)": 1
+    }
+   },
+   "source": "cycle 1 parents (same seeds)"
+  },
+  "Q_sim": 1,
+  "bundle_sha256": "aff0f0af4ad03a38ad2acaf44783a78a53534a1c425e369befb029bf0a81fb38",
+  "parity": 2.543815354472123e-07,
+  "profile": "LATE_SLOW"
+ },
+ "v19_sess_v65c1_L804": {
+  "bundle_sha256": "8c8c9bf1c95e47fca459c4ca229d31caf9ff45333ff72fd2282d6143afa3de57",
+  "parity": 2.518629590442245e-07,
+  "track": "L",
+  "cycle": 1,
+  "checkpoint": "experiments/loco_v65_20261213/runs/c1_L_slowprof_rug/checkpoints/ckpt_804k.zip",
+  "ckpt_sha256": "ef262e399fd59c8703fb7f40580a2fa8dccabdd85b2ea250ada7abf329db8a1b",
+  "how": "newest checkpoint (no checkpoint beat the parent in simulation; exported per the test-every-model rule)",
+  "idea": "left only, LATE_SLOW / 0.025, 60 % rug, pitch cap 12 + floor 4, drag penalty",
+  "turn": "c1_L_slowprof_rug/ckpt_804k",
+  "stop": "V17 S_hybrid_res 3500k",
+  "profile": "LATE_SLOW",
+  "v_turn": 0.025,
+  "sim": {
+   "L": {
+    "all": 0.42,
+    "fric8": 0.38,
+    "parquet": 0.75,
+    "rug": 0.33,
+    "pi_rule": 0.3,
+    "fails": {
+     "turn L:heading": 8,
+     "2:tilt (Pi rule)": 8,
+     "1:tilt (Pi rule)": 3,
+     "turn L:heading miss": 2,
+     "walk+stop:hold": 1,
+     "0:tilt (Pi rule)": 1
+    }
+   },
+   "parent_L": {
+    "all": 0.45,
+    "fric8": 0.38,
+    "parquet": 0.88,
+    "rug": 0.33,
+    "pi_rule": 0.3,
+    "fails": {
+     "turn L:heading": 9,
+     "2:tilt (Pi rule)": 6,
+     "1:tilt (Pi rule)": 5,
+     "walk+stop:hold": 1,
+     "0:tilt (Pi rule)": 1
+    }
+   },
+   "FULL_parent": {
+    "all": 0.41,
+    "fric8": 0.38,
+    "parquet": 0.62,
+    "rug": 0.31,
+    "pi_rule": 0.0,
+    "fails": {
+     "turn L:heading": 9,
+     "2:tilt (Pi rule)": 4,
+     "turn R:heading": 2,
+     "3:tilt (Pi rule)": 2,
+     "turn L:heading miss": 1,
+     "1:tilt (Pi rule)": 1
+    }
+   }
+  }
+ },
+ "v19_sess_v65c1_R584": {
+  "bundle_sha256": "f479016421e7339683505af646e71bdf3acb3d4e829f8bc24d6c7cc4498b27a2",
+  "parity": 3.073307991430241e-07,
+  "track": "R",
+  "cycle": 1,
+  "checkpoint": "experiments/loco_v65_20261213/runs/c1_R_plan_rug/checkpoints/ckpt_584k.zip",
+  "ckpt_sha256": "f1039f631724e3a8f105d009994774609dc674bd5999a7acf22edfc80f02b338",
+  "how": "selected: score 0.707 vs parent 0.634",
+  "idea": "right only, same + plan tracking x3 (w_plan 1.0, free 2 deg)",
+  "turn": "c1_R_plan_rug/ckpt_584k",
+  "stop": "V17 S_hybrid_res 3500k",
+  "profile": "LATE_SLOW",
+  "v_turn": 0.025,
+  "sim": {
+   "R": {
+    "all": 0.68,
+    "fric8": 0.75,
+    "parquet": 1.0,
+    "rug": 0.54,
+    "pi_rule": 0.1,
+    "fails": {
+     "turn R:heading": 9,
+     "2:tilt (Pi rule)": 3,
+     "1:tilt (Pi rule)": 1,
+     "walk+stop:hold": 1
+    }
+   },
+   "parent_R": {
+    "all": 0.6,
+    "fric8": 0.75,
+    "parquet": 0.88,
+    "rug": 0.46,
+    "pi_rule": 0.1,
+    "fails": {
+     "turn R:heading": 11,
+     "1:tilt (Pi rule)": 2,
+     "2:tilt (Pi rule)": 2,
+     "walk+stop:hold": 1,
+     "turn R:heading miss": 1
+    }
+   },
+   "FULL": {
+    "all": 0.38,
+    "fric8": 0.38,
+    "parquet": 0.62,
+    "rug": 0.25,
+    "pi_rule": 0.0,
+    "fails": {
+     "turn L:heading": 8,
+     "turn R:heading": 5,
+     "2:tilt (Pi rule)": 4,
+     "3:tilt (Pi rule)": 2,
+     "1:tilt (Pi rule)": 1
+    }
+   },
+   "FULL_parent": {
+    "all": 0.41,
+    "fric8": 0.38,
+    "parquet": 0.62,
+    "rug": 0.31,
+    "pi_rule": 0.0,
+    "fails": {
+     "turn L:heading": 9,
+     "2:tilt (Pi rule)": 4,
+     "turn R:heading": 2,
+     "3:tilt (Pi rule)": 2,
+     "turn L:heading miss": 1,
+     "1:tilt (Pi rule)": 1
+    }
+   }
+  }
+ },
+ "v19_sess_v65c1_S643": {
+  "bundle_sha256": "d4abacad4568fa5fe2121b269b0a56f2bafe9f0c58351a8ebd7be594e1d2d704",
+  "parity": 3.0125939787239986e-07,
+  "track": "S",
+  "cycle": 1,
+  "checkpoint": "experiments/loco_v65_20261213/runs/c1_S_v602_stops/checkpoints/ckpt_643k.zip",
+  "ckpt_sha256": "8c390c0a60a68fcf5b26a78a1072f3bbba28bdf474c8760cecc13362d320fcc4",
+  "how": "newest checkpoint (no checkpoint beat the parent in simulation; exported per the test-every-model rule)",
+  "idea": "stop after V60.2 walking, any gait phase + after restarts, 60 % rug, pitch band + drag",
+  "turn": "ckpt_15418k",
+  "stop": "c1_S_v602_stops/ckpt_643k",
+  "profile": "LATE_SLOW",
+  "v_turn": 0.025,
+  "sim": {
+   "S": {
+    "all": 0.99,
+    "fric8": 1.0,
+    "parquet": 1.0,
+    "rug": 0.98,
+    "pi_rule": 0.0,
+    "fails": {
+     "walk+stop:no advance": 1
+    }
+   },
+   "parent_S": {
+    "all": 0.99,
+    "fric8": 1.0,
+    "parquet": 1.0,
+    "rug": 0.98,
+    "pi_rule": 0.0,
+    "fails": {
+     "walk+stop:no advance": 1
+    }
+   },
+   "FULL_parent": {
+    "all": 0.41,
+    "fric8": 0.38,
+    "parquet": 0.62,
+    "rug": 0.31,
+    "pi_rule": 0.0,
+    "fails": {
+     "turn L:heading": 9,
+     "2:tilt (Pi rule)": 4,
+     "turn R:heading": 2,
+     "3:tilt (Pi rule)": 2,
+     "turn L:heading miss": 1,
+     "1:tilt (Pi rule)": 1
+    }
+   }
+  }
+ },
+ "v19_sess_v65c2_L367": {
+  "bundle_sha256": "2894004a78134672d53d24570731e76dd6ed95d4e36609ccf15c7267849ecb79",
+  "parity": 2.976712484281663e-07,
+  "track": "L",
+  "cycle": 2,
+  "checkpoint": "experiments/loco_v65_20261213/runs/c2_L_plan_backfloor/checkpoints/ckpt_367k.zip",
+  "ckpt_sha256": "e7bb8c06d8779b6990f3dc002bcd1dce1ce1c13f65a86a173b77c1092873c2e4",
+  "how": "selected: score 0.519 vs parent 0.519",
+  "idea": "left only from V3: plan tracking x3 (as R), backward floor P_LO 5 k_lo 1.0, drag k 0.05 (was 0.5)",
+  "turn": "c2_L_plan_backfloor/ckpt_367k",
+  "stop": "V17 S_hybrid_res 3500k",
+  "profile": "LATE_SLOW",
+  "v_turn": 0.025,
+  "sim": {
+   "L": {
+    "all": 0.47,
+    "fric8": 0.5,
+    "parquet": 1.0,
+    "rug": 0.29,
+    "pi_rule": 0.2,
+    "fails": {
+     "turn L:heading": 11,
+     "1:tilt (Pi rule)": 5,
+     "2:tilt (Pi rule)": 3,
+     "walk+stop:heading": 1,
+     "walk+stop:hold": 1
+    }
+   },
+   "parent_L": {
+    "all": 0.47,
+    "fric8": 0.5,
+    "parquet": 1.0,
+    "rug": 0.29,
+    "pi_rule": 0.23,
+    "fails": {
+     "turn L:heading": 10,
+     "1:tilt (Pi rule)": 5,
+     "2:tilt (Pi rule)": 4,
+     "walk+stop:heading": 1,
+     "walk+stop:hold": 1
+    }
+   },
+   "FULL": {
+    "all": 0.41,
+    "fric8": 0.25,
+    "parquet": 1.0,
+    "rug": 0.19,
+    "pi_rule": 0.0,
+    "fails": {
+     "2:tilt (Pi rule)": 6,
+     "turn L:heading": 5,
+     "turn R:heading": 5,
+     "1:tilt (Pi rule)": 2,
+     "walk+stop:hold": 1
+    }
+   },
+   "FULL_parent": {
+    "all": 0.41,
+    "fric8": 0.25,
+    "parquet": 1.0,
+    "rug": 0.19,
+    "pi_rule": 0.0,
+    "fails": {
+     "2:tilt (Pi rule)": 6,
+     "turn L:heading": 5,
+     "turn R:heading": 4,
+     "1:tilt (Pi rule)": 3,
+     "walk+stop:hold": 1
+    }
+   }
+  }
+ },
+ "v19_sess_v65c2_R365": {
+  "bundle_sha256": "57f49113514d8daca269b4cd6823b1965c6fab4ce261a565a85dd23467defc69",
+  "parity": 3.4907193857680596e-07,
+  "track": "R",
+  "cycle": 2,
+  "checkpoint": "experiments/loco_v65_20261213/runs/c2_R_cont584/checkpoints/ckpt_365k.zip",
+  "ckpt_sha256": "b2b2fabd8b8c118138e6ecb09b79511890e9c9dcd4a4088fd99852fad5038bbe",
+  "how": "selected: score 0.551 vs parent 0.509",
+  "idea": "right: continue c1 ckpt_584k, same recipe",
+  "turn": "c2_R_cont584/ckpt_365k",
+  "stop": "V17 S_hybrid_res 3500k",
+  "profile": "LATE_SLOW",
+  "v_turn": 0.025,
+  "sim": {
+   "R": {
+    "all": 0.53,
+    "fric8": 0.62,
+    "parquet": 0.75,
+    "rug": 0.42,
+    "pi_rule": 0.12,
+    "fails": {
+     "turn R:heading": 11,
+     "2:tilt (Pi rule)": 4,
+     "turn R:heading miss": 2,
+     "turn R:gyro": 1,
+     "1:tilt (Pi rule)": 1
+    }
+   },
+   "parent_R": {
+    "all": 0.47,
+    "fric8": 0.62,
+    "parquet": 0.75,
+    "rug": 0.33,
+    "pi_rule": 0.12,
+    "fails": {
+     "turn R:heading": 13,
+     "2:tilt (Pi rule)": 4,
+     "turn R:heading miss": 2,
+     "walk+stop:hold": 1,
+     "1:tilt (Pi rule)": 1
+    }
+   },
+   "FULL": {
+    "all": 0.47,
+    "fric8": 0.38,
+    "parquet": 0.88,
+    "rug": 0.31,
+    "pi_rule": 0.0,
+    "fails": {
+     "2:tilt (Pi rule)": 7,
+     "turn L:heading": 6,
+     "1:tilt (Pi rule)": 1,
+     "turn R:heading": 1,
+     "walk+stop:hold": 1,
+     "turn L:heading miss": 1
+    }
+   },
+   "FULL_parent": {
+    "all": 0.41,
+    "fric8": 0.25,
+    "parquet": 1.0,
+    "rug": 0.19,
+    "pi_rule": 0.0,
+    "fails": {
+     "2:tilt (Pi rule)": 6,
+     "turn L:heading": 5,
+     "turn R:heading": 4,
+     "1:tilt (Pi rule)": 3,
+     "walk+stop:hold": 1
+    }
+   }
+  }
+ },
+ "v19_sess_v65c2_S299": {
+  "bundle_sha256": "109d2bf1a6029c11229605d09835d56511c97ad0ce63f51db092064ddac457ac",
+  "parity": 3.11674700159692e-07,
+  "track": "S",
+  "cycle": 2,
+  "checkpoint": "experiments/loco_v65_20261213/runs/c2_S_hardfloor/checkpoints/ckpt_299k.zip",
+  "ckpt_sha256": "003298e17d7a0804ae2d9a6cc993c58ec206ec8177ff6a151acfe095a4af6102",
+  "how": "selected: score 0.969 vs parent 0.958",
+  "idea": "stop on slippery + extreme floors: 45 % rug, 45 % friction levels 0/1/2/9/10, drag k 0.1; judged on rug / fric2 / fric10",
+  "turn": "ckpt_15418k",
+  "stop": "c2_S_hardfloor/ckpt_299k",
+  "profile": "LATE_SLOW",
+  "v_turn": 0.025,
+  "sim": {
+   "S": {
+    "all": 0.97,
+    "fric10": 1.0,
+    "fric2": 1.0,
+    "rug": 0.94,
+    "pi_rule": 0.0,
+    "fails": {
+     "walk+stop:hold": 1
+    }
+   },
+   "parent_S": {
+    "all": 0.96,
+    "fric10": 1.0,
+    "fric2": 0.96,
+    "rug": 0.94,
+    "pi_rule": 0.0,
+    "fails": {
+     "walk+stop:hold": 1,
+     "walk-away+stop:broke": 1
+    }
+   },
+   "FULL": {
+    "all": 0.41,
+    "fric8": 0.25,
+    "parquet": 1.0,
+    "rug": 0.19,
+    "pi_rule": 0.0,
+    "fails": {
+     "2:tilt (Pi rule)": 7,
+     "turn L:heading": 5,
+     "turn R:heading": 4,
+     "1:tilt (Pi rule)": 2,
+     "walk+stop:hold": 1
+    }
+   },
+   "FULL_parent": {
+    "all": 0.41,
+    "fric8": 0.25,
+    "parquet": 1.0,
+    "rug": 0.19,
+    "pi_rule": 0.0,
+    "fails": {
+     "2:tilt (Pi rule)": 6,
+     "turn L:heading": 5,
+     "turn R:heading": 4,
+     "1:tilt (Pi rule)": 3,
+     "walk+stop:hold": 1
+    }
+   }
+  }
+ },
+ "v19_sess_v65q2_r365_slow30": {
+  "track": "Q",
+  "cycle": 2,
+  "profile": "LATE_SLOW4",
+  "v_turn": 0.025,
+  "what": "quick win 2 (no new training): turn network c2 R365 (best so far; improves BOTH directions) with the 30 s LATE_SLOW4 profile; V60.2 walk, V17 stop",
+  "turn": "c2_R_cont584/ckpt_365k",
+  "stop": "V17 S_hybrid_res 3500k",
+  "sim": {
+   "L": {
+    "rug": 0.88,
+    "parquet": 1.0,
+    "fric8": 0.75
+   },
+   "R": {
+    "rug": 0.62,
+    "parquet": 0.75,
+    "fric8": 0.25
+   },
+   "FULL": {
+    "rug": 0.5,
+    "parquet": 1.0,
+    "fric8": 0.75
+   },
+   "parent_L": {
+    "rug": 0.44,
+    "parquet": 1.0,
+    "fric8": 0.25
+   },
+   "parent_R": {
+    "rug": 0.19,
+    "parquet": 1.0,
+    "fric8": 0.25
+   },
+   "source": "probe 03:58-04:20, seeds 67700000 (rug 16 / parquet 4 / fric8 4 per test; FULL seeds 67750000); parent = quick win (V3, 18 s)"
+  },
+  "bundle_sha256": "426f095d5842db4890c4147ee5a87f4ac930260fed1d93af23ba59a0f92a4c51",
+  "parity": 2.918014879726982e-07
+ },
+ "v19_sess_v65q3_r365_slow36": {
+  "track": "Q",
+  "cycle": 2,
+  "profile": "LATE_SLOW6",
+  "v_turn": 0.025,
+  "what": "quick win 3 (no new training): turn network c2 R365 with the 36 s LATE_SLOW6 profile; V60.2 walk, V17 stop",
+  "turn": "c2_R_cont584/ckpt_365k",
+  "stop": "V17 S_hybrid_res 3500k",
+  "sim": {
+   "L": {
+    "rug": 0.94,
+    "parquet": 0.75,
+    "fric8": 1.0
+   },
+   "R": {
+    "rug": 0.75,
+    "parquet": 1.0,
+    "fric8": 0.25
+   },
+   "FULL": {
+    "rug": 0.5,
+    "parquet": 1.0,
+    "fric8": 0.75
+   },
+   "parent_L": {
+    "rug": 0.44,
+    "parquet": 1.0,
+    "fric8": 0.25
+   },
+   "parent_R": {
+    "rug": 0.19,
+    "parquet": 1.0,
+    "fric8": 0.25
+   },
+   "source": "probe 03:58-04:20, seeds 67700000 (rug 16 / parquet 4 / fric8 4 per test; FULL seeds 67750000); parent = quick win (V3, 18 s)"
+  },
+  "bundle_sha256": "dbf424633590538a2f163d2f34676261e3fe1d5516a8065218ab120c3ba0884c",
+  "parity": 2.6315383183650454e-07
+ },
+ "v19_sess_v65c3_L543_slow30": {
+  "bundle_sha256": "f350b2de30dac5036538226f4ff9cda8f5eb02e5f7f345fda3f8fdce59bb6302",
+  "parity": 3.491606938021974e-07,
+  "track": "L",
+  "cycle": 3,
+  "checkpoint": "experiments/loco_v65_20261213/runs/c3_L_fromR365/checkpoints/ckpt_543k.zip",
+  "ckpt_sha256": "ef54f5688b3be9a4ec4fdcede4e2f87ab12023066401fd7f329ba69a8ae3c34b",
+  "how": "selected: score 0.708 vs parent 0.666",
+  "idea": "left only, parent = R-lineage R365 (plan tracking recipe), lr 3e-5",
+  "turn": "c3_L_fromR365/ckpt_543k",
+  "stop": "V17 S_hybrid_res 3500k",
+  "profile": "LATE_SLOW4",
+  "v_turn": 0.025,
+  "sim": {
+   "L": {
+    "rug": 0.81,
+    "parquet": 1.0,
+    "fric8": 0.5
+   },
+   "R": {
+    "rug": 0.56,
+    "parquet": 0.75,
+    "fric8": 0.25
+   },
+   "FULL": {
+    "rug": 0.5,
+    "parquet": 1.0,
+    "fric8": 0.75
+   },
+   "parent_L": {
+    "rug": 0.88,
+    "parquet": 1.0,
+    "fric8": 0.75
+   },
+   "parent_R": {
+    "rug": 0.62,
+    "parquet": 0.75,
+    "fric8": 0.25
+   }
+  },
+  "sim_note": "sim at LATE_SLOW4 (probe seeds 67700000, rug 16 / parquet 4 / fric8 4; parent = c2 R365 at LATE_SLOW4); cycle-3 selection numbers at LATE_SLOW in sim_cycle",
+  "sim_cycle": {
+   "L": {
+    "all": 0.68,
+    "fric8": 0.75,
+    "parquet": 1.0,
+    "rug": 0.54,
+    "pi_rule": 0.05,
+    "fails": {
+     "turn L:heading": 11,
+     "1:tilt (Pi rule)": 1,
+     "2:tilt (Pi rule)": 1
+    }
+   },
+   "parent_L": {
+    "all": 0.62,
+    "fric8": 0.75,
+    "parquet": 1.0,
+    "rug": 0.46,
+    "pi_rule": 0.03,
+    "fails": {
+     "turn L:heading": 14,
+     "2:tilt (Pi rule)": 1
+    }
+   },
+   "R": {
+    "rug": 0.62,
+    "parquet": 0.5,
+    "fric8": 0.75
+   },
+   "FULL": {
+    "all": 0.56,
+    "fric8": 0.62,
+    "parquet": 0.75,
+    "rug": 0.44,
+    "pi_rule": 0.0,
+    "fails": {
+     "turn L:heading": 6,
+     "turn R:heading": 4,
+     "1:tilt (Pi rule)": 2,
+     "2:tilt (Pi rule)": 1,
+     "walk+stop:heading": 1
+    }
+   },
+   "FULL_parent": {
+    "all": 0.5,
+    "fric8": 0.5,
+    "parquet": 0.62,
+    "rug": 0.44,
+    "pi_rule": 0.0,
+    "fails": {
+     "turn L:heading": 7,
+     "turn R:heading": 3,
+     "1:tilt (Pi rule)": 2,
+     "2:tilt (Pi rule)": 2,
+     "walk+stop:heading": 1,
+     "turn L:heading miss": 1
+    }
+   }
+  }
+ },
+ "v19_sess_v65c3_R232_slow30": {
+  "bundle_sha256": "4dd6fcf55e627ca3cbc01340709de868eff540cebb08a32e87ad9918d81d9a0c",
+  "parity": 3.665778482986326e-07,
+  "track": "R",
+  "cycle": 3,
+  "checkpoint": "experiments/loco_v65_20261213/runs/c3_R_lr1e4/checkpoints/ckpt_232k.zip",
+  "ckpt_sha256": "0464471ebbab1b4c98c7cf4a2484a35625bbb515facad84ac98c91197b10a93d",
+  "how": "selected: score 0.624 vs parent 0.592",
+  "idea": "right only from R365, lr 1e-4 (3.3x: are the 1-h updates too small?)",
+  "turn": "c3_R_lr1e4/ckpt_232k",
+  "stop": "V17 S_hybrid_res 3500k",
+  "profile": "LATE_SLOW4",
+  "v_turn": 0.025,
+  "sim": {
+   "L": {
+    "rug": 0.88,
+    "parquet": 0.5,
+    "fric8": 0.75
+   },
+   "R": {
+    "rug": 0.69,
+    "parquet": 0.75,
+    "fric8": 0.25
+   },
+   "FULL": {
+    "rug": 0.5,
+    "parquet": 1.0,
+    "fric8": 0.75
+   },
+   "parent_L": {
+    "rug": 0.88,
+    "parquet": 1.0,
+    "fric8": 0.75
+   },
+   "parent_R": {
+    "rug": 0.62,
+    "parquet": 0.75,
+    "fric8": 0.25
+   }
+  },
+  "sim_note": "sim at LATE_SLOW4 (probe seeds 67700000, rug 16 / parquet 4 / fric8 4; parent = c2 R365 at LATE_SLOW4); cycle-3 selection numbers at LATE_SLOW in sim_cycle",
+  "sim_cycle": {
+   "R": {
+    "all": 0.62,
+    "fric8": 0.62,
+    "parquet": 0.62,
+    "rug": 0.62,
+    "pi_rule": 0.15,
+    "fails": {
+     "turn R:heading": 7,
+     "2:tilt (Pi rule)": 4,
+     "1:tilt (Pi rule)": 2,
+     "walk+stop:gyro": 1,
+     "turn R:gyro": 1
+    }
+   },
+   "parent_R": {
+    "all": 0.6,
+    "fric8": 0.62,
+    "parquet": 0.5,
+    "rug": 0.62,
+    "pi_rule": 0.15,
+    "fails": {
+     "turn R:heading": 6,
+     "2:tilt (Pi rule)": 5,
+     "turn R:gyro": 3,
+     "1:tilt (Pi rule)": 1,
+     "walk+stop:gyro": 1
+    }
+   },
+   "L": {
+    "rug": 0.5,
+    "parquet": 0.88,
+    "fric8": 0.75
+   },
+   "FULL": {
+    "all": 0.53,
+    "fric8": 0.62,
+    "parquet": 0.5,
+    "rug": 0.5,
+    "pi_rule": 0.0,
+    "fails": {
+     "turn L:heading": 6,
+     "1:tilt (Pi rule)": 3,
+     "turn R:heading": 2,
+     "2:tilt (Pi rule)": 1,
+     "walk+stop:heading": 1,
+     "turn L:gyro": 1,
+     "3:tilt (Pi rule)": 1
+    }
+   },
+   "FULL_parent": {
+    "all": 0.5,
+    "fric8": 0.5,
+    "parquet": 0.62,
+    "rug": 0.44,
+    "pi_rule": 0.0,
+    "fails": {
+     "turn L:heading": 7,
+     "turn R:heading": 3,
+     "1:tilt (Pi rule)": 2,
+     "2:tilt (Pi rule)": 2,
+     "walk+stop:heading": 1,
+     "turn L:heading miss": 1
+    }
+   }
+  }
+ },
+ "v19_sess_v65c3_J241_slow30": {
+  "bundle_sha256": "6898d3a6e263b21814cab1752c91c15953f64d74d16433213c3ec6d7da97162d",
+  "parity": 3.0835796294148565e-07,
+  "track": "J",
+  "cycle": 3,
+  "checkpoint": "experiments/loco_v65_20261213/runs/c3_J_both/checkpoints/ckpt_241k.zip",
+  "ckpt_sha256": "f778fbae41d2a5b0470e0df536a51deea3a86c66036dcd3f708f9fd00e54671c",
+  "how": "selected: score 0.676 vs parent 0.629",
+  "idea": "BOTH directions (alternating) from R365, lr 3e-5: the one-network bundle",
+  "turn": "c3_J_both/ckpt_241k",
+  "stop": "V17 S_hybrid_res 3500k",
+  "profile": "LATE_SLOW4",
+  "v_turn": 0.025,
+  "sim": {
+   "L": {
+    "rug": 0.88,
+    "parquet": 0.75,
+    "fric8": 0.5
+   },
+   "R": {
+    "rug": 0.62,
+    "parquet": 0.75,
+    "fric8": 0.25
+   },
+   "FULL": {
+    "rug": 0.5,
+    "parquet": 1.0,
+    "fric8": 0.75
+   },
+   "parent_L": {
+    "rug": 0.88,
+    "parquet": 1.0,
+    "fric8": 0.75
+   },
+   "parent_R": {
+    "rug": 0.62,
+    "parquet": 0.75,
+    "fric8": 0.25
+   }
+  },
+  "sim_note": "sim at LATE_SLOW4 (probe seeds 67700000, rug 16 / parquet 4 / fric8 4; parent = c2 R365 at LATE_SLOW4); cycle-3 selection numbers at LATE_SLOW in sim_cycle",
+  "sim_cycle": {
+   "L": {
+    "all": 0.68,
+    "fric8": 0.75,
+    "parquet": 1.0,
+    "rug": 0.54,
+    "pi_rule": 0.05,
+    "fails": {
+     "turn L:heading": 11,
+     "2:tilt (Pi rule)": 1,
+     "1:tilt (Pi rule)": 1
+    }
+   },
+   "parent_L": {
+    "all": 0.62,
+    "fric8": 0.75,
+    "parquet": 1.0,
+    "rug": 0.46,
+    "pi_rule": 0.03,
+    "fails": {
+     "turn L:heading": 14,
+     "2:tilt (Pi rule)": 1
+    }
+   },
+   "R": {
+    "all": 0.65,
+    "fric8": 0.62,
+    "parquet": 0.62,
+    "rug": 0.67,
+    "pi_rule": 0.15,
+    "fails": {
+     "turn R:heading": 7,
+     "2:tilt (Pi rule)": 4,
+     "1:tilt (Pi rule)": 2,
+     "walk+stop:gyro": 1
+    }
+   },
+   "parent_R": {
+    "all": 0.6,
+    "fric8": 0.62,
+    "parquet": 0.5,
+    "rug": 0.62,
+    "pi_rule": 0.15,
+    "fails": {
+     "turn R:heading": 6,
+     "2:tilt (Pi rule)": 5,
+     "turn R:gyro": 3,
+     "1:tilt (Pi rule)": 1,
+     "walk+stop:gyro": 1
+    }
+   },
+   "FULL": {
+    "all": 0.53,
+    "fric8": 0.62,
+    "parquet": 0.5,
+    "rug": 0.5,
+    "pi_rule": 0.0,
+    "fails": {
+     "turn L:heading": 6,
+     "1:tilt (Pi rule)": 3,
+     "turn R:heading": 3,
+     "2:tilt (Pi rule)": 1,
+     "walk+stop:heading": 1,
+     "turn L:heading miss": 1
+    }
+   },
+   "FULL_parent": {
+    "all": 0.5,
+    "fric8": 0.5,
+    "parquet": 0.62,
+    "rug": 0.44,
+    "pi_rule": 0.0,
+    "fails": {
+     "turn L:heading": 7,
+     "turn R:heading": 3,
+     "1:tilt (Pi rule)": 2,
+     "2:tilt (Pi rule)": 2,
+     "walk+stop:heading": 1,
+     "turn L:heading miss": 1
+    }
+   }
+  }
+ },
+ "v19_sess_v65c3_S814_slow30": {
+  "bundle_sha256": "d41c917070d600e862c7dd39deae5a25decab9112b99c27634547a91f4575f68",
+  "parity": 3.0399355899213276e-07,
+  "track": "S",
+  "cycle": 3,
+  "checkpoint": "experiments/loco_v65_20261213/runs/c3_S_hard_cont/checkpoints/ckpt_814k.zip",
+  "ckpt_sha256": "a4c5f1539c2983a7ffad0c874d8a67768a2c9648f1e94c9695cb957fc027b383",
+  "how": "newest checkpoint (no checkpoint beat the parent in simulation; exported per the test-every-model rule)",
+  "idea": "continue c2 S 299k on slippery + extreme floors (same recipe)",
+  "turn": "ckpt_365k",
+  "stop": "c3_S_hard_cont/ckpt_814k",
+  "profile": "LATE_SLOW4",
+  "v_turn": 0.025,
+  "sim": {
+   "S": {
+    "all": 0.91,
+    "fric10": 0.79,
+    "fric2": 0.92,
+    "rug": 1.0,
+    "pi_rule": 0.05,
+    "fails": {
+     "1:tilt (Pi rule)": 2,
+     "walk+stop:heading": 1,
+     "walk+stop:hold": 1
+    }
+   },
+   "parent_S": {
+    "all": 0.93,
+    "fric10": 0.83,
+    "fric2": 0.92,
+    "rug": 1.0,
+    "pi_rule": 0.05,
+    "fails": {
+     "1:tilt (Pi rule)": 2,
+     "walk+stop:heading": 1
+    }
+   },
+   "FULL_parent": {
+    "all": 0.5,
+    "fric8": 0.5,
+    "parquet": 0.62,
+    "rug": 0.44,
+    "pi_rule": 0.0,
+    "fails": {
+     "turn L:heading": 7,
+     "turn R:heading": 3,
+     "1:tilt (Pi rule)": 2,
+     "2:tilt (Pi rule)": 2,
+     "walk+stop:heading": 1,
+     "turn L:heading miss": 1
+    }
+   }
+  },
+  "sim_note": "cycle 3 numbers at LATE_SLOW"
+ },
+ "v19_sess_v65c4_L1490": {
+  "bundle_sha256": "f9907f362daa73c543a2b6c77c6ae4b81e1bb2dc4a7d0abf7c822ed913f3d121",
+  "parity": 2.7784123957097506e-07,
+  "track": "L",
+  "cycle": 4,
+  "checkpoint": "experiments/loco_v65_20261213/runs/c4_L_noshape_slow30/checkpoints/ckpt_1490k.zip",
+  "ckpt_sha256": "6cdd07931881cc847e2e9760f16fb7a7cd1c1a87416025b84ae8c4a05fda4ea1",
+  "how": "selected: score 0.821 vs parent 0.727",
+  "idea": "left only from J241k, 30 s profile, NO extra shaping (w_extra 0: pitch cap / floor / drag off)",
+  "turn": "c4_L_noshape_slow30/ckpt_1490k",
+  "walker": "V60.2",
+  "stop": "V17 S_hybrid_res 3500k",
+  "profile": "LATE_SLOW4",
+  "v_turn": 0.025,
+  "sim": {
+   "L": {
+    "all": 0.82,
+    "fric8": 0.83,
+    "parquet": 0.83,
+    "rug": 0.81,
+    "pi_rule": 0.14,
+    "fails": {
+     "2:tilt (Pi rule)": 5,
+     "1:tilt (Pi rule)": 3,
+     "turn L:gyro": 1,
+     "turn L:hold": 1,
+     "walk+stop:hold": 1
+    }
+   },
+   "parent_L": {
+    "all": 0.73,
+    "fric8": 0.67,
+    "parquet": 0.75,
+    "rug": 0.75,
+    "pi_rule": 0.18,
+    "fails": {
+     "2:tilt (Pi rule)": 7,
+     "1:tilt (Pi rule)": 3,
+     "turn L:heading": 1,
+     "turn L:heading miss": 1,
+     "turn L:gyro": 1,
+     "turn L:hold": 1,
+     "turn L:broke": 1,
+     "walk+stop:hold": 1
+    }
+   },
+   "R": {
+    "rug": 0.84,
+    "parquet": 0.67,
+    "fric8": 0.67
+   },
+   "FULL": {
+    "all": 0.78,
+    "fric8": 0.75,
+    "parquet": 0.75,
+    "rug": 0.81,
+    "pi_rule": 0.0,
+    "fails": {
+     "turn L:heading": 2,
+     "walk+stop:hold": 1,
+     "2:tilt (Pi rule)": 1,
+     "3:tilt (Pi rule)": 1,
+     "turn L:gyro": 1,
+     "1:tilt (Pi rule)": 1
+    }
+   },
+   "FULL_parent": {
+    "all": 0.62,
+    "fric8": 0.62,
+    "parquet": 0.62,
+    "rug": 0.62,
+    "pi_rule": 0.0,
+    "fails": {
+     "turn L:heading": 4,
+     "walk+stop:hold": 1,
+     "1:tilt (Pi rule)": 1,
+     "turn L:gyro": 1,
+     "3:tilt (Pi rule)": 1,
+     "turn R:heading": 1,
+     "2:tilt (Pi rule)": 1,
+     "turn R:heading miss": 1
+    }
+   }
+  },
+  "sim_note": ""
+ },
+ "v19_sess_v65c4_R1406": {
+  "bundle_sha256": "651e65a2a4043dc517ad41539bbb6f8f737795db61513aa3f9a02c0f8f3e63b2",
+  "parity": 3.5503634210343193e-07,
+  "track": "R",
+  "cycle": 4,
+  "checkpoint": "experiments/loco_v65_20261213/runs/c4_R_slow30/checkpoints/ckpt_1406k.zip",
+  "ckpt_sha256": "3e04a458e3bbd06ceec1e2a7c87b2513c715a7a5735c3d32a59c300df4237c10",
+  "how": "newest checkpoint (no checkpoint beat the parent in simulation; exported per the test-every-model rule)",
+  "idea": "right only from J241k, 30 s profile, same recipe (the weaker direction)",
+  "turn": "c4_R_slow30/ckpt_1406k",
+  "walker": "V60.2",
+  "stop": "V17 S_hybrid_res 3500k",
+  "profile": "LATE_SLOW4",
+  "v_turn": 0.025,
+  "sim": {
+   "R": {
+    "all": 0.68,
+    "fric8": 0.5,
+    "parquet": 0.67,
+    "rug": 0.75,
+    "pi_rule": 0.18,
+    "fails": {
+     "2:tilt (Pi rule)": 7,
+     "turn R:heading": 7,
+     "1:tilt (Pi rule)": 3,
+     "walk+stop:hold": 1,
+     "turn R:heading miss": 1
+    }
+   },
+   "parent_R": {
+    "all": 0.73,
+    "fric8": 0.58,
+    "parquet": 0.83,
+    "rug": 0.75,
+    "pi_rule": 0.12,
+    "fails": {
+     "2:tilt (Pi rule)": 5,
+     "turn R:heading": 5,
+     "turn R:heading miss": 2,
+     "1:tilt (Pi rule)": 2,
+     "walk+stop:hold": 1
+    }
+   },
+   "FULL_parent": {
+    "all": 0.62,
+    "fric8": 0.62,
+    "parquet": 0.62,
+    "rug": 0.62,
+    "pi_rule": 0.0,
+    "fails": {
+     "turn L:heading": 4,
+     "walk+stop:hold": 1,
+     "1:tilt (Pi rule)": 1,
+     "turn L:gyro": 1,
+     "3:tilt (Pi rule)": 1,
+     "turn R:heading": 1,
+     "2:tilt (Pi rule)": 1,
+     "turn R:heading miss": 1
+    }
+   }
+  },
+  "sim_note": ""
+ },
+ "v19_sess_v65c4_J327": {
+  "bundle_sha256": "9eec7b78b362d74a6a031c3f03ac8412cf3ac758e3e22efafd24bfd79273d634",
+  "parity": 2.7265956625832644e-07,
+  "track": "J",
+  "cycle": 4,
+  "checkpoint": "experiments/loco_v65_20261213/runs/c4_J_both_slow30/checkpoints/ckpt_327k.zip",
+  "ckpt_sha256": "385c7c5b0deed8b874f75e153bc2216dfd2c6d687fff10d2aacf6f907508218c",
+  "how": "selected: score 0.777 vs parent 0.728",
+  "idea": "BOTH directions from J241k, 30 s profile, same recipe (the one-network bundle)",
+  "turn": "c4_J_both_slow30/ckpt_327k",
+  "walker": "V60.2",
+  "stop": "V17 S_hybrid_res 3500k",
+  "profile": "LATE_SLOW4",
+  "v_turn": 0.025,
+  "sim": {
+   "L": {
+    "all": 0.8,
+    "fric8": 0.83,
+    "parquet": 0.67,
+    "rug": 0.84,
+    "pi_rule": 0.14,
+    "fails": {
+     "2:tilt (Pi rule)": 6,
+     "1:tilt (Pi rule)": 2,
+     "turn L:broke": 2,
+     "turn L:heading": 1,
+     "walk+stop:hold": 1
+    }
+   },
+   "parent_L": {
+    "all": 0.73,
+    "fric8": 0.67,
+    "parquet": 0.75,
+    "rug": 0.75,
+    "pi_rule": 0.18,
+    "fails": {
+     "2:tilt (Pi rule)": 7,
+     "1:tilt (Pi rule)": 3,
+     "turn L:heading": 1,
+     "turn L:heading miss": 1,
+     "turn L:gyro": 1,
+     "turn L:hold": 1,
+     "turn L:broke": 1,
+     "walk+stop:hold": 1
+    }
+   },
+   "R": {
+    "all": 0.77,
+    "fric8": 0.58,
+    "parquet": 0.83,
+    "rug": 0.81,
+    "pi_rule": 0.11,
+    "fails": {
+     "2:tilt (Pi rule)": 5,
+     "turn R:heading": 4,
+     "walk+stop:hold": 2,
+     "turn R:gyro": 1,
+     "1:tilt (Pi rule)": 1,
+     "turn R:heading miss": 1
+    }
+   },
+   "parent_R": {
+    "all": 0.73,
+    "fric8": 0.58,
+    "parquet": 0.83,
+    "rug": 0.75,
+    "pi_rule": 0.12,
+    "fails": {
+     "2:tilt (Pi rule)": 5,
+     "turn R:heading": 5,
+     "turn R:heading miss": 2,
+     "1:tilt (Pi rule)": 2,
+     "walk+stop:hold": 1
+    }
+   },
+   "FULL": {
+    "all": 0.62,
+    "fric8": 0.62,
+    "parquet": 0.5,
+    "rug": 0.69,
+    "pi_rule": 0.0,
+    "fails": {
+     "turn L:heading": 4,
+     "3:tilt (Pi rule)": 2,
+     "walk+stop:hold": 1,
+     "2:tilt (Pi rule)": 1,
+     "walk-away+stop:hold": 1,
+     "1:tilt (Pi rule)": 1,
+     "walk-away+stop:heading": 1,
+     "turn L:heading miss": 1
+    }
+   },
+   "FULL_parent": {
+    "all": 0.62,
+    "fric8": 0.62,
+    "parquet": 0.62,
+    "rug": 0.62,
+    "pi_rule": 0.0,
+    "fails": {
+     "turn L:heading": 4,
+     "walk+stop:hold": 1,
+     "1:tilt (Pi rule)": 1,
+     "turn L:gyro": 1,
+     "3:tilt (Pi rule)": 1,
+     "turn R:heading": 1,
+     "2:tilt (Pi rule)": 1,
+     "turn R:heading miss": 1
+    }
+   }
+  },
+  "sim_note": ""
+ },
+ "v19_sess_v65c4_S818": {
+  "bundle_sha256": "8680f41bfaebd178c34d473bb7a8988db5e5feade5885a7ebc4e628ca034c82a",
+  "parity": 3.219183304370432e-07,
+  "track": "S",
+  "cycle": 4,
+  "checkpoint": "experiments/loco_v65_20261213/runs/c4_S_v63walker/checkpoints/ckpt_818k.zip",
+  "ckpt_sha256": "0be04408cb464c1a265d9966d32e9b596ece0e0ac5f2c8f564be893b747a4c89",
+  "how": "selected: score 0.963 vs parent 0.948",
+  "idea": "stop adapted to V63.1 walking (the new recommended walker): prefix walker V63.1 g0_5200k, from S17 3500k, rug-heavy; judged after V63.1 walking",
+  "turn": "c4_L_noshape_slow30/ckpt_1490k",
+  "walker": "V63.1 g0_5200k",
+  "stop": "c4_S_v63walker/ckpt_818k",
+  "profile": "LATE_SLOW4",
+  "v_turn": 0.025,
+  "sim": {
+   "S": {
+    "all": 0.96,
+    "fric8": 0.92,
+    "parquet": 1.0,
+    "rug": 0.97,
+    "pi_rule": 0.04,
+    "fails": {
+     "1:tilt (Pi rule)": 2
+    }
+   },
+   "parent_S": {
+    "all": 0.95,
+    "fric8": 0.92,
+    "parquet": 1.0,
+    "rug": 0.94,
+    "pi_rule": 0.04,
+    "fails": {
+     "1:tilt (Pi rule)": 2,
+     "walk+stop:hold": 1,
+     "walk-away+stop:hold": 1
+    }
+   }
+  },
+  "sim_note": ""
+ },
+ "v19_sess_v65c5_L1507": {
+  "bundle_sha256": "3c2b66d111c1cb824a89c3aa01d546fa0a919791c7d42c6a7cb886c31af0ad4d",
+  "parity": 2.576404132259569e-07,
+  "track": "L",
+  "cycle": 5,
+  "checkpoint": "experiments/loco_v65_20261213/runs/c5_L_cont1490/checkpoints/ckpt_1507k.zip",
+  "ckpt_sha256": "a03945b2f0e9c7c72752924261a95122a3aeddcf7f89a1e98bcf2a3221b2fd62",
+  "how": "selected: score 0.858 vs parent 0.822",
+  "idea": "continue left only from L1490k, no extra shaping (the cycle-4 winner)",
+  "turn": "c5_L_cont1490/ckpt_1507k",
+  "walker": "V60.2",
+  "stop": "V17 S_hybrid_res 3500k",
+  "profile": "LATE_SLOW4",
+  "v_turn": 0.025,
+  "sim": {
+   "L": {
+    "all": 0.86,
+    "fric8": 0.83,
+    "parquet": 0.92,
+    "rug": 0.84,
+    "pi_rule": 0.11,
+    "fails": {
+     "2:tilt (Pi rule)": 8,
+     "turn L:heading miss": 4,
+     "1:tilt (Pi rule)": 4,
+     "walk+stop:hold": 2
+    }
+   },
+   "parent_L": {
+    "all": 0.82,
+    "fric8": 0.83,
+    "parquet": 0.83,
+    "rug": 0.81,
+    "pi_rule": 0.12,
+    "fails": {
+     "2:tilt (Pi rule)": 5,
+     "1:tilt (Pi rule)": 2,
+     "turn L:heading miss": 2,
+     "turn L:heading": 1,
+     "walk+stop:hold": 1
+    }
+   },
+   "R": {
+    "rug": 0.69,
+    "parquet": 0.5,
+    "fric8": 0.92
+   },
+   "FULL": {
+    "all": 0.69,
+    "fric8": 0.62,
+    "parquet": 0.62,
+    "rug": 0.75,
+    "pi_rule": 0.0,
+    "fails": {
+     "1:tilt (Pi rule)": 3,
+     "3:tilt (Pi rule)": 3,
+     "turn R:heading miss": 1,
+     "turn L:heading": 1,
+     "turn L:heading miss": 1,
+     "2:tilt (Pi rule)": 1
+    }
+   },
+   "FULL_parent": {
+    "all": 0.75,
+    "fric8": 0.62,
+    "parquet": 0.88,
+    "rug": 0.75,
+    "pi_rule": 0.0,
+    "fails": {
+     "2:tilt (Pi rule)": 3,
+     "1:tilt (Pi rule)": 3,
+     "3:tilt (Pi rule)": 1,
+     "turn L:heading miss": 1
+    }
+   }
+  },
+  "sim_note": ""
+ },
+ "v19_sess_v65c5_R700": {
+  "bundle_sha256": "0f96d81109d379a6c47b012ad8b720c22d90ce5d5822a51b004840a218a5a4af",
+  "parity": 2.793260038824741e-07,
+  "track": "R",
+  "cycle": 5,
+  "checkpoint": "experiments/loco_v65_20261213/runs/c5_R_noshape/checkpoints/ckpt_700k.zip",
+  "ckpt_sha256": "0b1088ba9f3fdd515e8631736e4de8c22d927c794d9d05a5489c99c4b21aaa70",
+  "how": "selected: score 0.759 vs parent 0.737",
+  "idea": "right only from L1490k, extra shaping OFF (cycle 4: shaping-on R declined)",
+  "turn": "c5_R_noshape/ckpt_700k",
+  "walker": "V60.2",
+  "stop": "V17 S_hybrid_res 3500k",
+  "profile": "LATE_SLOW4",
+  "v_turn": 0.025,
+  "sim": {
+   "R": {
+    "all": 0.75,
+    "fric8": 0.92,
+    "parquet": 0.75,
+    "rug": 0.69,
+    "pi_rule": 0.18,
+    "fails": {
+     "1:tilt (Pi rule)": 7,
+     "2:tilt (Pi rule)": 3,
+     "turn R:heading miss": 2,
+     "turn R:hold": 1,
+     "walk+stop:heading": 1
+    }
+   },
+   "parent_R": {
+    "all": 0.73,
+    "fric8": 0.92,
+    "parquet": 0.67,
+    "rug": 0.69,
+    "pi_rule": 0.21,
+    "fails": {
+     "1:tilt (Pi rule)": 7,
+     "2:tilt (Pi rule)": 5,
+     "turn R:broke": 1,
+     "turn R:heading miss": 1,
+     "walk+stop:heading": 1
+    }
+   },
+   "L": {
+    "rug": 0.88,
+    "parquet": 1.0,
+    "fric8": 0.83
+   },
+   "FULL": {
+    "all": 0.69,
+    "fric8": 0.62,
+    "parquet": 0.62,
+    "rug": 0.75,
+    "pi_rule": 0.0,
+    "fails": {
+     "1:tilt (Pi rule)": 3,
+     "3:tilt (Pi rule)": 3,
+     "2:tilt (Pi rule)": 2,
+     "turn L:heading miss": 2
+    }
+   },
+   "FULL_parent": {
+    "all": 0.75,
+    "fric8": 0.62,
+    "parquet": 0.88,
+    "rug": 0.75,
+    "pi_rule": 0.0,
+    "fails": {
+     "2:tilt (Pi rule)": 3,
+     "1:tilt (Pi rule)": 3,
+     "3:tilt (Pi rule)": 1,
+     "turn L:heading miss": 1
+    }
+   }
+  },
+  "sim_note": ""
+ },
+ "v19_sess_v65c5_J780": {
+  "bundle_sha256": "03331eaf46316969c57b93157794146fe0ae033b4f79c8d8818b0408c91ab598",
+  "parity": 2.8483176295335255e-07,
+  "track": "J",
+  "cycle": 5,
+  "checkpoint": "experiments/loco_v65_20261213/runs/c5_J_noshape/checkpoints/ckpt_780k.zip",
+  "ckpt_sha256": "e6f574b3bce497e0a9a9e30c8529a9f289e270bf927e9c50661e942318b86e91",
+  "how": "selected: score 0.803 vs parent 0.780",
+  "idea": "both directions from L1490k, extra shaping OFF (the one-network bundle)",
+  "turn": "c5_J_noshape/ckpt_780k",
+  "walker": "V60.2",
+  "stop": "V17 S_hybrid_res 3500k",
+  "profile": "LATE_SLOW4",
+  "v_turn": 0.025,
+  "sim": {
+   "L": {
+    "all": 0.82,
+    "fric8": 0.83,
+    "parquet": 0.75,
+    "rug": 0.84,
+    "pi_rule": 0.14,
+    "fails": {
+     "1:tilt (Pi rule)": 5,
+     "2:tilt (Pi rule)": 3,
+     "turn L:heading miss": 1,
+     "walk+stop:hold": 1
+    }
+   },
+   "parent_L": {
+    "all": 0.82,
+    "fric8": 0.83,
+    "parquet": 0.83,
+    "rug": 0.81,
+    "pi_rule": 0.12,
+    "fails": {
+     "2:tilt (Pi rule)": 5,
+     "turn L:heading miss": 2,
+     "1:tilt (Pi rule)": 2,
+     "turn L:heading": 1,
+     "walk+stop:hold": 1
+    }
+   },
+   "R": {
+    "all": 0.79,
+    "fric8": 0.92,
+    "parquet": 0.75,
+    "rug": 0.75,
+    "pi_rule": 0.18,
+    "fails": {
+     "2:tilt (Pi rule)": 5,
+     "1:tilt (Pi rule)": 5,
+     "turn R:broke": 1,
+     "walk+stop:heading": 1
+    }
+   },
+   "parent_R": {
+    "all": 0.73,
+    "fric8": 0.92,
+    "parquet": 0.67,
+    "rug": 0.69,
+    "pi_rule": 0.21,
+    "fails": {
+     "1:tilt (Pi rule)": 7,
+     "2:tilt (Pi rule)": 5,
+     "turn R:broke": 1,
+     "turn R:heading miss": 1,
+     "walk+stop:heading": 1
+    }
+   },
+   "FULL": {
+    "all": 0.72,
+    "fric8": 0.75,
+    "parquet": 0.75,
+    "rug": 0.69,
+    "pi_rule": 0.0,
+    "fails": {
+     "1:tilt (Pi rule)": 3,
+     "2:tilt (Pi rule)": 2,
+     "turn R:heading miss": 1,
+     "turn R:hold": 1,
+     "turn L:heading miss": 1,
+     "3:tilt (Pi rule)": 1
+    }
+   },
+   "FULL_parent": {
+    "all": 0.75,
+    "fric8": 0.62,
+    "parquet": 0.88,
+    "rug": 0.75,
+    "pi_rule": 0.0,
+    "fails": {
+     "2:tilt (Pi rule)": 3,
+     "1:tilt (Pi rule)": 3,
+     "3:tilt (Pi rule)": 1,
+     "turn L:heading miss": 1
+    }
+   }
+  },
+  "sim_note": ""
+ },
+ "v19_sess_v65c5_S832": {
+  "bundle_sha256": "f9bccae509f8b5daa760a82524829ddf4d553c65d51ede208218d36dc1550948",
+  "parity": 2.90411136916191e-07,
+  "track": "S",
+  "cycle": 5,
+  "checkpoint": "experiments/loco_v65_20261213/runs/c5_S_cont818/checkpoints/ckpt_832k.zip",
+  "ckpt_sha256": "378851802c4f258cf4bf6bd09d8f458905849e261305e2bdfcc313a9d76b2d9e",
+  "how": "newest checkpoint (no checkpoint beat the parent in simulation; exported per the test-every-model rule)",
+  "idea": "continue S818k on V63.1 walking (rising in cycle 4), same recipe",
+  "turn": "c5_R_noshape/ckpt_700k",
+  "walker": "V63.1 g0_5200k",
+  "stop": "c5_S_cont818/ckpt_832k",
+  "profile": "LATE_SLOW4",
+  "v_turn": 0.025,
+  "sim": {
+   "S": {
+    "all": 0.95,
+    "fric8": 1.0,
+    "parquet": 0.83,
+    "rug": 0.97,
+    "pi_rule": 0.04,
+    "fails": {
+     "1:tilt (Pi rule)": 2,
+     "walk+stop:broke": 1
+    }
+   },
+   "parent_S": {
+    "all": 0.95,
+    "fric8": 1.0,
+    "parquet": 0.83,
+    "rug": 0.97,
+    "pi_rule": 0.04,
+    "fails": {
+     "1:tilt (Pi rule)": 2,
+     "walk+stop:broke": 1
+    }
+   }
+  },
+  "sim_note": ""
+ },
+ "v19_sess_v65c6_L1601": {
+  "bundle_sha256": "353114e70c733b4cc8533fec4ca310d1e16bf608ea908fa0388d25743344d128",
+  "parity": 2.846650182242172e-07,
+  "track": "L",
+  "cycle": 6,
+  "checkpoint": "experiments/loco_v65_20261213/runs/c6_L_slow36/checkpoints/ckpt_1601k.zip",
+  "ckpt_sha256": "3c218f98535d2fb3273fd322855dff617d8ced3a1bd0cd87a14775ea98dd3928",
+  "how": "selected: score 0.879 vs parent 0.827",
+  "idea": "left only from R700k, 36 s profile, no extra shaping",
+  "turn": "c6_L_slow36/ckpt_1601k",
+  "walker": "V60.2",
+  "stop": "V17 S_hybrid_res 3500k",
+  "profile": "LATE_SLOW6",
+  "v_turn": 0.025,
+  "sim": {
+   "L": {
+    "all": 0.88,
+    "fric8": 0.92,
+    "parquet": 0.92,
+    "rug": 0.84,
+    "pi_rule": 0.07,
+    "fails": {
+     "2:tilt (Pi rule)": 3,
+     "walk+stop:hold": 2,
+     "turn L:heading miss": 2,
+     "1:tilt (Pi rule)": 1,
+     "turn L:hold": 1
+    }
+   },
+   "parent_L": {
+    "all": 0.82,
+    "fric8": 1.0,
+    "parquet": 0.75,
+    "rug": 0.78,
+    "pi_rule": 0.11,
+    "fails": {
+     "2:tilt (Pi rule)": 3,
+     "1:tilt (Pi rule)": 3,
+     "turn L:heading miss": 2,
+     "walk+stop:hold": 1,
+     "turn L:heading": 1,
+     "turn L:hold": 1
+    }
+   },
+   "R": {
+    "rug": 0.78,
+    "parquet": 0.58,
+    "fric8": 0.75
+   },
+   "FULL": {
+    "all": 0.59,
+    "fric8": 0.5,
+    "parquet": 0.5,
+    "rug": 0.69,
+    "pi_rule": 0.0,
+    "fails": {
+     "2:tilt (Pi rule)": 4,
+     "3:tilt (Pi rule)": 2,
+     "turn L:heading miss": 1,
+     "walk-away+stop:hold": 1,
+     "walk+stop:heading": 1,
+     "turn L:heading": 1,
+     "turn L:gyro": 1,
+     "sequence:ended early": 1
+    }
+   },
+   "FULL_parent": {
+    "all": 0.56,
+    "fric8": 0.5,
+    "parquet": 0.62,
+    "rug": 0.56,
+    "pi_rule": 0.0,
+    "fails": {
+     "2:tilt (Pi rule)": 3,
+     "walk+stop:hold": 2,
+     "turn L:gyro": 2,
+     "turn L:hold": 2,
+     "turn L:heading": 1,
+     "3:tilt (Pi rule)": 1,
+     "walk-away+stop:hold": 1,
+     "walk+stop:heading": 1
+    }
+   }
+  },
+  "sim_note": ""
+ },
+ "v19_sess_v65c6_R1582": {
+  "bundle_sha256": "209ff650e032d82c0915d7ea5e3b0778bde6d003ffa2f4d1200d422ad3931c33",
+  "parity": 3.3301104596095144e-07,
+  "track": "R",
+  "cycle": 6,
+  "checkpoint": "experiments/loco_v65_20261213/runs/c6_R_slow36/checkpoints/ckpt_1582k.zip",
+  "ckpt_sha256": "fa1a3bc34080abb871514cf854a82f1c821d93485321fd851ec6fb67cc38609a",
+  "how": "newest checkpoint (no checkpoint beat the parent in simulation; exported per the test-every-model rule)",
+  "idea": "right only from R700k, 36 s profile, no extra shaping",
+  "turn": "c6_R_slow36/ckpt_1582k",
+  "walker": "V60.2",
+  "stop": "V17 S_hybrid_res 3500k",
+  "profile": "LATE_SLOW6",
+  "v_turn": 0.025,
+  "sim": {
+   "R": {
+    "all": 0.73,
+    "fric8": 0.67,
+    "parquet": 0.5,
+    "rug": 0.84,
+    "pi_rule": 0.16,
+    "fails": {
+     "2:tilt (Pi rule)": 9,
+     "turn R:heading": 3,
+     "turn R:heading miss": 2,
+     "walk+stop:gyro": 1
+    }
+   },
+   "parent_R": {
+    "all": 0.73,
+    "fric8": 0.58,
+    "parquet": 0.75,
+    "rug": 0.78,
+    "pi_rule": 0.21,
+    "fails": {
+     "2:tilt (Pi rule)": 9,
+     "1:tilt (Pi rule)": 3,
+     "walk+stop:gyro": 1,
+     "turn R:heading": 1,
+     "turn R:gyro": 1
+    }
+   },
+   "FULL_parent": {
+    "all": 0.56,
+    "fric8": 0.5,
+    "parquet": 0.62,
+    "rug": 0.56,
+    "pi_rule": 0.0,
+    "fails": {
+     "2:tilt (Pi rule)": 3,
+     "walk+stop:hold": 2,
+     "turn L:gyro": 2,
+     "turn L:hold": 2,
+     "turn L:heading": 1,
+     "3:tilt (Pi rule)": 1,
+     "walk-away+stop:hold": 1,
+     "walk+stop:heading": 1
+    }
+   }
+  },
+  "sim_note": ""
+ },
+ "v19_sess_v65c6_J1728": {
+  "bundle_sha256": "15fd954516d34bad5b1cb4d61a3774e1ebd9aa54a7c6535569465b2111044c97",
+  "parity": 3.247272650774846e-07,
+  "track": "J",
+  "cycle": 6,
+  "checkpoint": "experiments/loco_v65_20261213/runs/c6_J_slow36_backfloor/checkpoints/ckpt_1728k.zip",
+  "ckpt_sha256": "300eb70913892d5432e7e9efbe1b61d430cdcdbc257313e28f79a5dd557a729a",
+  "how": "selected: score 0.798 vs parent 0.774",
+  "idea": "both directions from R700k, 36 s profile, extra shaping = backward-pitch floor only (below 2 deg robot-eq; forward cap and drag off)",
+  "turn": "c6_J_slow36_backfloor/ckpt_1728k",
+  "walker": "V60.2",
+  "stop": "V17 S_hybrid_res 3500k",
+  "profile": "LATE_SLOW6",
+  "v_turn": 0.025,
+  "sim": {
+   "L": {
+    "all": 0.8,
+    "fric8": 1.0,
+    "parquet": 0.75,
+    "rug": 0.75,
+    "pi_rule": 0.11,
+    "fails": {
+     "1:tilt (Pi rule)": 4,
+     "turn L:heading": 3,
+     "2:tilt (Pi rule)": 2,
+     "turn L:heading miss": 1,
+     "walk+stop:hold": 1,
+     "turn L:gyro": 1
+    }
+   },
+   "parent_L": {
+    "all": 0.82,
+    "fric8": 1.0,
+    "parquet": 0.75,
+    "rug": 0.78,
+    "pi_rule": 0.11,
+    "fails": {
+     "2:tilt (Pi rule)": 3,
+     "1:tilt (Pi rule)": 3,
+     "turn L:heading miss": 2,
+     "walk+stop:hold": 1,
+     "turn L:heading": 1,
+     "turn L:hold": 1
+    }
+   },
+   "R": {
+    "all": 0.79,
+    "fric8": 0.83,
+    "parquet": 0.75,
+    "rug": 0.78,
+    "pi_rule": 0.16,
+    "fails": {
+     "2:tilt (Pi rule)": 8,
+     "turn R:heading": 2,
+     "1:tilt (Pi rule)": 1,
+     "walk+stop:gyro": 1
+    }
+   },
+   "parent_R": {
+    "all": 0.73,
+    "fric8": 0.58,
+    "parquet": 0.75,
+    "rug": 0.78,
+    "pi_rule": 0.21,
+    "fails": {
+     "2:tilt (Pi rule)": 9,
+     "1:tilt (Pi rule)": 3,
+     "walk+stop:gyro": 1,
+     "turn R:heading": 1,
+     "turn R:gyro": 1
+    }
+   },
+   "FULL": {
+    "all": 0.66,
+    "fric8": 0.62,
+    "parquet": 0.62,
+    "rug": 0.69,
+    "pi_rule": 0.0,
+    "fails": {
+     "1:tilt (Pi rule)": 3,
+     "2:tilt (Pi rule)": 2,
+     "turn L:gyro": 2,
+     "3:tilt (Pi rule)": 1,
+     "turn R:hold": 1,
+     "walk+stop:heading": 1,
+     "turn L:hold": 1
+    }
+   },
+   "FULL_parent": {
+    "all": 0.56,
+    "fric8": 0.5,
+    "parquet": 0.62,
+    "rug": 0.56,
+    "pi_rule": 0.0,
+    "fails": {
+     "2:tilt (Pi rule)": 3,
+     "walk+stop:hold": 2,
+     "turn L:gyro": 2,
+     "turn L:hold": 2,
+     "turn L:heading": 1,
+     "3:tilt (Pi rule)": 1,
+     "walk-away+stop:hold": 1,
+     "walk+stop:heading": 1
+    }
+   }
+  },
+  "sim_note": ""
+ },
+ "v19_sess_v65c6_S876": {
+  "bundle_sha256": "47aa70582ca8b79885ec3e84539a760eee58a6c90a0318c64ef44929b412f6d8",
+  "parity": 3.386299550767191e-07,
+  "track": "S",
+  "cycle": 6,
+  "checkpoint": "experiments/loco_v65_20261213/runs/c6_S_bothwalkers/checkpoints/ckpt_876k.zip",
+  "ckpt_sha256": "906cf2e5e17b971857dbd14df0b9eca8c61d195e79f4888916ed47a2583b70e6",
+  "how": "newest checkpoint (no checkpoint beat the parent in simulation; exported per the test-every-model rule)",
+  "idea": "one stop network for both walkers: from S818k, env rank 0 walks V60.2 and rank 1 V63.1; judged after V63.1 walking (V60.2: the FULL run with the parent turn)",
+  "turn": "c6_L_slow36/ckpt_1601k",
+  "walker": "V63.1 g0_5200k",
+  "stop": "c6_S_bothwalkers/ckpt_876k",
+  "profile": "LATE_SLOW6",
+  "v_turn": 0.025,
+  "sim": {
+   "S": {
+    "all": 0.98,
+    "fric8": 0.92,
+    "parquet": 1.0,
+    "rug": 1.0,
+    "pi_rule": 0.02,
+    "fails": {
+     "0:tilt (Pi rule)": 2
+    }
+   },
+   "parent_S": {
+    "all": 0.98,
+    "fric8": 0.92,
+    "parquet": 1.0,
+    "rug": 1.0,
+    "pi_rule": 0.02,
+    "fails": {
+     "0:tilt (Pi rule)": 1
+    }
+   }
+  },
+  "sim_note": ""
+ },
+ "v19_sess_v65c7_L1045": {
+  "bundle_sha256": "6f6675a7c0577ac946121f96e17e540a4bec6ab719f96d1b512ca6f9445f6fcd",
+  "parity": 3.453450192481e-07,
+  "track": "L",
+  "cycle": 7,
+  "checkpoint": "experiments/loco_v65_20261213/runs/c7_L_cont1601/checkpoints/ckpt_1045k.zip",
+  "ckpt_sha256": "ba9bc06f2fe40b6851d9119d2f1555dbb658fa71690870164269b5c125748ac2",
+  "how": "selected: score 0.848 vs parent 0.822",
+  "idea": "continue left only from L1601k, 36 s, plain",
+  "turn": "c7_L_cont1601/ckpt_1045k",
+  "walker": "V60.2",
+  "stop": "V17 S_hybrid_res 3500k",
+  "profile": "LATE_SLOW6",
+  "v_turn": 0.025,
+  "sim": {
+   "L": {
+    "all": 0.84,
+    "fric8": 0.83,
+    "parquet": 1.0,
+    "rug": 0.78,
+    "pi_rule": 0.11,
+    "fails": {
+     "1:tilt (Pi rule)": 3,
+     "walk+stop:hold": 2,
+     "walk+stop:heading": 2,
+     "2:tilt (Pi rule)": 2,
+     "0:tilt (Pi rule)": 1,
+     "turn L:heading miss": 1
+    }
+   },
+   "parent_L": {
+    "all": 0.82,
+    "fric8": 0.83,
+    "parquet": 0.83,
+    "rug": 0.81,
+    "pi_rule": 0.11,
+    "fails": {
+     "1:tilt (Pi rule)": 3,
+     "2:tilt (Pi rule)": 2,
+     "walk+stop:hold": 2,
+     "walk+stop:heading": 2,
+     "0:tilt (Pi rule)": 1,
+     "turn L:gyro": 1,
+     "turn L:broke": 1
+    }
+   },
+   "R": {
+    "rug": 0.81,
+    "parquet": 0.58,
+    "fric8": 0.58
+   },
+   "FULL": {
+    "all": 0.59,
+    "fric8": 0.75,
+    "parquet": 0.25,
+    "rug": 0.69,
+    "pi_rule": 0.0,
+    "fails": {
+     "2:tilt (Pi rule)": 3,
+     "turn R:heading": 2,
+     "1:tilt (Pi rule)": 2,
+     "3:tilt (Pi rule)": 1,
+     "turn L:gyro": 1,
+     "0:tilt (Pi rule)": 1,
+     "turn L:heading": 1,
+     "turn R:hold": 1
+    }
+   },
+   "FULL_parent": {
+    "all": 0.59,
+    "fric8": 0.75,
+    "parquet": 0.38,
+    "rug": 0.62,
+    "pi_rule": 0.0,
+    "fails": {
+     "3:tilt (Pi rule)": 3,
+     "turn L:heading": 3,
+     "2:tilt (Pi rule)": 2,
+     "sequence:ended early": 2,
+     "0:tilt (Pi rule)": 1,
+     "turn R:heading": 1,
+     "1:tilt (Pi rule)": 1
+    }
+   }
+  },
+  "sim_note": ""
+ },
+ "v19_sess_v65c7_R480": {
+  "bundle_sha256": "690ca759ee08ab037d73cd6a659b80be73cadbce22d2253ca628697a139217a0",
+  "parity": 3.5212998894529335e-07,
+  "track": "R",
+  "cycle": 7,
+  "checkpoint": "experiments/loco_v65_20261213/runs/c7_R_backfloor/checkpoints/ckpt_480k.zip",
+  "ckpt_sha256": "0b14bc5537a5dd0844bda66c4c3270b19981f63663ad2b08a461a1c733a79bb7",
+  "how": "selected: score 0.770 vs parent 0.712",
+  "idea": "right only from J1728k, 36 s, backward floor only (the change that lifted right turns in cycle 6)",
+  "turn": "c7_R_backfloor/ckpt_480k",
+  "walker": "V60.2",
+  "stop": "V17 S_hybrid_res 3500k",
+  "profile": "LATE_SLOW6",
+  "v_turn": 0.025,
+  "sim": {
+   "R": {
+    "all": 0.79,
+    "fric8": 0.67,
+    "parquet": 0.67,
+    "rug": 0.88,
+    "pi_rule": 0.12,
+    "fails": {
+     "2:tilt (Pi rule)": 4,
+     "turn R:heading": 3,
+     "1:tilt (Pi rule)": 3,
+     "turn R:hold": 1,
+     "walk+stop:heading": 1
+    }
+   },
+   "parent_R": {
+    "all": 0.73,
+    "fric8": 0.67,
+    "parquet": 0.5,
+    "rug": 0.84,
+    "pi_rule": 0.14,
+    "fails": {
+     "2:tilt (Pi rule)": 6,
+     "turn R:heading": 4,
+     "1:tilt (Pi rule)": 2,
+     "turn R:hold": 1,
+     "walk+stop:heading": 1,
+     "turn R:gyro": 1
+    }
+   },
+   "L": {
+    "rug": 0.81,
+    "parquet": 0.75,
+    "fric8": 0.83
+   },
+   "FULL": {
+    "all": 0.56,
+    "fric8": 0.75,
+    "parquet": 0.25,
+    "rug": 0.62,
+    "pi_rule": 0.0,
+    "fails": {
+     "1:tilt (Pi rule)": 3,
+     "2:tilt (Pi rule)": 2,
+     "turn R:heading": 2,
+     "turn L:gyro": 2,
+     "3:tilt (Pi rule)": 2,
+     "sequence:ended early": 1,
+     "0:tilt (Pi rule)": 1,
+     "turn R:heading miss": 1
+    }
+   },
+   "FULL_parent": {
+    "all": 0.59,
+    "fric8": 0.75,
+    "parquet": 0.38,
+    "rug": 0.62,
+    "pi_rule": 0.0,
+    "fails": {
+     "3:tilt (Pi rule)": 3,
+     "turn L:heading": 3,
+     "2:tilt (Pi rule)": 2,
+     "sequence:ended early": 2,
+     "0:tilt (Pi rule)": 1,
+     "turn R:heading": 1,
+     "1:tilt (Pi rule)": 1
+    }
+   }
+  },
+  "sim_note": ""
+ },
+ "v19_sess_v65c7_J293": {
+  "bundle_sha256": "95b1aca4124775b089ca240256b72b1deeb1296e9f375b9b936791d4c60a9624",
+  "parity": 3.0634693137798763e-07,
+  "track": "J",
+  "cycle": 7,
+  "checkpoint": "experiments/loco_v65_20261213/runs/c7_J_cont1728_backfloor/checkpoints/ckpt_293k.zip",
+  "ckpt_sha256": "a33eeee132aacf9e771cf912876d02af2195e1f1a43e5d6fc41199fa1705118a",
+  "how": "selected: score 0.765 vs parent 0.757",
+  "idea": "continue both directions from J1728k, 36 s, backward floor only",
+  "turn": "c7_J_cont1728_backfloor/ckpt_293k",
+  "walker": "V60.2",
+  "stop": "V17 S_hybrid_res 3500k",
+  "profile": "LATE_SLOW6",
+  "v_turn": 0.025,
+  "sim": {
+   "L": {
+    "all": 0.82,
+    "fric8": 0.92,
+    "parquet": 0.75,
+    "rug": 0.81,
+    "pi_rule": 0.07,
+    "fails": {
+     "walk+stop:hold": 3,
+     "walk+stop:heading": 2,
+     "2:tilt (Pi rule)": 2,
+     "turn L:heading": 2,
+     "0:tilt (Pi rule)": 1,
+     "1:tilt (Pi rule)": 1,
+     "turn L:gyro": 1
+    }
+   },
+   "parent_L": {
+    "all": 0.8,
+    "fric8": 0.92,
+    "parquet": 0.67,
+    "rug": 0.81,
+    "pi_rule": 0.07,
+    "fails": {
+     "walk+stop:hold": 3,
+     "2:tilt (Pi rule)": 3,
+     "turn L:heading": 3,
+     "walk+stop:heading": 2,
+     "0:tilt (Pi rule)": 1,
+     "turn L:gyro": 1
+    }
+   },
+   "R": {
+    "all": 0.73,
+    "fric8": 0.67,
+    "parquet": 0.42,
+    "rug": 0.88,
+    "pi_rule": 0.14,
+    "fails": {
+     "turn R:heading": 5,
+     "2:tilt (Pi rule)": 5,
+     "1:tilt (Pi rule)": 3,
+     "walk+stop:heading": 1,
+     "turn R:heading miss": 1
+    }
+   },
+   "parent_R": {
+    "all": 0.73,
+    "fric8": 0.67,
+    "parquet": 0.5,
+    "rug": 0.84,
+    "pi_rule": 0.14,
+    "fails": {
+     "2:tilt (Pi rule)": 6,
+     "turn R:heading": 4,
+     "1:tilt (Pi rule)": 2,
+     "turn R:hold": 1,
+     "walk+stop:heading": 1,
+     "turn R:gyro": 1
+    }
+   },
+   "FULL": {
+    "all": 0.62,
+    "fric8": 0.75,
+    "parquet": 0.38,
+    "rug": 0.69,
+    "pi_rule": 0.0,
+    "fails": {
+     "turn R:heading": 3,
+     "turn L:heading": 3,
+     "1:tilt (Pi rule)": 2,
+     "sequence:ended early": 1,
+     "3:tilt (Pi rule)": 1,
+     "0:tilt (Pi rule)": 1,
+     "2:tilt (Pi rule)": 1
+    }
+   },
+   "FULL_parent": {
+    "all": 0.59,
+    "fric8": 0.75,
+    "parquet": 0.38,
+    "rug": 0.62,
+    "pi_rule": 0.0,
+    "fails": {
+     "3:tilt (Pi rule)": 3,
+     "turn L:heading": 3,
+     "2:tilt (Pi rule)": 2,
+     "sequence:ended early": 2,
+     "0:tilt (Pi rule)": 1,
+     "turn R:heading": 1,
+     "1:tilt (Pi rule)": 1
+    }
+   }
+  },
+  "sim_note": ""
+ },
+ "v19_sess_v65c7_S566": {
+  "bundle_sha256": "ff1d7f537361aadb256db3d6e91e34312ef3b8f7171b28c138f3a2ec288e4c47",
+  "parity": 3.2904533264765945e-07,
+  "track": "S",
+  "cycle": 7,
+  "checkpoint": "experiments/loco_v65_20261213/runs/c7_S_bothwalkers_v602eval/checkpoints/ckpt_566k.zip",
+  "ckpt_sha256": "988b940a0526bd76c66bac257085ff9bbcabb9106eba2d99308ea50eecaab61c",
+  "how": "newest checkpoint (no checkpoint beat the parent in simulation; exported per the test-every-model rule)",
+  "idea": "continue the both-walker stop (S876k, ranks V60.2 / V63.1), judged after V60.2 walking this time",
+  "turn": "c7_L_cont1601/ckpt_1045k",
+  "walker": "V60.2",
+  "stop": "c7_S_bothwalkers_v602eval/ckpt_566k",
+  "profile": "LATE_SLOW6",
+  "v_turn": 0.025,
+  "sim": {
+   "S": {
+    "all": 0.94,
+    "fric8": 0.83,
+    "parquet": 0.88,
+    "rug": 1.0,
+    "pi_rule": 0.04,
+    "fails": {
+     "walk-away+stop:gyro": 2,
+     "walk+stop:heading": 2,
+     "0:tilt (Pi rule)": 2,
+     "1:tilt (Pi rule)": 2
+    }
+   },
+   "parent_S": {
+    "all": 0.95,
+    "fric8": 0.83,
+    "parquet": 0.92,
+    "rug": 1.0,
+    "pi_rule": 0.04,
+    "fails": {
+     "walk+stop:heading": 1,
+     "0:tilt (Pi rule)": 1,
+     "1:tilt (Pi rule)": 1
+    }
+   }
+  },
+  "sim_note": ""
+ },
+ "v19_sess_v65c8_L268": {
+  "bundle_sha256": "2e1d2c98f9f287017b1c2f8dbdf1bce971e6ed7f563dee20b210e563b2390109",
+  "parity": 2.956299698930742e-07,
+  "track": "L",
+  "cycle": 8,
+  "checkpoint": "experiments/loco_v65_20261213/runs/c8_L_rugonly/checkpoints/ckpt_268k.zip",
+  "ckpt_sha256": "c9ec66b5d30c2a6ccc36127997961520f37c09d0c0628108f01fde4e5232a1fc",
+  "how": "selected: score 0.801 vs parent 0.796",
+  "idea": "left only from L1490k, 30 s, RUG ONLY, no extra shaping",
+  "turn": "c8_L_rugonly/ckpt_268k",
+  "walker": "V60.2",
+  "stop": "V17 S_hybrid_res 3500k",
+  "profile": "LATE_SLOW4",
+  "v_turn": 0.025,
+  "sim": {
+   "L": {
+    "all": 0.8,
+    "fric8": 0.83,
+    "parquet": 0.75,
+    "rug": 0.81,
+    "pi_rule": 0.09,
+    "fails": {
+     "2:tilt (Pi rule)": 3,
+     "1:tilt (Pi rule)": 2,
+     "walk+stop:hold": 2,
+     "walk+stop:heading": 2,
+     "turn L:heading miss": 2,
+     "turn L:heading": 1
+    }
+   },
+   "parent_L": {
+    "all": 0.8,
+    "fric8": 0.83,
+    "parquet": 0.67,
+    "rug": 0.84,
+    "pi_rule": 0.09,
+    "fails": {
+     "1:tilt (Pi rule)": 3,
+     "2:tilt (Pi rule)": 2,
+     "walk+stop:hold": 2,
+     "walk+stop:heading": 2,
+     "turn L:heading miss": 2,
+     "turn L:gyro": 1
+    }
+   },
+   "R": {
+    "rug": 0.75,
+    "parquet": 0.67,
+    "fric8": 0.83
+   },
+   "FULL": {
+    "all": 0.62,
+    "fric8": 0.75,
+    "parquet": 0.38,
+    "rug": 0.69,
+    "pi_rule": 0.0,
+    "fails": {
+     "turn L:heading": 4,
+     "2:tilt (Pi rule)": 2,
+     "turn R:heading": 2,
+     "walk-away+stop:hold": 2,
+     "turn L:heading miss": 1,
+     "1:tilt (Pi rule)": 1
+    }
+   },
+   "FULL_parent": {
+    "all": 0.59,
+    "fric8": 0.62,
+    "parquet": 0.5,
+    "rug": 0.62,
+    "pi_rule": 0.0,
+    "fails": {
+     "turn L:heading": 4,
+     "2:tilt (Pi rule)": 4,
+     "3:tilt (Pi rule)": 1,
+     "sequence:ended early": 1,
+     "turn L:gyro": 1,
+     "turn L:heading miss": 1,
+     "walk-away+stop:hold": 1
+    }
+   }
+  },
+  "sim_note": ""
+ },
+ "v19_sess_v65c8_R1454": {
+  "bundle_sha256": "0c01da8ccb0fa544ecc209f0a7070f635bfe746533679b2cdbf1ce4f22502c2c",
+  "parity": 2.9534751200266385e-07,
+  "track": "R",
+  "cycle": 8,
+  "checkpoint": "experiments/loco_v65_20261213/runs/c8_R_rugonly/checkpoints/ckpt_1454k.zip",
+  "ckpt_sha256": "c12f236793fa1b2d2ee5aed190b40019ef804245bd6f72a320f6b1d6284cba8f",
+  "how": "selected: score 0.822 vs parent 0.769",
+  "idea": "right only from L1490k, 30 s, RUG ONLY, no extra shaping",
+  "turn": "c8_R_rugonly/ckpt_1454k",
+  "walker": "V60.2",
+  "stop": "V17 S_hybrid_res 3500k",
+  "profile": "LATE_SLOW4",
+  "v_turn": 0.025,
+  "sim": {
+   "R": {
+    "all": 0.82,
+    "fric8": 0.83,
+    "parquet": 0.83,
+    "rug": 0.81,
+    "pi_rule": 0.12,
+    "fails": {
+     "1:tilt (Pi rule)": 3,
+     "turn R:heading miss": 2,
+     "0:tilt (Pi rule)": 2,
+     "2:tilt (Pi rule)": 2,
+     "walk+stop:heading": 1
+    }
+   },
+   "parent_R": {
+    "all": 0.77,
+    "fric8": 0.75,
+    "parquet": 0.83,
+    "rug": 0.75,
+    "pi_rule": 0.14,
+    "fails": {
+     "1:tilt (Pi rule)": 5,
+     "0:tilt (Pi rule)": 2,
+     "turn R:heading miss": 2,
+     "turn R:heading": 2,
+     "walk+stop:heading": 1,
+     "2:tilt (Pi rule)": 1
+    }
+   },
+   "L": {
+    "rug": 0.81,
+    "parquet": 0.67,
+    "fric8": 0.83
+   },
+   "FULL": {
+    "all": 0.62,
+    "fric8": 0.75,
+    "parquet": 0.38,
+    "rug": 0.69,
+    "pi_rule": 0.0,
+    "fails": {
+     "2:tilt (Pi rule)": 6,
+     "turn L:heading": 2,
+     "turn L:heading miss": 1,
+     "turn L:gyro": 1,
+     "1:tilt (Pi rule)": 1,
+     "turn R:heading": 1
+    }
+   },
+   "FULL_parent": {
+    "all": 0.59,
+    "fric8": 0.62,
+    "parquet": 0.5,
+    "rug": 0.62,
+    "pi_rule": 0.0,
+    "fails": {
+     "turn L:heading": 4,
+     "2:tilt (Pi rule)": 4,
+     "3:tilt (Pi rule)": 1,
+     "sequence:ended early": 1,
+     "turn L:gyro": 1,
+     "turn L:heading miss": 1,
+     "walk-away+stop:hold": 1
+    }
+   }
+  },
+  "sim_note": ""
+ },
+ "v19_sess_v65c8_J697": {
+  "bundle_sha256": "fdb0327588dfdf4318c1ab774361428199e3d73ef87f081c03ecd36b8b03d94e",
+  "parity": 3.154731167409608e-07,
+  "track": "J",
+  "cycle": 8,
+  "checkpoint": "experiments/loco_v65_20261213/runs/c8_J_rugonly/checkpoints/ckpt_697k.zip",
+  "ckpt_sha256": "b7f90a410da8cfcfb89a27376dc4f4772aab5f3dbcf7aa4e99326155c773708e",
+  "how": "selected: score 0.814 vs parent 0.783",
+  "idea": "both directions from L1490k, 30 s, RUG ONLY, no extra shaping",
+  "turn": "c8_J_rugonly/ckpt_697k",
+  "walker": "V60.2",
+  "stop": "V17 S_hybrid_res 3500k",
+  "profile": "LATE_SLOW4",
+  "v_turn": 0.025,
+  "sim": {
+   "L": {
+    "all": 0.86,
+    "fric8": 0.92,
+    "parquet": 0.83,
+    "rug": 0.84,
+    "pi_rule": 0.09,
+    "fails": {
+     "2:tilt (Pi rule)": 3,
+     "1:tilt (Pi rule)": 2,
+     "walk+stop:hold": 2,
+     "walk+stop:heading": 2,
+     "turn L:heading": 1
+    }
+   },
+   "parent_L": {
+    "all": 0.8,
+    "fric8": 0.83,
+    "parquet": 0.67,
+    "rug": 0.84,
+    "pi_rule": 0.09,
+    "fails": {
+     "1:tilt (Pi rule)": 3,
+     "2:tilt (Pi rule)": 2,
+     "walk+stop:hold": 2,
+     "walk+stop:heading": 2,
+     "turn L:heading miss": 2,
+     "turn L:gyro": 1
+    }
+   },
+   "R": {
+    "all": 0.77,
+    "fric8": 0.75,
+    "parquet": 0.83,
+    "rug": 0.75,
+    "pi_rule": 0.12,
+    "fails": {
+     "2:tilt (Pi rule)": 4,
+     "turn R:heading": 3,
+     "0:tilt (Pi rule)": 2,
+     "turn R:heading miss": 2,
+     "walk+stop:heading": 1,
+     "1:tilt (Pi rule)": 1
+    }
+   },
+   "parent_R": {
+    "all": 0.77,
+    "fric8": 0.75,
+    "parquet": 0.83,
+    "rug": 0.75,
+    "pi_rule": 0.14,
+    "fails": {
+     "1:tilt (Pi rule)": 5,
+     "0:tilt (Pi rule)": 2,
+     "turn R:heading miss": 2,
+     "turn R:heading": 2,
+     "walk+stop:heading": 1,
+     "2:tilt (Pi rule)": 1
+    }
+   },
+   "FULL": {
+    "all": 0.5,
+    "fric8": 0.5,
+    "parquet": 0.25,
+    "rug": 0.62,
+    "pi_rule": 0.0,
+    "fails": {
+     "turn L:heading": 6,
+     "1:tilt (Pi rule)": 2,
+     "turn R:heading miss": 2,
+     "4:tilt (Pi rule)": 1,
+     "3:tilt (Pi rule)": 1,
+     "2:tilt (Pi rule)": 1,
+     "turn L:heading miss": 1,
+     "turn R:heading": 1
+    }
+   },
+   "FULL_parent": {
+    "all": 0.59,
+    "fric8": 0.62,
+    "parquet": 0.5,
+    "rug": 0.62,
+    "pi_rule": 0.0,
+    "fails": {
+     "turn L:heading": 4,
+     "2:tilt (Pi rule)": 4,
+     "3:tilt (Pi rule)": 1,
+     "sequence:ended early": 1,
+     "turn L:gyro": 1,
+     "turn L:heading miss": 1,
+     "walk-away+stop:hold": 1
+    }
+   }
+  },
+  "sim_note": ""
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "v13_2_strait_7000k": {
+  "family": "V13 plain walker (no live commands)",
+  "status": "RECOMMENDED FOR A FLOOR TRIAL (A/B against the parent; the parent stays the default)",
+  "parent_preset": "v13_cl_str_4000k",
+  "source_stem": "experiments/walk_v13_2/runs/v132_strait_improved/best/v13_2_strait_improved_7000k",
+  "source_checkpoint": "experiments/walk_v13_2/runs/v132_strait_improved/checkpoints/v132_7000k (byte copy in best/)",
+  "selection": "DEV seeds 27100000.. at 1.839 kg, original campaign rule (failures, guard, time > 13 deg estimated, |drift|); FINAL seeds 27500000.. untouched",
+  "training_mass_kg": "1.755-1.855",
+  "evaluation_mass_kg": "1.839 primary (1.760 paired)"
+ },
+ "v19_2_straiter_sym_3000k": {
+  "family": "V19 session walker (live commands s / w / l / r)",
+  "status": "EXPERIMENTAL ONLY (missed the promotion rule)",
+  "parent_preset": "v19_sess_w6000k",
+  "source_stem": "experiments/walk_v19_2/runs/v192_straiter_sym/best/v19_2_straiter_sym_3000k",
+  "source_checkpoint": "experiments/walk_v19_2/runs/v192_straiter_sym/checkpoints/v192_3000k (byte copy in best/)",
+  "components_from_parent": "stop residual (v17_stop_hres_3500k file), standing / braking / restart settings, V3 turn residual + LATE profile + K3 finish, base / startup / normalisation: byte-identical to v19_sess_w6000k; only walk_residual_actor.npz differs",
+  "selection": "DEV seeds at 1.839 kg; FINAL seeds untouched",
+  "training_mass_kg": "1.71-1.81 (1.839 is 29 g above)",
+  "evaluation_mass_kg": "1.839 primary (1.760 paired)"
+ },
+ "v19_2_straiter_4000k": {
+  "family": "V19 session walker (live commands s / w / l / r)",
+  "status": "EXPERIMENTAL ONLY (missed the promotion rule)",
+  "parent_preset": "v19_sess_w6000k",
+  "source_stem": "experiments/walk_v19_2/runs/v192_straiter/best/v19_2_straiter_4000k",
+  "source_checkpoint": "experiments/walk_v19_2/runs/v192_straiter/checkpoints/v192_4000k (byte copy in best/)",
+  "components_from_parent": "stop residual (v17_stop_hres_3500k file), standing / braking / restart settings, V3 turn residual + LATE profile + K3 finish, base / startup / normalisation: byte-identical to v19_sess_w6000k; only walk_residual_actor.npz differs",
+  "selection": "DEV seeds at 1.839 kg; FINAL seeds untouched",
+  "training_mass_kg": "1.71-1.81 (1.839 is 29 g above)",
+  "evaluation_mass_kg": "1.839 primary (1.760 paired)"
+ }
+}

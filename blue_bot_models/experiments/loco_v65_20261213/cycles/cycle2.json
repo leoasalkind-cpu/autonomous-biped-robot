@@ -1,0 +1,199 @@
+{
+ "cycle": 2,
+ "idea": "L: R recipe + backward-fall floor + drag penalty 10x lighter; R: continue from c1 ckpt_584k; S: slippery / extreme floors",
+ "hours": 1.0,
+ "ckpt_min": 15.0,
+ "profile": "LATE_SLOW",
+ "v_turn": 0.025,
+ "base_turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v3/runs/v3_20261205/best/ckpt_15418k.zip",
+ "base_stop": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/night_v17/runs/v17_20261205/S_hybrid_res/checkpoints/checkpoint_3500k.zip",
+ "tracks": {
+  "L": {
+   "run": "c2_L_plan_backfloor",
+   "n_envs": 3,
+   "idea": "left only from V3: plan tracking x3 (as R), backward floor P_LO 5 k_lo 1.0, drag k 0.05 (was 0.5)",
+   "config": {
+    "tag": "C2L",
+    "kind": "turn",
+    "direction": 1.0,
+    "parent_zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v3/runs/v3_20261205/best/ckpt_15418k.zip",
+    "profile": "LATE_SLOW",
+    "v_turn": 0.025,
+    "train_overrides": {
+     "reward": {
+      "w_head_hold": 0.4,
+      "head_free_deg": 1.0,
+      "head_full_deg": 5.0
+     },
+     "train": {
+      "p_90": 1.0,
+      "p_noturn": 0.0,
+      "angle_deg": [
+       90.0,
+       90.0
+      ]
+     }
+    },
+    "stop_reward": {
+     "w_slip": 0.8,
+     "slip_free_mmps": 1.0,
+     "slip_full_mmps": 15.0,
+     "w_speed": 1.0,
+     "speed_full": 0.015
+    },
+    "rew4": {
+     "w_plan": 1.0,
+     "plan_free_deg": 2.0,
+     "plan_full_deg": 15.0,
+     "near_deg": 20.0,
+     "w_over": 0.6,
+     "over_free_deg": 1.0,
+     "over_full_deg": 8.0,
+     "w_spin": 0.4,
+     "spin_free_dps": 4.0,
+     "spin_full_dps": 20.0,
+     "w_reach": 30.0,
+     "reach_deg": 3.0,
+     "reach_rate_dps": 5.0,
+     "w_partial": 100.0,
+     "partial_deg": 10.0,
+     "w_in5": 0.3
+    },
+    "train_spec": {
+     "p": {
+      "rest_turn": 0.9,
+      "walk_turn": 0.1
+     },
+     "p_away_after_turn": 0.0
+    },
+    "seed": 6620,
+    "p_rug": 0.6,
+    "p_level": 0.25,
+    "extra": {
+     "P_LO": 5.0,
+     "k_lo": 1.0,
+     "k_drag": 0.05
+    },
+    "w_extra": 1.0,
+    "warmup": 51200
+   }
+  },
+  "R": {
+   "run": "c2_R_cont584",
+   "n_envs": 3,
+   "idea": "right: continue c1 ckpt_584k, same recipe",
+   "config": {
+    "tag": "C2R",
+    "kind": "turn",
+    "direction": -1.0,
+    "parent_zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c1_R_plan_rug/checkpoints/ckpt_584k.zip",
+    "profile": "LATE_SLOW",
+    "v_turn": 0.025,
+    "train_overrides": {
+     "reward": {
+      "w_head_hold": 0.4,
+      "head_free_deg": 1.0,
+      "head_full_deg": 5.0
+     },
+     "train": {
+      "p_90": 1.0,
+      "p_noturn": 0.0,
+      "angle_deg": [
+       90.0,
+       90.0
+      ]
+     }
+    },
+    "stop_reward": {
+     "w_slip": 0.8,
+     "slip_free_mmps": 1.0,
+     "slip_full_mmps": 15.0,
+     "w_speed": 1.0,
+     "speed_full": 0.015
+    },
+    "rew4": {
+     "w_plan": 1.0,
+     "plan_free_deg": 2.0,
+     "plan_full_deg": 15.0,
+     "near_deg": 20.0,
+     "w_over": 0.6,
+     "over_free_deg": 1.0,
+     "over_full_deg": 8.0,
+     "w_spin": 0.4,
+     "spin_free_dps": 4.0,
+     "spin_full_dps": 20.0,
+     "w_reach": 30.0,
+     "reach_deg": 3.0,
+     "reach_rate_dps": 5.0,
+     "w_partial": 100.0,
+     "partial_deg": 10.0,
+     "w_in5": 0.3
+    },
+    "train_spec": {
+     "p": {
+      "rest_turn": 0.9,
+      "walk_turn": 0.1
+     },
+     "p_away_after_turn": 0.0
+    },
+    "seed": 6621,
+    "p_rug": 0.6,
+    "p_level": 0.25,
+    "extra": {},
+    "w_extra": 1.0,
+    "warmup": 10240
+   }
+  },
+  "S": {
+   "run": "c2_S_hardfloor",
+   "n_envs": 3,
+   "idea": "stop on slippery + extreme floors: 45 % rug, 45 % friction levels 0/1/2/9/10, drag k 0.1; judged on rug / fric2 / fric10",
+   "config": {
+    "tag": "C2S",
+    "kind": "stop",
+    "parent_zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/night_v17/runs/v17_20261205/S_hybrid_res/checkpoints/checkpoint_3500k.zip",
+    "profile": "LATE_SLOW",
+    "v_turn": 0.025,
+    "stop_reward": {
+     "w_slip": 0.8,
+     "slip_free_mmps": 1.0,
+     "slip_full_mmps": 15.0,
+     "w_speed": 1.0,
+     "speed_full": 0.015
+    },
+    "stop_spec": {
+     "t_stop": [
+      3.0,
+      12.0
+     ],
+     "p_restart": 0.6,
+     "t_stop2": [
+      2.6,
+      6.0
+     ]
+    },
+    "seed": 6622,
+    "p_rug": 0.45,
+    "p_level": 0.45,
+    "extra": {
+     "k_drag": 0.1
+    },
+    "w_extra": 1.0,
+    "warmup": 51200,
+    "levels": [
+     0,
+     1,
+     2,
+     9,
+     10
+    ]
+   },
+   "eval_surfaces": {
+    "rug": 16,
+    "fric2": 12,
+    "fric10": 12
+   }
+  }
+ },
+ "decided": "cycle 1: R gained (0.634 -> 0.707, ckpt_584k) -> continue it unchanged. L no gain; evidence: 12/40 L failures are BACKWARD Pi-rule tilts (p_min -9..-11 robot-eq), the drag term was ~-1600/episode (dominates the return) -> L switches to R's plan tracking, a stronger backward floor (P_LO 5, k_lo 1.0) and k_drag 0.05. S saturated on rug/parquet/fric8 (0.99) but 0.83 fric2 / 0.88 fric10 -> S trains and is judged on slippery + extreme floors."
+}

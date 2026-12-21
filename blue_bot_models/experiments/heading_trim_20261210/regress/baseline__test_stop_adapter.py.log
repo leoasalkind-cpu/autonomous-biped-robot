@@ -1,0 +1,29 @@
+[PASS] at least one v15_stop bundle is installed: ['v15_stop_clr_4000k', 'v17_stop_hres_3500k']
+[PASS] v15_stop_clr_4000k: residual replays 401 recorded vectors: max diff 0.0e+00
+[PASS] v15_stop_clr_4000k: request at stop_at (4.00 s): 4.0
+[PASS] v15_stop_clr_4000k: brake 0.025 -> 0 at 0.5 m/s^2 and the operator ramp is ignored afterwards: [0.015, 0.005, 0.0, 0.0]
+[PASS] v15_stop_clr_4000k: blend done +0.40 s, fade done +0.46 s: 4.4 / 4.46
+[PASS] v15_stop_clr_4000k: no handoff, lambda stays 1
+[PASS] v15_stop_clr_4000k: standing reached on still sensors after fade + blend + 0.5 s window + 0.5 s hold: 5.44
+[PASS] v15_stop_clr_4000k: walking ticks before the request = the plain walker pipeline: max diff 0.0e+00
+[PASS] v17_stop_hres_3500k: residual replays 401 recorded vectors: max diff 0.0e+00
+[PASS] v17_stop_hres_3500k: request at stop_at (4.00 s): 4.0
+[PASS] v17_stop_hres_3500k: brake 0.025 -> 0 at 0.5 m/s^2 and the operator ramp is ignored afterwards: [0.015, 0.005, 0.0, 0.0]
+[PASS] v17_stop_hres_3500k: blend done +0.40 s, fade done +0.46 s: 4.4 / 4.46
+[PASS] v17_stop_hres_3500k: handoff at +0.8 s, lambda -> 0.15 after 0.3 s: handoff 4.8, lambda after 0.15000000000000002
+[PASS] v17_stop_hres_3500k: standing reached on still sensors after fade + blend + 0.5 s window + 0.5 s hold: 5.44
+[PASS] v17_stop_hres_3500k: walking ticks before the request = the plain walker pipeline: max diff 0.0e+00
+[PASS] launcher refuses --seconds 10 --command 0.025: sed ***
+v15_stop_clr_4000k is a Stop_and_Stand() walker: give --stop-at <seconds of walking> (e.g. 6) and/or --live-stop
+[PASS] launcher refuses --seconds 10 --command 0.025 --stop-at 2: ED servo bus: no hardware is used ***
+--stop-at 2 refused: needs 3 s <= stop-at <= run length - 1.5 s (10 - 1.5 = 8.5 s)
+[PASS] launcher refuses --seconds 5 --command 0.025 --stop-at 4: TED servo bus: no hardware is used ***
+--stop-at 4 refused: needs 3 s <= stop-at <= run length - 1.5 s (5 - 1.5 = 3.5 s)
+[PASS] launcher refuses --enable-motion --floor --floor-seconds 15 --hold-for-lowering --cover both --mass-kg 1.76 --stop-at 12: d ***
+--stop-at 12 refused: needs 3 s <= stop-at <= run length - 4 s (15 - 4 = 11 s) so standing can be reached and held
+[PASS] launcher refuses --seconds 10 --stop-at 4:  hardware is used ***
+Stop_and_Stand() walkers: give a walking command (e.g. --command 0.025) so there is a walk to stop
+[PASS] launcher refuses --seconds 5 --command 0.025 --stop-at 4: bus: no hardware is used ***
+--stop-at / --live-stop are only for Stop_and_Stand() walkers (v13_cl_str_4000k is not one)
+
+21/21 passed: ALL STOP-ADAPTER TESTS PASSED

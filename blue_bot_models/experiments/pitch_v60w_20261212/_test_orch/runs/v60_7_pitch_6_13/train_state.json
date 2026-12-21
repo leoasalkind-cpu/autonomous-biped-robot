@@ -1,0 +1,209 @@
+{
+ "arm": "v60_7_pitch_6_13",
+ "arm_cfg": {
+  "family": "w6000k",
+  "band": [
+   6.0,
+   13.0
+  ],
+  "seed": 60700000,
+  "beta": 0.01,
+  "gait_k": 3.0,
+  "scale": 1.0,
+  "start": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/night_v19/runs/w19_20261206/C_L125/checkpoints/checkpoint_6000k",
+  "anchor_ref": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/night_v19/runs/w19_20261206/C_L125/checkpoints/checkpoint_6000k",
+  "share": "fixed 0.01"
+ },
+ "levels": [
+  4,
+  6,
+  8,
+  10
+ ],
+ "start": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/night_v19/runs/w19_20261206/C_L125/checkpoints/checkpoint_6000k",
+ "parent": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/night_v19/runs/w19_20261206/C_L125/checkpoints/checkpoint_6000k",
+ "family": "w6000k",
+ "band": [
+  6.0,
+  13.0
+ ],
+ "pitch_cfg": {
+  "k1": 5.0,
+  "k2": 5.0,
+  "k3": 2.0,
+  "start_s": 2.0,
+  "hi": 13.0
+ },
+ "tilt": {
+  "limit_deg": 13.0,
+  "offset_deg": 3.2,
+  "barrier_from_deg": 11.5,
+  "barrier_k": 0.3,
+  "start_max_deg": 6.0
+ },
+ "anchor_cfg": {
+  "fixed": true,
+  "rad_per_unit": 0.25
+ },
+ "gait_ref": {
+  "step_m": 0.04461810033981228,
+  "lift_m": [
+   0.03223348224385264,
+   0.0293601900551509
+  ],
+  "z_m": -0.003709923040342902,
+  "n_cycles": 709,
+  "walks": [
+   {
+    "seed": 62900000,
+    "stop": "gyro",
+    "t": 4.66,
+    "dist_m": 0.2771434015097529,
+    "tilt_max": 7.1499660375351315
+   },
+   {
+    "seed": 62900001,
+    "stop": "",
+    "t": 30.0,
+    "dist_m": 2.942164701252319,
+    "tilt_max": 12.009245207403287
+   },
+   {
+    "seed": 62900002,
+    "stop": "heading",
+    "t": 3.52,
+    "dist_m": 0.16830148115014798,
+    "tilt_max": 13.510492258877942
+   },
+   {
+    "seed": 62900003,
+    "stop": "",
+    "t": 30.0,
+    "dist_m": 2.179225405913075,
+    "tilt_max": 12.197977571996475
+   },
+   {
+    "seed": 62900004,
+    "stop": "",
+    "t": 30.0,
+    "dist_m": 2.7231970654453077,
+    "tilt_max": 12.457997111698678
+   },
+   {
+    "seed": 62900005,
+    "stop": "",
+    "t": 30.0,
+    "dist_m": 2.708476443554974,
+    "tilt_max": 15.137682065033788
+   },
+   {
+    "seed": 62900006,
+    "stop": "",
+    "t": 30.0,
+    "dist_m": 2.5359803986786122,
+    "tilt_max": 12.042221276305176
+   },
+   {
+    "seed": 62900007,
+    "stop": "",
+    "t": 30.0,
+    "dist_m": 2.808523494991723,
+    "tilt_max": 12.309699108858773
+   },
+   {
+    "seed": 62900008,
+    "stop": "gyro",
+    "t": 17.98,
+    "dist_m": 0.8476720703920945,
+    "tilt_max": 9.70047723262924
+   },
+   {
+    "seed": 62900009,
+    "stop": "",
+    "t": 30.0,
+    "dist_m": 2.370301119854408,
+    "tilt_max": 10.229027677047041
+   },
+   {
+    "seed": 62900010,
+    "stop": "",
+    "t": 30.0,
+    "dist_m": 2.884284745205952,
+    "tilt_max": 13.542128982261772
+   },
+   {
+    "seed": 62900011,
+    "stop": "",
+    "t": 30.0,
+    "dist_m": 2.56527169676885,
+    "tilt_max": 12.561389671545568
+   },
+   {
+    "seed": 62900012,
+    "stop": "",
+    "t": 30.0,
+    "dist_m": 2.8435736914051737,
+    "tilt_max": 9.877949001706686
+   },
+   {
+    "seed": 62900013,
+    "stop": "tilt",
+    "t": 5.88,
+    "dist_m": 0.1714071595571464,
+    "tilt_max": 11.899626809644847
+   },
+   {
+    "seed": 62900014,
+    "stop": "",
+    "t": 30.0,
+    "dist_m": 1.990814342230425,
+    "tilt_max": 11.711302129819304
+   },
+   {
+    "seed": 62900015,
+    "stop": "",
+    "t": 30.0,
+    "dist_m": 2.2879051749022685,
+    "tilt_max": 12.301139833495363
+   }
+  ]
+ },
+ "ppo": {
+  "lr": 3e-05,
+  "clip": 0.1,
+  "kl": 0.01,
+  "epochs": 10,
+  "rollout": 4096,
+  "batch": 512,
+  "gamma": 0.99,
+  "lambda": 0.95
+ },
+ "walk_s": 30.0,
+ "warmup": 51200,
+ "segments": [
+  {
+   "gen": 0,
+   "from": "start",
+   "n_envs": 2,
+   "started": "2026-12-12 15:03:05",
+   "pid": 18007,
+   "deadline": "2026-12-12 15:08",
+   "last_ckpt": "g0_11k",
+   "steps": 11998,
+   "ended": "2026-12-12 15:05:29"
+  },
+  {
+   "gen": 1,
+   "from": "start",
+   "n_envs": 2,
+   "started": "2026-12-12 15:05:33",
+   "pid": 18365,
+   "deadline": "2026-12-12 15:08",
+   "last_ckpt": "g1_13k",
+   "steps": 13830,
+   "ended": "2026-12-12 15:08:02"
+  }
+ ],
+ "history": [],
+ "updated": "2026-12-12 15:08:02"
+}

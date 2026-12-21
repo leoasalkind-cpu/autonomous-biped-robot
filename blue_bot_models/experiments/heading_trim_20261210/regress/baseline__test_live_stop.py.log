@@ -1,0 +1,20 @@
+[PASS] live-only mode walks identically before the request: 225 ticks
+[PASS] agent request latched at the next observation, source 'agent': received 4.5 latched 4.52 receipt->braking 0.02 s
+[PASS] the brake acts on the latch tick: cmd 0.0250 -> 0.0150
+[PASS] standing reached after a live stop (still sensors): settle 1.44 s
+[PASS] a request in the first 3 s waits until 3 s: received 1.0 latched 3.0
+[PASS] timer + earlier keyboard request: keyboard wins, later requests ignored and logged: source keyboard ignored [{'source': 'agent', 't': 5.5}, {'source': 'keyboard', 't': 7.0}]
+[PASS] timer only: source 'timer', latched at 6 s (unchanged path)
+[PASS] handler: unknown command ignored
+[PASS] handler: Stop_and_Stand() from the keyboard accepted: STOP received (keyboard) at t = 4.00 s
+[PASS] handler: a second request is ignored
+[PASS] FIFO round trip: Stop_and_Stand reaches the controller as source 'agent': 0 ms
+[PASS] client refuses when no live trial is listening
+[PASS] launcher --live-stop (fake rehearsal): agent command accepted
+[PASS] launcher shows braking and standing live
+[PASS] launcher run ended normally: exit 0
+[PASS] launcher refuses --live-stop: walking-only bundle: --stop-at / --live-stop are only for Stop_and_Stand() walkers (v13_cl_str_4000k is not one)
+[PASS] launcher refuses --live-stop: turn bundle: --stop-at / --live-stop are only for Stop_and_Stand() walkers (v17_turn_k3_2500k is not one)
+[PASS] launcher refuses --live-stop: run too short: --live-stop refused: the run (4 s) must leave 3 s of walking + 1.5 s after a stop
+
+18/18 passed: ALL LIVE-STOP TESTS PASSED

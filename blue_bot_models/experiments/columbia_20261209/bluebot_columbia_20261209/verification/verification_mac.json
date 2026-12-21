@@ -1,0 +1,133 @@
+{
+ "built": "2026-12-09",
+ "note": "Mac only; nothing moved. POWERED-PPO GATE under --fake is about the simulated bus (expected FAIL); the real gate is the Pi torque-off rehearsal.",
+ "presets": {
+  "v13_2_strait_7000k": {
+   "export_open_loop_max_action_diff": 2.1150059037466917e-07,
+   "fake_runs": {
+    "fake_walk_v13_2_strait_7000k.log": {
+     "session": null,
+     "ticks": "250",
+     "log": "ppo_rehearsal_v13_2_strait_7000k_20261209_093923.json"
+    }
+   }
+  },
+  "v19_2_straiter_sym_3000k": {
+   "export_open_loop_max_action_diff": {
+    "walk": 3.5391119151961803e-07,
+    "stop": 2.439075788562839e-07,
+    "turn": 2.6522701168651963e-07
+   },
+   "session_vs_sim": {
+    "file": "session_vs_sim_v19_2_straiter_sym_3000k_20261209_094049.json",
+    "pass": true,
+    "closed_loop": {
+     "deployed_completed": 5,
+     "native_completed": 6,
+     "n": 12,
+     "stop_phases": [
+      "left swing",
+      "right swing"
+     ],
+     "command_sources": [
+      "agent",
+      "keyboard",
+      "timer"
+     ]
+    }
+   },
+   "fake_runs": {
+    "fake_gate_v19_2_straiter_sym_3000k.log": {
+     "session": "SESSION: #0 walk (session start (Enter 2)): stop by timer at 3.02 s, standing +1.44 s",
+     "ticks": "250",
+     "log": "ppo_rehearsal_v19_2_straiter_sym_3000k_20261209_093709.json"
+    },
+    "fake_restart_v19_2_straiter_sym_3000k.log": {
+     "session": "SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 walk (Walk_Forward (timer)): stop by timer at 5.0 s, standing +1.44 s",
+     "ticks": "1000",
+     "log": "ppo_rehearsal_v19_2_straiter_sym_3000k_20261209_093703.json"
+    }
+   }
+  },
+  "v19_2_straiter_4000k": {
+   "export_open_loop_max_action_diff": {
+    "walk": 2.544466211062968e-07,
+    "stop": 2.7569125182758114e-07,
+    "turn": 2.985212939066173e-07
+   },
+   "session_vs_sim": {
+    "file": "session_vs_sim_v19_2_straiter_4000k_20261209_093816.json",
+    "pass": true,
+    "closed_loop": {
+     "deployed_completed": 5,
+     "native_completed": 5,
+     "n": 12,
+     "stop_phases": [
+      "double support",
+      "left swing",
+      "right swing"
+     ],
+     "command_sources": [
+      "agent",
+      "keyboard",
+      "timer"
+     ]
+    }
+   },
+   "fake_runs": {
+    "fake_gate_v19_2_straiter_4000k.log": {
+     "session": "SESSION: #0 walk (session start (Enter 2)): stop by timer at 3.02 s, standing +1.44 s",
+     "ticks": "250",
+     "log": "ppo_rehearsal_v19_2_straiter_4000k_20261209_093642.json"
+    },
+    "fake_restart_v19_2_straiter_4000k.log": {
+     "session": "SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 walk (Walk_Forward (timer)): stop by timer at 5.0 s, standing +1.44 s",
+     "ticks": "1000",
+     "log": "ppo_rehearsal_v19_2_straiter_4000k_20261209_093636.json"
+    }
+   }
+  },
+  "v19_sess_w6000k": {
+   "session_vs_sim": {
+    "file": "session_vs_sim_v19_sess_w6000k_20261209_094219.json",
+    "pass": true,
+    "closed_loop": {
+     "deployed_completed": 7,
+     "native_completed": 5,
+     "n": 12,
+     "stop_phases": [
+      "left swing",
+      "right swing"
+     ],
+     "command_sources": [
+      "agent",
+      "keyboard",
+      "timer"
+     ]
+    }
+   },
+   "fake_runs": {
+    "fake_gate_v19_sess_w6000k.log": {
+     "session": "SESSION: #0 walk (session start (Enter 2)): stop by timer at 3.02 s, standing +1.44 s",
+     "ticks": "250",
+     "log": "ppo_rehearsal_v19_sess_w6000k_20261209_093735.json"
+    },
+    "fake_restart_v19_sess_w6000k.log": {
+     "session": "SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 walk (Walk_Forward (timer)): stop by timer at 5.0 s, standing +1.44 s",
+     "ticks": "1000",
+     "log": "ppo_rehearsal_v19_sess_w6000k_20261209_093730.json"
+    }
+   }
+  },
+  "v13_cl_str_4000k": {
+   "fake_runs": {
+    "fake_walk_v13_cl_str_4000k.log": {
+     "session": null,
+     "ticks": "250",
+     "log": "ppo_rehearsal_v13_cl_str_4000k_20261209_093929.json"
+    }
+   }
+  }
+ },
+ "composite_vs_sim": "composite_vs_sim_20261209_093916.json"
+}

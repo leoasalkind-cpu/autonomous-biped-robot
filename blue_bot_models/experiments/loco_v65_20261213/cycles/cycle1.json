@@ -1,0 +1,180 @@
+{
+ "cycle": 1,
+ "idea": "slow deployable profile + from-rest rug-heavy fine-tunes",
+ "hours": 1.0,
+ "ckpt_min": 15.0,
+ "profile": "LATE_SLOW",
+ "v_turn": 0.025,
+ "base_turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v3/runs/v3_20261205/best/ckpt_15418k.zip",
+ "base_stop": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/night_v17/runs/v17_20261205/S_hybrid_res/checkpoints/checkpoint_3500k.zip",
+ "tracks": {
+  "L": {
+   "run": "c1_L_slowprof_rug",
+   "n_envs": 3,
+   "idea": "left only, LATE_SLOW / 0.025, 60 % rug, pitch cap 12 + floor 4, drag penalty",
+   "config": {
+    "tag": "C1L",
+    "kind": "turn",
+    "direction": 1.0,
+    "parent_zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v3/runs/v3_20261205/best/ckpt_15418k.zip",
+    "profile": "LATE_SLOW",
+    "v_turn": 0.025,
+    "train_overrides": {
+     "reward": {
+      "w_head_hold": 0.4,
+      "head_free_deg": 1.0,
+      "head_full_deg": 5.0
+     },
+     "train": {
+      "p_90": 1.0,
+      "p_noturn": 0.0,
+      "angle_deg": [
+       90.0,
+       90.0
+      ]
+     }
+    },
+    "stop_reward": {
+     "w_slip": 0.8,
+     "slip_free_mmps": 1.0,
+     "slip_full_mmps": 15.0,
+     "w_speed": 1.0,
+     "speed_full": 0.015
+    },
+    "rew4": {
+     "w_plan": 0.3,
+     "plan_free_deg": 3.0,
+     "plan_full_deg": 15.0,
+     "near_deg": 20.0,
+     "w_over": 0.6,
+     "over_free_deg": 1.0,
+     "over_full_deg": 8.0,
+     "w_spin": 0.4,
+     "spin_free_dps": 4.0,
+     "spin_full_dps": 20.0,
+     "w_reach": 30.0,
+     "reach_deg": 3.0,
+     "reach_rate_dps": 5.0,
+     "w_partial": 100.0,
+     "partial_deg": 10.0,
+     "w_in5": 0.3
+    },
+    "train_spec": {
+     "p": {
+      "rest_turn": 0.9,
+      "walk_turn": 0.1
+     },
+     "p_away_after_turn": 0.0
+    },
+    "seed": 6510,
+    "p_rug": 0.6,
+    "p_level": 0.25,
+    "extra": {},
+    "w_extra": 1.0,
+    "warmup": 51200
+   }
+  },
+  "R": {
+   "run": "c1_R_plan_rug",
+   "n_envs": 3,
+   "idea": "right only, same + plan tracking x3 (w_plan 1.0, free 2 deg)",
+   "config": {
+    "tag": "C1R",
+    "kind": "turn",
+    "direction": -1.0,
+    "parent_zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/turn_models/turn_90_v3/runs/v3_20261205/best/ckpt_15418k.zip",
+    "profile": "LATE_SLOW",
+    "v_turn": 0.025,
+    "train_overrides": {
+     "reward": {
+      "w_head_hold": 0.4,
+      "head_free_deg": 1.0,
+      "head_full_deg": 5.0
+     },
+     "train": {
+      "p_90": 1.0,
+      "p_noturn": 0.0,
+      "angle_deg": [
+       90.0,
+       90.0
+      ]
+     }
+    },
+    "stop_reward": {
+     "w_slip": 0.8,
+     "slip_free_mmps": 1.0,
+     "slip_full_mmps": 15.0,
+     "w_speed": 1.0,
+     "speed_full": 0.015
+    },
+    "rew4": {
+     "w_plan": 1.0,
+     "plan_free_deg": 2.0,
+     "plan_full_deg": 15.0,
+     "near_deg": 20.0,
+     "w_over": 0.6,
+     "over_free_deg": 1.0,
+     "over_full_deg": 8.0,
+     "w_spin": 0.4,
+     "spin_free_dps": 4.0,
+     "spin_full_dps": 20.0,
+     "w_reach": 30.0,
+     "reach_deg": 3.0,
+     "reach_rate_dps": 5.0,
+     "w_partial": 100.0,
+     "partial_deg": 10.0,
+     "w_in5": 0.3
+    },
+    "train_spec": {
+     "p": {
+      "rest_turn": 0.9,
+      "walk_turn": 0.1
+     },
+     "p_away_after_turn": 0.0
+    },
+    "seed": 6520,
+    "p_rug": 0.6,
+    "p_level": 0.25,
+    "extra": {},
+    "w_extra": 1.0,
+    "warmup": 51200
+   }
+  },
+  "S": {
+   "run": "c1_S_v602_stops",
+   "n_envs": 3,
+   "idea": "stop after V60.2 walking, any gait phase + after restarts, 60 % rug, pitch band + drag",
+   "config": {
+    "tag": "S1",
+    "kind": "stop",
+    "parent_zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/night_v17/runs/v17_20261205/S_hybrid_res/checkpoints/checkpoint_3500k.zip",
+    "profile": "LATE_SLOW",
+    "v_turn": 0.025,
+    "stop_reward": {
+     "w_slip": 0.8,
+     "slip_free_mmps": 1.0,
+     "slip_full_mmps": 15.0,
+     "w_speed": 1.0,
+     "speed_full": 0.015
+    },
+    "stop_spec": {
+     "t_stop": [
+      3.0,
+      12.0
+     ],
+     "p_restart": 0.6,
+     "t_stop2": [
+      2.6,
+      6.0
+     ]
+    },
+    "seed": 6530,
+    "p_rug": 0.6,
+    "p_level": 0.25,
+    "extra": {},
+    "w_extra": 1.0,
+    "warmup": 51200
+   }
+  }
+ }
+}

@@ -1,0 +1,38 @@
+v50_vs_parent_fric4 52000019 {'parent': (True, None, 2.79, -23.3), 'v50_4_friction_steangth': (True, None, 2.79, -22.4)}
+v50_vs_parent_fric6 52000011 {'parent': (True, None, 2.49, 24.8), 'v50_6_friction_steangth': (True, None, 2.5, 24.9)}
+v50_vs_parent_fric8 52000007 {'parent': (True, None, 2.37, -22.3), 'v50_8_friction_steangth': (True, None, 2.39, -21.9)}
+v50_vs_parent_fric10 52000018 {'parent': (True, None, 2.87, -20.0), 'v50_10_friction_steangth': (True, None, 2.88, -20.3)}
+v50_all_rug 52000007 {'parent': (True, None, 1.55, -15.3), 'v50_4_friction_steangth': (True, None, 1.56, -14.9), 'v50_6_friction_steangth': (True, None, 1.57, -15.3), 'v50_8_friction_steangth': (True, None, 1.58, -14.8), 'v50_10_friction_steangth': (True, None, 1.55, -15.8)}
+ran ('parent v13_CL_clearance_3500k', None, 2.788912581645361, -0.23266009222656336)
+ran ('v50_4 g0_5400k', None, 2.7906860341434174, -0.22438856922841566)
+ran ('parent v13_CL_clearance_3500k', None, 2.488168773826794, 0.24778831199396756)
+ran ('v50_6 g1_19200k', None, 2.4991132299434122, 0.24911617974168498)
+ran ('parent v13_CL_clearance_3500k', None, 2.3712273456462, -0.22263068994452168)
+ran ('v50_8 g0_7200k', None, 2.392048394623407, -0.21866788721274344)
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/videos_20261209/straight_line_videos.py", line 347, in run_one
+    store.append(rr.render().copy())
+                 ^^^^^^^^^^^
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/mujoco/rendering/classic/renderer.py", line 200, in render
+    buffer = np.empty(out_shape, dtype=out_dtype)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: negative dimensions are not allowed
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/friction_v50_20261212/videos_v50.py", line 75, in <module>
+    main()
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/friction_v50_20261212/videos_v50.py", line 66, in main
+    S.main()
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/videos_20261209/straight_line_videos.py", line 764, in main
+    for res in p.imap_unordered(run_one, jobs):
+  File "/opt/anaconda3/lib/python3.12/multiprocessing/pool.py", line 873, in next
+    raise value
+ValueError: negative dimensions are not allowed

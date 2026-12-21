@@ -1,0 +1,182 @@
+--- backup_20261208_175254_pre_reporting_fix/ppo_suspended_test.py	2026-12-08 01:25:20.968965601 -0500
++++ ppo_suspended_test.py	2026-12-08 17:59:06.088457545 -0500
+@@ -300,6 +300,7 @@
+         shown = None
+         fired = []
+         dead = (self.args.fake_dead_servo, self.args.fake_dead_at) if self.fake_port is not None and self.args.fake_dead_servo else None
++        completed = False
+         try:
+             t_start = next_t = time.perf_counter()
+             for k in range(n):
+@@ -430,6 +431,7 @@
+                     overruns += 1
+                     if spare < -0.1:
+                         next_t = time.perf_counter()
++            completed = True
+         finally:
+             if getattr(self, 'agent_bridge', None) is not None:      # agent state bridge: end reason (e.g. SAFETY STOP)
+                 self.agent_bridge.ended(sys.exc_info()[1], ctl)
+@@ -441,6 +443,12 @@
+                     self.log['script_fired'] = fired
+             sens.stop_bus()
+             self.imu_window[1] = time.monotonic()
++            # 2026-12-08: the counters are kept on EVERY exit. 'ppo' below is still written only for a run that finished its
++            # ticks ('ppo' in log = completed, used by the outcome texts); a safety-aborted run used to lose its counts
++            # and print 'overruns None'. complete=False: counted only up to the abort (summarize() fails the gate on it).
++            self.log['ppo_counters'] = {'ticks': len(self.ticks), 'overruns': overruns, 'fault_ticks': len(faults_seen),
++                                        'stale_fault_ticks': sum(any('stale' in f for f in x['faults']) for x in faults_seen),
++                                        'complete': completed}
+         stale = sum(any('stale' in f for f in x['faults']) for x in faults_seen)
+         self.log['ppo'] = {'ticks': len(self.ticks), 'overruns': overruns, 'faults': faults_seen[:50],
+                            'fault_ticks': len(faults_seen), 'stale_fault_ticks': stale,
+@@ -470,11 +478,17 @@
+     return sorted(out)
+ 
+ 
+-def session_outcome(rec, ticks, completed):
++STOP_SOURCE_TEXT = {'timer': 'timer (scripted --script / --stop-at)', 'keyboard': 'keyboard (operator)'}
++
++
++def session_outcome(rec, ticks, completed, stop_reason=None):
+     """per segment, Pi-measured: kind, how it started / ended, the stop request source and time, standing time; for turns the commanded final
+-    heading, the measured heading error at the end and over the standing hold (the +-5 deg turn score), brake timeout."""
++    heading, the measured heading error at the end and over the standing hold (the +-5 deg turn score), brake timeout.
++    2026-12-08: 'ended_by' tells a stop request (scripted timer / keyboard / agent), a turn finishing, the end of the run and a safety
++    abort apart. The segment a safety stop interrupted used to read 'no stop'."""
+     segs = []
+-    for i, S in enumerate(rec.get('segments', [])):
++    seg_list = rec.get('segments', [])
++    for i, S in enumerate(seg_list):
+         L = S.get('stop_log') or {}
+         d = {'segment': i, 'kind': S['kind'], 'started_by': S.get('why'), 'start_session_t': S.get('start_session_t'), 'end_session_t': S.get('end_session_t'),
+              'heading_target_deg': S.get('heading_target_deg'), 'stop_source': L.get('source') or ('turn finish' if S['kind'].startswith('turn') and L.get('request_t') is not None else None),
+@@ -487,9 +501,29 @@
+             if hold and TL.get('h_final_deg') is not None:
+                 errs = [abs((t['yaw'] * 180 / math.pi - TL['h_final_deg'] + 180) % 360 - 180) for t in hold]
+                 d.update({'hold_s': round(len(hold) * 0.02, 2), 'hold_heading_err_max_deg': round(max(errs), 2), 'turn_within_5deg_whole_hold': max(errs) <= 5.0})
++        last = i == len(seg_list) - 1
++        aborted = last and not completed
++        src = str(d['stop_source'] or '')
++        if aborted:
++            d['ended_by'] = 'safety abort' if str(stop_reason or '').startswith('SAFETY STOP') else 'aborted'
++            d['abort_reason'] = stop_reason
++        elif d['stop_request_t'] is not None:
++            d['ended_by'] = 'turn finish' if src == 'turn finish' else ('scripted stop' if src == 'timer' else 'stop request')
++        else:
++            d['ended_by'] = 'end of run' if last else 'next command'
+         segs.append(d)
+-    txt = '; '.join(f"#{d['segment']} {d['kind']} ({d['started_by']}): " + (f"stop by {d['stop_source']} at {d['stop_request_t']} s, standing +{d['standing_after_request_s']} s"
+-                                                                          if d['stop_request_t'] is not None else 'no stop')
++
++    def seg_text(d):
++        if d['stop_request_t'] is not None:
++            s = (f"stop by {STOP_SOURCE_TEXT.get(d['stop_source'], d['stop_source'])} at {d['stop_request_t']} s, "
++                 f"standing +{d['standing_after_request_s']} s")
++        else:
++            s = {'end of run': 'no stop request (ran to the end of the run)', 'next command': 'no stop request (next command)'}.get(d['ended_by'], '')
++        if d['ended_by'] in ('safety abort', 'aborted'):
++            s = (s + ', then ' if s else '') + (f"ENDED BY {'SAFETY ABORT' if d['ended_by'] == 'safety abort' else 'ABORT'} at {d['end_session_t']} s: "
++                                                 f"{d.get('abort_reason') or 'no reason recorded (e.g. Ctrl+C)'}")
++        return s
++    txt = '; '.join(f"#{d['segment']} {d['kind']} ({d['started_by']}): " + seg_text(d)
+                     + (f", final heading err max over hold {d.get('hold_heading_err_max_deg')} deg" if 'hold_heading_err_max_deg' in d else '') for d in segs)
+     return {'segments': segs, 'ran_to_end_without_safety_stop': completed, 'text': txt}
+ 
+@@ -601,6 +635,39 @@
+ GATE = {'reads_per_tick_min': 2.5, 'stale_fault_ticks': 0, 'overruns': 0, 'max_age_ms': 1000 * SERVO_MAX_AGE_S}
+ 
+ 
++def gate_counters(log):
++    """2026-12-08: the gate's tick counters with their provenance, and how the PPO loop ended.
++    counters[name] = {'value': int | None, 'status': ...}:
++      'measured over the whole run'          - the loop finished its ticks ('ppo' in the log)
++      'measured until the run ended early'   - the loop was aborted; counted up to the abort ('ppo_counters', complete False)
++      'unavailable (not recorded)'           - no counter at all (value None; the gate check is False: fail closed)
++    run_end: 'completed' | 'safety abort: <reason>' | 'aborted: <reason>'. Only 'completed' can pass the gate."""
++    ppo, part = log.get('ppo'), log.get('ppo_counters')
++    src, status = ((ppo, 'measured over the whole run') if ppo is not None else
++                   (part, f"measured until the run ended early (tick {part.get('ticks')})") if part is not None else
++                   (None, 'unavailable (not recorded)'))
++    counters = {}
++    for key in ('overruns', 'stale_fault_ticks'):
++        v = None if src is None else src.get(key)
++        counters[key] = {'value': None if v is None else int(v), 'status': status if v is not None else 'unavailable (not recorded)'}
++    if ppo is not None and (part is None or part.get('complete', True)):
++        run_end = 'completed'
++    else:
++        why = next((e.get('reason') for e in log.get('events', []) if e.get('event') == 'STOPPED'), None)
++        if why and str(why).startswith('SAFETY STOP'):
++            run_end = f'safety abort: {why}'
++        else:
++            run_end = f"aborted: {why or 'no reason recorded (e.g. Ctrl+C)'}"
++    return counters, run_end
++
++
++def counter_text(c):
++    """'0', '3', '0 (counted until the run ended early (tick 129))', 'unavailable (not recorded)'"""
++    if c['value'] is None:
++        return c['status']
++    return str(c['value']) if c['status'] == 'measured over the whole run' else f"{c['value']} ({c['status'].replace('measured ', 'counted ')})"
++
++
+ def summarize(r, rehearse):
+     T = r.ticks
+     if not T:
+@@ -611,17 +678,19 @@
+     cpu = {k: {'p50': p([t['cpu_ms'][k] for t in T], 50), 'p99': p([t['cpu_ms'][k] for t in T], 99)}
+            for k in T[0]['cpu_ms']}
+     bus = r.sensors.stats(ticks=len(T))
+-    ppo = r.log.get('ppo', {})
+     max_age = max(float(ages.max()) if len(ages) else float('inf'), bus['same_joint_read_gap_ms']['max'])
++    counters, run_end = gate_counters(r.log)
+     checks = {f"reads/tick >= {GATE['reads_per_tick_min']}": (bus['reads_per_tick'] or 0) >= GATE['reads_per_tick_min'],
+-              'no stale-feedback fault ticks': ppo.get('stale_fault_ticks', 1) == 0,
+-              'no overruns': ppo.get('overruns', 1) == 0,
++              'no stale-feedback fault ticks': counters['stale_fault_ticks']['value'] == 0,    # unavailable (None) -> False
++              'no overruns': counters['overruns']['value'] == 0,                              # unavailable (None) -> False
+               f"max feedback age / same-joint gap <= {GATE['max_age_ms']:.0f} ms": max_age <= GATE['max_age_ms'],
+-              'no bus errors': bus['bus_error'] is None}
++              'no bus errors': bus['bus_error'] is None,
++              'run completed (counters cover the whole run)': run_end == 'completed'}
+     out = {'achieved_hz': float(1 / per.mean()) if len(per) else None, 'period_ms_p99': p(per * 1000, 99),
+            'cpu_ms_per_tick': cpu,
+            'feedback_age_at_tick_ms': {'p50': p(ages, 50), 'p95': p(ages, 95), 'max': float(ages.max()) if len(ages) else None},
+-           'bus': bus, 'gate': {'checks': checks, 'pass': all(checks.values()), 'max_age_or_gap_ms': max_age}}
++           'bus': bus, 'gate': {'checks': checks, 'pass': all(checks.values()), 'max_age_or_gap_ms': max_age,
++                                'counters': counters, 'run_end': run_end}}
+     if rehearse:
+         out['servo_delay_estimate'] = 'not measurable in rehearsal (no motor commands are sent)'
+     else:
+@@ -1046,7 +1115,7 @@
+         if r.session_walker and getattr(r, 'stop_ctl', None) is not None:
+             if 'session' not in r.log:
+                 r.log['session'] = r.stop_ctl.record()
+-            r.log['session_outcome'] = session_outcome(r.log['session'], r.ticks, 'ppo' in r.log)
++            r.log['session_outcome'] = session_outcome(r.log['session'], r.ticks, 'ppo' in r.log, r.log.get('stop_reason'))
+         if r.turn_walker and isinstance(r.log.get('turn'), dict):
+             r.log['turn_outcome'] = turn_outcome(r.log['turn'], r.ticks, (r.log.get('stop') or {}).get('outcome'), r.log.get('stop_reason'),
+                                                  'ppo' in r.log)
+@@ -1056,17 +1125,20 @@
+         s = r.log['summary']
+         if s and s.get('achieved_hz'):
+             b, g = s['bus'], s['gate']
+-            print(f"\n{len(r.ticks)} ticks at {s['achieved_hz']:.1f} Hz, overruns {r.log.get('ppo', {}).get('overruns')}; "
++            print(f"\n{len(r.ticks)} ticks at {s['achieved_hz']:.1f} Hz, overruns {counter_text(g['counters']['overruns'])}; "
+                   f"position reads/tick {b['reads_per_tick']:.2f}; measured per-joint feedback min "
+                   f"{b['per_joint_feedback_hz_min']:.1f} Hz {b['per_joint_feedback_hz_measured']}; position read p50 "
+                   f"{b['position_read_ms']['p50']:.1f} ms p90 {b['position_read_ms']['p90']:.1f} ms")
+             print(f"bus time %: {b['bus_time_pct']}; write wait p99 {b['write_wait_ms (submit -> on the wire)']['p99']:.1f} ms; "
+                   f"CPU per tick p99 (ms): " + ', '.join(f"{k} {v['p99']:.1f}" for k, v in s['cpu_ms_per_tick'].items()))
+             print(f"feedback age at tick p95 {s['feedback_age_at_tick_ms']['p95']:.0f} ms, max age/gap {g['max_age_or_gap_ms']:.0f} ms; "
+-                  f"stale fault ticks {r.log.get('ppo', {}).get('stale_fault_ticks')}")
++                  f"stale fault ticks {counter_text(g['counters']['stale_fault_ticks'])}")
+             print('servo delay:', s['servo_delay_estimate'] if isinstance(s['servo_delay_estimate'], str)
+                   else json.dumps(s['servo_delay_estimate']))
+-            print(f"POWERED-PPO GATE: {'PASS' if g['pass'] else 'FAIL'} " + json.dumps(g['checks']))
++            print(f"PPO LOOP: {g['run_end']}")
++            failed = [k for k, v in g['checks'].items() if not v]
++            print(f"POWERED-PPO GATE: {'PASS' if g['pass'] else 'FAIL'} " + json.dumps(g['checks'])
++                  + (f" | failed: {', '.join(failed)}" if failed else ''))
+         if r.turn_walker and isinstance(r.log.get('turn_outcome'), dict):
+             print('TURN: ' + r.log['turn_outcome']['text'])
+         if r.session_walker and isinstance(r.log.get('session_outcome'), dict):

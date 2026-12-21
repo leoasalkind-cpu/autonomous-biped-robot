@@ -1,0 +1,45 @@
+{
+  "servo_bus": {
+    "port": "/dev/serial/by-path/platform-fd500000.pcie-pci-0000:01:00.0-usb-0:1.3:1.0-port0",
+    "baud": 115200,
+    "timeout_s": 0.02,
+    "flush_after_write": false,
+    "note": "stable by-path of the servo adapter on USB 1.3; USB 1.4 is the LiDAR; never /dev/ttyUSB*"
+  },
+  "imu": {
+    "driver": "ism330dhcx_spi",
+    "spi_device": "/dev/spidev0.0",
+    "sensor_to_robot": [
+      [
+        0.9986328349145763,
+        -0.0019158293710312894,
+        0.05223782756104701
+      ],
+      [
+        0.0,
+        0.9993281449320885,
+        0.03665049449312771
+      ],
+      [
+        -0.05227294740567617,
+        -0.036600387216693196,
+        0.9979618983834562
+      ]
+    ],
+    "gyro_units": "rad/s",
+    "heading_units": "deg",
+    "yaw_sign": -1,
+    "frame_verified": true,
+    "verification": {
+      "date": "2026-12-04",
+      "tool": "~/v13_imu/imu_frame_check.py (log ~/v13_imu/imu_frame_check.jsonl)",
+      "upright": "gravity_robot [0,0,-1]; up = sensor +z, board 3.66 deg off level (absorbed in sensor_to_robot)",
+      "nose_down": "gravity [+0.73,+0.04,-0.69] PASS",
+      "left_side_down": "gravity [-0.06,+0.85,-0.53] PASS",
+      "turn_left": "+169 deg for a >180 deg left turn (sign PASS); taped 90 deg read 85.1 deg, accepted by operator as hand alignment",
+      "tilt_15deg": "latched at 15.4 deg PASS",
+      "freshness": "max gap 14.8 ms over 60 s (limit 50 ms)"
+    },
+    "note": "BNO055 (I2C 0x28) removed. sensor_to_robot rows = robot x (forward), y (left), z (up) in sensor axes."
+  }
+}

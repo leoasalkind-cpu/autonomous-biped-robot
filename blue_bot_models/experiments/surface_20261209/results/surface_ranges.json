@@ -1,0 +1,344 @@
+{
+ "choice": {
+  "medium_top": "slide_1.2",
+  "high_condition": "mat_soft_c",
+  "rug_top": "rug_pile6",
+  "rug_eval": "rug_pile3",
+  "sliding_saturation": false
+ },
+ "notes": [
+  "sliding saturation (slide_1.6 vs slide_2.0): no",
+  "medium top: slide_1.2",
+  "no condition produced a repeatable progress loss; high = the softest mat, mat_soft_c",
+  "rug conditions that stall the parent or catch its toes: ['rug_soft', 'rug_pile3', 'rug_pile6']"
+ ],
+ "ranges": {
+  "medium": {
+   "name": "medium",
+   "mu": [
+    0.5,
+    1.25
+   ],
+   "condim": 3,
+   "torsion": 0.005,
+   "solref_t": 0.02,
+   "solimp_w": 0.001,
+   "margin": 0.0
+  },
+  "medium_pivot": {
+   "name": "medium",
+   "mu": [
+    0.5,
+    1.25
+   ],
+   "condim": 4,
+   "torsion": [
+    0.005,
+    0.01
+   ],
+   "solref_t": 0.02,
+   "solimp_w": 0.001,
+   "margin": 0.0
+  },
+  "high": {
+   "name": "high",
+   "mu": [
+    1.4,
+    1.8
+   ],
+   "condim": 4,
+   "torsion": [
+    0.02,
+    0.04
+   ],
+   "solref_t": [
+    0.02,
+    0.06
+   ],
+   "solimp_w": [
+    0.001,
+    0.005
+   ],
+   "margin": 0.0
+  },
+  "rug": {
+   "name": "rug",
+   "mu": [
+    1.5,
+    2.05
+   ],
+   "condim": 4,
+   "torsion": [
+    0.02,
+    0.05
+   ],
+   "solref_t": [
+    0.03,
+    0.06
+   ],
+   "solimp_w": [
+    0.002,
+    0.006
+   ],
+   "margin": [
+    0.0,
+    0.006
+   ]
+  },
+  "parquet": {
+   "name": "parquet",
+   "mu": [
+    0.4,
+    0.5
+   ],
+   "condim": 3,
+   "torsion": 0.005,
+   "solref_t": 0.02,
+   "solimp_w": 0.001,
+   "margin": 0.0
+  }
+ },
+ "train_mix": {
+  "v19_grip_medium": [
+   [
+    0.4,
+    {
+     "name": "parquet",
+     "mu": [
+      0.4,
+      0.5
+     ],
+     "condim": 3,
+     "torsion": 0.005,
+     "solref_t": 0.02,
+     "solimp_w": 0.001,
+     "margin": 0.0
+    }
+   ],
+   [
+    0.42,
+    {
+     "name": "medium",
+     "mu": [
+      0.5,
+      1.25
+     ],
+     "condim": 3,
+     "torsion": 0.005,
+     "solref_t": 0.02,
+     "solimp_w": 0.001,
+     "margin": 0.0
+    }
+   ],
+   [
+    0.18,
+    {
+     "name": "medium",
+     "mu": [
+      0.5,
+      1.25
+     ],
+     "condim": 4,
+     "torsion": [
+      0.005,
+      0.01
+     ],
+     "solref_t": 0.02,
+     "solimp_w": 0.001,
+     "margin": 0.0
+    }
+   ]
+  ],
+  "v19_grip_high": [
+   [
+    0.3,
+    {
+     "name": "parquet",
+     "mu": [
+      0.4,
+      0.5
+     ],
+     "condim": 3,
+     "torsion": 0.005,
+     "solref_t": 0.02,
+     "solimp_w": 0.001,
+     "margin": 0.0
+    }
+   ],
+   [
+    0.2,
+    {
+     "name": "medium",
+     "mu": [
+      0.5,
+      1.25
+     ],
+     "condim": 3,
+     "torsion": 0.005,
+     "solref_t": 0.02,
+     "solimp_w": 0.001,
+     "margin": 0.0
+    }
+   ],
+   [
+    0.5,
+    {
+     "name": "high",
+     "mu": [
+      1.4,
+      1.8
+     ],
+     "condim": 4,
+     "torsion": [
+      0.02,
+      0.04
+     ],
+     "solref_t": [
+      0.02,
+      0.06
+     ],
+     "solimp_w": [
+      0.001,
+      0.005
+     ],
+     "margin": 0.0
+    }
+   ]
+  ],
+  "v19_grip_rug": [
+   [
+    0.3,
+    {
+     "name": "parquet",
+     "mu": [
+      0.4,
+      0.5
+     ],
+     "condim": 3,
+     "torsion": 0.005,
+     "solref_t": 0.02,
+     "solimp_w": 0.001,
+     "margin": 0.0
+    }
+   ],
+   [
+    0.15,
+    {
+     "name": "medium",
+     "mu": [
+      0.5,
+      1.25
+     ],
+     "condim": 3,
+     "torsion": 0.005,
+     "solref_t": 0.02,
+     "solimp_w": 0.001,
+     "margin": 0.0
+    }
+   ],
+   [
+    0.15,
+    {
+     "name": "high",
+     "mu": [
+      1.4,
+      1.8
+     ],
+     "condim": 4,
+     "torsion": [
+      0.02,
+      0.04
+     ],
+     "solref_t": [
+      0.02,
+      0.06
+     ],
+     "solimp_w": [
+      0.001,
+      0.005
+     ],
+     "margin": 0.0
+    }
+   ],
+   [
+    0.4,
+    {
+     "name": "rug",
+     "mu": [
+      1.5,
+      2.05
+     ],
+     "condim": 4,
+     "torsion": [
+      0.02,
+      0.05
+     ],
+     "solref_t": [
+      0.03,
+      0.06
+     ],
+     "solimp_w": [
+      0.002,
+      0.006
+     ],
+     "margin": [
+      0.0,
+      0.006
+     ]
+    }
+   ]
+  ]
+ },
+ "eval_surfaces": {
+  "parquet": {
+   "name": "parquet",
+   "mu": [
+    0.4,
+    0.5
+   ],
+   "condim": 3,
+   "torsion": 0.005,
+   "solref_t": 0.02,
+   "solimp_w": 0.001,
+   "margin": 0.0
+  },
+  "medium": {
+   "name": "medium",
+   "mu": [
+    1.15,
+    1.25
+   ],
+   "condim": 3,
+   "torsion": 0.005,
+   "solref_t": 0.02,
+   "solimp_w": 0.001,
+   "margin": 0.0
+  },
+  "high": {
+   "name": "high",
+   "mu": [
+    1.55,
+    1.65
+   ],
+   "condim": 4,
+   "torsion": 0.04,
+   "solref_t": 0.06,
+   "solimp_w": 0.005,
+   "margin": 0.0
+  },
+  "rug": {
+   "name": "rug",
+   "mu": [
+    1.55,
+    1.65
+   ],
+   "condim": 4,
+   "torsion": 0.03,
+   "solref_t": 0.05,
+   "solimp_w": 0.004,
+   "margin": 0.003
+  }
+ },
+ "units": "mu dimensionless; torsion m; solref_t s; solimp_w m; margin m (pile height); ALL ESTIMATES",
+ "sweep_s": 152.2739109992981
+}

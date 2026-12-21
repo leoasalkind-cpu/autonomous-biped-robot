@@ -1,0 +1,71 @@
+{
+ "type": "v19_session",
+ "name": "v19_sess_v4m7341k",
+ "doc": "comparison: V4 main lane final ckpt_7341k",
+ "k_startup": 1.0,
+ "k8": 0.5,
+ "window_s": [
+  1.5,
+  2.5
+ ],
+ "inputs": "walk residual 116; stop residual 121 = 116 + 5 stop inputs; turn residual 125 = 116 + 5 stop + 4 turn inputs",
+ "walk_v_cmd": 0.025,
+ "stop": {
+  "brake_decel": 0.5,
+  "fade_s": 0.45,
+  "blend_s": 0.4,
+  "stand_kd_pitch": 0.02,
+  "stand_limit": 0.3,
+  "settle_gyro": 0.1,
+  "settle_qd": 0.3,
+  "settle_avg_s": 0.5,
+  "settle_hold_s": 0.5,
+  "k_learn_stand": 0.3
+ },
+ "handoff": {
+  "kind": "delay",
+  "delay_s": 0.8,
+  "handoff_s": 0.3,
+  "k_post": 0.15
+ },
+ "turn": {
+  "turn_rate_dps": 6.428571428571429,
+  "lead_deg": 10.0,
+  "min_rate_dps": 2.5714285714285716,
+  "extra_s": 2.0,
+  "v_cmd": 0.015,
+  "profile": {
+   "kind": "late",
+   "T1": 7.0,
+   "T2": 7.0,
+   "slow_deg": 25.0
+  },
+  "profile_name": "LATE",
+  "profile_T_s": 14.0
+ },
+ "finish": {
+  "win_s": 0.5,
+  "tol_deg": 2.0,
+  "rate_dps": 5.0,
+  "bias_deg": 0.0,
+  "hold_s": 0.1,
+  "kp": 0.5,
+  "ki": 0.5,
+  "clamp_deg": 8.0
+ },
+ "turn_stop_policy": "turn",
+ "sources": {
+  "walk": {
+   "zip": "experiments/walk_v13/runs/v13_20261203/CL_clearance/checkpoints/checkpoint_3500k.zip",
+   "sha256": "c218db63c7f07fe94315362b876dc9f16997e0c9dfa05dfffe54affacbec2644"
+  },
+  "turn": {
+   "zip": "experiments/turn_models/turn_90_v4/runs/v4_20261206/checkpoints/ckpt_7341k.zip",
+   "sha256": "a5d38d2af6a9c4ede2d06461bd1240b84fdae6885207677f949bef088e359122"
+  },
+  "stop": {
+   "zip": "experiments/night_v17/runs/v17_20261205/S_hybrid_res/checkpoints/checkpoint_3500k.zip",
+   "sha256": "37310a42d998937dd0459dd57142242e3d2d1ccce16895df0bd6504cfb9dcd80"
+  }
+ }
+}

@@ -1,0 +1,2784 @@
+{
+ "phases": {
+  "P0_preflight": {
+   "started": "2026-12-08 00:32:13",
+   "done": true,
+   "ended": "2026-12-08 00:32:13",
+   "out": {
+    "parent": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v21/runs/v21_20261206/best/v21_48750k.zip",
+    "parent_sha256": "7d63e5f3d609b014ed4a58ae8676a875d4c46e743664ddd33bafba786d98264a",
+    "v13_zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v13/runs/v13_20261203/CL_clearance/checkpoints/checkpoint_3500k.zip",
+    "v13_sha256": "c218db63c7f07fe94315362b876dc9f16997e0c9dfa05dfffe54affacbec2644",
+    "patterns": {
+     "V13": {
+      "name": "V13",
+      "period": 0.5135092091068567,
+      "swing_frac": 0.39670189006182005,
+      "lift_m": 0.008568707491773601,
+      "crouch_m": 0.012805535206633172,
+      "ref_amp": 0.7324999999999997,
+      "speed_gain": 1.0,
+      "cadence_steps_per_s": 3.8947694890975515,
+      "swing_s": 0.20371007381684045
+     },
+     "R0": {
+      "name": "R0",
+      "period": 0.5135092091068567,
+      "swing_frac": 0.39670189006182005,
+      "lift_m": 0.038428435374588676,
+      "crouch_m": 0.009190276760331658,
+      "ref_amp": 0.891625,
+      "speed_gain": 2.425,
+      "cadence_steps_per_s": 3.8947694890975515,
+      "swing_s": 0.20371007381684045
+     },
+     "R1": {
+      "name": "R1",
+      "period": 1.15,
+      "swing_frac": 0.45,
+      "lift_m": 0.038428435374588676,
+      "crouch_m": 0.009190276760331658,
+      "ref_amp": 0.891625,
+      "speed_gain": 1.1877674356969004,
+      "cadence_steps_per_s": 1.7391304347826089,
+      "swing_s": 0.5175
+     },
+     "R2": {
+      "name": "R2",
+      "period": 1.3,
+      "swing_frac": 0.39670189006182005,
+      "lift_m": 0.038428435374588676,
+      "crouch_m": 0.009190276760331658,
+      "ref_amp": 0.891625,
+      "speed_gain": 0.9578921785262519,
+      "cadence_steps_per_s": 1.5384615384615383,
+      "swing_s": 0.5157124570803661
+     },
+     "R3": {
+      "name": "R3",
+      "period": 1.3,
+      "swing_frac": 0.45,
+      "lift_m": 0.038428435374588676,
+      "crouch_m": 0.009190276760331658,
+      "ref_amp": 0.891625,
+      "speed_gain": 1.0507173469626425,
+      "cadence_steps_per_s": 1.5384615384615383,
+      "swing_s": 0.5850000000000001
+     }
+    },
+    "reference_sweep": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v22/results/retime_reference_sweep.json",
+    "ankle_files": [
+     "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/calibration/ankle_clearance_20261207/ankle_clearance_left_id5_20261207_130901.json",
+     "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/calibration/ankle_clearance_20261207/ankle_clearance_right_id1_20261207_130901.json"
+    ],
+    "ankle_interval_deg": {
+     "3": [
+      -19.68,
+      18.96
+     ],
+     "7": [
+      -19.68,
+      18.96
+     ]
+    },
+    "powered_ankle_window_deg": [
+     -19.68,
+     18.96
+    ],
+    "pi_protections": {
+     "tilt_deg": 15.0,
+     "gyro": 3.0,
+     "heading_deg": 20.0,
+     "lag_deg": 6.0,
+     "lag_s": 0.6,
+     "jump_rad": 0.12
+    },
+    "kg": 1.76,
+    "seconds": 15.0,
+    "seeds": {
+     "DEV": 23100000,
+     "TRAIN": 23300000,
+     "FINAL": 23500000
+    },
+    "reference_gait": {
+     "V21": {
+      "toe_apex_mm": {
+       "phys_left": 36.0,
+       "phys_right": 33.0
+      },
+      "ankle_lift_mm": 17.6,
+      "step_mm": 31.0
+     },
+     "V13": {
+      "toe_apex_mm": {
+       "phys_left": 25.0,
+       "phys_right": 24.0
+      },
+      "ankle_lift_mm": 13.9,
+      "step_mm": 23.0
+     }
+    },
+    "min_retained (pre-registered before any V22 checkpoint exists)": {
+     "toe_apex_mm": {
+      "phys_left": 31.6,
+      "phys_right": 29.4
+     },
+     "step_mm": 27.8,
+     "ankle_lift_mm": 16.12
+    },
+    "retain_frac": 0.6,
+    "written": "2026-12-08 00:32:13"
+   }
+  },
+  "P1_frozen_retime": {
+   "started": "2026-12-08 00:32:13",
+   "done": true,
+   "ended": "2026-12-08 00:33:03",
+   "out": {
+    "training_pattern": "R1",
+    "best_frozen_retiming": "V21_R1",
+    "rule": "among R1-R3: worse-surface completion at 0.025, then 0.05, then faster cadence",
+    "keys": {
+     "R0": [
+      0.0,
+      0.0,
+      3.8947694890975515
+     ],
+     "R1": [
+      0.0,
+      0.0,
+      1.7391304347826089
+     ],
+     "R2": [
+      0.0,
+      0.0,
+      1.5384615384615383
+     ],
+     "R3": [
+      0.0,
+      0.0,
+      1.5384615384615383
+     ]
+    }
+   }
+  },
+  "P2_train": {
+   "started": "2026-12-08 00:33:03",
+   "done": true,
+   "ended": "2026-12-08 08:33:09",
+   "out": {
+    "final": {
+     "steps": 39155013,
+     "stem": "experiments/walk_v22/runs/v22_20261208/train/final/v22_final_39155k"
+    },
+    "checkpoints": [
+     {
+      "steps": 500004,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_500k",
+      "at": "00:38:58",
+      "cur": 0.1,
+      "recent": {
+       "steps": 500004,
+       "at": "00:38:58",
+       "sps": 1424.7,
+       "episodes": 400,
+       "cur": 0.1,
+       "at_level_n": 347,
+       "at_level_completed": 0.48703170028818443,
+       "at_level_apex_worse_foot_mm": 37.95738925176685,
+       "cur_next": 0.1,
+       "completed": 0.5075,
+       "stops": {
+        "tilt": 185,
+        "broke": 4,
+        "heading": 8
+       },
+       "launch_stops": 66,
+       "lat_cm_per_m_med": 13.409016441804486,
+       "dist_m_med": 1.00782525111304,
+       "toe_L": 42.599672790356905,
+       "toe_R": 43.31746646944026,
+       "step_L": 35.94877014668246,
+       "step_R": 26.717529900626765,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 1000008,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_1000k",
+      "at": "00:45:39",
+      "cur": 0.1,
+      "recent": {
+       "steps": 1000008,
+       "at": "00:45:39",
+       "sps": 1330.3,
+       "episodes": 400,
+       "cur": 0.1,
+       "at_level_n": 331,
+       "at_level_completed": 0.5105740181268882,
+       "at_level_apex_worse_foot_mm": 40.398421099638334,
+       "cur_next": 0.1,
+       "completed": 0.555,
+       "stops": {
+        "tilt": 169,
+        "broke": 1,
+        "heading": 8
+       },
+       "launch_stops": 60,
+       "lat_cm_per_m_med": 14.319947595477721,
+       "dist_m_med": 1.1083265820183534,
+       "toe_L": 43.90774767342711,
+       "toe_R": 43.98863962180145,
+       "step_L": 34.53774745986163,
+       "step_R": 27.984543825035537,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 1500003,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_1500k",
+      "at": "00:52:00",
+      "cur": 0.15,
+      "recent": {
+       "steps": 1500003,
+       "at": "00:52:00",
+       "sps": 1324.5,
+       "episodes": 216,
+       "cur": 0.15,
+       "at_level_n": 147,
+       "at_level_completed": 0.29931972789115646,
+       "at_level_apex_worse_foot_mm": 39.51933023863929,
+       "cur_next": 0.15,
+       "completed": 0.42592592592592593,
+       "stops": {
+        "tilt": 110,
+        "broke": 3,
+        "heading": 11
+       },
+       "launch_stops": 49,
+       "lat_cm_per_m_med": 14.672854605179909,
+       "dist_m_med": 0.6718230333629641,
+       "toe_L": 45.887577073265106,
+       "toe_R": 43.53799685064851,
+       "step_L": 32.50353941187616,
+       "step_R": 32.346632673862196,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 2000007,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_2000k",
+      "at": "00:59:45",
+      "cur": 0.15,
+      "recent": {
+       "steps": 2000007,
+       "at": "00:59:45",
+       "sps": 1251.6,
+       "episodes": 400,
+       "cur": 0.15,
+       "at_level_n": 290,
+       "at_level_completed": 0.4103448275862069,
+       "at_level_apex_worse_foot_mm": 39.55100856211368,
+       "cur_next": 0.15,
+       "completed": 0.5,
+       "stops": {
+        "heading": 11,
+        "tilt": 187,
+        "broke": 2
+       },
+       "launch_stops": 67,
+       "lat_cm_per_m_med": 13.967229660143607,
+       "dist_m_med": 1.0725897199907992,
+       "toe_L": 44.03986101291626,
+       "toe_R": 43.93327598896602,
+       "step_L": 34.2108422323617,
+       "step_R": 29.674978715245956,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 2500002,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_2500k",
+      "at": "01:08:18",
+      "cur": 0.15,
+      "recent": {
+       "steps": 2500002,
+       "at": "01:08:18",
+       "sps": 1184.5,
+       "episodes": 400,
+       "cur": 0.15,
+       "at_level_n": 306,
+       "at_level_completed": 0.4084967320261438,
+       "at_level_apex_worse_foot_mm": 39.91072293040233,
+       "cur_next": 0.15,
+       "completed": 0.4525,
+       "stops": {
+        "tilt": 204,
+        "broke": 3,
+        "heading": 12
+       },
+       "launch_stops": 60,
+       "lat_cm_per_m_med": 14.27477250339835,
+       "dist_m_med": 0.8485411709035235,
+       "toe_L": 45.05536165392437,
+       "toe_R": 43.209066821839265,
+       "step_L": 34.189990488758255,
+       "step_R": 31.936875601372893,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 3000006,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_3000k",
+      "at": "01:17:07",
+      "cur": 0.15,
+      "recent": {
+       "steps": 3000006,
+       "at": "01:17:07",
+       "sps": 1136.5,
+       "episodes": 400,
+       "cur": 0.15,
+       "at_level_n": 360,
+       "at_level_completed": 0.4722222222222222,
+       "at_level_apex_worse_foot_mm": 40.7563500346335,
+       "cur_next": 0.15,
+       "completed": 0.51,
+       "stops": {
+        "heading": 12,
+        "tilt": 179,
+        "broke": 5
+       },
+       "launch_stops": 60,
+       "lat_cm_per_m_med": 12.813331103118598,
+       "dist_m_med": 1.055341085637783,
+       "toe_L": 45.20110091914649,
+       "toe_R": 44.40377769135445,
+       "step_L": 34.057779354061665,
+       "step_R": 31.219035991549106,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 3500001,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_3500k",
+      "at": "01:25:55",
+      "cur": 0.15,
+      "recent": {
+       "steps": 3500001,
+       "at": "01:25:55",
+       "sps": 1105.0,
+       "episodes": 400,
+       "cur": 0.15,
+       "at_level_n": 303,
+       "at_level_completed": 0.44554455445544555,
+       "at_level_apex_worse_foot_mm": 41.052304537226554,
+       "cur_next": 0.15,
+       "completed": 0.4975,
+       "stops": {
+        "heading": 15,
+        "tilt": 178,
+        "broke": 8
+       },
+       "launch_stops": 53,
+       "lat_cm_per_m_med": 13.231293977014682,
+       "dist_m_med": 1.0256845368750829,
+       "toe_L": 45.487416582016905,
+       "toe_R": 44.95180885264742,
+       "step_L": 33.899728223155144,
+       "step_R": 32.52641243653564,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 4000005,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_4000k",
+      "at": "01:33:20",
+      "cur": 0.15,
+      "recent": {
+       "steps": 4000005,
+       "at": "01:33:20",
+       "sps": 1107.0,
+       "episodes": 400,
+       "cur": 0.15,
+       "at_level_n": 352,
+       "at_level_completed": 0.45738636363636365,
+       "at_level_apex_worse_foot_mm": 41.351797182302285,
+       "cur_next": 0.15,
+       "completed": 0.495,
+       "stops": {
+        "tilt": 184,
+        "broke": 5,
+        "heading": 13
+       },
+       "launch_stops": 46,
+       "lat_cm_per_m_med": 14.629571552016033,
+       "dist_m_med": 0.9950620726938934,
+       "toe_L": 46.121660565467266,
+       "toe_R": 45.39112476354427,
+       "step_L": 33.98803727602636,
+       "step_R": 31.195944502102037,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 4500000,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_4500k",
+      "at": "01:40:11",
+      "cur": 0.15,
+      "recent": {
+       "steps": 4500000,
+       "at": "01:40:11",
+       "sps": 1118.4,
+       "episodes": 400,
+       "cur": 0.15,
+       "at_level_n": 299,
+       "at_level_completed": 0.4983277591973244,
+       "at_level_apex_worse_foot_mm": 41.63804263810754,
+       "cur_next": 0.15,
+       "completed": 0.56,
+       "stops": {
+        "tilt": 163,
+        "broke": 4,
+        "heading": 9
+       },
+       "launch_stops": 46,
+       "lat_cm_per_m_med": 14.986697627208809,
+       "dist_m_med": 1.2510859896650495,
+       "toe_L": 47.11342243716095,
+       "toe_R": 45.01774881371431,
+       "step_L": 35.9971265371187,
+       "step_R": 31.47245021181968,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 5000004,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_5000k",
+      "at": "01:47:00",
+      "cur": 0.15,
+      "recent": {
+       "steps": 5000004,
+       "at": "01:47:00",
+       "sps": 1128.0,
+       "episodes": 400,
+       "cur": 0.15,
+       "at_level_n": 323,
+       "at_level_completed": 0.5882352941176471,
+       "at_level_apex_worse_foot_mm": 40.60750034034646,
+       "cur_next": 0.15,
+       "completed": 0.61,
+       "stops": {
+        "tilt": 139,
+        "broke": 5,
+        "heading": 12
+       },
+       "launch_stops": 43,
+       "lat_cm_per_m_med": 11.681092854177946,
+       "dist_m_med": 1.1889582803075087,
+       "toe_L": 45.27032970965324,
+       "toe_R": 45.33096989904779,
+       "step_L": 35.29592560136315,
+       "step_R": 32.31042585431749,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 5500008,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_5500k",
+      "at": "01:53:59",
+      "cur": 0.15,
+      "recent": {
+       "steps": 5500008,
+       "at": "01:53:59",
+       "sps": 1133.6,
+       "episodes": 400,
+       "cur": 0.15,
+       "at_level_n": 319,
+       "at_level_completed": 0.5517241379310345,
+       "at_level_apex_worse_foot_mm": 40.69225043132131,
+       "cur_next": 0.15,
+       "completed": 0.59,
+       "stops": {
+        "tilt": 152,
+        "broke": 3,
+        "heading": 9
+       },
+       "launch_stops": 45,
+       "lat_cm_per_m_med": 12.608432266813706,
+       "dist_m_med": 1.1722253062883135,
+       "toe_L": 46.04971283341236,
+       "toe_R": 44.528273633683476,
+       "step_L": 35.603707512732214,
+       "step_R": 30.425726580612885,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 6000003,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_6000k",
+      "at": "02:00:18",
+      "cur": 0.15,
+      "recent": {
+       "steps": 6000003,
+       "at": "02:00:18",
+       "sps": 1147.0,
+       "episodes": 400,
+       "cur": 0.15,
+       "at_level_n": 331,
+       "at_level_completed": 0.5649546827794562,
+       "at_level_apex_worse_foot_mm": 41.186768970957075,
+       "cur_next": 0.15,
+       "completed": 0.58,
+       "stops": {
+        "heading": 15,
+        "tilt": 145,
+        "broke": 8
+       },
+       "launch_stops": 27,
+       "lat_cm_per_m_med": 12.307761725481086,
+       "dist_m_med": 1.2127677325570692,
+       "toe_L": 45.05671915332216,
+       "toe_R": 45.24234524576903,
+       "step_L": 34.06550210040225,
+       "step_R": 33.6330367280713,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 6500007,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_6500k",
+      "at": "02:07:08",
+      "cur": 0.2,
+      "recent": {
+       "steps": 6500007,
+       "at": "02:07:08",
+       "sps": 1152.4,
+       "episodes": 400,
+       "cur": 0.15,
+       "at_level_n": 333,
+       "at_level_completed": 0.6036036036036037,
+       "at_level_apex_worse_foot_mm": 39.0922711981174,
+       "cur_next": 0.2,
+       "completed": 0.62,
+       "stops": {
+        "tilt": 146,
+        "broke": 1,
+        "heading": 5
+       },
+       "launch_stops": 36,
+       "lat_cm_per_m_med": 12.046350018738671,
+       "dist_m_med": 1.3173330907346092,
+       "toe_L": 43.85101359090196,
+       "toe_R": 42.726961035064974,
+       "step_L": 35.084478901929764,
+       "step_R": 34.42579488928525,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 7000002,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_7000k",
+      "at": "02:13:25",
+      "cur": 0.2,
+      "recent": {
+       "steps": 7000002,
+       "at": "02:13:25",
+       "sps": 1163.2,
+       "episodes": 400,
+       "cur": 0.2,
+       "at_level_n": 305,
+       "at_level_completed": 0.4163934426229508,
+       "at_level_apex_worse_foot_mm": 38.030330017798704,
+       "cur_next": 0.2,
+       "completed": 0.46,
+       "stops": {
+        "tilt": 206,
+        "broke": 3,
+        "heading": 7
+       },
+       "launch_stops": 62,
+       "lat_cm_per_m_med": 11.284530004283393,
+       "dist_m_med": 0.879946091548832,
+       "toe_L": 42.72648931637259,
+       "toe_R": 41.07852909942801,
+       "step_L": 34.36118804775835,
+       "step_R": 32.90583620071627,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 7500006,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_7500k",
+      "at": "02:19:48",
+      "cur": 0.2,
+      "recent": {
+       "steps": 7500006,
+       "at": "02:19:48",
+       "sps": 1171.8,
+       "episodes": 400,
+       "cur": 0.2,
+       "at_level_n": 331,
+       "at_level_completed": 0.5317220543806647,
+       "at_level_apex_worse_foot_mm": 37.15336110667981,
+       "cur_next": 0.2,
+       "completed": 0.54,
+       "stops": {
+        "tilt": 173,
+        "broke": 3,
+        "heading": 8
+       },
+       "launch_stops": 48,
+       "lat_cm_per_m_med": 11.56779484998631,
+       "dist_m_med": 1.1159259445239464,
+       "toe_L": 41.975654994189426,
+       "toe_R": 41.29666394762676,
+       "step_L": 35.111123879481205,
+       "step_R": 32.17574241406926,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 8000001,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_8000k",
+      "at": "02:26:02",
+      "cur": 0.2,
+      "recent": {
+       "steps": 8000001,
+       "at": "02:26:02",
+       "sps": 1180.8,
+       "episodes": 400,
+       "cur": 0.2,
+       "at_level_n": 313,
+       "at_level_completed": 0.5207667731629393,
+       "at_level_apex_worse_foot_mm": 36.73530800209984,
+       "cur_next": 0.2,
+       "completed": 0.5625,
+       "stops": {
+        "heading": 3,
+        "tilt": 170,
+        "broke": 2
+       },
+       "launch_stops": 52,
+       "lat_cm_per_m_med": 11.858780136547143,
+       "dist_m_med": 1.15377057135302,
+       "toe_L": 40.63876883214992,
+       "toe_R": 39.83527168238228,
+       "step_L": 36.35591690343213,
+       "step_R": 31.884934542838195,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 8500005,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_8500k",
+      "at": "02:32:19",
+      "cur": 0.2,
+      "recent": {
+       "steps": 8500005,
+       "at": "02:32:19",
+       "sps": 1188.6,
+       "episodes": 400,
+       "cur": 0.2,
+       "at_level_n": 326,
+       "at_level_completed": 0.5460122699386503,
+       "at_level_apex_worse_foot_mm": 35.70197560446239,
+       "cur_next": 0.2,
+       "completed": 0.585,
+       "stops": {
+        "tilt": 162,
+        "heading": 4
+       },
+       "launch_stops": 43,
+       "lat_cm_per_m_med": 11.29296521063402,
+       "dist_m_med": 1.192103430917441,
+       "toe_L": 40.94450115700433,
+       "toe_R": 39.45123551525649,
+       "step_L": 33.82199745701966,
+       "step_R": 33.71891262783149,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 9000000,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_9000k",
+      "at": "02:38:50",
+      "cur": 0.2,
+      "recent": {
+       "steps": 9000000,
+       "at": "02:38:50",
+       "sps": 1193.1,
+       "episodes": 400,
+       "cur": 0.2,
+       "at_level_n": 324,
+       "at_level_completed": 0.558641975308642,
+       "at_level_apex_worse_foot_mm": 36.19963287992391,
+       "cur_next": 0.2,
+       "completed": 0.585,
+       "stops": {
+        "gyro": 1,
+        "tilt": 152,
+        "broke": 4,
+        "heading": 9
+       },
+       "launch_stops": 36,
+       "lat_cm_per_m_med": 12.648880346259915,
+       "dist_m_med": 1.218706736056487,
+       "toe_L": 41.439925532810165,
+       "toe_R": 39.195045576316005,
+       "step_L": 35.790187109227176,
+       "step_R": 33.617098375337676,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 9500004,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_9500k",
+      "at": "02:45:27",
+      "cur": 0.2,
+      "recent": {
+       "steps": 9500004,
+       "at": "02:45:27",
+       "sps": 1196.5,
+       "episodes": 400,
+       "cur": 0.2,
+       "at_level_n": 329,
+       "at_level_completed": 0.5683890577507599,
+       "at_level_apex_worse_foot_mm": 34.53356305239908,
+       "cur_next": 0.2,
+       "completed": 0.5975,
+       "stops": {
+        "tilt": 155,
+        "broke": 1,
+        "heading": 5
+       },
+       "launch_stops": 55,
+       "lat_cm_per_m_med": 11.599158334519213,
+       "dist_m_med": 1.263880669214335,
+       "toe_L": 40.96507961920959,
+       "toe_R": 37.59985277750586,
+       "step_L": 36.55985418490919,
+       "step_R": 33.95708135733301,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 10000008,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_10000k",
+      "at": "02:52:03",
+      "cur": 0.2,
+      "recent": {
+       "steps": 10000008,
+       "at": "02:52:03",
+       "sps": 1199.7,
+       "episodes": 400,
+       "cur": 0.2,
+       "at_level_n": 303,
+       "at_level_completed": 0.5907590759075908,
+       "at_level_apex_worse_foot_mm": 34.71583139658704,
+       "cur_next": 0.2,
+       "completed": 0.635,
+       "stops": {
+        "tilt": 139,
+        "broke": 1,
+        "heading": 6
+       },
+       "launch_stops": 35,
+       "lat_cm_per_m_med": 11.784100992475878,
+       "dist_m_med": 1.287969888508813,
+       "toe_L": 38.57350510922255,
+       "toe_R": 37.842841778181935,
+       "step_L": 34.78400375557336,
+       "step_R": 34.87341171774818,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 10500003,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_10500k",
+      "at": "02:58:50",
+      "cur": 0.25,
+      "recent": {
+       "steps": 10500003,
+       "at": "02:58:50",
+       "sps": 1201.0,
+       "episodes": 400,
+       "cur": 0.2,
+       "at_level_n": 318,
+       "at_level_completed": 0.6132075471698113,
+       "at_level_apex_worse_foot_mm": 34.1907912629015,
+       "cur_next": 0.25,
+       "completed": 0.66,
+       "stops": {
+        "heading": 5,
+        "tilt": 129,
+        "broke": 2
+       },
+       "launch_stops": 35,
+       "lat_cm_per_m_med": 11.17208406072755,
+       "dist_m_med": 1.3525348193977487,
+       "toe_L": 38.13869876490432,
+       "toe_R": 37.46274702469342,
+       "step_L": 33.436315615014294,
+       "step_R": 39.6854996473475,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 11000007,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_11000k",
+      "at": "03:05:21",
+      "cur": 0.25,
+      "recent": {
+       "steps": 11000007,
+       "at": "03:05:21",
+       "sps": 1204.3,
+       "episodes": 400,
+       "cur": 0.25,
+       "at_level_n": 321,
+       "at_level_completed": 0.40809968847352024,
+       "at_level_apex_worse_foot_mm": 33.39649044524998,
+       "cur_next": 0.25,
+       "completed": 0.485,
+       "stops": {
+        "heading": 8,
+        "tilt": 195,
+        "gyro": 1,
+        "broke": 2
+       },
+       "launch_stops": 69,
+       "lat_cm_per_m_med": 11.141277789070248,
+       "dist_m_med": 0.8945534302275447,
+       "toe_L": 38.50906494451765,
+       "toe_R": 37.943897656318896,
+       "step_L": 34.277641988762305,
+       "step_R": 33.60555674469617,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 11500002,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_11500k",
+      "at": "03:11:39",
+      "cur": 0.25,
+      "recent": {
+       "steps": 11500002,
+       "at": "03:11:39",
+       "sps": 1209.0,
+       "episodes": 400,
+       "cur": 0.25,
+       "at_level_n": 289,
+       "at_level_completed": 0.4671280276816609,
+       "at_level_apex_worse_foot_mm": 34.308275056877775,
+       "cur_next": 0.25,
+       "completed": 0.5475,
+       "stops": {
+        "tilt": 169,
+        "heading": 12
+       },
+       "launch_stops": 62,
+       "lat_cm_per_m_med": 13.286487734855793,
+       "dist_m_med": 1.0831094036659203,
+       "toe_L": 39.901238620604346,
+       "toe_R": 38.814643891489396,
+       "step_L": 32.835372121583845,
+       "step_R": 34.83958244138399,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 12000006,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_12000k",
+      "at": "03:17:53",
+      "cur": 0.25,
+      "recent": {
+       "steps": 12000006,
+       "at": "03:17:53",
+       "sps": 1213.9,
+       "episodes": 400,
+       "cur": 0.25,
+       "at_level_n": 324,
+       "at_level_completed": 0.5524691358024691,
+       "at_level_apex_worse_foot_mm": 34.371944703048634,
+       "cur_next": 0.25,
+       "completed": 0.5825,
+       "stops": {
+        "gyro": 1,
+        "tilt": 158,
+        "heading": 8
+       },
+       "launch_stops": 44,
+       "lat_cm_per_m_med": 12.542062204792346,
+       "dist_m_med": 1.1481095857669437,
+       "toe_L": 39.74859128006117,
+       "toe_R": 38.474696671211674,
+       "step_L": 34.85732403549709,
+       "step_R": 34.61900300644807,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 12500001,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_12500k",
+      "at": "03:24:40",
+      "cur": 0.25,
+      "recent": {
+       "steps": 12500001,
+       "at": "03:24:40",
+       "sps": 1214.4,
+       "episodes": 400,
+       "cur": 0.25,
+       "at_level_n": 321,
+       "at_level_completed": 0.5420560747663551,
+       "at_level_apex_worse_foot_mm": 34.52548486630038,
+       "cur_next": 0.25,
+       "completed": 0.5575,
+       "stops": {
+        "tilt": 163,
+        "heading": 14
+       },
+       "launch_stops": 58,
+       "lat_cm_per_m_med": 13.01423955705775,
+       "dist_m_med": 1.1153350908153585,
+       "toe_L": 40.26160766248721,
+       "toe_R": 38.152011834844046,
+       "step_L": 34.97055771718058,
+       "step_R": 34.48143432776652,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 13000005,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_13000k",
+      "at": "03:31:17",
+      "cur": 0.25,
+      "recent": {
+       "steps": 13000005,
+       "at": "03:31:16",
+       "sps": 1216.2,
+       "episodes": 400,
+       "cur": 0.25,
+       "at_level_n": 306,
+       "at_level_completed": 0.545751633986928,
+       "at_level_apex_worse_foot_mm": 35.42296241985656,
+       "cur_next": 0.25,
+       "completed": 0.5875,
+       "stops": {
+        "gyro": 1,
+        "tilt": 151,
+        "heading": 13
+       },
+       "launch_stops": 52,
+       "lat_cm_per_m_med": 12.048982018884434,
+       "dist_m_med": 1.1338324063844158,
+       "toe_L": 39.99998812754794,
+       "toe_R": 40.1175397447647,
+       "step_L": 35.671323421976936,
+       "step_R": 33.52165445255018,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 13500000,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_13500k",
+      "at": "03:38:11",
+      "cur": 0.25,
+      "recent": {
+       "steps": 13500000,
+       "at": "03:38:11",
+       "sps": 1215.8,
+       "episodes": 400,
+       "cur": 0.25,
+       "at_level_n": 331,
+       "at_level_completed": 0.5649546827794562,
+       "at_level_apex_worse_foot_mm": 36.23348362145698,
+       "cur_next": 0.25,
+       "completed": 0.61,
+       "stops": {
+        "tilt": 150,
+        "heading": 6
+       },
+       "launch_stops": 41,
+       "lat_cm_per_m_med": 13.144429009148386,
+       "dist_m_med": 1.2223551758750517,
+       "toe_L": 40.193439047339425,
+       "toe_R": 40.29741538548773,
+       "step_L": 34.8503265797406,
+       "step_R": 37.084064554226536,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 14000004,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_14000k",
+      "at": "03:44:13",
+      "cur": 0.3,
+      "recent": {
+       "steps": 14000004,
+       "at": "03:44:13",
+       "sps": 1221.0,
+       "episodes": 400,
+       "cur": 0.3,
+       "at_level_n": 338,
+       "at_level_completed": 0.40532544378698226,
+       "at_level_apex_worse_foot_mm": 35.768338840282674,
+       "cur_next": 0.3,
+       "completed": 0.4625,
+       "stops": {
+        "tilt": 202,
+        "heading": 13
+       },
+       "launch_stops": 99,
+       "lat_cm_per_m_med": 12.709101120574157,
+       "dist_m_med": 0.8659598322576203,
+       "toe_L": 41.61598331265137,
+       "toe_R": 40.0622345835244,
+       "step_L": 34.42707658100316,
+       "step_R": 33.82284044771708,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 14500008,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_14500k",
+      "at": "03:50:20",
+      "cur": 0.3,
+      "recent": {
+       "steps": 14500008,
+       "at": "03:50:20",
+       "sps": 1225.4,
+       "episodes": 400,
+       "cur": 0.3,
+       "at_level_n": 312,
+       "at_level_completed": 0.3525641025641026,
+       "at_level_apex_worse_foot_mm": 34.951491646817,
+       "cur_next": 0.3,
+       "completed": 0.41,
+       "stops": {
+        "tilt": 217,
+        "heading": 19
+       },
+       "launch_stops": 113,
+       "lat_cm_per_m_med": 12.786178640225772,
+       "dist_m_med": 0.681617878739926,
+       "toe_L": 41.9369798276353,
+       "toe_R": 39.64340436911258,
+       "step_L": 33.047827067333046,
+       "step_R": 36.09905399694088,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 15000003,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_15000k",
+      "at": "03:57:31",
+      "cur": 0.3,
+      "recent": {
+       "steps": 15000003,
+       "at": "03:57:31",
+       "sps": 1223.1,
+       "episodes": 400,
+       "cur": 0.3,
+       "at_level_n": 332,
+       "at_level_completed": 0.3885542168674699,
+       "at_level_apex_worse_foot_mm": 35.04765014244068,
+       "cur_next": 0.3,
+       "completed": 0.4475,
+       "stops": {
+        "tilt": 202,
+        "heading": 19
+       },
+       "launch_stops": 117,
+       "lat_cm_per_m_med": 14.362315581828778,
+       "dist_m_med": 0.7587111677739649,
+       "toe_L": 40.34284757114324,
+       "toe_R": 39.14966829305787,
+       "step_L": 30.26319202462426,
+       "step_R": 33.844175236914,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 15500007,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_15500k",
+      "at": "04:04:25",
+      "cur": 0.3,
+      "recent": {
+       "steps": 15500007,
+       "at": "04:04:25",
+       "sps": 1222.6,
+       "episodes": 400,
+       "cur": 0.3,
+       "at_level_n": 319,
+       "at_level_completed": 0.46394984326018807,
+       "at_level_apex_worse_foot_mm": 37.31366689975705,
+       "cur_next": 0.3,
+       "completed": 0.5125,
+       "stops": {
+        "gyro": 1,
+        "tilt": 179,
+        "broke": 1,
+        "heading": 14
+       },
+       "launch_stops": 63,
+       "lat_cm_per_m_med": 13.805572368573793,
+       "dist_m_med": 1.0412092161717499,
+       "toe_L": 42.4128783704613,
+       "toe_R": 41.75795859680141,
+       "step_L": 32.80800391531027,
+       "step_R": 36.13540758686744,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 16000002,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_16000k",
+      "at": "04:15:18",
+      "cur": 0.3,
+      "recent": {
+       "steps": 16000002,
+       "at": "04:15:18",
+       "sps": 1200.2,
+       "episodes": 400,
+       "cur": 0.3,
+       "at_level_n": 299,
+       "at_level_completed": 0.5451505016722408,
+       "at_level_apex_worse_foot_mm": 37.33302989529828,
+       "cur_next": 0.3,
+       "completed": 0.575,
+       "stops": {
+        "tilt": 151,
+        "broke": 1,
+        "heading": 18
+       },
+       "launch_stops": 63,
+       "lat_cm_per_m_med": 13.078865588372746,
+       "dist_m_med": 1.1315286403828932,
+       "toe_L": 41.96006885961917,
+       "toe_R": 40.678309879856286,
+       "step_L": 36.21899924194702,
+       "step_R": 32.28014115057796,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 16500006,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_16500k",
+      "at": "04:22:50",
+      "cur": 0.3,
+      "recent": {
+       "steps": 16500006,
+       "at": "04:22:50",
+       "sps": 1197.2,
+       "episodes": 400,
+       "cur": 0.3,
+       "at_level_n": 326,
+       "at_level_completed": 0.5736196319018405,
+       "at_level_apex_worse_foot_mm": 36.30051209970033,
+       "cur_next": 0.3,
+       "completed": 0.615,
+       "stops": {
+        "tilt": 138,
+        "heading": 16
+       },
+       "launch_stops": 53,
+       "lat_cm_per_m_med": 12.677410577002725,
+       "dist_m_med": 1.2116197647895555,
+       "toe_L": 40.434515319669835,
+       "toe_R": 40.50530722265111,
+       "step_L": 34.77967301738088,
+       "step_R": 33.16686182290977,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 17000001,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_17000k",
+      "at": "04:28:15",
+      "cur": 0.35,
+      "recent": {
+       "steps": 17000001,
+       "at": "04:28:15",
+       "sps": 1205.0,
+       "episodes": 206,
+       "cur": 0.35,
+       "at_level_n": 157,
+       "at_level_completed": 0.42038216560509556,
+       "at_level_apex_worse_foot_mm": 36.59576065134003,
+       "cur_next": 0.35,
+       "completed": 0.48058252427184467,
+       "stops": {
+        "tilt": 100,
+        "heading": 7
+       },
+       "launch_stops": 37,
+       "lat_cm_per_m_med": 16.465351152487465,
+       "dist_m_med": 0.8910125895040943,
+       "toe_L": 40.16912713365926,
+       "toe_R": 41.39133842186081,
+       "step_L": 32.34784598922202,
+       "step_R": 33.47802982753832,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 17500005,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_17500k",
+      "at": "04:33:51",
+      "cur": 0.35,
+      "recent": {
+       "steps": 17500005,
+       "at": "04:33:51",
+       "sps": 1211.6,
+       "episodes": 400,
+       "cur": 0.35,
+       "at_level_n": 304,
+       "at_level_completed": 0.3848684210526316,
+       "at_level_apex_worse_foot_mm": 36.975354223128036,
+       "cur_next": 0.35,
+       "completed": 0.46,
+       "stops": {
+        "tilt": 197,
+        "heading": 19
+       },
+       "launch_stops": 89,
+       "lat_cm_per_m_med": 16.03671003070233,
+       "dist_m_med": 0.8324482615449764,
+       "toe_L": 41.821982110758036,
+       "toe_R": 40.74542122809338,
+       "step_L": 33.898293516655656,
+       "step_R": 27.989212315723613,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 18000000,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_18000k",
+      "at": "04:39:27",
+      "cur": 0.35,
+      "recent": {
+       "steps": 18000000,
+       "at": "04:39:27",
+       "sps": 1217.9,
+       "episodes": 400,
+       "cur": 0.35,
+       "at_level_n": 328,
+       "at_level_completed": 0.4969512195121951,
+       "at_level_apex_worse_foot_mm": 39.18851760283569,
+       "cur_next": 0.35,
+       "completed": 0.535,
+       "stops": {
+        "gyro": 1,
+        "tilt": 174,
+        "heading": 11
+       },
+       "launch_stops": 71,
+       "lat_cm_per_m_med": 13.946648324543611,
+       "dist_m_med": 1.0916780255401735,
+       "toe_L": 43.07997575777142,
+       "toe_R": 42.48681668007881,
+       "step_L": 32.71103212999226,
+       "step_R": 31.086808620262964,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 18500004,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_18500k",
+      "at": "04:45:01",
+      "cur": 0.35,
+      "recent": {
+       "steps": 18500004,
+       "at": "04:45:01",
+       "sps": 1224.0,
+       "episodes": 400,
+       "cur": 0.35,
+       "at_level_n": 328,
+       "at_level_completed": 0.5396341463414634,
+       "at_level_apex_worse_foot_mm": 40.16145060807087,
+       "cur_next": 0.35,
+       "completed": 0.5775,
+       "stops": {
+        "tilt": 147,
+        "broke": 1,
+        "heading": 21
+       },
+       "launch_stops": 60,
+       "lat_cm_per_m_med": 16.23918798260366,
+       "dist_m_med": 1.1450197512520122,
+       "toe_L": 44.328545776203214,
+       "toe_R": 42.6792373684375,
+       "step_L": 36.55512088459065,
+       "step_R": 26.448734689053985,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 19000008,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_19000k",
+      "at": "04:50:32",
+      "cur": 0.35,
+      "recent": {
+       "steps": 19000008,
+       "at": "04:50:32",
+       "sps": 1230.2,
+       "episodes": 400,
+       "cur": 0.35,
+       "at_level_n": 324,
+       "at_level_completed": 0.5277777777777778,
+       "at_level_apex_worse_foot_mm": 40.511714860310434,
+       "cur_next": 0.35,
+       "completed": 0.5775,
+       "stops": {
+        "tilt": 151,
+        "heading": 18
+       },
+       "launch_stops": 47,
+       "lat_cm_per_m_med": 15.12701791015002,
+       "dist_m_med": 1.144628362515132,
+       "toe_L": 45.831361756835136,
+       "toe_R": 43.21588875695109,
+       "step_L": 36.48932570791026,
+       "step_R": 32.329513393708844,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 19500003,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_19500k",
+      "at": "04:56:02",
+      "cur": 0.35,
+      "recent": {
+       "steps": 19500003,
+       "at": "04:56:02",
+       "sps": 1236.2,
+       "episodes": 400,
+       "cur": 0.35,
+       "at_level_n": 316,
+       "at_level_completed": 0.5316455696202531,
+       "at_level_apex_worse_foot_mm": 39.94966815734077,
+       "cur_next": 0.35,
+       "completed": 0.56,
+       "stops": {
+        "tilt": 163,
+        "heading": 13
+       },
+       "launch_stops": 50,
+       "lat_cm_per_m_med": 15.39199347586272,
+       "dist_m_med": 1.138877101667872,
+       "toe_L": 44.4383321042963,
+       "toe_R": 42.66829532930532,
+       "step_L": 34.45157816933586,
+       "step_R": 31.863739083605758,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 20000007,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_20000k",
+      "at": "05:01:32",
+      "cur": 0.35,
+      "recent": {
+       "steps": 20000007,
+       "at": "05:01:32",
+       "sps": 1241.9,
+       "episodes": 400,
+       "cur": 0.35,
+       "at_level_n": 330,
+       "at_level_completed": 0.5696969696969697,
+       "at_level_apex_worse_foot_mm": 41.214182477799994,
+       "cur_next": 0.35,
+       "completed": 0.6,
+       "stops": {
+        "tilt": 143,
+        "heading": 17
+       },
+       "launch_stops": 50,
+       "lat_cm_per_m_med": 16.011371644625687,
+       "dist_m_med": 1.1786996731429342,
+       "toe_L": 46.307683980691834,
+       "toe_R": 43.86400602365978,
+       "step_L": 34.06951650781474,
+       "step_R": 32.21684015569083,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 20500002,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_20500k",
+      "at": "05:07:10",
+      "cur": 0.4,
+      "recent": {
+       "steps": 20500002,
+       "at": "05:07:10",
+       "sps": 1246.7,
+       "episodes": 400,
+       "cur": 0.4,
+       "at_level_n": 319,
+       "at_level_completed": 0.38557993730407525,
+       "at_level_apex_worse_foot_mm": 42.104745665912105,
+       "cur_next": 0.4,
+       "completed": 0.4425,
+       "stops": {
+        "tilt": 207,
+        "heading": 16
+       },
+       "launch_stops": 79,
+       "lat_cm_per_m_med": 16.796167432030714,
+       "dist_m_med": 0.7235627343416845,
+       "toe_L": 46.944754073758375,
+       "toe_R": 46.48612467493071,
+       "step_L": 33.69821032899677,
+       "step_R": 28.512675527837985,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 21000006,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_21000k",
+      "at": "05:12:53",
+      "cur": 0.4,
+      "recent": {
+       "steps": 21000006,
+       "at": "05:12:53",
+       "sps": 1251.1,
+       "episodes": 400,
+       "cur": 0.4,
+       "at_level_n": 301,
+       "at_level_completed": 0.38870431893687707,
+       "at_level_apex_worse_foot_mm": 41.28284539072349,
+       "cur_next": 0.4,
+       "completed": 0.475,
+       "stops": {
+        "gyro": 1,
+        "tilt": 187,
+        "heading": 22
+       },
+       "launch_stops": 79,
+       "lat_cm_per_m_med": 17.522891083266636,
+       "dist_m_med": 0.7854040194194316,
+       "toe_L": 46.13424969039336,
+       "toe_R": 44.54450482996392,
+       "step_L": 35.23569543294697,
+       "step_R": 28.616948244030702,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 21500001,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_21500k",
+      "at": "05:18:34",
+      "cur": 0.4,
+      "recent": {
+       "steps": 21500001,
+       "at": "05:18:34",
+       "sps": 1255.4,
+       "episodes": 400,
+       "cur": 0.4,
+       "at_level_n": 321,
+       "at_level_completed": 0.4454828660436137,
+       "at_level_apex_worse_foot_mm": 42.824744934299645,
+       "cur_next": 0.4,
+       "completed": 0.495,
+       "stops": {
+        "tilt": 176,
+        "heading": 26
+       },
+       "launch_stops": 65,
+       "lat_cm_per_m_med": 17.961807819873695,
+       "dist_m_med": 0.9532009513414701,
+       "toe_L": 47.59417969193058,
+       "toe_R": 46.89853922311669,
+       "step_L": 35.962131244166066,
+       "step_R": 30.65638021740643,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 22000005,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_22000k",
+      "at": "05:24:12",
+      "cur": 0.4,
+      "recent": {
+       "steps": 22000005,
+       "at": "05:24:12",
+       "sps": 1259.7,
+       "episodes": 400,
+       "cur": 0.4,
+       "at_level_n": 323,
+       "at_level_completed": 0.4551083591331269,
+       "at_level_apex_worse_foot_mm": 42.49036077859748,
+       "cur_next": 0.4,
+       "completed": 0.505,
+       "stops": {
+        "gyro": 1,
+        "tilt": 173,
+        "heading": 24
+       },
+       "launch_stops": 73,
+       "lat_cm_per_m_med": 13.90480103864528,
+       "dist_m_med": 0.9253680601659214,
+       "toe_L": 47.431328753598166,
+       "toe_R": 46.39663948020382,
+       "step_L": 37.059523207411274,
+       "step_R": 29.585211350084066,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 22500000,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_22500k",
+      "at": "05:29:47",
+      "cur": 0.4,
+      "recent": {
+       "steps": 22500000,
+       "at": "05:29:47",
+       "sps": 1264.1,
+       "episodes": 400,
+       "cur": 0.4,
+       "at_level_n": 306,
+       "at_level_completed": 0.4803921568627451,
+       "at_level_apex_worse_foot_mm": 42.80365650050845,
+       "cur_next": 0.4,
+       "completed": 0.5375,
+       "stops": {
+        "tilt": 170,
+        "heading": 15
+       },
+       "launch_stops": 57,
+       "lat_cm_per_m_med": 14.425618077322307,
+       "dist_m_med": 1.0590240121613843,
+       "toe_L": 47.64699689205305,
+       "toe_R": 45.01252850083901,
+       "step_L": 36.07116489112374,
+       "step_R": 30.801488365057025,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 23000004,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_23000k",
+      "at": "05:35:20",
+      "cur": 0.4,
+      "recent": {
+       "steps": 23000004,
+       "at": "05:35:20",
+       "sps": 1268.4,
+       "episodes": 400,
+       "cur": 0.4,
+       "at_level_n": 312,
+       "at_level_completed": 0.5448717948717948,
+       "at_level_apex_worse_foot_mm": 40.20885305691655,
+       "cur_next": 0.4,
+       "completed": 0.585,
+       "stops": {
+        "tilt": 155,
+        "heading": 11
+       },
+       "launch_stops": 58,
+       "lat_cm_per_m_med": 13.994326656592015,
+       "dist_m_med": 1.1528400660239706,
+       "toe_L": 45.0056486967751,
+       "toe_R": 43.06134714823983,
+       "step_L": 35.14895023528399,
+       "step_R": 32.81311457762834,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 23500008,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_23500k",
+      "at": "05:41:03",
+      "cur": 0.4,
+      "recent": {
+       "steps": 23500008,
+       "at": "05:41:03",
+       "sps": 1271.9,
+       "episodes": 400,
+       "cur": 0.4,
+       "at_level_n": 317,
+       "at_level_completed": 0.5047318611987381,
+       "at_level_apex_worse_foot_mm": 40.28290232791965,
+       "cur_next": 0.4,
+       "completed": 0.5575,
+       "stops": {
+        "tilt": 169,
+        "heading": 8
+       },
+       "launch_stops": 74,
+       "lat_cm_per_m_med": 14.190671704007121,
+       "dist_m_med": 1.060218470136261,
+       "toe_L": 44.68882315840095,
+       "toe_R": 43.365112817061686,
+       "step_L": 34.22878808331243,
+       "step_R": 32.35648835799388,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 24000003,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_24000k",
+      "at": "05:46:39",
+      "cur": 0.4,
+      "recent": {
+       "steps": 24000003,
+       "at": "05:46:39",
+       "sps": 1275.8,
+       "episodes": 400,
+       "cur": 0.4,
+       "at_level_n": 325,
+       "at_level_completed": 0.5846153846153846,
+       "at_level_apex_worse_foot_mm": 39.61047165813804,
+       "cur_next": 0.4,
+       "completed": 0.61,
+       "stops": {
+        "tilt": 139,
+        "broke": 1,
+        "heading": 16
+       },
+       "launch_stops": 64,
+       "lat_cm_per_m_med": 12.37209317952429,
+       "dist_m_med": 1.1672854951939646,
+       "toe_L": 45.13940987676257,
+       "toe_R": 43.59155654145942,
+       "step_L": 35.31035578599514,
+       "step_R": 33.579294917265656,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 24500007,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_24500k",
+      "at": "05:52:15",
+      "cur": 0.4,
+      "recent": {
+       "steps": 24500007,
+       "at": "05:52:15",
+       "sps": 1279.5,
+       "episodes": 400,
+       "cur": 0.4,
+       "at_level_n": 322,
+       "at_level_completed": 0.5341614906832298,
+       "at_level_apex_worse_foot_mm": 39.554635480293896,
+       "cur_next": 0.4,
+       "completed": 0.575,
+       "stops": {
+        "tilt": 155,
+        "heading": 15
+       },
+       "launch_stops": 54,
+       "lat_cm_per_m_med": 15.375636876650482,
+       "dist_m_med": 1.1404751797514585,
+       "toe_L": 44.390164303161185,
+       "toe_R": 43.03397806365034,
+       "step_L": 37.68386188481543,
+       "step_R": 34.15021908078624,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 25000002,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_25000k",
+      "at": "05:57:49",
+      "cur": 0.4,
+      "recent": {
+       "steps": 25000002,
+       "at": "05:57:49",
+       "sps": 1283.2,
+       "episodes": 400,
+       "cur": 0.4,
+       "at_level_n": 309,
+       "at_level_completed": 0.5469255663430421,
+       "at_level_apex_worse_foot_mm": 40.54100351751322,
+       "cur_next": 0.4,
+       "completed": 0.595,
+       "stops": {
+        "gyro": 1,
+        "tilt": 144,
+        "heading": 17
+       },
+       "launch_stops": 60,
+       "lat_cm_per_m_med": 15.676726237797268,
+       "dist_m_med": 1.117092749240879,
+       "toe_L": 45.68486409089124,
+       "toe_R": 43.54819531954356,
+       "step_L": 33.235956917848696,
+       "step_R": 34.89811955302533,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 25500006,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_25500k",
+      "at": "06:03:25",
+      "cur": 0.4,
+      "recent": {
+       "steps": 25500006,
+       "at": "06:03:25",
+       "sps": 1286.7,
+       "episodes": 400,
+       "cur": 0.4,
+       "at_level_n": 303,
+       "at_level_completed": 0.5775577557755776,
+       "at_level_apex_worse_foot_mm": 41.641326373730685,
+       "cur_next": 0.4,
+       "completed": 0.6225,
+       "stops": {
+        "tilt": 140,
+        "heading": 11
+       },
+       "launch_stops": 58,
+       "lat_cm_per_m_med": 14.55217755127975,
+       "dist_m_med": 1.0922044639018729,
+       "toe_L": 46.220956396073476,
+       "toe_R": 44.12257136425762,
+       "step_L": 32.17887636764118,
+       "step_R": 31.211934646312496,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 26000001,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_26000k",
+      "at": "06:09:06",
+      "cur": 0.4,
+      "recent": {
+       "steps": 26000001,
+       "at": "06:09:06",
+       "sps": 1289.7,
+       "episodes": 400,
+       "cur": 0.4,
+       "at_level_n": 310,
+       "at_level_completed": 0.5709677419354838,
+       "at_level_apex_worse_foot_mm": 40.90193392242236,
+       "cur_next": 0.4,
+       "completed": 0.59,
+       "stops": {
+        "heading": 15,
+        "tilt": 147,
+        "broke": 2
+       },
+       "launch_stops": 60,
+       "lat_cm_per_m_med": 15.348628377463942,
+       "dist_m_med": 1.0524878254919061,
+       "toe_L": 45.485231709584,
+       "toe_R": 43.809955527413514,
+       "step_L": 31.238624775691843,
+       "step_R": 32.6933062723301,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 26500005,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_26500k",
+      "at": "06:14:42",
+      "cur": 0.45,
+      "recent": {
+       "steps": 26500005,
+       "at": "06:14:42",
+       "sps": 1293.0,
+       "episodes": 392,
+       "cur": 0.45,
+       "at_level_n": 318,
+       "at_level_completed": 0.46855345911949686,
+       "at_level_apex_worse_foot_mm": 40.10659132454742,
+       "cur_next": 0.45,
+       "completed": 0.5127551020408163,
+       "stops": {
+        "gyro": 3,
+        "tilt": 174,
+        "broke": 1,
+        "heading": 13
+       },
+       "launch_stops": 74,
+       "lat_cm_per_m_med": 18.767488861256496,
+       "dist_m_med": 0.8939773579765978,
+       "toe_L": 44.9527210498598,
+       "toe_R": 44.59168563811363,
+       "step_L": 33.55443853876637,
+       "step_R": 26.363721119036427,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 27000000,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_27000k",
+      "at": "06:20:18",
+      "cur": 0.45,
+      "recent": {
+       "steps": 27000000,
+       "at": "06:20:18",
+       "sps": 1296.1,
+       "episodes": 400,
+       "cur": 0.45,
+       "at_level_n": 319,
+       "at_level_completed": 0.4608150470219436,
+       "at_level_apex_worse_foot_mm": 39.06105300885329,
+       "cur_next": 0.45,
+       "completed": 0.5225,
+       "stops": {
+        "gyro": 1,
+        "tilt": 170,
+        "broke": 1,
+        "heading": 19
+       },
+       "launch_stops": 89,
+       "lat_cm_per_m_med": 17.19626598477974,
+       "dist_m_med": 0.9095460854750651,
+       "toe_L": 44.245811345823235,
+       "toe_R": 43.27527338777779,
+       "step_L": 29.349357094994417,
+       "step_R": 30.895861705687256,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 27500004,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_27500k",
+      "at": "06:25:51",
+      "cur": 0.45,
+      "recent": {
+       "steps": 27500004,
+       "at": "06:25:51",
+       "sps": 1299.4,
+       "episodes": 400,
+       "cur": 0.45,
+       "at_level_n": 327,
+       "at_level_completed": 0.4892966360856269,
+       "at_level_apex_worse_foot_mm": 40.74076350939829,
+       "cur_next": 0.45,
+       "completed": 0.5475,
+       "stops": {
+        "gyro": 1,
+        "tilt": 159,
+        "broke": 1,
+        "heading": 20
+       },
+       "launch_stops": 63,
+       "lat_cm_per_m_med": 15.750966973480926,
+       "dist_m_med": 0.989369442029334,
+       "toe_L": 45.98033745146677,
+       "toe_R": 44.591552933005914,
+       "step_L": 35.074030209547956,
+       "step_R": 31.150985745729187,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 28000008,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_28000k",
+      "at": "06:31:25",
+      "cur": 0.45,
+      "recent": {
+       "steps": 28000008,
+       "at": "06:31:25",
+       "sps": 1302.5,
+       "episodes": 400,
+       "cur": 0.45,
+       "at_level_n": 313,
+       "at_level_completed": 0.45686900958466453,
+       "at_level_apex_worse_foot_mm": 39.82673697829016,
+       "cur_next": 0.45,
+       "completed": 0.5075,
+       "stops": {
+        "tilt": 178,
+        "heading": 19
+       },
+       "launch_stops": 80,
+       "lat_cm_per_m_med": 17.42655421398936,
+       "dist_m_med": 0.9247381519758696,
+       "toe_L": 44.212635405245,
+       "toe_R": 44.057529676411946,
+       "step_L": 34.05783488051805,
+       "step_R": 28.33541857330952,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 28500003,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_28500k",
+      "at": "06:36:59",
+      "cur": 0.45,
+      "recent": {
+       "steps": 28500003,
+       "at": "06:36:59",
+       "sps": 1305.4,
+       "episodes": 400,
+       "cur": 0.45,
+       "at_level_n": 308,
+       "at_level_completed": 0.4318181818181818,
+       "at_level_apex_worse_foot_mm": 40.43888844510988,
+       "cur_next": 0.45,
+       "completed": 0.49,
+       "stops": {
+        "gyro": 2,
+        "tilt": 184,
+        "heading": 18
+       },
+       "launch_stops": 76,
+       "lat_cm_per_m_med": 18.103587995209143,
+       "dist_m_med": 0.9124049319229466,
+       "toe_L": 45.49071067058959,
+       "toe_R": 44.15604292882257,
+       "step_L": 31.812688838036188,
+       "step_R": 29.030651092694114,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 29000007,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_29000k",
+      "at": "06:42:27",
+      "cur": 0.45,
+      "recent": {
+       "steps": 29000007,
+       "at": "06:42:27",
+       "sps": 1308.7,
+       "episodes": 400,
+       "cur": 0.45,
+       "at_level_n": 280,
+       "at_level_completed": 0.5392857142857143,
+       "at_level_apex_worse_foot_mm": 41.08188798685691,
+       "cur_next": 0.45,
+       "completed": 0.5975,
+       "stops": {
+        "gyro": 1,
+        "tilt": 145,
+        "target jump > 0.12 rad": 1,
+        "heading": 14
+       },
+       "launch_stops": 67,
+       "lat_cm_per_m_med": 17.456815000509472,
+       "dist_m_med": 1.0820586414127882,
+       "toe_L": 45.375080468733415,
+       "toe_R": 45.667775733955345,
+       "step_L": 30.65063827112016,
+       "step_R": 35.316969986659714,
+       "jump_attempts": 1
+      }
+     },
+     {
+      "steps": 29500002,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_29500k",
+      "at": "06:47:54",
+      "cur": 0.45,
+      "recent": {
+       "steps": 29500002,
+       "at": "06:47:54",
+       "sps": 1311.9,
+       "episodes": 400,
+       "cur": 0.45,
+       "at_level_n": 322,
+       "at_level_completed": 0.5124223602484472,
+       "at_level_apex_worse_foot_mm": 39.7631060849727,
+       "cur_next": 0.45,
+       "completed": 0.5625,
+       "stops": {
+        "tilt": 157,
+        "heading": 18
+       },
+       "launch_stops": 76,
+       "lat_cm_per_m_med": 17.943397536694274,
+       "dist_m_med": 1.0028139818581223,
+       "toe_L": 44.78057645711874,
+       "toe_R": 44.030654296733125,
+       "step_L": 32.55985144868558,
+       "step_R": 28.814694798470168,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 30000006,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_30000k",
+      "at": "06:53:22",
+      "cur": 0.45,
+      "recent": {
+       "steps": 30000006,
+       "at": "06:53:22",
+       "sps": 1314.9,
+       "episodes": 400,
+       "cur": 0.45,
+       "at_level_n": 294,
+       "at_level_completed": 0.5578231292517006,
+       "at_level_apex_worse_foot_mm": 41.0798252167032,
+       "cur_next": 0.45,
+       "completed": 0.6,
+       "stops": {
+        "gyro": 1,
+        "tilt": 137,
+        "broke": 1,
+        "heading": 21
+       },
+       "launch_stops": 59,
+       "lat_cm_per_m_med": 15.020035492570688,
+       "dist_m_med": 1.011603795512916,
+       "toe_L": 45.05122920974456,
+       "toe_R": 43.865263654293,
+       "step_L": 31.242389677332714,
+       "step_R": 31.472504218107655,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 30500001,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_30500k",
+      "at": "06:58:48",
+      "cur": 0.45,
+      "recent": {
+       "steps": 30500001,
+       "at": "06:58:48",
+       "sps": 1318.0,
+       "episodes": 400,
+       "cur": 0.45,
+       "at_level_n": 320,
+       "at_level_completed": 0.48125,
+       "at_level_apex_worse_foot_mm": 39.70625219076237,
+       "cur_next": 0.45,
+       "completed": 0.535,
+       "stops": {
+        "gyro": 1,
+        "tilt": 163,
+        "heading": 22
+       },
+       "launch_stops": 69,
+       "lat_cm_per_m_med": 15.807455176462485,
+       "dist_m_med": 0.9901720242242702,
+       "toe_L": 44.44251528960181,
+       "toe_R": 44.06135590365841,
+       "step_L": 36.80131898003152,
+       "step_R": 28.180881514034592,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 31000005,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_31000k",
+      "at": "07:04:17",
+      "cur": 0.45,
+      "recent": {
+       "steps": 31000005,
+       "at": "07:04:17",
+       "sps": 1320.8,
+       "episodes": 400,
+       "cur": 0.45,
+       "at_level_n": 326,
+       "at_level_completed": 0.5061349693251533,
+       "at_level_apex_worse_foot_mm": 40.786174148923266,
+       "cur_next": 0.45,
+       "completed": 0.5375,
+       "stops": {
+        "tilt": 167,
+        "heading": 18
+       },
+       "launch_stops": 82,
+       "lat_cm_per_m_med": 16.5744024779518,
+       "dist_m_med": 0.9915241092359187,
+       "toe_L": 45.21416475366959,
+       "toe_R": 44.500328475497234,
+       "step_L": 34.24875255307036,
+       "step_R": 31.937344233310775,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 31500000,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_31500k",
+      "at": "07:09:49",
+      "cur": 0.45,
+      "recent": {
+       "steps": 31500000,
+       "at": "07:09:49",
+       "sps": 1323.4,
+       "episodes": 400,
+       "cur": 0.45,
+       "at_level_n": 326,
+       "at_level_completed": 0.5214723926380368,
+       "at_level_apex_worse_foot_mm": 40.32927997029178,
+       "cur_next": 0.45,
+       "completed": 0.56,
+       "stops": {
+        "tilt": 154,
+        "broke": 1,
+        "heading": 21
+       },
+       "launch_stops": 61,
+       "lat_cm_per_m_med": 14.928605714578794,
+       "dist_m_med": 1.0670192381403172,
+       "toe_L": 45.963330764320204,
+       "toe_R": 44.240957366693905,
+       "step_L": 36.21125069737744,
+       "step_R": 37.70425285057931,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 32000004,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_32000k",
+      "at": "07:15:18",
+      "cur": 0.45,
+      "recent": {
+       "steps": 32000004,
+       "at": "07:15:18",
+       "sps": 1326.1,
+       "episodes": 400,
+       "cur": 0.45,
+       "at_level_n": 321,
+       "at_level_completed": 0.573208722741433,
+       "at_level_apex_worse_foot_mm": 39.813263863551896,
+       "cur_next": 0.45,
+       "completed": 0.5825,
+       "stops": {
+        "tilt": 151,
+        "heading": 16
+       },
+       "launch_stops": 73,
+       "lat_cm_per_m_med": 14.512477234189177,
+       "dist_m_med": 1.1157712345996882,
+       "toe_L": 44.85663838571423,
+       "toe_R": 43.03855337688804,
+       "step_L": 34.38712743145348,
+       "step_R": 35.13032103223209,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 32500008,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_32500k",
+      "at": "07:20:46",
+      "cur": 0.45,
+      "recent": {
+       "steps": 32500008,
+       "at": "07:20:46",
+       "sps": 1328.8,
+       "episodes": 400,
+       "cur": 0.45,
+       "at_level_n": 318,
+       "at_level_completed": 0.5471698113207547,
+       "at_level_apex_worse_foot_mm": 38.34176514768369,
+       "cur_next": 0.45,
+       "completed": 0.5925,
+       "stops": {
+        "tilt": 147,
+        "target jump > 0.12 rad": 1,
+        "heading": 15
+       },
+       "launch_stops": 68,
+       "lat_cm_per_m_med": 15.37577418162486,
+       "dist_m_med": 1.1587733655294727,
+       "toe_L": 42.67124681513187,
+       "toe_R": 41.16739624119412,
+       "step_L": 37.274433199562324,
+       "step_R": 33.88693670822468,
+       "jump_attempts": 1
+      }
+     },
+     {
+      "steps": 33000003,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_33000k",
+      "at": "07:26:17",
+      "cur": 0.45,
+      "recent": {
+       "steps": 33000003,
+       "at": "07:26:17",
+       "sps": 1331.2,
+       "episodes": 400,
+       "cur": 0.45,
+       "at_level_n": 329,
+       "at_level_completed": 0.541033434650456,
+       "at_level_apex_worse_foot_mm": 39.689482225080674,
+       "cur_next": 0.45,
+       "completed": 0.6,
+       "stops": {
+        "tilt": 137,
+        "heading": 23
+       },
+       "launch_stops": 54,
+       "lat_cm_per_m_med": 14.131436032744887,
+       "dist_m_med": 1.1454753973764404,
+       "toe_L": 43.76787977130998,
+       "toe_R": 43.692678453478706,
+       "step_L": 41.077175814382315,
+       "step_R": 32.50070168013865,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 33500007,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_33500k",
+      "at": "07:31:46",
+      "cur": 0.45,
+      "recent": {
+       "steps": 33500007,
+       "at": "07:31:46",
+       "sps": 1333.6,
+       "episodes": 400,
+       "cur": 0.45,
+       "at_level_n": 312,
+       "at_level_completed": 0.5641025641025641,
+       "at_level_apex_worse_foot_mm": 38.18366390085506,
+       "cur_next": 0.45,
+       "completed": 0.61,
+       "stops": {
+        "gyro": 1,
+        "tilt": 139,
+        "heading": 16
+       },
+       "launch_stops": 59,
+       "lat_cm_per_m_med": 13.394098948976525,
+       "dist_m_med": 1.2040668182749439,
+       "toe_L": 41.90151726415296,
+       "toe_R": 42.33023121674334,
+       "step_L": 39.3003260160886,
+       "step_R": 31.165888168678986,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 34000002,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_34000k",
+      "at": "07:37:15",
+      "cur": 0.45,
+      "recent": {
+       "steps": 34000002,
+       "at": "07:37:15",
+       "sps": 1336.0,
+       "episodes": 400,
+       "cur": 0.45,
+       "at_level_n": 303,
+       "at_level_completed": 0.5412541254125413,
+       "at_level_apex_worse_foot_mm": 38.90727323930768,
+       "cur_next": 0.45,
+       "completed": 0.5925,
+       "stops": {
+        "tilt": 149,
+        "broke": 1,
+        "heading": 13
+       },
+       "launch_stops": 66,
+       "lat_cm_per_m_med": 15.055775148214622,
+       "dist_m_med": 1.2131223852461326,
+       "toe_L": 42.57732460719305,
+       "toe_R": 42.14019210509285,
+       "step_L": 40.33089004471658,
+       "step_R": 36.017101996270014,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 34500006,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_34500k",
+      "at": "07:42:42",
+      "cur": 0.45,
+      "recent": {
+       "steps": 34500006,
+       "at": "07:42:42",
+       "sps": 1338.5,
+       "episodes": 400,
+       "cur": 0.45,
+       "at_level_n": 318,
+       "at_level_completed": 0.559748427672956,
+       "at_level_apex_worse_foot_mm": 38.25318206839305,
+       "cur_next": 0.45,
+       "completed": 0.595,
+       "stops": {
+        "gyro": 1,
+        "tilt": 145,
+        "heading": 16
+       },
+       "launch_stops": 72,
+       "lat_cm_per_m_med": 12.391444073599601,
+       "dist_m_med": 1.1676369128889401,
+       "toe_L": 43.50316533746418,
+       "toe_R": 43.55023190991281,
+       "step_L": 40.48810409367926,
+       "step_R": 31.99490286134224,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 35000001,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_35000k",
+      "at": "07:48:06",
+      "cur": 0.45,
+      "recent": {
+       "steps": 35000001,
+       "at": "07:48:06",
+       "sps": 1341.1,
+       "episodes": 400,
+       "cur": 0.45,
+       "at_level_n": 321,
+       "at_level_completed": 0.5295950155763239,
+       "at_level_apex_worse_foot_mm": 38.93345941116306,
+       "cur_next": 0.45,
+       "completed": 0.5775,
+       "stops": {
+        "tilt": 154,
+        "broke": 1,
+        "heading": 14
+       },
+       "launch_stops": 70,
+       "lat_cm_per_m_med": 13.869573408271116,
+       "dist_m_med": 1.2005919636981328,
+       "toe_L": 42.78242262294199,
+       "toe_R": 43.92894320998762,
+       "step_L": 39.67426731545705,
+       "step_R": 32.76218546082962,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 35500005,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_35500k",
+      "at": "07:53:32",
+      "cur": 0.45,
+      "recent": {
+       "steps": 35500005,
+       "at": "07:53:32",
+       "sps": 1343.4,
+       "episodes": 400,
+       "cur": 0.45,
+       "at_level_n": 311,
+       "at_level_completed": 0.5980707395498392,
+       "at_level_apex_worse_foot_mm": 39.27580057332684,
+       "cur_next": 0.45,
+       "completed": 0.64,
+       "stops": {
+        "tilt": 128,
+        "heading": 16
+       },
+       "launch_stops": 50,
+       "lat_cm_per_m_med": 14.208556317187723,
+       "dist_m_med": 1.2372112942073585,
+       "toe_L": 42.98123652758809,
+       "toe_R": 42.33075971689036,
+       "step_L": 38.02218422413806,
+       "step_R": 30.00656546717218,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 36000000,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_36000k",
+      "at": "07:58:55",
+      "cur": 0.5,
+      "recent": {
+       "steps": 36000000,
+       "at": "07:58:55",
+       "sps": 1345.9,
+       "episodes": 386,
+       "cur": 0.5,
+       "at_level_n": 302,
+       "at_level_completed": 0.5,
+       "at_level_apex_worse_foot_mm": 37.73274097381622,
+       "cur_next": 0.5,
+       "completed": 0.5595854922279793,
+       "stops": {
+        "tilt": 149,
+        "heading": 21
+       },
+       "launch_stops": 77,
+       "lat_cm_per_m_med": 13.567897194514497,
+       "dist_m_med": 1.1154753051938007,
+       "toe_L": 41.42595044798506,
+       "toe_R": 42.674894137573474,
+       "step_L": 39.40991636540412,
+       "step_R": 28.984959041336573,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 36500004,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_36500k",
+      "at": "08:04:25",
+      "cur": 0.5,
+      "recent": {
+       "steps": 36500004,
+       "at": "08:04:25",
+       "sps": 1348.0,
+       "episodes": 400,
+       "cur": 0.5,
+       "at_level_n": 315,
+       "at_level_completed": 0.5396825396825397,
+       "at_level_apex_worse_foot_mm": 38.49642913139928,
+       "cur_next": 0.5,
+       "completed": 0.5825,
+       "stops": {
+        "tilt": 146,
+        "target jump > 0.12 rad": 1,
+        "heading": 20
+       },
+       "launch_stops": 86,
+       "lat_cm_per_m_med": 14.5952914199598,
+       "dist_m_med": 1.1056083471323013,
+       "toe_L": 42.59181337830113,
+       "toe_R": 42.3998630205666,
+       "step_L": 36.42847272303155,
+       "step_R": 27.782279275174695,
+       "jump_attempts": 1
+      }
+     },
+     {
+      "steps": 37000008,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_37000k",
+      "at": "08:09:52",
+      "cur": 0.5,
+      "recent": {
+       "steps": 37000008,
+       "at": "08:09:52",
+       "sps": 1350.1,
+       "episodes": 400,
+       "cur": 0.5,
+       "at_level_n": 296,
+       "at_level_completed": 0.4797297297297297,
+       "at_level_apex_worse_foot_mm": 39.92251794592883,
+       "cur_next": 0.5,
+       "completed": 0.575,
+       "stops": {
+        "gyro": 1,
+        "tilt": 155,
+        "heading": 14
+       },
+       "launch_stops": 72,
+       "lat_cm_per_m_med": 15.14034184544295,
+       "dist_m_med": 1.082286166466449,
+       "toe_L": 43.19931135848631,
+       "toe_R": 44.042309016479734,
+       "step_L": 41.23888734418115,
+       "step_R": 27.337619035402035,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 37500003,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_37500k",
+      "at": "08:15:16",
+      "cur": 0.5,
+      "recent": {
+       "steps": 37500003,
+       "at": "08:15:16",
+       "sps": 1352.4,
+       "episodes": 400,
+       "cur": 0.5,
+       "at_level_n": 309,
+       "at_level_completed": 0.5792880258899676,
+       "at_level_apex_worse_foot_mm": 39.700218619731096,
+       "cur_next": 0.5,
+       "completed": 0.6175,
+       "stops": {
+        "heading": 10,
+        "tilt": 141,
+        "broke": 2
+       },
+       "launch_stops": 67,
+       "lat_cm_per_m_med": 14.999956546939806,
+       "dist_m_med": 1.0988757450337119,
+       "toe_L": 43.12793819592987,
+       "toe_R": 44.27192849325252,
+       "step_L": 37.74237475314955,
+       "step_R": 26.141021473002414,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 38000007,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_38000k",
+      "at": "08:20:39",
+      "cur": 0.5,
+      "recent": {
+       "steps": 38000007,
+       "at": "08:20:39",
+       "sps": 1354.7,
+       "episodes": 400,
+       "cur": 0.5,
+       "at_level_n": 312,
+       "at_level_completed": 0.5416666666666666,
+       "at_level_apex_worse_foot_mm": 39.94057754197905,
+       "cur_next": 0.5,
+       "completed": 0.595,
+       "stops": {
+        "tilt": 140,
+        "heading": 22
+       },
+       "launch_stops": 59,
+       "lat_cm_per_m_med": 15.270083166319486,
+       "dist_m_med": 1.0865781496547,
+       "toe_L": 44.2013401224434,
+       "toe_R": 43.51048379348733,
+       "step_L": 34.921404581023396,
+       "step_R": 29.263448475504994,
+       "jump_attempts": 0
+      }
+     },
+     {
+      "steps": 38500002,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_38500k",
+      "at": "08:26:00",
+      "cur": 0.5,
+      "recent": {
+       "steps": 38500002,
+       "at": "08:26:00",
+       "sps": 1356.9,
+       "episodes": 400,
+       "cur": 0.5,
+       "at_level_n": 326,
+       "at_level_completed": 0.5674846625766872,
+       "at_level_apex_worse_foot_mm": 40.952265368792524,
+       "cur_next": 0.5,
+       "completed": 0.595,
+       "stops": {
+        "tilt": 141,
+        "target jump > 0.12 rad": 1,
+        "heading": 20
+       },
+       "launch_stops": 64,
+       "lat_cm_per_m_med": 14.490975317406065,
+       "dist_m_med": 1.1179304706289446,
+       "toe_L": 44.5033539186074,
+       "toe_R": 44.278033718613614,
+       "step_L": 36.625073132456905,
+       "step_R": 33.780141292507075,
+       "jump_attempts": 1
+      }
+     },
+     {
+      "steps": 39000006,
+      "stem": "experiments/walk_v22/runs/v22_20261208/train/checkpoints/v22_39000k",
+      "at": "08:31:24",
+      "cur": 0.5,
+      "recent": {
+       "steps": 39000006,
+       "at": "08:31:24",
+       "sps": 1359.0,
+       "episodes": 400,
+       "cur": 0.5,
+       "at_level_n": 346,
+       "at_level_completed": 0.5115606936416185,
+       "at_level_apex_worse_foot_mm": 41.38537945165899,
+       "cur_next": 0.5,
+       "completed": 0.55,
+       "stops": {
+        "gyro": 2,
+        "tilt": 159,
+        "heading": 19
+       },
+       "launch_stops": 74,
+       "lat_cm_per_m_med": 16.03350109806452,
+       "dist_m_med": 1.1119885991787672,
+       "toe_L": 45.787780720775544,
+       "toe_R": 46.340024100440445,
+       "step_L": 36.79292803221587,
+       "step_R": 33.35583045765601,
+       "jump_attempts": 0
+      }
+     }
+    ],
+    "pattern": "R1",
+    "resumes": [],
+    "rc": 0
+   }
+  },
+  "P3_select": {
+   "started": "2026-12-08 08:33:09",
+   "done": true,
+   "ended": "2026-12-08 08:33:24",
+   "out": {
+    "best": "V22_v22_37000k",
+    "best_zip": "experiments/walk_v22/runs/v22_20261208/best/v22_37000k.zip",
+    "best_sha256": "414dbf9ca66afa2a6b45752b89ddd8c2ce217f100de322abfdf7a4537ef3b515",
+    "final_zip": "experiments/walk_v22/runs/v22_20261208/train/final/v22_final_39155k.zip",
+    "final_sha256": "50efefb24797b4470d992639886e96040998cf8976e85eb6c94e0b5b5c912a9c",
+    "retained_ok": [],
+    "note": "no checkpoint met the pre-registered retention thresholds on DEV; the best-completing one is carried to FINAL and reported as NOT meeting them"
+   }
+  },
+  "P4_final": {
+   "started": "2026-12-08 08:33:24",
+   "done": true,
+   "ended": "2026-12-08 08:35:23",
+   "out": {
+    "recommended": null,
+    "eligible": [],
+    "rule": "retains the gait and completes; best worse-surface completion at 0.025 (within 5 points) then straighter (lat cm/m); frozen retiming preferred if as good",
+    "baseline_if_none": "v19_sess_t17p50"
+   }
+  },
+  "P5_clips": {
+   "started": "2026-12-08 08:35:23",
+   "done": true,
+   "ended": "2026-12-08 08:35:53",
+   "out": [
+    {
+     "clip": "experiments/walk_v22/runs/v22_20261208/clips/side_23500000.mp4",
+     "seed": 23500000,
+     "kind": "side",
+     "outcomes": {
+      "V13 own pattern": {
+       "completed": false,
+       "stop": "gyro",
+       "stop_t": 0.54
+      },
+      "V21 original (R0)": {
+       "completed": false,
+       "stop": "target jump > 0.12 rad",
+       "stop_t": 0.72
+      },
+      "V21 frozen R1": {
+       "completed": false,
+       "stop": "gyro",
+       "stop_t": 0.8
+      },
+      "V22 best": {
+       "completed": false,
+       "stop": "tilt",
+       "stop_t": 0.6
+      }
+     }
+    },
+    {
+     "clip": "experiments/walk_v22/runs/v22_20261208/clips/top_23500000.mp4",
+     "seed": 23500000,
+     "kind": "top",
+     "outcomes": {
+      "V13 own pattern": {
+       "completed": false,
+       "stop": "gyro",
+       "stop_t": 0.54
+      },
+      "V21 original (R0)": {
+       "completed": false,
+       "stop": "target jump > 0.12 rad",
+       "stop_t": 0.72
+      },
+      "V21 frozen R1": {
+       "completed": false,
+       "stop": "gyro",
+       "stop_t": 0.8
+      },
+      "V22 best": {
+       "completed": false,
+       "stop": "tilt",
+       "stop_t": 0.6
+      }
+     }
+    },
+    {
+     "clip": "experiments/walk_v22/runs/v22_20261208/clips/side_23500001.mp4",
+     "seed": 23500001,
+     "kind": "side",
+     "outcomes": {
+      "V13 own pattern": {
+       "completed": true,
+       "stop": null,
+       "stop_t": null
+      },
+      "V21 original (R0)": {
+       "completed": false,
+       "stop": "target jump > 0.12 rad",
+       "stop_t": 0.6
+      },
+      "V21 frozen R1": {
+       "completed": false,
+       "stop": "tilt",
+       "stop_t": 1.56
+      },
+      "V22 best": {
+       "completed": false,
+       "stop": "tilt",
+       "stop_t": 0.88
+      }
+     }
+    },
+    {
+     "clip": "experiments/walk_v22/runs/v22_20261208/clips/top_23500001.mp4",
+     "seed": 23500001,
+     "kind": "top",
+     "outcomes": {
+      "V13 own pattern": {
+       "completed": true,
+       "stop": null,
+       "stop_t": null
+      },
+      "V21 original (R0)": {
+       "completed": false,
+       "stop": "target jump > 0.12 rad",
+       "stop_t": 0.6
+      },
+      "V21 frozen R1": {
+       "completed": false,
+       "stop": "tilt",
+       "stop_t": 1.56
+      },
+      "V22 best": {
+       "completed": false,
+       "stop": "tilt",
+       "stop_t": 0.88
+      }
+     }
+    }
+   ]
+  },
+  "P6_report": {
+   "started": "2026-12-08 08:35:53",
+   "done": true,
+   "ended": "2026-12-08 08:35:53",
+   "out": {
+    "report": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v22/results/REPORT_V22.md"
+   }
+  }
+ },
+ "log": [
+  "2026-12-08 00:32:13 P0_preflight: start",
+  "2026-12-08 00:32:13 P0_preflight: done",
+  "2026-12-08 00:32:13 P1_frozen_retime: start",
+  "2026-12-08 00:33:03 P1 frozen retime (DEV):\nV13_own|0.025             40/40 worse parquet 1.00 | stops {} {} | spd 0.093 lat 6.9 cm/m head 5.3 | toe L/R 25/24 step L/R 17/30 lift 13.4 retains False | jump>0.12 0 max 5.9 deg\nV21_R0|0.025               0/40 worse parquet 0.00 | stops {'target jump > 0.12 rad': 34, 'gyro': 6} {'launch 0-3 s': 40} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 34 max 9.2 deg\nV21_R1|0.025               3/40 worse mat 0.00 | stops {'tilt': 19, 'gyro': 7, 'heading': 10, 'target jump > 0.12 rad': 1} {'launch 0-3 s': 28, 'sustained > 3 s': 9} | spd 0.017 lat 24.5 cm/m head 2.3 | toe L/R 11/6 step L/R 5/-2 lift 1.6 retains False | jump>0.12 1 max 6.9 deg\nV21_R2|0.025               1/40 worse mat 0.00 | stops {'heading': 16, 'tilt': 22, 'gyro': 1} {'launch 0-3 s': 26, 'sustained > 3 s': 13} | spd 0.020 lat 7.3 cm/m head 16.3 | toe L/R 6/5 step L/R -2/10 lift 1.6 retains False | jump>0.12 0 max 6.5 deg\nV21_R3|0.025               2/40 worse mat 0.00 | stops {'tilt': 28, 'heading': 9, 'gyro': 1} {'launch 0-3 s': 27, 'sustained > 3 s': 11} | spd 0.010 lat - cm/m head 1.8 | toe L/R 9/3 step L/R -6/13 lift 1.7 retains False | jump>0.12 0 max 6.4 deg\nV13_own|0.05              40/40 worse parquet 1.00 | stops {} {} | spd 0.099 lat 8.1 cm/m head 3.2 | toe L/R 25/24 step L/R 19/33 lift 13.4 retains False | jump>0.12 0 max 6.0 deg\nV21_R0|0.05                0/40 worse parquet 0.00 | stops {'target jump > 0.12 rad': 34, 'gyro': 6} {'launch 0-3 s': 40} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 34 max 9.2 deg\nV21_R1|0.05                0/40 worse parquet 0.00 | stops {'tilt': 19, 'gyro': 7, 'heading': 13, 'target jump > 0.12 rad': 1} {'sustained > 3 s': 12, 'launch 0-3 s': 28} | spd - lat - cm/m head - | toe L/R 10/6 step L/R 6/-2 lift 1.5 retains False | jump>0.12 1 max 7.1 deg\nV21_R2|0.05                0/40 worse parquet 0.00 | stops {'heading': 14, 'tilt': 23, 'gyro': 3} {'launch 0-3 s': 25, 'sustained > 3 s': 15} | spd - lat - cm/m head - | toe L/R 4/5 step L/R -4/9 lift 1.8 retains False | jump>0.12 0 max 6.7 deg\nV21_R3|0.05                0/40 worse parquet 0.00 | stops {'tilt': 30, 'heading': 8, 'gyro': 1, 'target jump > 0.12 rad': 1} {'launch 0-3 s': 27, 'sustained > 3 s': 13} | spd - lat - cm/m head - | toe L/R 5/4 step L/R 2/6 lift 1.6 retains False | jump>0.12 1 max 6.9 deg",
+  "2026-12-08 00:33:03 P1_frozen_retime: done",
+  "2026-12-08 00:33:03 P2_train: start",
+  "2026-12-08 08:33:09 P2_train: done",
+  "2026-12-08 08:33:09 P3_select: start",
+  "2026-12-08 08:33:24 P3 checkpoint selection (DEV):\nV22_v22_36500k|0.025       0/40 worse parquet 0.00 | stops {'gyro': 8, 'tilt': 32} {'launch 0-3 s': 40} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 0 max 5.1 deg\nV22_v22_37000k|0.025       0/40 worse parquet 0.00 | stops {'tilt': 34, 'gyro': 6} {'launch 0-3 s': 40} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 0 max 5.2 deg\nV22_v22_37500k|0.025       0/40 worse parquet 0.00 | stops {'tilt': 32, 'gyro': 8} {'launch 0-3 s': 40} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 0 max 5.2 deg\nV22_v22_38000k|0.025       0/40 worse parquet 0.00 | stops {'tilt': 33, 'gyro': 7} {'launch 0-3 s': 40} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 0 max 5.2 deg\nV22_v22_38500k|0.025       0/40 worse parquet 0.00 | stops {'tilt': 36, 'gyro': 4} {'launch 0-3 s': 40} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 0 max 5.2 deg\nV22_v22_39000k|0.025       0/40 worse parquet 0.00 | stops {'tilt': 36, 'gyro': 4} {'launch 0-3 s': 40} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 0 max 5.2 deg\nV22_v22_final_39155k|0.025   0/40 worse parquet 0.00 | stops {'tilt': 35, 'gyro': 5} {'launch 0-3 s': 40} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 0 max 5.2 deg\nV22_v22_36500k|0.05        0/40 worse parquet 0.00 | stops {'tilt': 32, 'gyro': 8} {'launch 0-3 s': 40} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 0 max 5.1 deg\nV22_v22_37000k|0.05        0/40 worse parquet 0.00 | stops {'tilt': 34, 'gyro': 6} {'launch 0-3 s': 40} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 0 max 5.2 deg\nV22_v22_37500k|0.05        0/40 worse parquet 0.00 | stops {'tilt': 32, 'gyro': 8} {'launch 0-3 s': 40} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 0 max 5.2 deg\nV22_v22_38000k|0.05        0/40 worse parquet 0.00 | stops {'tilt': 33, 'gyro': 7} {'launch 0-3 s': 40} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 0 max 5.2 deg\nV22_v22_38500k|0.05        0/40 worse parquet 0.00 | stops {'tilt': 36, 'gyro': 4} {'launch 0-3 s': 40} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 0 max 5.2 deg\nV22_v22_39000k|0.05        0/40 worse parquet 0.00 | stops {'tilt': 36, 'gyro': 4} {'launch 0-3 s': 40} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 0 max 5.2 deg\nV22_v22_final_39155k|0.05   0/40 worse parquet 0.00 | stops {'tilt': 35, 'gyro': 5} {'launch 0-3 s': 40} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 0 max 5.2 deg",
+  "2026-12-08 08:33:24 P3_select: done",
+  "2026-12-08 08:33:24 P4_final: start",
+  "2026-12-08 08:35:23 P4 FINAL:\nV13_own|0.025            142/160 worse parquet 0.88 | stops {'heading': 10, 'tilt': 6, 'gyro': 2} {'sustained > 3 s': 4, 'launch 0-3 s': 14} | spd 0.094 lat 10.7 cm/m head 4.2 | toe L/R 25/24 step L/R 16/26 lift 13.7 retains False | jump>0.12 0 max 6.2 deg\nV21_R0|0.025               0/160 worse parquet 0.00 | stops {'target jump > 0.12 rad': 154, 'tilt': 4, 'gyro': 2} {'launch 0-3 s': 160} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 154 max 9.3 deg\nV21_R1_frozen|0.025        0/160 worse parquet 0.00 | stops {'gyro': 20, 'tilt': 103, 'heading': 37} {'launch 0-3 s': 142, 'sustained > 3 s': 18} | spd - lat - cm/m head - | toe L/R 13/10 step L/R 2/8 lift 1.9 retains False | jump>0.12 0 max 6.7 deg\nV22_best|0.025             0/160 worse parquet 0.00 | stops {'tilt': 132, 'gyro': 28} {'launch 0-3 s': 160} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 0 max 5.3 deg\nV22_final|0.025            0/160 worse parquet 0.00 | stops {'tilt': 135, 'gyro': 25} {'launch 0-3 s': 160} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 0 max 5.5 deg\nV13_own|0.05             136/160 worse parquet 0.85 | stops {'heading': 10, 'gyro': 4, 'tilt': 10} {'sustained > 3 s': 10, 'launch 0-3 s': 14} | spd 0.102 lat 10.7 cm/m head 4.1 | toe L/R 25/24 step L/R 18/26 lift 13.5 retains False | jump>0.12 0 max 6.1 deg\nV21_R0|0.05                0/160 worse parquet 0.00 | stops {'target jump > 0.12 rad': 154, 'tilt': 4, 'gyro': 2} {'launch 0-3 s': 160} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 154 max 9.3 deg\nV21_R1_frozen|0.05         0/160 worse parquet 0.00 | stops {'gyro': 21, 'tilt': 104, 'heading': 35} {'launch 0-3 s': 142, 'sustained > 3 s': 18} | spd - lat - cm/m head - | toe L/R 13/10 step L/R 2/8 lift 1.9 retains False | jump>0.12 0 max 6.7 deg\nV22_best|0.05              0/160 worse parquet 0.00 | stops {'tilt': 132, 'gyro': 28} {'launch 0-3 s': 160} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 0 max 5.3 deg\nV22_final|0.05             0/160 worse parquet 0.00 | stops {'tilt': 135, 'gyro': 25} {'launch 0-3 s': 160} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 0 max 5.5 deg",
+  "2026-12-08 08:35:23 P4_final: done",
+  "2026-12-08 08:35:23 P5_clips: start",
+  "2026-12-08 08:35:53 P5_clips: done",
+  "2026-12-08 08:35:53 P6_report: start",
+  "2026-12-08 08:35:53 P6_report: done",
+  "2026-12-08 08:35:53 ALL DONE"
+ ],
+ "hours": 8.0,
+ "created": "2026-12-08 00:32:13",
+ "pid": 24735,
+ "updated": "2026-12-08 08:35:53",
+ "eval_progress": {
+  "p1": "400/400 at 2026-12-08 00:33:03",
+  "p3": "560/560 at 2026-12-08 08:33:24",
+  "p4": "1600/1600 at 2026-12-08 08:35:23"
+ },
+ "train_pid": 26300,
+ "train_last": {
+  "steps": 39100005,
+  "at": "08:32:29",
+  "sps": 1359.5,
+  "episodes": 400,
+  "cur": 0.5,
+  "at_level_n": 332,
+  "at_level_completed": 0.49698795180722893,
+  "at_level_apex_worse_foot_mm": 42.02545720062551,
+  "cur_next": 0.5,
+  "completed": 0.5275,
+  "stops": {
+   "gyro": 1,
+   "tilt": 170,
+   "heading": 18
+  },
+  "launch_stops": 78,
+  "lat_cm_per_m_med": 15.954282985060525,
+  "dist_m_med": 1.0735015547844715,
+  "toe_L": 46.37343121337682,
+  "toe_R": 46.80574985979719,
+  "step_L": 37.54846156249242,
+  "step_R": 32.90180373609502,
+  "jump_attempts": 0
+ },
+ "train_deadline": "2026-12-08 08:33"
+}

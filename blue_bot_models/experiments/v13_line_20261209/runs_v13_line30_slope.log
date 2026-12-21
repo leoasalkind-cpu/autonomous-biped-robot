@@ -1,0 +1,52 @@
+{"steps": 100000, "at": "19:55:05", "sps": 830.67323931248, "episodes": 75, "completed": 0.8, "stops": {"tilt": 5, "broke": 5, "gyro": 4, "heading": 1}, "completed_by_surface": {"medium": 1.0, "parquet": 0.7, "rug": 0.875}, "cyc_cm_mean": 10.149449911909771, "cyc_cm_median": 7.456267869814873, "lat_end_abs_cm": 19.68883752055249, "head_abs_deg": 5.589369040123284, "dist_m_mean": 1.59194452068234, "slope_deg_mean": 9.770344258794461, "head_cyc_deg_mean": 3.4132449621545327, "speed_mps_completed": 0.06208736043158966, "line_cost_mean": {"pow": 0.0, "away": 0.0, "stay": 0.0, "near": 0.0, "head": 0.0, "slope": -398.04363291016375}, "R_mean": -1389.3183195102604, "warmup": true}
+{"steps": 200000, "at": "19:57:06", "sps": 825.7755466496061, "episodes": 156, "completed": 0.7756410256410257, "stops": {"tilt": 14, "broke": 9, "gyro": 5, "heading": 7}, "completed_by_surface": {"medium": 0.92, "parquet": 0.7108433734939759, "rug": 0.8125}, "cyc_cm_mean": 9.126570842504709, "cyc_cm_median": 7.3092771237523095, "lat_end_abs_cm": 17.834138891240954, "head_abs_deg": 6.012142057633016, "dist_m_mean": 1.5935997693307975, "slope_deg_mean": 9.555562374668046, "head_cyc_deg_mean": 3.531687916404452, "speed_mps_completed": 0.06405951480540314, "line_cost_mean": {"pow": 0.0, "away": 0.0, "stay": 0.0, "near": 0.0, "head": 0.0, "slope": -354.5433315236251}, "R_mean": -1411.8100465410669, "warmup": false}
+Traceback (most recent call last):
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/v13_line_20261209/train_line.py", line 168, in <module>
+    main()
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/v13_line_20261209/train_line.py", line 151, in main
+    model.learn(total_timesteps=10 ** 10, callback=CB(), reset_num_timesteps=False)
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/stable_baselines3/ppo/ppo.py", line 311, in learn
+    return super().learn(
+           ^^^^^^^^^^^^^^
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/stable_baselines3/common/on_policy_algorithm.py", line 337, in learn
+    self.train()
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/stable_baselines3/ppo/ppo.py", line 213, in train
+    values, log_prob, entropy = self.policy.evaluate_actions(rollout_data.observations, actions)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/repo/blue_bot_rl/policy.py", line 72, in evaluate_actions
+    distribution = self._action_distribution(obs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/repo/blue_bot_rl/policy.py", line 60, in _action_distribution
+    mirrored_mean = self._actor_net(obs[:, self.obs_perm] * self.obs_sign)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/repo/blue_bot_rl/policy.py", line 54, in _actor_net
+    return self.action_net(self.mlp_extractor.forward_actor(features))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/stable_baselines3/common/torch_layers.py", line 258, in forward_actor
+    return self.policy_net(features)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+            ^^^^^^^^^^^^^
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/torch/nn/modules/activation.py", line 620, in forward
+    return F.elu(input, self.alpha, self.inplace)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/.venv/lib/python3.12/site-packages/torch/nn/functional.py", line 1879, in elu
+    result = torch._C._nn.elu(input, alpha)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/v13_line_20261209/train_line.py", line 39, in _stop
+    raise KeyboardInterrupt                                 # SIGTERM / SIGINT -> the finally block saves a final checkpoint
+    ^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

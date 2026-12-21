@@ -1,0 +1,21 @@
+[PASS] home-only: plan table shown, gradual move, read-back verified, hold, torque off (max final error 0.00 deg, 2.9 s)
+[PASS] home-only from a limp hanging pose (corrections up to ~21 deg): velocity-limited from the measured start, verified (largest correction 21.1 deg in 2.9 s)
+[PASS] start OUTSIDE a safe window -> refused BEFORE arming, mechanical inspection requested, no move frame sent 
+[PASS] servo ID 1 too hot at start -> refused before arming (stricter ID 1 limit), no move frame sent 
+[PASS] joint blocked during homing -> stall stop (6 deg for 0.6 s) -> torque off with read-back 
+[PASS] joint stops 4 deg short (obstruction below the stall threshold) -> final read-back fails -> torque off 
+[PASS] IMU stops updating during homing -> abort -> torque off 
+[PASS] homing exceeds its time budget -> abort -> torque off 
+[PASS] a servo stops answering mid-homing (sensor loss) -> abort -> torque off attempted on all 8 
+[PASS] stale / frozen position feedback (ID 6 keeps reporting its start) -> tracking-lag stop -> torque off 
+[PASS] ID 1 overheats during the move (64 C >= 63 C fault) -> abort -> torque off 
+[PASS] supply voltage sags to 8.0 V during the move -> abort -> torque off 
+[PASS] EMERGENCY STOP = servo power switch opened mid-homing -> servos silent -> abort; torque-off read-back cannot confirm and says to cut power (hardware e-stop, not software, is the protection) 
+[PASS] operator Ctrl+C during the homing move -> STOPPED -> torque off with read-back 
+[PASS] Test A (suspended, 5 s): homing verified -> PPO 250 ticks -> return -> torque off 
+[PASS] bus breakdown no longer negative (shares are disjoint) and saturation is reported, not hidden ({'write': 15.6, 'position': 79.0, 'status': 5.3, 'idle_or_overhead': 0.0, 'wire_occupancy_of_writes': 34.7, 'saturated': True})
+[PASS] Test B without --hold-for-lowering from a limp pose -> refused (floor start must be within 10 deg of home) 
+[PASS] Test B with --hold-for-lowering: home while hanging -> hold -> (Enter) -> static check -> PPO 2 s -> torque off 
+[PASS] read-only rehearsal shows the homing plan, sends no move frame 
+[PASS] read-only rehearsal reports what homing WOULD refuse, still moves nothing 
+ALL HOMING TESTS PASSED

@@ -1,0 +1,540 @@
+{
+ "phases": {
+  "P0_preflight": {
+   "started": "2026-12-08 13:15:26",
+   "done": true,
+   "ended": "2026-12-08 13:15:26",
+   "out": {
+    "plan": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v23/PLAN_V23.md",
+    "parents": {
+     "A": {
+      "parent": "experiments/walk_v22/runs/v22_20261208/train/final/v22_final_39155k.zip",
+      "sha256": "50efefb24797b4470d992639886e96040998cf8976e85eb6c94e0b5b5c912a9c",
+      "cur0": 0.5
+     },
+     "B": {
+      "parent": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v21/runs/v21_20261206/best/v21_48750k.zip",
+      "sha256": "7d63e5f3d609b014ed4a58ae8676a875d4c46e743664ddd33bafba786d98264a",
+      "cur0": 0.0
+     },
+     "C": {
+      "parent": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v21/runs/v21_20261206/best/v21_48750k.zip",
+      "sha256": "7d63e5f3d609b014ed4a58ae8676a875d4c46e743664ddd33bafba786d98264a",
+      "cur0": 0.0
+     }
+    },
+    "arms": {
+     "A": {
+      "desc": "finish the V22 road: V21 height (38 mm), fastest Pi-feasible timing at that height",
+      "target": {
+       "name": "V23A",
+       "period": 1.08,
+       "swing_frac": 0.45,
+       "lift_m": 0.038428435374588676,
+       "crouch_m": 0.009190276760331658,
+       "ref_amp": 0.891625,
+       "speed_gain": 1.2647523620846621,
+       "cadence_steps_per_s": 1.8518518518518516,
+       "swing_s": 0.48600000000000004,
+       "stride_scale": 1.0
+      },
+      "parent": "v22_rerun_final",
+      "cur0": "v22_rerun_final",
+      "train_cmds": [
+       [
+        0.025,
+        0.7
+       ],
+       [
+        0.02,
+        0.3
+       ]
+      ],
+      "primary_cmd": 0.025,
+      "up_complete": 0.5,
+      "floor_mm": 28.0,
+      "rw_mult": {},
+      "rw_mult_from_c": 1.0
+     },
+     "B": {
+      "desc": "meet in the middle: 31 mm reference lift, 0.92 s period (2.17 steps / s)",
+      "target": {
+       "name": "V23B",
+       "period": 0.92,
+       "swing_frac": 0.45,
+       "lift_m": 0.031,
+       "crouch_m": 0.009190276760331658,
+       "ref_amp": 0.891625,
+       "speed_gain": 1.484709294621125,
+       "cadence_steps_per_s": 2.1739130434782608,
+       "swing_s": 0.41400000000000003,
+       "stride_scale": 1.0
+      },
+      "parent": "v21_best",
+      "cur0": 0.0,
+      "train_cmds": [
+       [
+        0.025,
+        1.0
+       ]
+      ],
+      "primary_cmd": 0.025,
+      "up_complete": 0.6,
+      "floor_mm": 28.0,
+      "rw_mult": {
+       "w_lat": 1.5,
+       "w_head": 1.5
+      },
+      "rw_mult_from_c": 0.5
+     },
+     "C": {
+      "desc": "slow and steady: 28 mm reference lift, 0.84 s period, 0.02 m/s, stride x0.8, balance / straightness x2",
+      "target": {
+       "name": "V23C",
+       "period": 0.84,
+       "swing_frac": 0.45,
+       "lift_m": 0.028,
+       "crouch_m": 0.009190276760331658,
+       "ref_amp": 0.891625,
+       "speed_gain": 1.3008881438585098,
+       "cadence_steps_per_s": 2.380952380952381,
+       "swing_s": 0.378,
+       "stride_scale": 0.8
+      },
+      "parent": "v21_best",
+      "cur0": 0.0,
+      "train_cmds": [
+       [
+        0.02,
+        1.0
+       ]
+      ],
+      "primary_cmd": 0.02,
+      "up_complete": 0.6,
+      "floor_mm": 28.0,
+      "rw_mult": {
+       "w_lat": 2.0,
+       "w_head": 2.0,
+       "w_tilt": 2.0
+      },
+      "rw_mult_from_c": 0.0
+     }
+    },
+    "acceptance (pre-registered before training)": {
+     "toe_apex_worse_foot_mm": 28.0,
+     "ankle_lift_mean_mm": 15.0,
+     "step_mean_mm": 22.0
+    },
+    "pi_protections": {
+     "tilt_deg": 15.0,
+     "gyro": 3.0,
+     "heading_deg": 20.0,
+     "lag_deg": 6.0,
+     "lag_s": 0.6,
+     "jump_rad": 0.12
+    },
+    "seeds": {
+     "DEV": 24100000,
+     "TRAIN": 24300000,
+     "FINAL": 24500000
+    },
+    "cmds": [
+     0.025,
+     0.02
+    ],
+    "kg": 1.76,
+    "seconds": 15.0,
+    "written": "2026-12-08 13:15:26"
+   }
+  },
+  "P2_train": {
+   "started": "2026-12-08 13:15:26",
+   "done": true,
+   "ended": "2026-12-08 22:15:31",
+   "out": {
+    "A": {
+     "final": {
+      "steps": 10000000,
+      "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v23/runs/v23_20261208/train_A/checkpoints/v23A_10000k",
+      "note": "stopped 19:17 on user request (compute given to arm C); final = newest checkpoint"
+     },
+     "cur": 0.65,
+     "n_checkpoints": 20,
+     "resumes": []
+    },
+    "B": {
+     "final": {
+      "steps": 10000000,
+      "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v23/runs/v23_20261208/train_B/checkpoints/v23B_10000k",
+      "note": "stopped 19:17 on user request (compute given to arm C); final = newest checkpoint"
+     },
+     "cur": 0.4,
+     "n_checkpoints": 20,
+     "resumes": []
+    },
+    "C": {
+     "final": {
+      "steps": 23923002,
+      "stem": "experiments/walk_v23/runs/v23_20261208/train_C/final/v23C_final_23923k"
+     },
+     "cur": 0.75,
+     "n_checkpoints": 47,
+     "resumes": [
+      {
+       "from": "v23C_10000k.zip",
+       "at": "2026-12-08 19:18:32"
+      }
+     ]
+    }
+   },
+   "note": "A and B stopped at 10.0M on user request 19:17; C resumed with 9 envs to the original deadline"
+  },
+  "P3_select": {
+   "started": "2026-12-08 22:15:31",
+   "done": true,
+   "ended": "2026-12-08 22:15:53",
+   "out": {
+    "A": {
+     "best": "V23A_3500k",
+     "best_zip": "experiments/walk_v23/runs/v23_20261208/best_A/v23A_3500k.zip",
+     "best_sha256": "75e32b3b5771e1f34e4cd36db3ef54f186879625dd95ca11cc5d1fc4d5e4d45e",
+     "accepted_on_dev": [],
+     "top_level_reached": 0.65,
+     "final_level": 0.65,
+     "note": "no checkpoint met the acceptance on DEV; the best-completing one is carried to FINAL"
+    },
+    "B": {
+     "best": "V23B_10000k",
+     "best_zip": "experiments/walk_v23/runs/v23_20261208/best_B/v23B_10000k.zip",
+     "best_sha256": "c89184c239bfc0385b3f24cf6adbbe650b9a8dae62c9a9f00fb4b44cac85b1cc",
+     "accepted_on_dev": [],
+     "top_level_reached": 0.4,
+     "final_level": 0.4,
+     "note": "no checkpoint met the acceptance on DEV; the best-completing one is carried to FINAL"
+    },
+    "C": {
+     "best": "V23C_22500k",
+     "best_zip": "experiments/walk_v23/runs/v23_20261208/best_C/v23C_22500k.zip",
+     "best_sha256": "b81ba81753b4a417398d6ddd5bb71dc0d749c21552400e74bda22356d0aa3e63",
+     "accepted_on_dev": [
+      "V23C_22500k",
+      "V23C_23500k",
+      "V23C_final"
+     ],
+     "top_level_reached": 0.75,
+     "final_level": 0.75,
+     "note": null
+    }
+   }
+  },
+  "P4_final": {
+   "started": "2026-12-08 22:15:53",
+   "done": true,
+   "ended": "2026-12-08 22:18:52",
+   "out": {
+    "recommended": null,
+    "eligible": [],
+    "primary_cmd": {
+     "V23A": 0.025,
+     "V23B": 0.025,
+     "V23C": 0.02,
+     "V22_rerun": 0.025
+    },
+    "v22_rerun_zip": "experiments/walk_v22/runs/v22_20261208/best/v22_37000k.zip",
+    "rule": "acceptance at the primary command; best worse-surface completion (within 5 points), then lateral drift, then heading",
+    "baseline_if_none": "v19_sess_t17p50"
+   }
+  },
+  "P5_clips": {
+   "started": "2026-12-08 22:18:52",
+   "done": true,
+   "ended": "2026-12-08 22:20:45",
+   "out": [
+    {
+     "clip": "experiments/walk_v23/runs/v23_20261208/clips/side_24500000.mp4",
+     "seed": 24500000,
+     "kind": "side",
+     "outcomes": {
+      "V13 own pattern": {
+       "completed": true,
+       "stop": null,
+       "stop_t": null
+      },
+      "V22 rerun": {
+       "completed": false,
+       "stop": "tilt",
+       "stop_t": 0.52
+      },
+      "V23 A (1.08 s, 38 mm)": {
+       "completed": false,
+       "stop": "tilt",
+       "stop_t": 0.5
+      },
+      "V23 B (0.92 s, 31 mm)": {
+       "completed": false,
+       "stop": "gyro",
+       "stop_t": 0.74
+      },
+      "V23 C (0.84 s, 28 mm)": {
+       "completed": false,
+       "stop": "tilt",
+       "stop_t": 0.52
+      }
+     }
+    },
+    {
+     "clip": "experiments/walk_v23/runs/v23_20261208/clips/top_24500000.mp4",
+     "seed": 24500000,
+     "kind": "top",
+     "outcomes": {
+      "V13 own pattern": {
+       "completed": true,
+       "stop": null,
+       "stop_t": null
+      },
+      "V22 rerun": {
+       "completed": false,
+       "stop": "tilt",
+       "stop_t": 0.52
+      },
+      "V23 A (1.08 s, 38 mm)": {
+       "completed": false,
+       "stop": "tilt",
+       "stop_t": 0.5
+      },
+      "V23 B (0.92 s, 31 mm)": {
+       "completed": false,
+       "stop": "gyro",
+       "stop_t": 0.74
+      },
+      "V23 C (0.84 s, 28 mm)": {
+       "completed": false,
+       "stop": "tilt",
+       "stop_t": 0.52
+      }
+     }
+    },
+    {
+     "clip": "experiments/walk_v23/runs/v23_20261208/clips/side_24500001.mp4",
+     "seed": 24500001,
+     "kind": "side",
+     "outcomes": {
+      "V13 own pattern": {
+       "completed": true,
+       "stop": null,
+       "stop_t": null
+      },
+      "V22 rerun": {
+       "completed": false,
+       "stop": "tilt",
+       "stop_t": 0.9
+      },
+      "V23 A (1.08 s, 38 mm)": {
+       "completed": false,
+       "stop": "gyro",
+       "stop_t": 0.84
+      },
+      "V23 B (0.92 s, 31 mm)": {
+       "completed": false,
+       "stop": "tilt",
+       "stop_t": 1.1
+      },
+      "V23 C (0.84 s, 28 mm)": {
+       "completed": false,
+       "stop": "tilt",
+       "stop_t": 0.86
+      }
+     }
+    },
+    {
+     "clip": "experiments/walk_v23/runs/v23_20261208/clips/top_24500001.mp4",
+     "seed": 24500001,
+     "kind": "top",
+     "outcomes": {
+      "V13 own pattern": {
+       "completed": true,
+       "stop": null,
+       "stop_t": null
+      },
+      "V22 rerun": {
+       "completed": false,
+       "stop": "tilt",
+       "stop_t": 0.9
+      },
+      "V23 A (1.08 s, 38 mm)": {
+       "completed": false,
+       "stop": "gyro",
+       "stop_t": 0.84
+      },
+      "V23 B (0.92 s, 31 mm)": {
+       "completed": false,
+       "stop": "tilt",
+       "stop_t": 1.1
+      },
+      "V23 C (0.84 s, 28 mm)": {
+       "completed": false,
+       "stop": "tilt",
+       "stop_t": 0.86
+      }
+     }
+    },
+    {
+     "clip": "experiments/walk_v23/runs/v23_20261208/clips_0p02/side_24500002.mp4",
+     "seed": 24500002,
+     "kind": "side",
+     "outcomes": {
+      "V13 own pattern": {
+       "completed": true,
+       "stop": null,
+       "stop_t": null
+      },
+      "V22 rerun": {
+       "completed": false,
+       "stop": "gyro",
+       "stop_t": 0.88
+      },
+      "V23 A (1.08 s, 38 mm)": {
+       "completed": false,
+       "stop": "tilt",
+       "stop_t": 0.66
+      },
+      "V23 B (0.92 s, 31 mm)": {
+       "completed": false,
+       "stop": "tilt",
+       "stop_t": 1.06
+      },
+      "V23 C (0.84 s, 28 mm)": {
+       "completed": false,
+       "stop": "tilt",
+       "stop_t": 1.3
+      }
+     }
+    },
+    {
+     "clip": "experiments/walk_v23/runs/v23_20261208/clips_0p02/top_24500002.mp4",
+     "seed": 24500002,
+     "kind": "top",
+     "outcomes": {
+      "V13 own pattern": {
+       "completed": true,
+       "stop": null,
+       "stop_t": null
+      },
+      "V22 rerun": {
+       "completed": false,
+       "stop": "gyro",
+       "stop_t": 0.88
+      },
+      "V23 A (1.08 s, 38 mm)": {
+       "completed": false,
+       "stop": "tilt",
+       "stop_t": 0.66
+      },
+      "V23 B (0.92 s, 31 mm)": {
+       "completed": false,
+       "stop": "tilt",
+       "stop_t": 1.06
+      },
+      "V23 C (0.84 s, 28 mm)": {
+       "completed": false,
+       "stop": "tilt",
+       "stop_t": 1.3
+      }
+     }
+    }
+   ]
+  },
+  "P6_report": {
+   "started": "2026-12-08 22:20:45",
+   "done": true,
+   "ended": "2026-12-08 22:20:45",
+   "out": {
+    "report": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v23/results/REPORT_V23.md"
+   }
+  }
+ },
+ "log": [
+  "2026-12-08 13:15:26 P0_preflight: start",
+  "2026-12-08 13:15:26 P0_preflight: done",
+  "2026-12-08 13:15:26 P2_train: start",
+  "2026-12-08 22:15:31 P2_train: done (C-only finish)",
+  "2026-12-08 22:15:31 P3_select: start",
+  "2026-12-08 22:15:53 P3 checkpoint selection (DEV, primary command, every Pi protection):\nV23C_22500k|0.02           0/40 worse parquet 0.00 | stops {'tilt': 20, 'gyro': 19, 'heading': 1} {'launch 0-3 s': 39, 'sustained > 3 s': 1} | spd - lat - cm/m head - | toe L/R 44/49 step L/R 46/15 lift 29.6 retains True | jump>0.12 0 max 5.9 deg\nV23C_23000k|0.02           0/40 worse parquet 0.00 | stops {'tilt': 28, 'gyro': 12} {'launch 0-3 s': 40} | spd - lat - cm/m head - | toe L/R 52/58 step L/R 52/-14 lift 30.2 retains False | jump>0.12 0 max 5.8 deg\nV23C_23500k|0.02           0/40 worse parquet 0.00 | stops {'tilt': 20, 'gyro': 20} {'launch 0-3 s': 40} | spd - lat - cm/m head - | toe L/R 41/44 step L/R 45/14 lift 26.8 retains True | jump>0.12 0 max 5.6 deg\nV23C_final|0.02            0/40 worse parquet 0.00 | stops {'gyro': 16, 'tilt': 23, 'heading': 1} {'launch 0-3 s': 40} | spd - lat - cm/m head - | toe L/R 35/45 step L/R 32/22 lift 25.5 retains True | jump>0.12 0 max 5.9 deg\nV23A_10000k|0.025          0/40 worse parquet 0.00 | stops {'tilt': 23, 'gyro': 16, 'heading': 1} {'launch 0-3 s': 40} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 0 max 5.9 deg\nV23A_3000k|0.025           0/40 worse parquet 0.00 | stops {'tilt': 20, 'gyro': 20} {'launch 0-3 s': 40} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 0 max 5.8 deg\nV23A_3500k|0.025           0/40 worse parquet 0.00 | stops {'tilt': 26, 'gyro': 14} {'launch 0-3 s': 40} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 0 max 5.8 deg\nV23A_4500k|0.025           0/40 worse parquet 0.00 | stops {'tilt': 26, 'gyro': 14} {'launch 0-3 s': 40} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 0 max 5.8 deg\nV23A_8000k|0.025           0/40 worse parquet 0.00 | stops {'tilt': 20, 'gyro': 20} {'launch 0-3 s': 40} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 0 max 5.8 deg\nV23A_9500k|0.025           0/40 worse parquet 0.00 | stops {'tilt': 18, 'gyro': 22} {'launch 0-3 s': 40} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 0 max 5.8 deg\nV23A_final|0.025           0/40 worse parquet 0.00 | stops {'tilt': 23, 'gyro': 16, 'heading': 1} {'launch 0-3 s': 40} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 0 max 5.9 deg\nV23B_10000k|0.025          0/40 worse parquet 0.00 | stops {'tilt': 32, 'gyro': 6, 'heading': 2} {'launch 0-3 s': 40} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 0 max 5.8 deg\nV23B_final|0.025           0/40 worse parquet 0.00 | stops {'tilt': 32, 'heading': 2, 'gyro': 6} {'launch 0-3 s': 40} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 0 max 5.8 deg",
+  "2026-12-08 22:15:53 P3_select: done",
+  "2026-12-08 22:15:53 P4_final: start",
+  "2026-12-08 22:18:52 P4 FINAL:\nV13_own|0.02             158/160 worse parquet 0.97 | stops {'heading': 2} {'launch 0-3 s': 2} | spd 0.093 lat 11.1 cm/m head 5.0 | toe L/R 24/23 step L/R 22/25 lift 13.3 retains False | jump>0.12 0 max 6.4 deg\nV21_R0|0.02                0/160 worse parquet 0.00 | stops {'target jump > 0.12 rad': 153, 'tilt': 4, 'gyro': 3} {'launch 0-3 s': 160} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 154 max 9.1 deg\nV22_rerun|0.02             0/160 worse parquet 0.00 | stops {'tilt': 122, 'gyro': 38} {'launch 0-3 s': 160} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 0 max 5.8 deg\nV23A|0.02                  0/160 worse parquet 0.00 | stops {'tilt': 83, 'gyro': 77} {'launch 0-3 s': 160} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 0 max 6.0 deg\nV23B|0.02                  0/160 worse parquet 0.00 | stops {'tilt': 134, 'heading': 7, 'gyro': 19} {'launch 0-3 s': 160} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 0 max 6.1 deg\nV23C|0.02                  0/160 worse parquet 0.00 | stops {'tilt': 136, 'gyro': 22, 'heading': 2} {'launch 0-3 s': 160} | spd - lat - cm/m head - | toe L/R 29/41 step L/R 26/28 lift 18.4 retains True | jump>0.12 0 max 5.9 deg\nV13_own|0.025            156/160 worse parquet 0.96 | stops {'heading': 3, 'gyro': 1} {'launch 0-3 s': 2, 'sustained > 3 s': 2} | spd 0.096 lat 11.2 cm/m head 4.7 | toe L/R 24/24 step L/R 22/25 lift 13.3 retains False | jump>0.12 0 max 6.5 deg\nV21_R0|0.025               0/160 worse parquet 0.00 | stops {'target jump > 0.12 rad': 153, 'tilt': 4, 'gyro': 3} {'launch 0-3 s': 160} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 154 max 9.1 deg\nV22_rerun|0.025            0/160 worse parquet 0.00 | stops {'tilt': 122, 'gyro': 38} {'launch 0-3 s': 160} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 0 max 5.8 deg\nV23A|0.025                 0/160 worse parquet 0.00 | stops {'tilt': 83, 'gyro': 77} {'launch 0-3 s': 160} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 0 max 6.0 deg\nV23B|0.025                 0/160 worse parquet 0.00 | stops {'tilt': 134, 'heading': 7, 'gyro': 19} {'launch 0-3 s': 160} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 0 max 6.1 deg\nV23C|0.025                 0/160 worse parquet 0.00 | stops {'tilt': 136, 'gyro': 22, 'heading': 2} {'launch 0-3 s': 160} | spd - lat - cm/m head - | toe L/R 29/41 step L/R 26/28 lift 18.4 retains True | jump>0.12 0 max 5.9 deg",
+  "2026-12-08 22:18:52 P4_final: done",
+  "2026-12-08 22:18:52 P5_clips: start",
+  "2026-12-08 22:20:45 P5_clips: done",
+  "2026-12-08 22:20:45 P6_report: start",
+  "2026-12-08 22:20:45 P6_report: done",
+  "2026-12-08 22:20:45 ALL DONE"
+ ],
+ "hours": 9.0,
+ "created": "2026-12-08 13:15:26",
+ "pid": 55406,
+ "updated": "2026-12-08 22:20:45",
+ "train_deadline_unix": 1796786246.125744,
+ "train_pids": {
+  "A": 22154,
+  "B": 22155,
+  "C": 22156
+ },
+ "train_last": {
+  "A": {
+   "steps": 10100001,
+   "at": "19:15:20",
+   "sps": 467.8,
+   "cur": 0.65,
+   "cur_next": 0.65,
+   "completed": 0.4475,
+   "at_level_completed": 0.4146341463414634,
+   "at_level_apex_worse_foot_mm": 40.252875550505465,
+   "lat_cm_per_m_med": 16.97632965453698,
+   "stops": {
+    "target jump > 0.12 rad": 2,
+    "heading": 34,
+    "gyro": 4,
+    "broke": 2,
+    "tilt": 179
+   }
+  },
+  "B": {
+   "steps": 10000002,
+   "at": "19:14:54",
+   "sps": 463.8,
+   "cur": 0.4,
+   "cur_next": 0.4,
+   "completed": 0.52,
+   "at_level_completed": 0.43103448275862066,
+   "at_level_apex_worse_foot_mm": 34.227458218668254,
+   "lat_cm_per_m_med": 12.702985910456793,
+   "stops": {
+    "heading": 14,
+    "tilt": 176,
+    "gyro": 1,
+    "broke": 1
+   }
+  },
+  "C": {
+   "steps": 10100001,
+   "at": "19:13:36",
+   "sps": 470.1,
+   "cur": 0.5,
+   "cur_next": 0.5,
+   "completed": 0.53,
+   "at_level_completed": 0.4717607973421927,
+   "at_level_apex_worse_foot_mm": 36.7198479416013,
+   "lat_cm_per_m_med": 11.870449896873819,
+   "stops": {
+    "heading": 19,
+    "gyro": 10,
+    "tilt": 159
+   }
+  }
+ },
+ "eval_progress": {
+  "p3": "520/520 at 2026-12-08 22:15:53",
+  "p4": "1920/1920 at 2026-12-08 22:18:52"
+ }
+}

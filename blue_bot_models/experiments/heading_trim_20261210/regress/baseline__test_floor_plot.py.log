@@ -1,0 +1,56 @@
+[FAIL] V13 lean forward: tilt stop at the 15.5 deg boundary (shared rule; tick boundary logged) | SAFETY STOP: floor: tilt 16.20 deg > 15.50 (pitch +16.2, roll -0.1, forward share 1.00) (fault tick tilt 16.196, boundary 15.5); exit 1
+[PASS] V13 lean forward: active tilt rule printed at launch
+[PASS] V13 lean forward: stop labelled "tilt stop" | tilt stop / SAFETY STOP: floor: tilt 16.20 deg > 15.50 (pitch +16.2, roll -0.1, forward share 1.00)
+[PASS] V13 lean forward: decision, torque-off sent and confirmed all recorded, in order, one monotonic clock | decision -> sent 13.4 ms, sent -> confirmed 90.6 ms
+[PASS] V13 lean forward: ~1 s of passive IMU kept after torque-off | status complete, 93 samples, 0.99 s after the read-back, max gap 15.0 ms
+[PASS] V13 lean forward: plot written beside the JSON after shutdown, verdict printed | tipping forward faster BEFORE release
+[PASS] V13 lean forward: lean accelerating before the stop -> "tipping forward faster BEFORE release" | tipping forward faster BEFORE release | 110 ms mean forward pitch rate left the walking envelope (23.0 deg/s) at -302 ms; that rise began at -892 ms (+-16 ms) from -0.3 deg/s; release window [+0, +17 ms]
+[PASS] V13 lean forward: held after 0.9 s ("caught") -> the assistance auto-check flags the arrest | (1515543.3994, 80.76116483588162, -0.45828415806704115)
+[PASS] V13 lean left roll: tilt stop at the 15 deg boundary (shared rule; tick boundary logged) | SAFETY STOP: floor: tilt 15.14 deg > 15.00 (pitch +0.1, roll -15.1, forward share 0.00) (fault tick tilt 15.144, boundary 15.0); exit 1
+[PASS] V13 lean left roll: active tilt rule printed at launch
+[PASS] V13 lean left roll: stop labelled "tilt stop" | tilt stop / SAFETY STOP: floor: tilt 15.14 deg > 15.00 (pitch +0.1, roll -15.1, forward share 0.00)
+[PASS] V13 lean left roll: decision, torque-off sent and confirmed all recorded, in order, one monotonic clock | decision -> sent 12.6 ms, sent -> confirmed 83.1 ms
+[PASS] V13 lean left roll: ~1 s of passive IMU kept after torque-off | status complete, 94 samples, 1.00 s after the read-back, max gap 14.0 ms
+[PASS] V13 lean left roll: plot written beside the JSON after shutdown, verdict printed | tipping forward faster BEFORE release
+[FAIL] V13 lean backward: tilt stop at the 15 deg boundary (shared rule; tick boundary logged) | SAFETY STOP: stale servo 2 (right_knee) 126 ms (fault tick tilt 0.26, boundary 15.0); exit 1
+[PASS] V13 lean backward: active tilt rule printed at launch
+[FAIL] V13 lean backward: stop labelled "tilt stop" | servo feedback stop / SAFETY STOP: stale servo 2 (right_knee) 126 ms
+[PASS] V13 lean backward: decision, torque-off sent and confirmed all recorded, in order, one monotonic clock | decision -> sent 8.5 ms, sent -> confirmed 85.5 ms
+[PASS] V13 lean backward: ~1 s of passive IMU kept after torque-off | status complete, 95 samples, 0.99 s after the read-back, max gap 14.3 ms
+[PASS] V13 lean backward: plot written beside the JSON after shutdown, verdict printed | order unresolved
+[PASS] V13 lean diagonal 45: tilt stop at the 15.25 deg boundary (shared rule; tick boundary logged) | SAFETY STOP: floor: tilt 15.77 deg > 15.25 (pitch +11.3, roll -11.3, forward share 0.50) (fault tick tilt 15.77, boundary 15.251); exit 1
+[PASS] V13 lean diagonal 45: active tilt rule printed at launch
+[PASS] V13 lean diagonal 45: stop labelled "tilt stop" | tilt stop / SAFETY STOP: floor: tilt 15.77 deg > 15.25 (pitch +11.3, roll -11.3, forward share 0.50)
+[PASS] V13 lean diagonal 45: decision, torque-off sent and confirmed all recorded, in order, one monotonic clock | decision -> sent 10.2 ms, sent -> confirmed 80.3 ms
+[PASS] V13 lean diagonal 45: ~1 s of passive IMU kept after torque-off | status complete, 93 samples, 1.00 s after the read-back, max gap 14.2 ms
+[PASS] V13 lean diagonal 45: plot written beside the JSON after shutdown, verdict printed | tipping forward faster BEFORE release
+[PASS] V17 stop lean forward: same shared rule stops at 15.5 | SAFETY STOP: floor: tilt 16.40 deg > 15.50 (pitch +16.4, roll -0.1, forward share 1.00); exit 1
+[PASS] V17 stop: active tilt rule printed at launch
+[PASS] V17 stop: stop labelled "tilt stop" | tilt stop / SAFETY STOP: floor: tilt 16.40 deg > 15.50 (pitch +16.4, roll -0.1, forward share 1.00)
+[PASS] V17 stop: decision, torque-off sent and confirmed all recorded, in order, one monotonic clock | decision -> sent 8.2 ms, sent -> confirmed 84.1 ms
+[PASS] V17 stop: ~1 s of passive IMU kept after torque-off | status complete, 93 samples, 1.00 s after the read-back, max gap 15.5 ms
+[PASS] V17 stop: plot written beside the JSON after shutdown, verdict printed | tipping forward faster BEFORE release
+[PASS] V17 turn lean forward: same shared rule stops at 15.5 | SAFETY STOP: floor: tilt 15.54 deg > 15.50 (pitch +15.5, roll -0.2, forward share 1.00); exit 1
+[PASS] V17 turn: active tilt rule printed at launch
+[PASS] V17 turn: stop labelled "tilt stop" | tilt stop / SAFETY STOP: floor: tilt 15.54 deg > 15.50 (pitch +15.5, roll -0.2, forward share 1.00)
+[PASS] V17 turn: decision, torque-off sent and confirmed all recorded, in order, one monotonic clock | decision -> sent 14.8 ms, sent -> confirmed 80.7 ms
+[PASS] V17 turn: ~1 s of passive IMU kept after torque-off | status complete, 94 samples, 1.00 s after the read-back, max gap 22.8 ms
+[PASS] V17 turn: plot written beside the JSON after shutdown, verdict printed | tipping forward faster BEFORE release
+[PASS] V19 session lean forward: same shared rule stops at 15.5 | SAFETY STOP: floor: tilt 15.52 deg > 15.50 (pitch +15.5, roll -0.1, forward share 1.00); exit 1
+[PASS] V19 session: active tilt rule printed at launch
+[PASS] V19 session: stop labelled "tilt stop" | tilt stop / SAFETY STOP: floor: tilt 15.52 deg > 15.50 (pitch +15.5, roll -0.1, forward share 1.00)
+[PASS] V19 session: decision, torque-off sent and confirmed all recorded, in order, one monotonic clock | decision -> sent 11.1 ms, sent -> confirmed 84.1 ms
+[PASS] V19 session: ~1 s of passive IMU kept after torque-off | status complete, 94 samples, 1.00 s after the read-back, max gap 14.4 ms
+[PASS] V19 session: plot written beside the JSON after shutdown, verdict printed | tipping forward faster BEFORE release
+[PASS] V13 no lean: run completes, exit 0 | test complete; exit 0
+[PASS] V13 normal completion: active tilt rule printed at launch
+[PASS] V13 normal completion: stop labelled "normal completion" | normal completion / test complete
+[PASS] V13 normal completion: decision, torque-off sent and confirmed all recorded, in order, one monotonic clock | decision -> sent 2053.1 ms, sent -> confirmed 87.0 ms
+[PASS] V13 normal completion: ~1 s of passive IMU kept after torque-off | status complete, 94 samples, 1.00 s after the read-back, max gap 21.4 ms
+[PASS] V13 normal completion: plot written beside the JSON after shutdown, verdict printed | tipping forward faster BEFORE release
+[PASS] V13 normal completion: return-to-home covered by IMU samples (no gap between the loop end and torque-off) | tipping forward faster BEFORE release
+[FAIL] offline ppo_floor_v13_cl_str_4000k_20261208_195322.json: present
+[FAIL] offline ppo_floor_v13_cl_str_4000k_20261208_183943.json: present
+[PASS] the real logs/ folder (floor gate input) got no log or plot from this test
+
+49/54 passed: FAILURES

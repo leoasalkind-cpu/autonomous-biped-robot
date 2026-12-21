@@ -1,0 +1,18 @@
+[PASS] 1 floor+hold: no yes/no question, no code, interactive arm never called
+[PASS] 1 floor+hold: authorized by the command line
+[PASS] 1 floor+hold: plan reads suspend -> Enter 1 home -> lower -> Enter 2 static check -> walk
+[PASS] 1 floor+hold: lowering prompt text
+[PASS] 1 floor+hold: completes (static check, walk, torque off read back)
+[PASS] 1 floor+hold: authorization recorded in the log
+[PASS] 2 wrong env value: refused, nothing armed, no move frames
+[PASS] 3 no --enable-motion: rehearsal, nothing armed
+[PASS] 4 home-only: no questions, no lowering stage, completes with torque off
+[PASS] 4 home-only: authorization recorded
+[PASS] 5 static check REFUSES at 12.1 deg tilt (limit 10)
+[PASS] 5 refusal: torque off read back on all 8, no PPO ticks
+[PASS] 6 Enter after lowering -> static check starts
+[PASS] 6 no Enter (input open, silent) -> abort after the timeout
+[PASS] 6 input closed (EOF) is not an Enter -> abort
+[PASS] 7 suspended PPO test still uses the interactive checklist + code
+
+16/16 passed: ALL COMMAND-LINE AUTH TESTS PASSED

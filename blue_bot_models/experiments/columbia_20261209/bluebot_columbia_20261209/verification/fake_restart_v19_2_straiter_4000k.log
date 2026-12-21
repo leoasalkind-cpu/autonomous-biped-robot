@@ -1,0 +1,52 @@
+*** SIMULATED servo bus: no hardware is used ***
+WALKER v19_2_straiter_4000k: experiments/turn_models/turn_90_v3/runs/v3_20261205/best/ckpt_15418k.zip (actor sha256 e7f4910286fe), trained operating 0.025 m/s; this run: 0.025 m/s for 20.0 s, ramp 0.01 m/s^2
+V19 SESSION v19_2_straiter_4000k: EXPERIMENTAL V19.2 child (w_sym 0) 4000k of v19_sess_w6000k; stop / standing / restart / turn = the parent bundle. Walk at 0.025 m/s from Enter 2; STOP brakes to the standing hold (fixed 0.8 s handoff); from the hold: Walk_Forward (current heading; after a turn the commanded final heading) or Turn_Left / Turn_Right 90 deg (LATE profile 14 s, arc 0.015 m/s, K3 finish, automatic stop). Heading watchdog 20.0 deg: walk = segment heading, turn = clock-anchored plan then final heading. Session ends at 20 s (then home, TORQUE OFF); Ctrl+C / safety stops abort as always.
+stepping reference swing lift: 8.57 mm (shared)
+current joints (deg): left_hip_roll(ID8) +2.9, left_hip_pitch(ID7) -9.1, left_knee(ID6) +26.9, left_ankle(ID5) -9.1, right_hip_roll(ID4) +2.9, right_hip_pitch(ID3) -9.1, right_knee(ID2) +26.9, right_ankle(ID1) -9.1
+temperatures (C): ID8 40, ID7 40, ID6 40, ID5 40, ID4 40, ID3 40, ID2 40, ID1 40
+
+HOMING PLAN (read-only; nothing has moved):
+   ID joint             current    home correction      safe window  margin
+    8 left_hip_roll        +2.9    +0.0       -2.9   -64.1.. +11.3     8.4
+    7 left_hip_pitch       -9.1   -12.0       -2.9   -61.0.. +76.8    51.8
+    6 left_knee           +26.9   +24.0       -2.9    +2.2.. +65.5    24.7
+    5 left_ankle           -9.1   -12.0       -2.9   -19.7.. +19.0    10.6
+    4 right_hip_roll       +2.9    +0.0       -2.9   -11.3.. +64.1    14.2
+    3 right_hip_pitch      -9.1   -12.0       -2.9   -61.0.. +76.8    51.8
+    2 right_knee          +26.9   +24.0       -2.9    +2.2.. +65.5    24.7
+    1 right_ankle          -9.1   -12.0       -2.9   -19.7.. +19.0    10.6
+  largest correction 2.9 deg -> 2.0 s at <= 15 deg/s; final tolerance 2.4 deg
+IMU ok, tilt 3.9 deg; policy yaw source: gyro; policy experiments/turn_models/turn_90_v3/runs/v3_20261205/best/ckpt_15418k.zip
+
+REHEARSAL: 20 s of the 50 Hz PPO loop on live sensors, writes replaced by an equal wait. NOTHING MOVES (the robot is not driven, so policy targets will drift from the measured pose).
+IMU freshness: ORIGINAL single rule (50 ms)
+IMU bus /dev/i2c-1: unknown (None; default bus 1)
+LIVE COMMANDS armed (keys without Enter): s = Stop_and_Stand (while walking, from 3.0 s of walking), w = Walk_Forward, l = Turn_Left(90), r = Turn_Right(90) (w / l / r only from the standing hold). Agent: python3 bluebot_command.py <command> (FIFO /Users/leosalkind/bluebot_commands.fifo; keyboard OFF: stdin is not a terminal); scripted: 4 s Stop_and_Stand, 8 s Walk_Forward, 13 s Stop_and_Stand
+  [walk] walk at session t = 0.00 s, yaw -10.0 deg
+STOP received (timer) at t = 4.00 s
+  [walk] braking at session t = 4.02 s, yaw -10.1 deg (request from timer)
+  [walk] standing at session t = 5.46 s, yaw -10.1 deg
+Walk_Forward received (timer) at t = 8.00 s
+  [walk] walk at session t = 8.02 s, yaw -10.0 deg
+STOP received (timer) at t = 13.00 s
+  [walk] braking at session t = 13.02 s, yaw -10.0 deg (request from timer)
+  [walk] standing at session t = 14.46 s, yaw -10.0 deg
+Exception in thread Thread-1 (_run):
+Traceback (most recent call last):
+  File "/opt/anaconda3/lib/python3.12/threading.py", line 1073, in _bootstrap_inner
+    self.run()
+  File "/opt/anaconda3/lib/python3.12/threading.py", line 1010, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v13/physical/pi_controller_ism330/bluebot_deploy/commands.py", line 135, in _run
+    r, _, _ = select.select([self._fd], [], [], 0.05)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 9] Bad file descriptor
+
+1000 ticks at 50.0 Hz, overruns 5; position reads/tick 1.72; measured per-joint feedback min 10.7 Hz {8: 10.7, 7: 10.7, 6: 10.7, 5: 10.7, 4: 10.7, 3: 10.7, 2: 10.7, 1: 10.8}; position read p50 6.0 ms p90 8.9 ms
+bus time %: {'write': 36.1, 'position': 57.4, 'status': 6.4, 'idle_or_overhead': 0.1, 'wire_occupancy_of_writes': 0.0, 'saturated': True}; write wait p99 10.9 ms; CPU per tick p99 (ms): obs 0.5, infer 0.9, safety 0.5, log 0.1
+feedback age at tick p95 112 ms, max age/gap 258 ms; stale fault ticks 132
+servo delay: not measurable in rehearsal (no motor commands are sent)
+POWERED-PPO GATE: FAIL {"reads/tick >= 2.5": false, "no stale-feedback fault ticks": false, "no overruns": false, "max feedback age / same-joint gap <= 120 ms": false, "no bus errors": true}
+SESSION: #0 walk (session start (Enter 2)): stop by timer at 4.02 s, standing +1.44 s; #1 walk (Walk_Forward (timer)): stop by timer at 5.0 s, standing +1.44 s
+SESSION COMMANDS: Stop_and_Stand (timer) at 4.0 s accepted, acted at 4.02 s; Walk_Forward (timer) at 8.0 s accepted, acted at 8.02 s; Stop_and_Stand (timer) at 13.0 s accepted, acted at 13.02 s
+log: /Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v13/physical/pi_controller_ism330/logs/ppo_rehearsal_v19_2_straiter_4000k_20261209_093636.json

@@ -126,6 +126,12 @@ class Sup:
         t = json.loads((self.run / 'train' / 'train_state.json').read_text())
         cks = t['checkpoints']
         pick = cks[-5:] if len(cks) >= 5 else cks
+        # amended 12-07 23:58 (before any DEV evaluation of V22): training completion peaked ~20M then collapsed into target-jump stops,
+        # so the pool also gets the 5 checkpoints with the highest training-window completion
+        top = max((c.get('cur', 1.0) for c in cks), default=1.0)                     # curriculum run: only checkpoints at the highest level reached
+        atl = [c for c in cks if c.get('cur', 1.0) >= top - 1e-9]
+        pick = [c for c in pick if c in atl] + [c for c in sorted(atl, key=lambda c: -((c.get('recent') or {}).get('at_level_completed') or (c.get('recent') or {}).get('completed') or 0))[:5]
+                                                if c not in pick]
         cand = {f"V22_{Path(c['stem']).name}": c['stem'] + '.zip' for c in pick}
         cand[f"V22_{Path(t['final']['stem']).name}"] = t['final']['stem'] + '.zip'
         conds = [(n, z, pattern, v) for n, z in cand.items() for v in (0.025, 0.05)]

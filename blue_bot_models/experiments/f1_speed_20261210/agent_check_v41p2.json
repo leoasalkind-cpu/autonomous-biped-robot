@@ -1,0 +1,110 @@
+{
+ "K": 40800,
+ "bundle": "v19_sess_v41p2_40800k",
+ "bundle_sha256": "b50150b56ad750bff1ee7eb96217dbb21a03bc790844c2ec63dacb4ea4ba02f2",
+ "open_loop": {
+  "walk": 2.540578875609434e-07,
+  "stop": 2.6757821974809914e-07,
+  "turn": 3.2454967191508644e-07
+ },
+ "sim": {
+  "v41.2 40.8M": {
+   "nominal": {
+    "walk_ok": 27,
+    "stop_standing": 27,
+    "hold1_ok": 27,
+    "restart_ok": 24,
+    "stop2_standing": 24,
+    "hold2_ok": 24,
+    "sequence_ok": 24,
+    "n": 32,
+    "settle_s_med": 1.9599999999999582
+   },
+   "weakR": {
+    "walk_ok": 26,
+    "stop_standing": 26,
+    "hold1_ok": 26,
+    "restart_ok": 25,
+    "stop2_standing": 25,
+    "hold2_ok": 25,
+    "sequence_ok": 25,
+    "n": 32,
+    "settle_s_med": 1.9599999999999582
+   }
+  },
+  "v19_sess_w6000k (agent today)": {
+   "nominal": {
+    "walk_ok": 26,
+    "stop_standing": 26,
+    "hold1_ok": 26,
+    "restart_ok": 26,
+    "stop2_standing": 26,
+    "hold2_ok": 26,
+    "sequence_ok": 26,
+    "n": 32,
+    "settle_s_med": 1.8999999999999595
+   },
+   "weakR": {
+    "walk_ok": 24,
+    "stop_standing": 24,
+    "hold1_ok": 24,
+    "restart_ok": 23,
+    "stop2_standing": 23,
+    "hold2_ok": 23,
+    "sequence_ok": 23,
+    "n": 32,
+    "settle_s_med": 1.9399999999999586
+   }
+  }
+ },
+ "export_sim_sequence": [
+  {
+   "kind": "walkstop",
+   "angle": null,
+   "stop": "",
+   "standing": true,
+   "settle_s": 1.6799999999999642,
+   "turn_strict": null,
+   "final_err_deg": null,
+   "advance_m": 0.5096876481489341
+  },
+  {
+   "kind": "turn",
+   "angle": 90.0,
+   "stop": "",
+   "standing": true,
+   "settle_s": 2.1799999999999535,
+   "turn_strict": 1.0,
+   "final_err_deg": -2.1197985864984923,
+   "advance_m": 0.7330828311418803
+  },
+  {
+   "kind": "walkstop",
+   "angle": null,
+   "stop": "",
+   "standing": true,
+   "settle_s": 1.8399999999999608,
+   "turn_strict": null,
+   "final_err_deg": null,
+   "advance_m": 0.3661053502129601
+  },
+  {
+   "kind": "turn",
+   "angle": -90.0,
+   "stop": "",
+   "standing": true,
+   "settle_s": 1.5599999999999667,
+   "turn_strict": 0.0,
+   "final_err_deg": 2.9007926868161276,
+   "advance_m": 0.44722808754232296
+  }
+ ],
+ "pi_code_same_as_snapshot": {
+  "session.py": false,
+  "stop.py": true,
+  "turn.py": true,
+  "composite.py": true
+ },
+ "pi_install": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/f1_speed_20261210/pi_install_v19_sess_v41p2_40800k",
+ "minutes": 1.0
+}

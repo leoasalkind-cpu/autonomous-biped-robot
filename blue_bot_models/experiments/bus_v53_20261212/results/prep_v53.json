@@ -1,0 +1,144 @@
+{
+ "bundles": {
+  "v53_one_controller": {
+   "name": "v19_sess_v53_one_controller_4560k",
+   "how": "best in selection",
+   "bundle_sha256": "38cabe9e1346e5d41dfbcc9f7ce657eb7f08ab7c5b2c61141e4dfdd20c6f3919",
+   "open_loop_max_action_diff": 2.878670128936278e-07,
+   "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/bus_v53_20261212/runs/v53_one_controller/checkpoints/g1_4560k",
+   "dst": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v13/physical/pi_controller_ism330/artifacts/walkers/v19_sess_v53_one_controller_4560k",
+   "pi_install": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/bus_v53_20261212/pi_install/v19_sess_v53_one_controller_4560k"
+  },
+  "v53_two_controllers": {
+   "name": "v19_sess_v53_two_controllers_1357k",
+   "how": "best in selection",
+   "bundle_sha256": "fc9486d7aee7523a7612aefc7f51515082d8f392c0d6ca8f5e8133a610e49cc0",
+   "open_loop_max_action_diff": 2.751322956129343e-07,
+   "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/bus_v53_20261212/runs/v53_two_controllers/checkpoints/g2_1357k",
+   "dst": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v13/physical/pi_controller_ism330/artifacts/walkers/v19_sess_v53_two_controllers_1357k",
+   "pi_install": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/bus_v53_20261212/pi_install/v19_sess_v53_two_controllers_1357k"
+  }
+ },
+ "started": "2026-12-13 00:55:27",
+ "parent": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/lock_v52_20261212/runs/v52_lock_off/checkpoints/g2_2187k",
+ "launch": {
+  "v53_one_controller (g1_4560k)": {
+   "nominal": {
+    "n": 32,
+    "launch5_ok": 25,
+    "walk_ok": 23,
+    "stop_standing": 23,
+    "hold1_ok": 23,
+    "restart_reached": 23,
+    "restart_ok": 22,
+    "sequence_ok": 22,
+    "restart_ok_given_reached": "22/23",
+    "first_stops": [
+     "broke",
+     "gyro",
+     "heading",
+     "tilt (Pi rule)"
+    ],
+    "restart_stops": [
+     "broke"
+    ]
+   },
+   "weakR": {
+    "n": 32,
+    "launch5_ok": 25,
+    "walk_ok": 21,
+    "stop_standing": 21,
+    "hold1_ok": 21,
+    "restart_reached": 21,
+    "restart_ok": 18,
+    "sequence_ok": 18,
+    "restart_ok_given_reached": "18/21",
+    "first_stops": [
+     "gyro",
+     "heading",
+     "tilt (Pi rule)"
+    ],
+    "restart_stops": [
+     "broke",
+     "gyro",
+     "heading"
+    ]
+   }
+  },
+  "v53_two_controllers (g2_1357k)": {
+   "nominal": {
+    "n": 32,
+    "launch5_ok": 28,
+    "walk_ok": 28,
+    "stop_standing": 28,
+    "hold1_ok": 28,
+    "restart_reached": 28,
+    "restart_ok": 28,
+    "sequence_ok": 28,
+    "restart_ok_given_reached": "28/28",
+    "first_stops": [
+     "gyro",
+     "heading",
+     "tilt (Pi rule)"
+    ],
+    "restart_stops": []
+   },
+   "weakR": {
+    "n": 32,
+    "launch5_ok": 28,
+    "walk_ok": 26,
+    "stop_standing": 26,
+    "hold1_ok": 26,
+    "restart_reached": 26,
+    "restart_ok": 26,
+    "sequence_ok": 26,
+    "restart_ok_given_reached": "26/26",
+    "first_stops": [
+     "gyro",
+     "heading"
+    ],
+    "restart_stops": []
+   }
+  },
+  "parent v52_lock_off g2_2187k": {
+   "nominal": {
+    "n": 32,
+    "launch5_ok": 30,
+    "walk_ok": 29,
+    "stop_standing": 29,
+    "hold1_ok": 29,
+    "restart_reached": 29,
+    "restart_ok": 29,
+    "sequence_ok": 29,
+    "restart_ok_given_reached": "29/29",
+    "first_stops": [
+     "heading",
+     "tilt (Pi rule)"
+    ],
+    "restart_stops": []
+   },
+   "weakR": {
+    "n": 32,
+    "launch5_ok": 28,
+    "walk_ok": 28,
+    "stop_standing": 28,
+    "hold1_ok": 28,
+    "restart_reached": 28,
+    "restart_ok": 27,
+    "sequence_ok": 27,
+    "restart_ok_given_reached": "27/28",
+    "first_stops": [
+     "gyro",
+     "heading",
+     "tilt (Pi rule)"
+    ],
+    "restart_stops": [
+     "heading"
+    ]
+   }
+  }
+ },
+ "minutes": 3.2,
+ "desktop_zip": "/Users/leosalkind/Desktop/BlueBot_v53_controllers_20261212.zip",
+ "desktop_zip_sha256": "a28d49e9991899fbde2029914817793aa0c24bb9ff1f9fdcf566b25d53d877c4"
+}

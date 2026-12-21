@@ -1,0 +1,95 @@
+{
+ "1_deploy_config_same_except_identity": {
+  "pass": true,
+  "compared_fields": 25,
+  "differing": [],
+  "identity": {
+   "goal_v2": {
+    "walker": "goal_v2",
+    "source_run": "runs_v2/walk_v2_goal2_5m/best_goal_policy",
+    "model_sha256": "f8218cc570ecffe05279d50c877266f1623b33432ef944af6ed030f44333b44a",
+    "operating_mps": 0.05
+   },
+   "v05a_450k": {
+    "walker": "v05a_450k",
+    "source_run": "runs_v2/v05_A_cons/checkpoints",
+    "model_sha256": "12f817ad29bf7bc3722bb99d64a28e720fc032f70d01676c533b737b8c5c5c47",
+    "operating_mps": 0.065
+   }
+  }
+ },
+ "1b_goal_v2_bundle_is_the_deployed_actor": {
+  "pass": true,
+  "sha256": "d726376f310ff60ab8e034dbd86298a40cfe6fcf9546f1cee156e7a6ca281f29",
+  "deployed_sha256": "d726376f310ff60ab8e034dbd86298a40cfe6fcf9546f1cee156e7a6ca281f29"
+ },
+ "1c_v05a_bundle_equals_portable_v05a_450k": {
+  "pass": true,
+  "sha256": "144c6025c1a7fbc41120db7d3ba374e48b933eb156a32bdde3f9f56905dec879",
+  "portable_sha256": "40597612fa821a1acf04785ce471dcb23e877296a140041ef0abb84f6c6a1978"
+ },
+ "2_actor_matches_sb3_goal_v2": {
+  "pass": true,
+  "steps": 500,
+  "max_abs_action_diff": 1.3202835880132824e-07
+ },
+ "2_actor_matches_sb3_v05a_450k": {
+  "pass": true,
+  "steps": 500,
+  "max_abs_action_diff": 1.0157068841554207e-07
+ },
+ "3_closed_loop_pi_controller_equals_training_env_goal_v2": {
+  "pass": true,
+  "speed_mps": 0.025,
+  "seconds": 6.0,
+  "max_abs_error": {
+   "obs": 0.0,
+   "action_vs_sb3": 1.6524563872799547e-07,
+   "target": 0.0
+  },
+  "episodes": [
+   {
+    "seed": 910000,
+    "ticks": 300,
+    "survived": 1.0,
+    "fwd_mps": 0.032982318378033657,
+    "alt_steps_per_s": 3.5000000000000235
+   },
+   {
+    "seed": 910001,
+    "ticks": 300,
+    "survived": 1.0,
+    "fwd_mps": 0.028044147243198085,
+    "alt_steps_per_s": 3.666666666666691
+   }
+  ],
+  "note": "parity check only (randomization off); not a performance evaluation"
+ },
+ "3_closed_loop_pi_controller_equals_training_env_v05a_450k": {
+  "pass": true,
+  "speed_mps": 0.025,
+  "seconds": 6.0,
+  "max_abs_error": {
+   "obs": 0.0,
+   "action_vs_sb3": 8.990093114391584e-08,
+   "target": 0.0
+  },
+  "episodes": [
+   {
+    "seed": 910000,
+    "ticks": 300,
+    "survived": 1.0,
+    "fwd_mps": 0.031192314972889056,
+    "alt_steps_per_s": 3.3333333333333557
+   },
+   {
+    "seed": 910001,
+    "ticks": 300,
+    "survived": 1.0,
+    "fwd_mps": 0.02794161696080535,
+    "alt_steps_per_s": 3.5000000000000235
+   }
+  ],
+  "note": "parity check only (randomization off); not a performance evaluation"
+ }
+}

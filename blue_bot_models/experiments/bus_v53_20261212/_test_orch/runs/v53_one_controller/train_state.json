@@ -1,0 +1,200 @@
+{
+ "arm": "v53_one_controller",
+ "arm_cfg": {
+  "beta": 0.03333333333333333,
+  "gait_k": 0.1,
+  "share": "1/30",
+  "bus": "A",
+  "seed": 53100000,
+  "start": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/bus_v53_20261212/_test_orch/start/g0_36k",
+  "wd0": 0.6,
+  "parent_arm": "v52_lock_1in30"
+ },
+ "levels": [
+  4,
+  6,
+  8,
+  10
+ ],
+ "start": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/bus_v53_20261212/_test_orch/start/g0_36k",
+ "parent": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v13/runs/v13_20261203/CL_clearance/checkpoints/checkpoint_3500k",
+ "line_W": {
+  "win_prints": 4,
+  "unit_deg": 2.0,
+  "power": 3,
+  "cap_deg": 10.0,
+  "w0": 0.5,
+  "bonus": 0.5,
+  "bonus_deg": 1.0,
+  "target_deg": 0.5,
+  "w_min": 0.05,
+  "w_max": 5.0,
+  "update_steps": 200000,
+  "gain": 0.5,
+  "step_lo": 0.7,
+  "step_hi": 1.5,
+  "backoff": 0.8,
+  "compl_drop": 0.12,
+  "speed_frac": 0.9,
+  "min_walks": 20,
+  "td_on": 0.3,
+  "td_off": 0.05,
+  "start_s": 1.0,
+  "min_dx_m": 0.01,
+  "stat_key": "foot_line_deg",
+  "wd_file": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/bus_v53_20261212/_test_orch/runs/v53_one_controller/dir_weight.json",
+  "pos_w": 0.1,
+  "footline_k": 0.2,
+  "fl_lin": 1.5,
+  "fl_sq": 0.2,
+  "to_lin": 1.5,
+  "to_sq": 0.1,
+  "leg_k": 1.0,
+  "leg_asym_k": 2.0,
+  "fyaw_k": 0.45,
+  "fsh_k": 11.0,
+  "tyaw_k": 0.9,
+  "tsh_k": 11.0,
+  "new_wd": 1.0,
+  "stop_charge": 1.0,
+  "launch_m": 0.1,
+  "launch_tilt_k": 2.0,
+  "launch_tilt_deg": 11.0,
+  "launch_gyro_k": 5.0,
+  "launch_gyro_rad": 1.5,
+  "launch_head_k": 1.0,
+  "launch_head_deg": 8.0,
+  "twist_k": 20.0,
+  "twist_rad": 1.0,
+  "stop_cap": 5000.0
+ },
+ "hw": {
+  "L": [
+   0.7,
+   1.0
+  ],
+  "R": [
+   0.35,
+   1.0
+  ]
+ },
+ "bus": "A",
+ "tilt": {
+  "limit_deg": 13.0,
+  "offset_deg": 3.2,
+  "barrier_from_deg": 11.5,
+  "barrier_k": 0.3,
+  "start_max_deg": 6.0
+ },
+ "anchor_cfg": {
+  "fixed": true,
+  "rad_per_unit": 0.25
+ },
+ "gait_ref": {
+  "step_m": 0.0398460746345934,
+  "lift_m": [
+   0.027651478009290235,
+   0.02699209715766773
+  ],
+  "z_m": -0.003539461642449811,
+  "n_walks": 20,
+  "n_cycles": 644,
+  "stops": [
+   "tilt13",
+   "tilt13",
+   "tilt13",
+   "tilt13",
+   "tilt13",
+   "tilt13",
+   "tilt13",
+   "tilt13",
+   "tilt13",
+   "heading"
+  ],
+  "tilt13_walks": 9,
+  "source": "v13_CL_clearance_3500k deterministic, level 0 (parquet), seeds 50900000+",
+  "spread": {
+   "step_m_p10_p90": [
+    0.027436458385824276,
+    0.04885508665255612
+   ],
+   "lift_L_p10_p90": [
+    0.022237762470849784,
+    0.032342949750781905
+   ],
+   "z_p10_p90": [
+    -0.006136144631862622,
+    -0.0009711513194841029
+   ]
+  }
+ },
+ "ppo": {
+  "lr": 3e-05,
+  "clip": 0.1,
+  "kl": 0.01,
+  "epochs": 10,
+  "rollout": 4096,
+  "batch": 512,
+  "gamma": 0.99,
+  "lambda": 0.95
+ },
+ "walk_s": 30.0,
+ "warmup": 51200,
+ "segments": [
+  {
+   "gen": 0,
+   "from": "start",
+   "n_envs": 2,
+   "started": "2026-12-12 12:48:10",
+   "pid": 10159,
+   "deadline": "2026-12-12 12:53",
+   "last_ckpt": "g0_13k",
+   "steps": 13844,
+   "ended": "2026-12-12 12:50:37"
+  },
+  {
+   "gen": 1,
+   "from": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/bus_v53_20261212/_test_orch/runs/v53_one_controller/checkpoints/g0_8k",
+   "n_envs": 2,
+   "started": "2026-12-12 12:50:42",
+   "pid": 10396,
+   "deadline": "2026-12-12 12:53",
+   "last_ckpt": "g1_23k",
+   "steps": 23446,
+   "ended": "2026-12-12 12:53:08"
+  }
+ ],
+ "history": [],
+ "dir": {
+  "cfg": {
+   "win_prints": 4,
+   "unit_deg": 2.0,
+   "power": 3,
+   "cap_deg": 10.0,
+   "w0": 0.5,
+   "bonus": 0.5,
+   "bonus_deg": 1.0,
+   "target_deg": 0.5,
+   "w_min": 0.05,
+   "w_max": 5.0,
+   "update_steps": 200000,
+   "gain": 0.5,
+   "step_lo": 0.7,
+   "step_hi": 1.5,
+   "backoff": 0.8,
+   "compl_drop": 0.12,
+   "speed_frac": 0.9,
+   "min_walks": 20,
+   "td_on": 0.3,
+   "td_off": 0.05,
+   "start_s": 1.0,
+   "min_dx_m": 0.01,
+   "stat_key": "foot_line_deg"
+  },
+  "wd": 0.6,
+  "ref": null,
+  "updates": [],
+  "next_update": 251200
+ },
+ "updated": "2026-12-12 12:53:08"
+}

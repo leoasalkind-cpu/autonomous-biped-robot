@@ -1,0 +1,60 @@
+=== test_floor_gate.py
+[PASS] passing rehearsal, no suspended run -> eligible: eligible=True (expected True) | required: ['ppo_rehearsal_v13_cl_wid_4000k_20261204_010000.json: gate PASS'] | suspended (optional): none run
+[PASS] latest rehearsal FAILED (earlier one passed) -> blocked: eligible=False (expected False) | required: ['ppo_rehearsal_v13_cl_wid_4000k_20261204_020000.json: gate FAIL'] | suspended (optional): none run
+[PASS] no rehearsal at all -> blocked: eligible=False (expected False) | required: ['no rehearsal log for v13_cl_wid_4000k found'] | suspended (optional): none run
+[PASS] rehearsal passed for a DIFFERENT walker hash -> blocked: eligible=False (expected False) | required: ['no rehearsal log for v13_cl_wid_4000k found'] | suspended (optional): none run
+[PASS] passing rehearsal + suspended run that failed its gate (overrun, as the CL parent) -> eligible, failure still reported: eligible=True (expected True) | required: ['ppo_rehearsal_v13_cl_wid_4000k_20261204_010000.json: gate PASS'] | suspended (optional): ppo_suspended_v13_cl_wid_4000k_20261204_014139.json: did not complete cleanly
+[PASS] only a PASSING --fake rehearsal (simulated bus) -> blocked: a simulation never opens the floor: eligible=False (expected False) | required: ['no rehearsal log for v13_cl_wid_4000k found'] | suspended (optional): none run
+[PASS] real rehearsal FAILED, newer --fake rehearsal passed -> blocked: eligible=False (expected False) | required: ['ppo_rehearsal_v13_cl_wid_4000k_20261204_010000.json: gate FAIL'] | suspended (optional): none run
+[PASS] real rehearsal passed, newer --fake rehearsal (test suite) failed -> eligible: the real latest rehearsal decides: eligible=True (expected True) | required: ['ppo_rehearsal_v13_cl_wid_4000k_20261204_010000.json: gate PASS'] | suspended (optional): none run
+ALL FLOOR-GATE TESTS PASSED
+exit 0
+=== test_live_stop.py
+[PASS] live-only mode walks identically before the request: 225 ticks
+[PASS] agent request latched at the next observation, source 'agent': received 4.5 latched 4.52 receipt->braking 0.02 s
+[PASS] the brake acts on the latch tick: cmd 0.0250 -> 0.0150
+[PASS] standing reached after a live stop (still sensors): settle 1.44 s
+[PASS] a request in the first 3 s waits until 3 s: received 1.0 latched 3.0
+[PASS] timer + earlier keyboard request: keyboard wins, later requests ignored and logged: source keyboard ignored [{'source': 'agent', 't': 5.5}, {'source': 'keyboard', 't': 7.0}]
+[PASS] timer only: source 'timer', latched at 6 s (unchanged path)
+[PASS] handler: unknown command ignored
+[PASS] handler: Stop_and_Stand() from the keyboard accepted: STOP received (keyboard) at t = 4.00 s
+[PASS] handler: a second request is ignored
+[PASS] FIFO round trip: Stop_and_Stand reaches the controller as source 'agent': 0 ms
+[PASS] client refuses when no live trial is listening
+[PASS] launcher --live-stop (fake rehearsal): agent command accepted
+[PASS] launcher shows braking and standing live
+[PASS] launcher run ended normally: exit 0
+[PASS] launcher refuses --live-stop: walking-only bundle: --stop-at / --live-stop are only for Stop_and_Stand() walkers (v13_cl_str_4000k is not one)
+[PASS] launcher refuses --live-stop: turn bundle: --stop-at / --live-stop are only for Stop_and_Stand() walkers (v17_turn_k3_2500k is not one)
+[PASS] launcher refuses --live-stop: run too short: --live-stop refused: the run (4 s) must leave 3 s of walking + 1.5 s after a stop
+
+18/18 passed: ALL LIVE-STOP TESTS PASSED
+exit 0
+=== test_session.py
+[PASS] transition: walk_accepted: True
+[PASS] transition: restart: True
+[PASS] transition: turn_accepted: True
+[PASS] transition: turn_anchor: True
+[PASS] transition: stop_in_turn_refused: True
+[PASS] transition: turn_finished_standing: True
+[PASS] transition: watchdog_err_max_when_following_plan_deg: 0.2503 deg (one tick of plan motion: sensors are read before the clock advances)
+[PASS] transition: walk_after_turn_accepted: True
+[PASS] transition: walk_after_turn_heading: True
+[PASS] transition: watchdog_after_turn_measures_new_heading: True
+[PASS] networks per phase: walk residual walking, stop residual after STOP, turn residual in the turn (K1: also its stop): ['stop', 'turn', 'walk']
+[PASS] launcher (fake rehearsal): keyboard s through a terminal -> STOP received (keyboard): STOP received (keyboard) at t = 4.52 s
+[PASS] launcher: scripted Walk_Forward / Stop / Turn_Right accepted in order (timer): [('Stop_and_Stand', 'keyboard', True), ('Walk_Forward', 'timer', True), ('Stop_and_Stand', 'timer', True), ('Turn_Right', 'timer', True), ('Stop_and_Stand', 'agent', False)]
+[PASS] launcher: agent Stop during the turn reached the same handler and was refused (the turn stops by itself)
+[PASS] launcher: live transitions printed
+[PASS] launcher: session record + outcome in the log (segments, sources, times): #0 walk (session start (Enter 2)): stop by keyboard at 4.54 s, standing +1.44 s; #1 walk (Walk_Forward (timer)): stop by timer at 5.5 s, standing +1.44 s; #2 turn_right (Turn_Right (timer)): no stop
+[PASS] launcher: per-tick log has segment, phase, planned and measured heading
+[PASS] launcher: run ended normally at the session time: exit 0
+[PASS] Ctrl+C during a session aborts through the normal STOPPED path (exit 1, log written): STOPPED: 
+[PASS] launcher refuses: rehearsal shorter than 5 s: session run 4 s refused: at least 5 s (3 s of walking + a timed STOP)
+[PASS] launcher refuses: --turn with a session walker: V19 session walkers take commands live (keys s / w / l / r, bluebot_command.py) or by --script; --turn / --turn-at / --live-stop are not used with the
+[PASS] launcher refuses: unknown scripted command: --script: unknown command 'Jump' (known: Stop_and_Stand, Walk_Forward, Turn_Left, Turn_Right)
+[PASS] launcher refuses: --script on a walking-only bundle: --script is only for V19 session walkers (v13_cl_clr_3500k is not one)
+
+42/42 passed: ALL SESSION TESTS PASSED
+exit 0

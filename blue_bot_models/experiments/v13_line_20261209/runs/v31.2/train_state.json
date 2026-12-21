@@ -1,0 +1,137 @@
+{
+ "arm": "v31.2",
+ "family": "v13",
+ "mode": "foot",
+ "weights": {
+  "win_prints": 4,
+  "unit_deg": 2.0,
+  "power": 3,
+  "cap_deg": 10.0,
+  "w0": 0.5,
+  "bonus": 0.5,
+  "bonus_deg": 1.0,
+  "target_deg": 2.0,
+  "w_min": 0.05,
+  "w_max": 5.0,
+  "update_steps": 200000,
+  "gain": 0.5,
+  "step_lo": 0.7,
+  "step_hi": 1.5,
+  "backoff": 0.8,
+  "compl_drop": 0.12,
+  "speed_frac": 0.9,
+  "min_walks": 20,
+  "td_on": 0.3,
+  "td_off": 0.05,
+  "start_s": 1.0,
+  "min_dx_m": 0.01,
+  "stat_key": "foot_line_deg",
+  "wd_file": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/v13_line_20261209/runs/v31.2/dir_weight.json",
+  "pitch_file": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/v13_line_20261209/runs/v31.2/pitch.json",
+  "pos_w": 0.1
+ },
+ "walk_seconds": 30.0,
+ "pitch": {
+  "offset_deg": 3.2,
+  "free_deg": 12.0,
+  "k": 0.134,
+  "power": 2,
+  "report_deg": 13.0
+ },
+ "cap_cm": 10.0,
+ "near_cm": 1.0,
+ "mix": [
+  [
+   0.55,
+   "parquet"
+  ],
+  [
+   0.15,
+   "medium"
+  ],
+  [
+   0.3,
+   "rug"
+  ]
+ ],
+ "parent": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/v13_line_20261209/runs/v31_strait_feet/best/v31_strait_feet_13514k",
+ "parent_sha256": "93392051618966952c5e975dcd882a8e1011044ab530e073feaa332789ae761f",
+ "root_parent": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v13/runs/v13_20261203/CL_straight/checkpoints/checkpoint_4000k",
+ "parent_vecnormalize_sha256": "11cf0bda0fb270ec70f1a13a4af1daaea3baa2d86cde97b9e326538936b021b2",
+ "training_mass": "1.839 kg (1.76 V7 placement x0.98-1.02 + 79 g converter, position ESTIMATED, jittered)",
+ "ppo": {
+  "lr": 3e-05,
+  "clip": 0.1,
+  "kl": 0.01,
+  "epochs": 10,
+  "rollout": 4096,
+  "batch": 512,
+  "gamma": 0.99,
+  "lambda": 0.95
+ },
+ "started": "2026-12-10 12:18:03",
+ "deadline_unix": 1796930283.8225741,
+ "budget_steps": 100000000,
+ "checkpoints": [
+  {
+   "steps": 78280,
+   "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/v13_line_20261209/runs/v31.2/checkpoints/ln_78k",
+   "at": "12:22:30",
+   "kind": "stop"
+  }
+ ],
+ "history": [],
+ "resumes": [],
+ "dir": {
+  "cfg": {
+   "win_prints": 4,
+   "unit_deg": 2.0,
+   "power": 3,
+   "cap_deg": 10.0,
+   "w0": 0.5,
+   "bonus": 0.5,
+   "bonus_deg": 1.0,
+   "target_deg": 2.0,
+   "w_min": 0.05,
+   "w_max": 5.0,
+   "update_steps": 200000,
+   "gain": 0.5,
+   "step_lo": 0.7,
+   "step_hi": 1.5,
+   "backoff": 0.8,
+   "compl_drop": 0.12,
+   "speed_frac": 0.9,
+   "min_walks": 20,
+   "td_on": 0.3,
+   "td_off": 0.05,
+   "start_s": 1.0,
+   "min_dx_m": 0.01,
+   "stat_key": "foot_line_deg"
+  },
+  "wd": 0.5,
+  "ref": null,
+  "updates": [],
+  "next_update": 302400
+ },
+ "hw": {
+  "L": [
+   0.7,
+   1.0
+  ],
+  "R": [
+   0.35,
+   1.0
+  ]
+ },
+ "pk": {
+  "k": 0.134,
+  "updates": []
+ },
+ "updated": "2026-12-10 12:22:30",
+ "pid": 54964,
+ "final": {
+  "steps": 78280,
+  "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/v13_line_20261209/runs/v31.2/final/ln_final_78k"
+ },
+ "done": false
+}

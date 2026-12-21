@@ -1,0 +1,245 @@
+{
+ "v13_cl_str_4000k": {
+  "training_checkpoint": "experiments/walk_v13/runs/v13_20261203/CL_straight/checkpoints/checkpoint_4000k.zip",
+  "checkpoint_sha256": "e5bf6d770b7505978b36c56533d5872923efe883871a948ff58bdc1e0406b3ed",
+  "normalizer": "experiments/walk_v13/runs/v13_20261203/CL_straight/checkpoints/checkpoint_4000k_vecnormalize.pkl",
+  "normalizer_sha256": "452863f49b54281a2ba9b556b85e7e70599af5809b3d4d984c1641f067ec808d",
+  "checkpoint_config_sha256": "96f38a15103b3ada8a2e1b725acb26668c1d440ab06f88db378bf2309d2b3f05",
+  "trainable_walking_policy_file": "residual_actor.npz",
+  "walking_policy_npz_sha256": "eafc7ac7a1cb0c2a24f15988ac04cc2f5885ae8c34a758b8ad03a8cc2d4e45df",
+  "weights_verified_equal_to_checkpoint": true,
+  "pi_bundle_files_sha256": {
+   "base_actor.npz": "7123b8bee54a60c98fb1c1615255fd5b2e54b0d1973334a0da044094a8e52290",
+   "base_norm.npz": "90f18d0aef9bd93859dca2705c275449fc341d996faed6bc9e566a5d50aeb931",
+   "controller.json": "9f729cec3cb130d3cb42ff4a001e8a56ec9f2bc60ceaa6ec6f72858adc89d31f",
+   "deploy_config.json": "11ba46119ece710e5b9a149d9ebd8966ce32d2e7d5a2ac63ca98143f09854936",
+   "residual_actor.npz": "eafc7ac7a1cb0c2a24f15988ac04cc2f5885ae8c34a758b8ad03a8cc2d4e45df",
+   "startup_actor.npz": "8e07fb1b670624cd961aa6904477faaf5f30fe61d8dd543ca1881ce87137b9e3",
+   "test_vectors.npz": "a31069db32d1cf54b0300c9f7ef1a5a002de0ed8e4cbca6a468a36260ec44ce4"
+  },
+  "pi_bundle_matches_pi_live": true,
+  "reference_params": {
+   "period": 0.5135092091068567,
+   "sway_deg": 3.2800204296546096,
+   "sway_phase": 0.1933257503703634,
+   "lift_m": 0.008568707491773601,
+   "swing_frac": 0.39670189006182005,
+   "swing_abd_deg": 2.3988250404279343,
+   "crouch_m": 0.012805535206633172,
+   "foot_fwd_m": 0.010152642477090858,
+   "ankle_offset_deg": 0.053213359289297955,
+   "stance_ext_m": 0.0011153902470050093,
+   "lift_peak": 0.45863896176986263,
+   "ramp_s": 1.0,
+   "speed_gain": 1.0
+  },
+  "deploy": {
+   "ref_amp": 0.7324999999999997,
+   "residual_scale": 0.25,
+   "residual_filter": 0.6,
+   "command_range_mps": [
+    0.0,
+    0.05
+   ],
+   "command_accel_mps2": 0.01,
+   "dt": 0.02,
+   "history": 3,
+   "actor_obs_dim": 106,
+   "safety": {
+    "max_combined_inward_roll_deg": 14.0,
+    "imu_max_age_s": 0.05,
+    "servo_max_age_s": 0.06,
+    "max_tilt_deg": 30.0,
+    "temp_warn_c": 60.0,
+    "temp_fault_c": 70.0,
+    "temp_overrides": {
+     "1": {
+      "warn_c": 55.0,
+      "fault_c": 63.0
+     }
+    },
+    "max_target_step_rad": 0.12,
+    "mapping_tolerance_counts": 6,
+    "startup_max_home_error_rad": 0.35,
+    "vin_min_v": 9.5
+   }
+  },
+  "controller": {
+   "type": "v8_composite",
+   "formula": "a = clip(a_V05A + k_startup * w(t) * d_A2 + k8 * e, -1, 1)",
+   "k_startup": 1.0,
+   "k8": 0.5,
+   "window_s": [
+    1.5,
+    2.5
+   ],
+   "inputs": "116 = V05-A-normalised obs[:106], w(t), min(t, 2.5) / 2.5, a_V05A[8]",
+   "source_zip": "experiments/walk_v13/runs/v13_20261203/CL_straight/checkpoints/checkpoint_4000k.zip",
+   "source_zip_sha256": "e5bf6d770b7505978b36c56533d5872923efe883871a948ff58bdc1e0406b3ed"
+  },
+  "preserved_copy": "experiments/overnight_20261208/parents/v13_cl_str_4000k",
+  "pi_walker_name": "v13_cl_str_4000k"
+ },
+ "v19_sess_w6000k": {
+  "training_checkpoint": "experiments/night_v19/runs/w19_20261206/C_L125/checkpoints/checkpoint_6000k.zip",
+  "checkpoint_sha256": "47d55dc16d6df01b0ea9861289f97079515541290cb22cb42a73b2556f613fa2",
+  "normalizer": "experiments/night_v19/runs/w19_20261206/C_L125/checkpoints/checkpoint_6000k_vecnormalize.pkl",
+  "normalizer_sha256": "de47f35a2be122da17ee4ac755cbe8df1fefc669d571218d03eae7acbaca02ac",
+  "checkpoint_config_sha256": "96f38a15103b3ada8a2e1b725acb26668c1d440ab06f88db378bf2309d2b3f05",
+  "trainable_walking_policy_file": "walk_residual_actor.npz",
+  "walking_policy_npz_sha256": "49cbdaaef9ef769ef18fa5037cf97d6c4d409ce9828bf4d0f4abe2582f74e50a",
+  "weights_verified_equal_to_checkpoint": true,
+  "pi_bundle_files_sha256": {
+   "base_actor.npz": "7123b8bee54a60c98fb1c1615255fd5b2e54b0d1973334a0da044094a8e52290",
+   "base_norm.npz": "90f18d0aef9bd93859dca2705c275449fc341d996faed6bc9e566a5d50aeb931",
+   "controller.json": "c369712626ac76c094f50f8d2069f233eb430cfbd704c9c282c69b300099c037",
+   "deploy_config.json": "e68b01f94e44a80b5b2895c6fa1511cd5e26d845e90f8ad543a58d4b8fdbf140",
+   "startup_actor.npz": "8e07fb1b670624cd961aa6904477faaf5f30fe61d8dd543ca1881ce87137b9e3",
+   "stop_residual_actor.npz": "ad532d38b3f2f38d9862e71186b596aa25df6a8740a1f550b4982455eabe8957",
+   "test_vectors.npz": "57f6e3ff4dc5134211bb3d8e0b449f3dcab9ebef099f749219bdf26805365bf8",
+   "turn_residual_actor.npz": "f1db349cc0c19c740e02ee25475c283ab31d7426d423c3cdf83f970e07c9500c",
+   "walk_residual_actor.npz": "49cbdaaef9ef769ef18fa5037cf97d6c4d409ce9828bf4d0f4abe2582f74e50a"
+  },
+  "pi_bundle_matches_pi_live": true,
+  "reference_params": {
+   "period": 0.5135092091068567,
+   "sway_deg": 3.2800204296546096,
+   "sway_phase": 0.1933257503703634,
+   "lift_m": 0.008568707491773601,
+   "swing_frac": 0.39670189006182005,
+   "swing_abd_deg": 2.3988250404279343,
+   "crouch_m": 0.012805535206633172,
+   "foot_fwd_m": 0.010152642477090858,
+   "ankle_offset_deg": 0.053213359289297955,
+   "stance_ext_m": 0.0011153902470050093,
+   "lift_peak": 0.45863896176986263,
+   "ramp_s": 1.0,
+   "speed_gain": 1.0
+  },
+  "deploy": {
+   "ref_amp": 0.7324999999999997,
+   "residual_scale": 0.25,
+   "residual_filter": 0.6,
+   "command_range_mps": [
+    0.0,
+    0.05
+   ],
+   "command_accel_mps2": 0.01,
+   "dt": 0.02,
+   "history": 3,
+   "actor_obs_dim": 106,
+   "safety": {
+    "max_combined_inward_roll_deg": 14.0,
+    "imu_max_age_s": 0.05,
+    "servo_max_age_s": 0.06,
+    "max_tilt_deg": 30.0,
+    "temp_warn_c": 60.0,
+    "temp_fault_c": 70.0,
+    "temp_overrides": {
+     "1": {
+      "warn_c": 55.0,
+      "fault_c": 63.0
+     }
+    },
+    "max_target_step_rad": 0.12,
+    "mapping_tolerance_counts": 6,
+    "startup_max_home_error_rad": 0.35,
+    "vin_min_v": 9.5
+   }
+  },
+  "controller": {
+   "type": "v19_session",
+   "name": "v19_sess_w6000k",
+   "doc": "comparison: walking child final checkpoint_6000k with the selected turn",
+   "k_startup": 1.0,
+   "k8": 0.5,
+   "window_s": [
+    1.5,
+    2.5
+   ],
+   "inputs": "walk residual 116; stop residual 121 = 116 + 5 stop inputs; turn residual 125 = 116 + 5 stop + 4 turn inputs",
+   "walk_v_cmd": 0.025,
+   "stop": {
+    "brake_decel": 0.5,
+    "fade_s": 0.45,
+    "blend_s": 0.4,
+    "stand_kd_pitch": 0.02,
+    "stand_limit": 0.3,
+    "settle_gyro": 0.1,
+    "settle_qd": 0.3,
+    "settle_avg_s": 0.5,
+    "settle_hold_s": 0.5,
+    "k_learn_stand": 0.3
+   },
+   "handoff": {
+    "kind": "delay",
+    "delay_s": 0.8,
+    "handoff_s": 0.3,
+    "k_post": 0.15
+   },
+   "turn": {
+    "turn_rate_dps": 6.428571428571429,
+    "lead_deg": 10.0,
+    "min_rate_dps": 2.5714285714285716,
+    "extra_s": 2.0,
+    "v_cmd": 0.015,
+    "profile": {
+     "kind": "late",
+     "T1": 7.0,
+     "T2": 7.0,
+     "slow_deg": 25.0
+    },
+    "profile_name": "LATE",
+    "profile_T_s": 14.0
+   },
+   "finish": {
+    "win_s": 0.5,
+    "tol_deg": 2.0,
+    "rate_dps": 5.0,
+    "bias_deg": 0.0,
+    "hold_s": 0.1,
+    "kp": 0.5,
+    "ki": 0.5,
+    "clamp_deg": 8.0
+   },
+   "turn_stop_policy": "turn",
+   "sources": {
+    "walk": {
+     "zip": "experiments/night_v19/runs/w19_20261206/C_L125/checkpoints/checkpoint_6000k.zip",
+     "sha256": "47d55dc16d6df01b0ea9861289f97079515541290cb22cb42a73b2556f613fa2"
+    },
+    "turn": {
+     "zip": "experiments/turn_models/turn_90_v3/runs/v3_20261205/best/ckpt_15418k.zip",
+     "sha256": "7b804a1121f4e8880c6cf28bc03f90871af325685425101a517bf58d2ae3ff60"
+    },
+    "stop": {
+     "zip": "experiments/night_v17/runs/v17_20261205/S_hybrid_res/checkpoints/checkpoint_3500k.zip",
+     "sha256": "37310a42d998937dd0459dd57142242e3d2d1ccce16895df0bd6504cfb9dcd80"
+    }
+   }
+  },
+  "preserved_copy": "experiments/overnight_20261208/parents/v19_sess_w6000k",
+  "pi_walker_name": "v19_sess_w6000k",
+  "frozen_components": {
+   "stop": "stop_residual_actor.npz (V17 S_hybrid_res 3500k, 0.8 s delay handoff, k_post 0.15)",
+   "turn": "turn_residual_actor.npz (V3 ckpt_15418k, LATE profile, 0.015 m/s)",
+   "command_interface": "session keys s/w/l/r + agent FIFO + --script, unchanged; a V19.2 child is deployed by replacing walk_residual_actor.npz only"
+  }
+ },
+ "children": {
+  "v13.2_strait_improved": {
+   "parent": "v13_cl_str_4000k",
+   "run_dir": "experiments/walk_v13_2/runs/v132_strait_improved",
+   "purpose": "preserve the V13 gait while reducing forward lean and falls"
+  },
+  "v19.2_straiter": {
+   "parent": "v19_sess_w6000k (walk policy C_L125 6000k)",
+   "run_dir": "experiments/walk_v19_2/runs/v192_straiter*",
+   "purpose": "reduce sideways drift while preserving balance, progress and braking"
+  },
+  "v19.3_str_faster": {
+   "parent": "best PHYSICALLY validated v19.2_straiter checkpoint",
+   "status": "RESERVED - not started; waits for the user physical comparison"
+  }
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "top": [
+  "Best so far (cycle 4): turn network c4 L1490k (trained on left turns only, without the extra pitch / drag shaping) with the 30 s LATE_SLOW4 profile. Simulation, rug: left 0.81, right 0.84, full target sequence 0.81 (all surfaces 0.78) vs 0.19 for the quick win of last night. Bundles: v19_sess_v65c4_L1490 (V60.2 walking) and v19_sess_v65c4_S818 (V63.1 walking + L1490k + the stop adapted to V63.1).",
+  "There is one turn network for both directions and it is mirror-symmetric by construction, so training either direction improves both; the left/right gap comes from the robot / state asymmetry, not from separate weights.",
+  "Stopping is already reliable in simulation (stop + restart + stop 94-99 %); fine-tuning gave at most one extra success per 40."
+ ],
+ "findings": [
+  "Final comparison on one shared seed set (40 sequences per test, results/final/FINAL_TABLE.md): every network trained in cycles 4-6 lands within noise of the others (c4 L1490k at 30 s: left 0.83, right 0.76, FULL 0.72; c5 R700k at 36 s: 0.85 / 0.71 / 0.73) and clearly above the deployed V3 network (30 s: 0.79 / 0.64 / 0.46) and the cycle-2 R365 (0.77 / 0.70 / 0.60). For the trained networks 36 s is not consistently better than 30 s, so the faster 30 s profile (smaller arc) is preferred.",
+  "Settings that change on the Pi without retraining, tested on the same seeds (L1490k, 30 s): 0.035 m/s during the turn and/or 4 s of standing before the turn gave no gain over 0.025 m/s and 2 s (all within noise; right turns slightly worse) -> keep 0.025 m/s and the script times in COMMANDS_V65.md.",
+  "Turn failures on the rug are (a) the heading watchdog: the robot rotates too slowly for the plan and gets \"stuck\" (barely advances, ~25 deg of rotation when the plan is at ~50 deg) and (b) BACKWARD Pi tilt stops (pitch minimum about -10 deg robot-equivalent) - not forward. The physical +20.3 deg forward stop came with V61.3, which was trained with a 10 deg minimum pitch.",
+  "A slower plan is the biggest lever: 18 s -> 24 s -> 30 s -> 36 s profiles keep lifting rug turns (R365: left 0.69 -> 0.88 -> 0.88 -> 0.94, right 0.25 -> 0.50 -> 0.62 -> 0.75). It costs time and floor space: about profile + 8 s per turn and an arc of about 1.6 m (30 s) / 1.9 m (36 s) forward travel per 90 deg.",
+  "The 1-hour fine-tunes move the turn network only a little: improvements per cycle are +0.03 to +0.07 (about the evaluation noise); the best checkpoint is usually the first or second (15-30 min). A higher learning rate (1e-4) degraded later checkpoints.",
+  "The extra pitch-cap / backward-floor / foot-drag shaping hurt: in cycle 4 the left track without it gained on every checkpoint (0.80-0.82 vs parent 0.73) with unchanged pitch (median max 14.7 vs 14.3 deg robot-equivalent), while the right track with it declined on every checkpoint. From cycle 5 all turn tracks train without it.",
+  "Remaining failures are mostly BACKWARD Pi-rule tilt stops (robot-equivalent about -9.5 deg) in the first seconds of a turn from standing, or right after a turn is cut short by the heading watchdog. Forward (+21 deg) stops happen only when the robot walks off after a cut-short second turn at 30 s. The training environment already ends an episode at the same 15 deg tilt.",
+  "Selection noise: picking the best of 4 checkpoints on 32 rug + 24 other seeds inflates the winner by about +0.05. Re-evaluated on 28 new seeds per test (36 s), L1601k scored 0.72 on left turns (0.88 when it was selected) and J1728k 0.78 / 0.81. A weight average of L1601k + J1728k (both children of R700k) works (0.82 / 0.78, mean 0.80) but is not clearly better than J1728k (0.80); adding R1582k made right turns worse. The final pick therefore uses one large shared evaluation.",
+  "The full-sequence score is very seed-dependent: L1490k completed it on the rug 0.81 on the cycle-4 seeds and 0.56 on 16 new seeds. Treat single-cycle FULL differences under about 0.15 as noise; the final pick uses a larger evaluation.",
+  "The foot-drag penalty of the first recipe dominated the turn reward (about -1600 per episode); switching it to 10x lighter plus a stronger backward-pitch floor did not help the left track from the old V3 parent.",
+  "Turn networks initialised from the V60.2 / V63.1 walkers do not turn at all (0-6 %, they only follow the rotating heading target weakly) - learning to turn from there would take many hours, so it was dropped.",
+  "Stop: saturated on rug / parquet / friction 8 (0.94-0.99); on slippery / extreme floors 0.96-1.00 after cycle 2."
+ ],
+ "decisions": {
+  "1": "R gained -> continue; L none (backward tilts, drag term dominated) -> L gets R recipe + backward floor + light drag; S saturated -> harder floors",
+  "2": "L none again; R365 small gain; probe: R365 turns LEFT better than V3 too (mirror-symmetric policy) -> all tracks from R365, add a joint L+R track",
+  "3": "J241k best combined (L 0.708 / R 0.644); profile probe: 30 s plan lifts rug turns a lot -> cycle 4 trains + evaluates under LATE_SLOW4, parent J241k, 40 % more eval seeds",
+  "4": "L without shaping gained on all 4 checkpoints (L1490k 0.821, FULL 0.78), shaped R declined, J327k +0.05 -> cycle 5: shaping off everywhere, all turn tracks from L1490k; S818k (V63.1 walking) rising -> continue",
+  "5": "all gains within noise (L1507k +0.04, R700k +0.02, J780k +0.02; FULL children <= parent) -> 30 s plateau; R700k best both-direction (L 0.90 / R 0.76) -> cycle 6 trains + evaluates at 36 s from R700k, J tests a backward floor alone; S flat -> one stop for both walkers",
+  "6": "36 s: L1601k +0.05 (L only), J1728k with the backward floor lifted right turns 0.72 -> 0.79 and gave the best FULL (0.66 vs 0.56); plain R and S flat -> cycle 7: L continues, J continues with the floor, R from J1728k with the floor, S judged on V60.2; weight-average probe of the cycle-6 networks",
+  "7": "36 s: all within noise (L1045k +0.03, R480k +0.06, J293k +0.01; FULL flat 0.56-0.62); S flat 4th time -> cycle 8: rug-only training at 30 s from L1490k (best in the final comparison), no stop track"
+ },
+ "test_order": [
+  "v19_sess_v65c4_L1490",
+  "v19_sess_v65c5_R700",
+  "v19_sess_v65c6_J1728",
+  "v19_sess_v65c4_S818",
+  "v19_sess_v65q2_r365_slow30"
+ ],
+ "test_order_why": {
+  "v19_sess_v65c4_L1490": "(best in the final shared-seed comparison: L 0.83 / R 0.76 / FULL 0.72)",
+  "v19_sess_v65c5_R700": "(tied best: L 0.83 / R 0.72 / FULL 0.70 at 30 s)",
+  "v19_sess_v65c6_J1728": "(36 s, backward-pitch floor: L 0.79 / R 0.68 / FULL 0.65 at 36 s)",
+  "v19_sess_v65c4_S818": "(V63.1 walking + L1490k turn + stop adapted to V63.1: test after V63.1 walks well)",
+  "v19_sess_v65q2_r365_slow30": "(earlier reference: R365 at 30 s, L 0.77 / R 0.70 / FULL 0.60)"
+ }
+}

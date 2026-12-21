@@ -1,0 +1,49 @@
+{
+ "package": "bluebot_tilt_20261210",
+ "built": "2026-12-10 00:23:39",
+ "pi_folder": "~/bluebot_walk_v13_ism330",
+ "install": "adds walkers/<preset>/ to ~/bluebot_walk_v13_ism330/artifacts/walkers/ only; no launcher file, default walker, config or existing bundle changes",
+ "hash_kinds": {
+  "walking_policy_npz_sha256": "sha256 of the walking network file alone (residual_actor.npz for V13 composites, walk_residual_actor.npz for V19 sessions) = the part each child changes",
+  "source_zip_sha256 / source_vecnormalize_sha256": "the selected SB3 checkpoint and its normaliser file on the Mac (norm_obs False: observation scaling is fixed inside the bundle)",
+  "bundle_sha256": "the launcher's own bundle hash (sha256 over the per-file sha256 of controller.json + every network / normalisation file), printed by the launcher and checked by the floor gate",
+  "SHA256SUMS": "per-file hashes of everything in this package"
+ },
+ "presets": {
+  "v13_line_tilt_6258k": {
+   "family": "V13 plain walker (no live commands)",
+   "status": "FOR A FLOOR DRIFT MEASUREMENT (A/B against the parent; the parent stays the default)",
+   "parent_preset": "v13_cl_str_4000k",
+   "source_stem": "experiments/v13_line_20261209/runs/v13_line30p_slope/final/ln_final_6258k",
+   "source_checkpoint": "experiments/v13_line_20261209/runs/v13_line30p_slope/final/ln_final_6258k (final save of the 2 h v13_line30p_slope run)",
+   "selection": "DEV seeds 30100000.. (32 walks, 30 s, parquet + rug, 1.839 kg): rule completions >= parent - 1 and time above 13 deg (est) <= parent, then lowest path slope; HELD seeds 30200000.. untouched until the comparison",
+   "held_result": "parquet: time above 13 deg (est) 1.60 -> 0.40 s per 30 s walk, walks above 13 deg 20 -> 14 of 60, completions 54/60 (parent 55), speed 7.1 cm/s (parent 7.3), no falls; drift not fixed (path slope median 7.6 deg vs 5.8)",
+   "training_mass_kg": "1.839 (1.76 x0.98-1.02 + 79 g converter, ESTIMATED position, jittered)",
+   "evaluation_mass_kg": "1.839",
+   "bundle_type": "v8_composite",
+   "bundle_sha256": "5e5b5c573c4ebf68b7bc01178fb66fe795880f374a52a4b28ad906b233e661cc",
+   "walking_policy_npz": "residual_actor.npz",
+   "walking_policy_npz_sha256": "d41167f18657f80e06a451a7ddf62e7dfdfb1063d5951cfa1cb96aabc2f462ee",
+   "source_zip_sha256": "37e48922cab1fce3c54f94649b65c926fb18ddea2e13c043d446935663855e4a",
+   "source_vecnormalize_sha256": "baaee134711acb92d2578e4557d2fb3910bd4a0b0cac999b3f97c64674735b82",
+   "files_sha256": {
+    "base_actor.npz": "7123b8bee54a60c98fb1c1615255fd5b2e54b0d1973334a0da044094a8e52290",
+    "base_norm.npz": "90f18d0aef9bd93859dca2705c275449fc341d996faed6bc9e566a5d50aeb931",
+    "controller.json": "c53f79e52e92fb6e6a11571742bedc10ee0f27573c77f12b9fd08097fa3a6410",
+    "deploy_config.json": "4149468058a90df801bd5cd74d5176746e0acbbb768c7568da68619a049b32c8",
+    "residual_actor.npz": "d41167f18657f80e06a451a7ddf62e7dfdfb1063d5951cfa1cb96aabc2f462ee",
+    "startup_actor.npz": "8e07fb1b670624cd961aa6904477faaf5f30fe61d8dd543ca1881ce87137b9e3",
+    "test_vectors.npz": "b6b210c55e58dca6c769babe99fb93d42b0d535329e5982cb8ca77271a7785b9"
+   },
+   "parent_bundle_sha256": "ec94bb05c2273332899ec8fb32575c4fe7d983fd935ccce2fd3e1b9c2e40f801",
+   "same_as_parent_files": [
+    "base_actor.npz",
+    "base_norm.npz",
+    "startup_actor.npz"
+   ],
+   "differs_from_parent_files": [
+    "residual_actor.npz"
+   ]
+  }
+ }
+}

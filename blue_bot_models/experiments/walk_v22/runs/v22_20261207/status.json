@@ -1,0 +1,207 @@
+{
+ "phases": {
+  "P0_preflight": {
+   "started": "2026-12-07 16:31:02",
+   "done": true,
+   "ended": "2026-12-07 16:31:02",
+   "out": {
+    "parent": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v21/runs/v21_20261206/best/v21_48750k.zip",
+    "parent_sha256": "7d63e5f3d609b014ed4a58ae8676a875d4c46e743664ddd33bafba786d98264a",
+    "v13_zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v13/runs/v13_20261203/CL_clearance/checkpoints/checkpoint_3500k.zip",
+    "v13_sha256": "c218db63c7f07fe94315362b876dc9f16997e0c9dfa05dfffe54affacbec2644",
+    "patterns": {
+     "V13": {
+      "name": "V13",
+      "period": 0.5135092091068567,
+      "swing_frac": 0.39670189006182005,
+      "lift_m": 0.008568707491773601,
+      "crouch_m": 0.012805535206633172,
+      "ref_amp": 0.7324999999999997,
+      "speed_gain": 1.0,
+      "cadence_steps_per_s": 3.8947694890975515,
+      "swing_s": 0.20371007381684045
+     },
+     "R0": {
+      "name": "R0",
+      "period": 0.5135092091068567,
+      "swing_frac": 0.39670189006182005,
+      "lift_m": 0.038428435374588676,
+      "crouch_m": 0.009190276760331658,
+      "ref_amp": 0.891625,
+      "speed_gain": 2.425,
+      "cadence_steps_per_s": 3.8947694890975515,
+      "swing_s": 0.20371007381684045
+     },
+     "R1": {
+      "name": "R1",
+      "period": 1.15,
+      "swing_frac": 0.45,
+      "lift_m": 0.038428435374588676,
+      "crouch_m": 0.009190276760331658,
+      "ref_amp": 0.891625,
+      "speed_gain": 1.1877674356969004,
+      "cadence_steps_per_s": 1.7391304347826089,
+      "swing_s": 0.5175
+     },
+     "R2": {
+      "name": "R2",
+      "period": 1.3,
+      "swing_frac": 0.39670189006182005,
+      "lift_m": 0.038428435374588676,
+      "crouch_m": 0.009190276760331658,
+      "ref_amp": 0.891625,
+      "speed_gain": 0.9578921785262519,
+      "cadence_steps_per_s": 1.5384615384615383,
+      "swing_s": 0.5157124570803661
+     },
+     "R3": {
+      "name": "R3",
+      "period": 1.3,
+      "swing_frac": 0.45,
+      "lift_m": 0.038428435374588676,
+      "crouch_m": 0.009190276760331658,
+      "ref_amp": 0.891625,
+      "speed_gain": 1.0507173469626425,
+      "cadence_steps_per_s": 1.5384615384615383,
+      "swing_s": 0.5850000000000001
+     }
+    },
+    "reference_sweep": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v22/results/retime_reference_sweep.json",
+    "ankle_files": [
+     "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/calibration/ankle_clearance_20261207/ankle_clearance_left_id5_20261207_130901.json",
+     "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/calibration/ankle_clearance_20261207/ankle_clearance_right_id1_20261207_130901.json"
+    ],
+    "ankle_interval_deg": {
+     "3": [
+      -19.68,
+      18.96
+     ],
+     "7": [
+      -19.68,
+      18.96
+     ]
+    },
+    "powered_ankle_window_deg": [
+     -19.68,
+     18.96
+    ],
+    "pi_protections": {
+     "tilt_deg": 15.0,
+     "gyro": 3.0,
+     "heading_deg": 20.0,
+     "lag_deg": 6.0,
+     "lag_s": 0.6,
+     "jump_rad": 0.12
+    },
+    "kg": 1.76,
+    "seconds": 15.0,
+    "seeds": {
+     "DEV": 23100000,
+     "TRAIN": 23300000,
+     "FINAL": 23500000
+    },
+    "reference_gait": {
+     "V21": {
+      "toe_apex_mm": {
+       "phys_left": 36.0,
+       "phys_right": 33.0
+      },
+      "ankle_lift_mm": 17.6,
+      "step_mm": 31.0
+     },
+     "V13": {
+      "toe_apex_mm": {
+       "phys_left": 25.0,
+       "phys_right": 24.0
+      },
+      "ankle_lift_mm": 13.9,
+      "step_mm": 23.0
+     }
+    },
+    "min_retained (pre-registered before any V22 checkpoint exists)": {
+     "toe_apex_mm": {
+      "phys_left": 31.6,
+      "phys_right": 29.4
+     },
+     "step_mm": 27.8,
+     "ankle_lift_mm": 16.12
+    },
+    "retain_frac": 0.6,
+    "written": "2026-12-07 16:31:02"
+   }
+  },
+  "P1_frozen_retime": {
+   "started": "2026-12-07 16:31:02",
+   "done": true,
+   "ended": "2026-12-07 16:31:49",
+   "out": {
+    "training_pattern": "R1",
+    "best_frozen_retiming": "V21_R1",
+    "rule": "among R1-R3: worse-surface completion at 0.025, then 0.05, then faster cadence",
+    "keys": {
+     "R0": [
+      0.0,
+      0.0,
+      3.8947694890975515
+     ],
+     "R1": [
+      0.0,
+      0.0,
+      1.7391304347826089
+     ],
+     "R2": [
+      0.0,
+      0.0,
+      1.5384615384615383
+     ],
+     "R3": [
+      0.0,
+      0.0,
+      1.5384615384615383
+     ]
+    }
+   }
+  },
+  "P2_train": {
+   "started": "2026-12-07 16:31:49"
+  }
+ },
+ "log": [
+  "2026-12-07 16:31:02 P0_preflight: start",
+  "2026-12-07 16:31:02 P0_preflight: done",
+  "2026-12-07 16:31:02 P1_frozen_retime: start",
+  "2026-12-07 16:31:49 P1 frozen retime (DEV):\nV13_own|0.025             40/40 worse parquet 1.00 | stops {} {} | spd 0.093 lat 6.9 cm/m head 5.3 | toe L/R 25/24 step L/R 17/30 lift 13.4 retains False | jump>0.12 0 max 5.9 deg\nV21_R0|0.025               0/40 worse parquet 0.00 | stops {'target jump > 0.12 rad': 34, 'gyro': 6} {'launch 0-3 s': 40} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 34 max 9.2 deg\nV21_R1|0.025               3/40 worse mat 0.00 | stops {'tilt': 19, 'gyro': 7, 'heading': 10, 'target jump > 0.12 rad': 1} {'launch 0-3 s': 28, 'sustained > 3 s': 9} | spd 0.017 lat 24.5 cm/m head 2.3 | toe L/R 11/6 step L/R 5/-2 lift 1.6 retains False | jump>0.12 1 max 6.9 deg\nV21_R2|0.025               1/40 worse mat 0.00 | stops {'heading': 16, 'tilt': 22, 'gyro': 1} {'launch 0-3 s': 26, 'sustained > 3 s': 13} | spd 0.020 lat 7.3 cm/m head 16.3 | toe L/R 6/5 step L/R -2/10 lift 1.6 retains False | jump>0.12 0 max 6.5 deg\nV21_R3|0.025               2/40 worse mat 0.00 | stops {'tilt': 28, 'heading': 9, 'gyro': 1} {'launch 0-3 s': 27, 'sustained > 3 s': 11} | spd 0.010 lat - cm/m head 1.8 | toe L/R 9/3 step L/R -6/13 lift 1.7 retains False | jump>0.12 0 max 6.4 deg\nV13_own|0.05              40/40 worse parquet 1.00 | stops {} {} | spd 0.099 lat 8.1 cm/m head 3.2 | toe L/R 25/24 step L/R 19/33 lift 13.4 retains False | jump>0.12 0 max 6.0 deg\nV21_R0|0.05                0/40 worse parquet 0.00 | stops {'target jump > 0.12 rad': 34, 'gyro': 6} {'launch 0-3 s': 40} | spd - lat - cm/m head - | toe L/R -/- step L/R -/- lift - retains False | jump>0.12 34 max 9.2 deg\nV21_R1|0.05                0/40 worse parquet 0.00 | stops {'tilt': 19, 'gyro': 7, 'heading': 13, 'target jump > 0.12 rad': 1} {'launch 0-3 s': 28, 'sustained > 3 s': 12} | spd - lat - cm/m head - | toe L/R 10/6 step L/R 6/-2 lift 1.5 retains False | jump>0.12 1 max 7.1 deg\nV21_R2|0.05                0/40 worse parquet 0.00 | stops {'heading': 14, 'tilt': 23, 'gyro': 3} {'launch 0-3 s': 25, 'sustained > 3 s': 15} | spd - lat - cm/m head - | toe L/R 4/5 step L/R -4/9 lift 1.8 retains False | jump>0.12 0 max 6.7 deg\nV21_R3|0.05                0/40 worse parquet 0.00 | stops {'tilt': 30, 'heading': 8, 'gyro': 1, 'target jump > 0.12 rad': 1} {'launch 0-3 s': 27, 'sustained > 3 s': 13} | spd - lat - cm/m head - | toe L/R 5/4 step L/R 2/6 lift 1.6 retains False | jump>0.12 1 max 6.9 deg",
+  "2026-12-07 16:31:49 P1_frozen_retime: done",
+  "2026-12-07 16:31:49 P2_train: start"
+ ],
+ "hours": 8.0,
+ "created": "2026-12-07 16:31:02",
+ "pid": 81944,
+ "updated": "2026-12-07 23:54:55",
+ "eval_progress": {
+  "p1": "400/400 at 2026-12-07 16:31:49"
+ },
+ "train_pid": 82035,
+ "train_last": {
+  "steps": 38300004,
+  "at": "23:53:38",
+  "sps": 1445.0,
+  "episodes": 400,
+  "completed": 0.0075,
+  "stops": {
+   "tilt": 29,
+   "heading": 11,
+   "target jump > 0.12 rad": 353,
+   "gyro": 4
+  },
+  "launch_stops": 235,
+  "lat_cm_per_m_med": 52.44841062529306,
+  "dist_m_med": -0.007568699306479114,
+  "toe_L": 3.1306318124209778,
+  "toe_R": 1.636552855472686,
+  "step_L": 10.689565831386957,
+  "step_R": -7.130134480469545,
+  "jump_attempts": 353
+ },
+ "train_deadline": "2026-12-08 00:31"
+}

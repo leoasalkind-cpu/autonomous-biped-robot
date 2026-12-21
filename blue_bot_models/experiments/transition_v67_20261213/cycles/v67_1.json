@@ -1,0 +1,201 @@
+{
+ "experiment": 1,
+ "hours": 1.0,
+ "ckpt_min": 10.0,
+ "profile": "LATE_SLOW4",
+ "v_turn": 0.025,
+ "walker": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/pitch_v60_20261212/runs/v60_2_pitch_8_13/checkpoints/g1_2162k.zip",
+ "base_stop": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/night_v17/runs/v17_20261205/S_hybrid_res/checkpoints/checkpoint_3500k.zip",
+ "base_turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c4_L_noshape_slow30/checkpoints/ckpt_1490k.zip",
+ "idea": "stopping and standing: the stop network from V17 S_hybrid_res 3500k (the deployed / L1490-bundle stop), V60.2 walking and L1490 turning frozen; phase pitch shaping (brake toward 6, stand 5-7), readiness at the next command",
+ "eval": {
+  "tests": [
+   "SS",
+   "SW",
+   "SL",
+   "SR"
+  ],
+  "seed0": 67100000
+ },
+ "tracks": {
+  "S1a": {
+   "run": "v67_1_stop_kpost015_strong",
+   "n_envs": 3,
+   "idea": "k_post 0.15 (deployed runtime), strong pitch penalty (cap 10 / tick)",
+   "config": {
+    "profile": "LATE_SLOW4",
+    "v_turn": 0.025,
+    "p_rug": 0.7,
+    "p_level": 0.2,
+    "levels": [
+     4,
+     6,
+     8,
+     10
+    ],
+    "stop_reward": {
+     "w_slip": 0.8,
+     "slip_free_mmps": 1.0,
+     "slip_full_mmps": 15.0,
+     "w_speed": 1.0,
+     "speed_full": 0.015
+    },
+    "warmup": 10240,
+    "prefix_walker": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/pitch_v60_20261212/runs/v60_2_pitch_8_13/checkpoints/g1_2162k.zip",
+    "k_slip": 0.02,
+    "kind": "stop",
+    "parent_zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/night_v17/runs/v17_20261205/S_hybrid_res/checkpoints/checkpoint_3500k.zip",
+    "frozen_turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c4_L_noshape_slow30/checkpoints/ckpt_1490k.zip",
+    "k_drag": 0.05,
+    "r_ready": 20.0,
+    "p_push": 0.5,
+    "push_nm": [
+     0.1,
+     0.4
+    ],
+    "stop_spec": {
+     "t_stop": [
+      3.0,
+      15.0
+     ],
+     "hold": [
+      0.5,
+      6.0
+     ],
+     "p_restart": 0.4,
+     "p_turn": 0.3,
+     "t_stop2": [
+      3.0,
+      8.0
+     ],
+     "max_extra": 2,
+     "p_stop_after_turn": 0.5
+    },
+    "tag": "V67.1a",
+    "k_post": 0.15,
+    "seed": 6701
+   }
+  },
+  "S1b": {
+   "run": "v67_1_stop_kpost060_strong",
+   "n_envs": 3,
+   "idea": "k_post 0.60 (bundle setting: the stop network keeps 60 % authority in the hold, active posture correction), strong",
+   "config": {
+    "profile": "LATE_SLOW4",
+    "v_turn": 0.025,
+    "p_rug": 0.7,
+    "p_level": 0.2,
+    "levels": [
+     4,
+     6,
+     8,
+     10
+    ],
+    "stop_reward": {
+     "w_slip": 0.8,
+     "slip_free_mmps": 1.0,
+     "slip_full_mmps": 15.0,
+     "w_speed": 1.0,
+     "speed_full": 0.015
+    },
+    "warmup": 10240,
+    "prefix_walker": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/pitch_v60_20261212/runs/v60_2_pitch_8_13/checkpoints/g1_2162k.zip",
+    "k_slip": 0.02,
+    "kind": "stop",
+    "parent_zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/night_v17/runs/v17_20261205/S_hybrid_res/checkpoints/checkpoint_3500k.zip",
+    "frozen_turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c4_L_noshape_slow30/checkpoints/ckpt_1490k.zip",
+    "k_drag": 0.05,
+    "r_ready": 20.0,
+    "p_push": 0.5,
+    "push_nm": [
+     0.1,
+     0.4
+    ],
+    "stop_spec": {
+     "t_stop": [
+      3.0,
+      15.0
+     ],
+     "hold": [
+      0.5,
+      6.0
+     ],
+     "p_restart": 0.4,
+     "p_turn": 0.3,
+     "t_stop2": [
+      3.0,
+      8.0
+     ],
+     "max_extra": 2,
+     "p_stop_after_turn": 0.5
+    },
+    "tag": "V67.1b",
+    "k_post": 0.6,
+    "seed": 6702
+   }
+  },
+  "S1c": {
+   "run": "v67_1_stop_kpost015_moderate",
+   "n_envs": 3,
+   "idea": "k_post 0.15, moderate pitch penalty (cap 3, out-of-band x 0.3)",
+   "config": {
+    "profile": "LATE_SLOW4",
+    "v_turn": 0.025,
+    "p_rug": 0.7,
+    "p_level": 0.2,
+    "levels": [
+     4,
+     6,
+     8,
+     10
+    ],
+    "stop_reward": {
+     "w_slip": 0.8,
+     "slip_free_mmps": 1.0,
+     "slip_full_mmps": 15.0,
+     "w_speed": 1.0,
+     "speed_full": 0.015
+    },
+    "warmup": 10240,
+    "prefix_walker": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/pitch_v60_20261212/runs/v60_2_pitch_8_13/checkpoints/g1_2162k.zip",
+    "k_slip": 0.02,
+    "kind": "stop",
+    "parent_zip": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/night_v17/runs/v17_20261205/S_hybrid_res/checkpoints/checkpoint_3500k.zip",
+    "frozen_turn": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/loco_v65_20261213/runs/c4_L_noshape_slow30/checkpoints/ckpt_1490k.zip",
+    "k_drag": 0.05,
+    "r_ready": 20.0,
+    "p_push": 0.5,
+    "push_nm": [
+     0.1,
+     0.4
+    ],
+    "stop_spec": {
+     "t_stop": [
+      3.0,
+      15.0
+     ],
+     "hold": [
+      0.5,
+      6.0
+     ],
+     "p_restart": 0.4,
+     "p_turn": 0.3,
+     "t_stop2": [
+      3.0,
+      8.0
+     ],
+     "max_extra": 2,
+     "p_stop_after_turn": 0.5
+    },
+    "tag": "V67.1c",
+    "k_post": 0.15,
+    "seed": 6703,
+    "shaping": {
+     "cap": 3.0,
+     "w3": 0.3,
+     "w4": 0.3
+    }
+   }
+  }
+ }
+}

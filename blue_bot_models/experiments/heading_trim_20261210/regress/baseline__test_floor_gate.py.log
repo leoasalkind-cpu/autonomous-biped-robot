@@ -1,0 +1,9 @@
+[PASS] passing rehearsal, no suspended run -> eligible: eligible=True (expected True) | required: ['ppo_rehearsal_v13_cl_wid_4000k_20261204_010000.json: gate PASS'] | suspended (optional): none run
+[PASS] latest rehearsal FAILED (earlier one passed) -> blocked: eligible=False (expected False) | required: ['ppo_rehearsal_v13_cl_wid_4000k_20261204_020000.json: gate FAIL'] | suspended (optional): none run
+[PASS] no rehearsal at all -> blocked: eligible=False (expected False) | required: ['no rehearsal log for v13_cl_wid_4000k found'] | suspended (optional): none run
+[PASS] rehearsal passed for a DIFFERENT walker hash -> blocked: eligible=False (expected False) | required: ['no rehearsal log for v13_cl_wid_4000k found'] | suspended (optional): none run
+[PASS] passing rehearsal + suspended run that failed its gate (overrun, as the CL parent) -> eligible, failure still reported: eligible=True (expected True) | required: ['ppo_rehearsal_v13_cl_wid_4000k_20261204_010000.json: gate PASS'] | suspended (optional): ppo_suspended_v13_cl_wid_4000k_20261204_014139.json: did not complete cleanly
+[PASS] only a PASSING --fake rehearsal (simulated bus) -> blocked: a simulation never opens the floor: eligible=False (expected False) | required: ['no rehearsal log for v13_cl_wid_4000k found'] | suspended (optional): none run
+[PASS] real rehearsal FAILED, newer --fake rehearsal passed -> blocked: eligible=False (expected False) | required: ['ppo_rehearsal_v13_cl_wid_4000k_20261204_010000.json: gate FAIL'] | suspended (optional): none run
+[PASS] real rehearsal passed, newer --fake rehearsal (test suite) failed -> eligible: the real latest rehearsal decides: eligible=True (expected True) | required: ['ppo_rehearsal_v13_cl_wid_4000k_20261204_010000.json: gate PASS'] | suspended (optional): none run
+ALL FLOOR-GATE TESTS PASSED

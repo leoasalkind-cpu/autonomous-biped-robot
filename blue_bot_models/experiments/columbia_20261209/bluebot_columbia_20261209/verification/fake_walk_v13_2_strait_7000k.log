@@ -1,0 +1,29 @@
+*** SIMULATED servo bus: no hardware is used ***
+WALKER v13_2_strait_7000k: experiments/walk_v13_2/runs/v132_strait_improved/best/v13_2_strait_improved_7000k (actor sha256 237fa00d3ae3), trained operating 0.025 m/s; this run: 0.025 m/s for 5.0 s, ramp 0.01 m/s^2
+stepping reference swing lift: 8.57 mm (shared)
+current joints (deg): left_hip_roll(ID8) +2.9, left_hip_pitch(ID7) -9.1, left_knee(ID6) +26.9, left_ankle(ID5) -9.1, right_hip_roll(ID4) +2.9, right_hip_pitch(ID3) -9.1, right_knee(ID2) +26.9, right_ankle(ID1) -9.1
+temperatures (C): ID8 40, ID7 40, ID6 40, ID5 40, ID4 40, ID3 40, ID2 40, ID1 40
+
+HOMING PLAN (read-only; nothing has moved):
+   ID joint             current    home correction      safe window  margin
+    8 left_hip_roll        +2.9    +0.0       -2.9   -64.1.. +11.3     8.4
+    7 left_hip_pitch       -9.1   -12.0       -2.9   -61.0.. +76.8    51.8
+    6 left_knee           +26.9   +24.0       -2.9    +2.2.. +65.5    24.7
+    5 left_ankle           -9.1   -12.0       -2.9   -19.7.. +19.0    10.6
+    4 right_hip_roll       +2.9    +0.0       -2.9   -11.3.. +64.1    14.2
+    3 right_hip_pitch      -9.1   -12.0       -2.9   -61.0.. +76.8    51.8
+    2 right_knee          +26.9   +24.0       -2.9    +2.2.. +65.5    24.7
+    1 right_ankle          -9.1   -12.0       -2.9   -19.7.. +19.0    10.6
+  largest correction 2.9 deg -> 2.0 s at <= 15 deg/s; final tolerance 2.4 deg
+IMU ok, tilt 4.0 deg; policy yaw source: gyro; policy experiments/walk_v13_2/runs/v132_strait_improved/best/v13_2_strait_improved_7000k
+
+REHEARSAL: 5 s of the 50 Hz PPO loop on live sensors, writes replaced by an equal wait. NOTHING MOVES (the robot is not driven, so policy targets will drift from the measured pose).
+IMU freshness: ORIGINAL single rule (50 ms)
+IMU bus /dev/i2c-1: unknown (None; default bus 1)
+
+250 ticks at 50.0 Hz, overruns 0; position reads/tick 1.71; measured per-joint feedback min 10.7 Hz {8: 10.7, 7: 10.7, 6: 10.7, 5: 10.7, 4: 10.7, 3: 10.7, 2: 10.7, 1: 10.7}; position read p50 5.9 ms p90 9.4 ms
+bus time %: {'write': 35.6, 'position': 57.5, 'status': 6.9, 'idle_or_overhead': 0.1, 'wire_occupancy_of_writes': 0.0, 'saturated': True}; write wait p99 11.4 ms; CPU per tick p99 (ms): obs 0.3, infer 0.5, safety 0.3, log 0.1
+feedback age at tick p95 107 ms, max age/gap 169 ms; stale fault ticks 34
+servo delay: not measurable in rehearsal (no motor commands are sent)
+POWERED-PPO GATE: FAIL {"reads/tick >= 2.5": false, "no stale-feedback fault ticks": false, "no overruns": true, "max feedback age / same-joint gap <= 120 ms": false, "no bus errors": true}
+log: /Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/walk_v13/physical/pi_controller_ism330/logs/ppo_rehearsal_v13_2_strait_7000k_20261209_093923.json

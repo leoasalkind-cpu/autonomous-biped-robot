@@ -1,0 +1,51 @@
+{
+ "_doc": "Recovery envelopes (deg, MJCF sign convention as printed by the homing plan). Used ONLY by ppo_suspended_test.py --home-only --recover, never by PPO. An entry counts only with validated=true and a complete validation record (RECOVERY_VALIDATION.md). Joints without an entry can only be recovered inside their walking windows. independent_of_other_joints=false: validated only with all other joints at home -> moved last, at most one such joint out.",
+ "order": [
+  1,
+  5,
+  2,
+  6,
+  3,
+  7,
+  4,
+  8
+ ],
+ "envelopes": [
+  {
+   "servo_id": 1,
+   "joint": "right_ankle",
+   "lo_deg": -27.0,
+   "hi_deg": 19.0,
+   "validated": false,
+   "validated_by": "",
+   "validated_on": "",
+   "method": "",
+   "independent_of_other_joints": false,
+   "notes": "Measured at -26.9 deg after a fall (walking window min -19.7). Calibrated raw limit -25.9 deg; envelope bound allowed down to -27.3 (raw - 6 counts). Owner inspected no shin contact at -26.9; the PATH -26.9 -> -12 is not yet validated."
+  },
+  {
+   "servo_id": 5,
+   "joint": "left_ankle",
+   "lo_deg": -30.9,
+   "hi_deg": 19.0,
+   "validated": false,
+   "validated_by": "",
+   "validated_on": "",
+   "method": "",
+   "independent_of_other_joints": false,
+   "notes": "Read -30.5 deg after torque was disabled (walking window min -19.68). That is 1.0 deg past the CALIBRATED mechanical end (-29.52) and 0.46 deg inside the hard bound (raw - 6 counts = -30.96): the ankle is most likely resting on its dorsiflexion end stop (see RECOVERY_VALIDATION.md, ID5). Path -30.5 -> -12 not validated yet."
+  },
+  {
+   "servo_id": 4,
+   "joint": "right_hip_roll",
+   "lo_deg": -12.5,
+   "hi_deg": 64.1,
+   "validated": false,
+   "validated_by": "",
+   "validated_on": "",
+   "method": "",
+   "independent_of_other_joints": false,
+   "notes": "Read -11.5 deg (walking window min -11.28): 0.22 deg INWARD of the window (right leg: negative = toward the left leg; combined inward hip-roll cap 14 deg). Recovery to 0 moves it AWAY from the other leg. Calibrated mechanical end -16.56. Not validated yet; set independent_of_other_joints true only if validation step 3 shows no contact with the left leg in its current pose."
+  }
+ ]
+}

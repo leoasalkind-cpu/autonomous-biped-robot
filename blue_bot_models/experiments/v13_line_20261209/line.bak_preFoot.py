@@ -1,0 +1,276 @@
+"""V13 line-keeping campaign 2026-12-09 evening (SIMULATION ONLY, Mac). Shared definitions.
+
+PARENT (frozen, read-only): v13_cl_str_4000k = experiments/walk_v13/runs/v13_20261203/CL_straight/checkpoints/checkpoint_4000k
+  zip sha256 e5bf6d77...  vecnormalize sha256 452863f4...  (the Pi walker; user pick 2026-12-09 19:00, "estimated speed 10 cm/s")
+
+TRAINING ENV = the parent's own V13Env, CL lane, 'straight' objective, 15 s episodes, the saved V13 training state (C13.push_state), every
+protective stop unchanged (15 deg tilt, 3 rad/s, heading 20 deg, fall, broken hardware). Identical for both arms:
+  * 1.839 kg (V7 placement 1.76 kg + 79 g converter, position ESTIMATED and jittered: campaign_20261209 c3.install_1839)
+  * per-episode surface 55 % parquet / 15 % medium grip / 30 % rug (surface_20261209 ranges; ESTIMATES)
+LINE = the straight line through the torso's ground position at reset along the start heading (the green line in the videos); y = the torso's
+signed sideways distance from it (the black dot). Simulator position: REWARD ONLY, never a policy input (policy inputs unchanged: the parent's
+116 Pi-available entries). Measured once per gait cycle (the stepping reference's phase wrap): d = |mean y over that cycle| in cm, so the
+normal +-1-2 cm sway inside a step is not charged.
+
+ARMS (the only difference):
+  v13_line_pow2   cost per cycle = w * min(d, CAP)^2          (1 cm -> 1w, 2 cm -> 4w, 5 cm -> 25w, CAP 10 cm -> 100w, flat beyond)
+  v13_line_accum  per cycle  - a * (d_k - d_{k-1})              (moving away costs, coming back pays; telescopes, i.e. immediate feedback)
+                             - e * min(d_k, CAP)                (staying out keeps accumulating loss every cycle)
+                             + b  if d_k < NEAR and the cycle moved forward >= half the commanded distance  (never paid standing still)
+  Weights from the parent audit (results/audit.json, 50 episodes): the parent's net reward per cycle is NEGATIVE (-9.4; falls carry the
+  stop charge, ending early never pays), its progress pay is +6.27 per cycle, and the existing straightness terms are SATURATED (pen.straight
+  -11.9 per cycle, near its maximum: no extra cost for more drift). Rule: w = 0.4 x progress pay per cycle / 25, i.e. a steady 5 cm costs
+  40 % of the progress pay (w = 0.100: 1 cm 0.1, 2 cm 0.4, 5 cm 2.5, 10 cm 10 per cycle); e = 5w (steady 5 cm costs the same in both arms);
+  a = 2e; b = e.
+  19:49 (user): 15 s walks are too short for the drift to build up -> new arms with 30 s walks (walk_ticks 1500; per-tick reward sizes do not
+  depend on the walk length: kT = period / 2dt). v13_line30_pow2 = the same power-2 line cost; v13_line30_pow2_head = the same + wh *
+  min(h, 10 deg)^2 per cycle on |cycle-mean heading error| (deg; the policy OBSERVES heading error, unlike the sideways position);
+  wh = w = 0.100 (5 deg costs the same as 5 cm). Both from the parent. Evaluation: 30 s walks (EVAL_S).
+  19:52 (user, map screenshot): the path is a straight line at a DIFFERENT SLOPE from the green line - that slope is what to correct. Parent
+  smoke (30 s): heading error ~2 deg but travel angle ~6 deg (crabbing), 24 cm off after 24 s. The pow2_head arm was replaced before training:
+    v13_line30_slope      ws * min(slope, 15 deg)^2 per cycle, slope = atan2(|dy|, dx) of the cycle-mean torso position over the last 3 cycles
+                          (~13 cm of walking; local: caused by the last steps, inside the ~2 s discount horizon); ws = 0.100 (5 deg = 2.5)
+    v13_line30_slope_pos  the same + the power-2 distance cost w * min(d, 10)^2 (a reason to come back to the line)
+  Note: the existing straight_b lateral-velocity part shares one min(1, .) cap with the cross-track part, so it is silent once >2.3 cm off."""
+import hashlib
+import json
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+PKG = HERE.parents[1]
+EXP = PKG / 'experiments'
+for p in (str(EXP / 'campaign_20261209'), str(EXP / 'surface_20261209')):
+    if p not in sys.path:
+        sys.path.insert(0, p)
+import c3 as C3  # noqa: E402  (adds overnight / walk_v22 / walk_v13_2 paths)
+import surf as S  # noqa: E402
+
+RES = HERE / 'results'
+RUNS = HERE / 'runs'
+PARENT = EXP / 'walk_v13/runs/v13_20261203/CL_straight/checkpoints/checkpoint_4000k'
+PARENT_LABEL = 'v13_cl_str_4000k'
+PARENT_SHA = 'e5bf6d770b7505978b36c56533d5872923efe883871a948ff58bdc1e0406b3ed'
+MIX = [(0.55, 'parquet'), (0.15, 'medium'), (0.30, 'rug')]
+CAP_CM = 10.0
+NEAR_CM = 1.0
+ARMS = {'v13_line_pow2': {'mode': 'pow2', 'seed': 30000000, 'seconds': 15.0},           # 15 s walks; stopped 19:49 at 2125k (user: walks too short)
+        'v13_line_accum': {'mode': 'accum', 'seed': 30010000, 'seconds': 15.0},         # 15 s walks; stopped 19:49 at 2162k
+        'v13_line30_slope': {'mode': 'slope', 'seed': 30020000, 'seconds': 30.0},        # 30 s walks; power-2 cost on the travel SLOPE (user 19:50)
+        'v13_line30_slope_pos': {'mode': 'slope_pos', 'seed': 30030000, 'seconds': 30.0}}  # 30 s walks; slope + the power-2 distance cost
+ARMS['v13_line30p_slope'] = {'mode': 'slope', 'seed': 30040000, 'seconds': 30.0, 'pitch': True}        # + forward-pitch cost (user 20:00)
+ARMS['v13_line30p_slope_pos'] = {'mode': 'slope_pos', 'seed': 30060000, 'seconds': 30.0, 'pitch': True}
+ACTIVE = ('v13_line30p_slope', 'v13_line30p_slope_pos')
+# forward-pitch cost (user 20:00: "make sure the torso does not pass 13 degrees so the physical robot does not fall forward"). Estimated robot
+# pitch = the Pi pitch formula on the simulated gravity vector (atan2(g_x, -g_z), + = nose down; V13.2 sign check) + 3.2 deg (measured standing
+# offset robot vs sim, V13.2). V13.2's cubic from 13 deg cut time above 13 deg 0.83 -> 0.31 s per 10 s walk (overnight, 160 walks) but not to
+# zero; stronger here: k * max(0, est - 12)^2 per tick, k 0.134 (13 deg = V13.2's 14 deg cost; 14 deg 4x V13.2's). Shaping only: the training
+# stop stays the simulator's plain 15 deg total tilt.
+PITCH = {'offset_deg': 3.2, 'free_deg': 12.0, 'k': 0.134, 'power': 2, 'report_deg': 13.0}
+SLOPE_WIN = 3                                       # cycles: travel direction from the cycle-mean torso position 3 cycles back (~13 cm of walking)
+SLOPE_CAP_DEG = 15.0
+SLOPE_MIN_DX_M = 0.005
+# 22:20 (user): next run from BOTH picks, new loss "to finally get rid of the diagonal drifting" (user idea 21:51: direction vector of the
+# drift vs the green line, cubic so it is large already above ~2 deg). Mode 'dir', replacing the 3-cycle slope cost and the distance cost:
+#   travel direction = least-squares line through the last DIR.win_strides + 1 cycle-mean torso positions (~4 strides, ~16 cm, ~2 s);
+#   theta = |angle to the green line| (the CROSS-product / sideways share, not the dot product: cos 8 deg = 0.990, flat at small angles);
+#   cost per stride = wd * min(theta / 2 deg, 5)^3 (2 deg 1 wd, 4 deg 8 wd, 6 deg 27 wd, 8 deg 64 wd, cap 10 deg 125 wd);
+#   bonus +0.5 per stride when theta < 1 deg and the stride moved forward (the "reward when aligned" part).
+#   Why fitted over 4 strides: measured single-stride angle noise SD 5.7-7.2 deg (2 strides 3.3-4.8, 3 strides 2.8-3.8) vs a true slope of
+#   ~5 deg -> a cube of the single-stride angle would mostly punish noise.
+# Strength is TUNED DURING TRAINING (user 22:22 "a fast way to learn how strong the penalty should be"): every DIR.update_steps the trainer
+# compares the mean whole-walk slope of the training walks since the last update with DIR.target_deg and multiplies wd by
+# clip(exp(0.5 (slope - target) / target), 0.7, 1.5) (bounds w_min..w_max); if walks completed drop > 0.08 below, or speed below 90 % of, the
+# first post-warm-up window, wd backs off x0.8 instead. The weight reaches the env workers through runs/<arm>/dir_weight.json (read at reset).
+# Both arms also loosen the existing nose-heading reward (straight_b w_head 0.3 -> 0.15, free zone 1.5 -> 5 deg) so the robot may turn its nose
+# against the crab (HELD: drift side is set by the per-seed robot variation; nose stays on target while the path drifts). The 13 deg pitch
+# cost (PITCH) stays. Pi heading stop (20 deg) and every protective stop unchanged.
+DIR = {'win_strides': 4, 'unit_deg': 2.0, 'power': 3, 'cap_deg': 10.0, 'w0': 0.15, 'bonus': 0.5, 'bonus_deg': 1.0, 'target_deg': 2.0,
+       'w_min': 0.05, 'w_max': 1.5, 'update_steps': 200_000, 'gain': 0.5, 'step_lo': 0.7, 'step_hi': 1.5, 'backoff': 0.8,
+       'compl_drop': 0.08, 'speed_frac': 0.90, 'min_walks': 20}
+HEAD_LOOSE = {'w_head': 0.15, 'head_free_deg': 5.0}
+ARMS['v13_dir_s6258'] = {'mode': 'dir', 'seed': 30300000, 'seconds': 30.0, 'pitch': True, 'straight_b': HEAD_LOOSE,
+                         'init': str(RUNS / 'v13_line30p_slope/final/ln_final_6258k')}
+ARMS['v13_dir_sp5600'] = {'mode': 'dir', 'seed': 30310000, 'seconds': 30.0, 'pitch': True, 'straight_b': HEAD_LOOSE,
+                          'init': str(RUNS / 'v13_line30p_slope_pos/checkpoints/ln_5600k')}
+ACTIVE_DIR = ('v13_dir_s6258', 'v13_dir_sp5600')
+EVAL_S = 30.0
+HEAD_CAP_DEG = 10.0
+SEEDS = {'AUDIT': 30050000, 'DEV': 30100000, 'HELD': 30200000}
+
+
+def sha(p):
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def dumps(o):
+    return json.dumps(o, indent=1, default=float)
+
+
+def weights():
+    f = RES / 'weights.json'
+    return json.loads(f.read_text()) if f.exists() else None
+
+
+def cfg_d(seconds=15.0):
+    import env_v132
+    import common13 as C13
+    root = C13.RUNS / 'v13_20261203'
+    cal = json.loads((root / 'calibration.json').read_text())
+    cd = C13.cfg_d_for(C13.load_config(root / 'config_used.json'), 'CL', 'straight', cal, seconds=float(seconds))   # = env_v132.cfg_d() at 15 s
+    cd['robust']['juan'] = {**cd['robust']['juan'], 'heavy_kg': [1.76, 1.76], 'p_heavy': 1.0}
+    return cd
+
+
+def ranges():
+    R = json.loads((S.RES / 'surface_ranges.json').read_text())['ranges']
+    return {'parquet': R['parquet'], 'medium': R['medium'], 'rug': R['rug']}
+
+
+def draw_surface(rng):
+    w = np.array([m[0] for m in MIX])
+    name = MIX[int(rng.choice(len(MIX), p=w / w.sum()))][1]
+    r = ranges()[name]
+    u = lambda v: float(rng.uniform(v[0], v[1])) if isinstance(v, (list, tuple)) else float(v)  # noqa: E731
+    return S.spec(name, (r['mu'][0], r['mu'][1]), int(r['condim']), u(r['torsion']), u(r['solref_t']), u(r['solimp_w']), u(r['margin']))
+
+
+def _cls():
+    import env_v132  # noqa: F401  (adds the walk_v13 stack paths)
+    from env_v13 import V13Env
+
+    class VLine(V13Env):
+        def __init__(self, cfg_d, mode, W, pitch=False):
+            V13Env.__init__(self, cfg_d)
+            self.mode, self.W = mode, dict(W or {})
+            self.pitch_on = bool(pitch)
+            self.sp = None
+            self.K = None
+
+        def _draw_friction(self, rng_seed):
+            lo, hi = self.sp['mu']
+            return float(np.random.default_rng([int(rng_seed), int(self._fcount), 37]).uniform(lo, hi)), self.sp['name']
+
+        def reset(self, *a, **k):
+            fs = getattr(self, 'force_surface', None)
+            self.sp = draw_surface(self.np_random) if fs is None else fs
+            S.apply_surface(self.env, self.sp)
+            obs, info = V13Env.reset(self, *a, **k)
+            if self.mode == 'dir':
+                self.wd = float(self.W['w0'])
+                try:
+                    self.wd = float(json.loads(Path(self.W['wd_file']).read_text())['wd'])
+                except Exception:                               # noqa: BLE001  (file mid-write: keep the start weight)
+                    pass
+            e = self.env
+            y0 = float(e.yaw())
+            f = np.array([math.cos(y0), math.sin(y0)])
+            self.K = {'xy0': e.data.qpos[0:2].copy(), 'yaw0': y0, 'fwd': f, 'lat': np.array([-f[1], f[0]]), 'ph': None, 'cyc_y': [], 'cyc_x0': 0.0,
+                      'cyc_n': 0, 'd_prev': 0.0, 'd': [], 'cost': {'pow': 0.0, 'away': 0.0, 'stay': 0.0, 'near': 0.0, 'head': 0.0, 'slope': 0.0, 'dir': 0.0, 'bonus': 0.0},
+                      'R': 0.0, 'n': 0, 'n_cyc': 0, 'cyc_h': [], 'hd': [], 'cyc_xs': [], 'cm_xy': [], 'sl': [], 'dl': [], 'pitch_cost': 0.0, 'above13': 0,
+                      'pitch_est_max': -90.0}
+            return obs, info
+
+        def line_terms(self, d_cm, moved_ok, h_deg=0.0, slope_deg=None):
+            W, K = self.W, self.K
+            c = {'pow': 0.0, 'away': 0.0, 'stay': 0.0, 'near': 0.0, 'head': 0.0, 'slope': 0.0}
+            if self.mode in ('pow2', 'pow2_head', 'slope_pos'):
+                c['pow'] = -W['w'] * min(d_cm, CAP_CM) ** 2
+            if self.mode in ('slope', 'slope_pos') and slope_deg is not None:
+                c['slope'] = -W['ws'] * min(slope_deg, SLOPE_CAP_DEG) ** 2
+            if self.mode == 'pow2_head':
+                c['head'] = -W['wh'] * min(h_deg, HEAD_CAP_DEG) ** 2
+            elif self.mode == 'accum':
+                c['away'] = -W['a'] * (min(d_cm, CAP_CM) - min(K['d_prev'], CAP_CM))
+                c['stay'] = -W['e'] * min(d_cm, CAP_CM)
+                c['near'] = W['b'] if (d_cm < NEAR_CM and moved_ok) else 0.0
+            return c
+
+        def step(self, action):
+            obs, r, term, trunc, info = V13Env.step(self, action)
+            e, K = self.env, self.K
+            K['n'] += 1
+            d = e.data.qpos[0:2] - K['xy0']
+            x, y = float(d @ K['fwd']), float(d @ K['lat'])
+            ph = float(e.phase()) % 1.0
+            K['cyc_y'].append(y)
+            K['cyc_xs'].append(x)
+            K['cyc_h'].append(math.degrees((float(e.yaw()) - K['yaw0'] + math.pi) % (2 * math.pi) - math.pi))
+            K['cyc_n'] += 1
+            extra = 0.0
+            g = e.gravity_robot()
+            pe = math.degrees(math.atan2(g[0], -g[2])) + PITCH['offset_deg']        # estimated robot forward pitch
+            K['pitch_est_max'] = max(K['pitch_est_max'], pe)
+            K['above13'] += int(pe > PITCH['report_deg'])
+            if self.pitch_on:
+                pc = PITCH['k'] * max(0.0, pe - PITCH['free_deg']) ** PITCH['power']
+                K['pitch_cost'] -= pc
+                extra -= pc
+            if K['ph'] is not None and ph < K['ph'] - 0.5:                # gait cycle ended
+                d_cm = 100.0 * abs(float(np.mean(K['cyc_y'])))
+                v = max(float(getattr(self.r9, 'cmd_v', 0.025) or 0.025), 0.0)
+                moved_ok = (x - K['cyc_x0']) >= 0.5 * v * 0.02 * K['cyc_n']
+                h_deg = abs(float(np.mean(K['cyc_h'])))
+                K['cm_xy'].append((float(np.mean(K['cyc_xs'])), float(np.mean(K['cyc_y']))))
+                sl = None
+                if len(K['cm_xy']) > SLOPE_WIN:
+                    (xa, ya), (xb, yb) = K['cm_xy'][-1 - SLOPE_WIN], K['cm_xy'][-1]
+                    sl = math.degrees(math.atan2(abs(yb - ya), max(xb - xa, SLOPE_MIN_DX_M)))
+                    K['sl'].append(sl)
+                c = self.line_terms(d_cm, moved_ok, h_deg, sl)
+                nw = DIR['win_strides'] + 1
+                if len(K['cm_xy']) >= nw:
+                    P = np.asarray(K['cm_xy'][-nw:])
+                    if np.ptp(P[:, 0]) > 0.01:
+                        th_deg = abs(math.degrees(math.atan(np.polyfit(P[:, 0], P[:, 1], 1)[0])))
+                        K['dl'].append(th_deg)
+                        if self.mode == 'dir':
+                            c['dir'] = -self.wd * min(th_deg / DIR['unit_deg'], DIR['cap_deg'] / DIR['unit_deg']) ** DIR['power']
+                            c['bonus'] = DIR['bonus'] if (th_deg < DIR['bonus_deg'] and moved_ok) else 0.0
+                K['hd'].append(h_deg)
+                for k2, v2 in c.items():
+                    K['cost'][k2] += v2
+                    extra += v2
+                K['d'].append(d_cm)
+                K['d_prev'] = d_cm
+                K['n_cyc'] += 1
+                K['cyc_y'], K['cyc_h'], K['cyc_xs'], K['cyc_x0'], K['cyc_n'] = [], [], [], x, 0
+            K['ph'] = ph
+            r = float(r) + extra
+            K['R'] += r
+            if term or trunc:
+                info = dict(info)
+                v9 = info.get('v9') or {}
+                info['line'] = {'surface': self.sp['name'], 'stop': v9.get('stop'), 't': 0.02 * K['n'], 'dist_m': x, 'lat_m': y,
+                                'head_deg': math.degrees((float(e.yaw()) - K['yaw0'] + math.pi) % (2 * math.pi) - math.pi),
+                                'cyc_cm_mean': float(np.mean(K['d'])) if K['d'] else None, 'n_cyc': K['n_cyc'], 'cost': dict(K['cost']),
+                                'cyc_head_deg_mean': float(np.mean(K['hd'])) if K['hd'] else None,
+                                'slope_deg_mean': float(np.mean(K['sl'])) if K['sl'] else None,
+                                'dir_deg_mean': float(np.mean(K['dl'])) if K['dl'] else None,
+                                'walk_slope_deg': (abs(math.degrees(math.atan(np.polyfit(*np.asarray(K['cm_xy'][4:]).T, 1)[0])))
+                                                   if len(K['cm_xy']) >= 12 and np.ptp(np.asarray(K['cm_xy'][4:])[:, 0]) > 0.05 else None),
+                                'wd': getattr(self, 'wd', None),
+                                'pitch_cost': K['pitch_cost'], 'above13_s': 0.02 * K['above13'], 'pitch_est_max': K['pitch_est_max'],
+                                'R': K['R'], 'cmd': float(getattr(self.r9, 'cmd_v', 0.0) or 0.0),
+                                'r9_sum': {k3: float(v3) for k3, v3 in (getattr(self.r9, 'sum', {}) or {}).items()},
+                                'r9_pen': {k3: float(v3) for k3, v3 in (getattr(self.r9, 'pen', {}) or {}).items()},
+                                'r9_pen14': {k3: float(v3) for k3, v3 in (getattr(self.r9, 'pen14', {}) or {}).items()}}
+            return obs, r, term, trunc, info
+    return VLine
+
+
+def make_env(cd, mode, W, rank, seed, pitch=False):
+    def _init():
+        from stable_baselines3.common.monitor import Monitor
+        import common13 as C13
+        C3.install_1839()
+        inner = _cls()(cd, mode, W, pitch)
+        inner.rank = rank
+        C13.push_state(inner)
+        env = Monitor(inner)
+        env.reset(seed=seed + rank)
+        return env
+    return _init

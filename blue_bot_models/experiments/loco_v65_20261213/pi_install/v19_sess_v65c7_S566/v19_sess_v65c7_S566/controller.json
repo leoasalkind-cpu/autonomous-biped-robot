@@ -1,0 +1,71 @@
+{
+ "type": "v19_session",
+ "name": "v19_sess_v65c7_S566",
+ "doc": "V65 cycle 7 S track (continue the both-walker stop (S876k, ranks V60.2 / V63.1), judged after V60.2 walking this time); newest checkpoint (no checkpoint beat the parent in simulation; exported per the test-every-model rule). V60.2 walk; LATE_SLOW6 profile, 0.025 m/s",
+ "k_startup": 1.0,
+ "k8": 0.5,
+ "window_s": [
+  1.5,
+  2.5
+ ],
+ "inputs": "walk residual 116; stop residual 121 = 116 + 5 stop inputs; turn residual 125 = 116 + 5 stop + 4 turn inputs",
+ "walk_v_cmd": 0.025,
+ "stop": {
+  "brake_decel": 0.5,
+  "fade_s": 0.45,
+  "blend_s": 0.4,
+  "stand_kd_pitch": 0.02,
+  "stand_limit": 0.3,
+  "settle_gyro": 0.1,
+  "settle_qd": 0.3,
+  "settle_avg_s": 0.5,
+  "settle_hold_s": 0.5,
+  "k_learn_stand": 0.3
+ },
+ "handoff": {
+  "kind": "delay",
+  "delay_s": 0.8,
+  "handoff_s": 0.3,
+  "k_post": 0.15
+ },
+ "turn": {
+  "turn_rate_dps": 2.5,
+  "lead_deg": 10.0,
+  "min_rate_dps": 1.0,
+  "extra_s": 2.0,
+  "v_cmd": 0.025,
+  "profile": {
+   "kind": "late",
+   "T1": 22.0,
+   "T2": 14.0,
+   "slow_deg": 25.0
+  },
+  "profile_name": "LATE_SLOW6",
+  "profile_T_s": 36.0
+ },
+ "finish": {
+  "win_s": 0.5,
+  "tol_deg": 2.0,
+  "rate_dps": 5.0,
+  "bias_deg": 0.0,
+  "hold_s": 0.1,
+  "kp": 0.5,
+  "ki": 0.5,
+  "clamp_deg": 8.0
+ },
+ "turn_stop_policy": "turn",
+ "sources": {
+  "walk": {
+   "zip": "experiments/pitch_v60_20261212/runs/v60_2_pitch_8_13/checkpoints/g1_2162k.zip",
+   "sha256": "c813b117d5f9502f294897157c5b6fd80f13bc0cc4f68a86434a7b250e8af309"
+  },
+  "turn": {
+   "zip": "experiments/loco_v65_20261213/runs/c7_L_cont1601/checkpoints/ckpt_1045k.zip",
+   "sha256": "ba9bc06f2fe40b6851d9119d2f1555dbb658fa71690870164269b5c125748ac2"
+  },
+  "stop": {
+   "zip": "experiments/loco_v65_20261213/runs/c7_S_bothwalkers_v602eval/checkpoints/ckpt_566k.zip",
+   "sha256": "988b940a0526bd76c66bac257085ff9bbcabb9106eba2d99308ea50eecaab61c"
+  }
+ }
+}
