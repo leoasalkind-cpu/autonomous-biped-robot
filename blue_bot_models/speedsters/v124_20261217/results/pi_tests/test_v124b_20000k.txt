@@ -1,0 +1,10 @@
+[PASS] bluebot_deploy/speed_gov.py = the simulator's speed_gov.py
+[PASS] family tables (joint table, stance, period) = simulator Family.tables at 300 speeds: max 0.0e+00
+[PASS] controller limits (knee 85 deg) = simulator target limits: max diff 0.000 deg
+[PASS] closed loop, pace 'self': Pi controller = simulator (obs, action vs SB3, servo targets, planned speed, period, speed estimate): {"obs": "1.9e-15", "action_vs_sb3": "3.9e-07", "target": "1.9e-15", "v_plan": "0.0e+00", "period": "0.0e+00", "v_est": "0.0e+00"}
+   runs: [{'seed': 9201, 'ticks': 400, 'stop': None, 'v_plan_end': 0.45, 'v_true_max': 0.495}, {'seed': 9202, 'ticks': 119, 'stop': 'broke', 'v_plan_end': 0.359, 'v_true_max': 0.372}, {'seed': 9203, 'ticks': 400, 'stop': None, 'v_plan_end': 0.444, 'v_true_max': 0.447}, {'seed': 9204, 'ticks': 281, 'stop': 'broke', 'v_plan_end': 0.429, 'v_true_max': 0.496}]
+[PASS] closed loop, pace 'time': Pi controller = simulator (obs, action vs SB3, servo targets, planned speed, period): {"obs": "1.3e-15", "action_vs_sb3": "4.7e-07", "target": "1.3e-15", "v_plan": "0.0e+00", "period": "0.0e+00", "v_est": "0.0e+00"}
+   runs: [{'seed': 9201, 'ticks': 400, 'stop': None, 'v_plan_end': 0.45, 'v_true_max': 0.492}, {'seed': 9202, 'ticks': 400, 'stop': None, 'v_plan_end': 0.45, 'v_true_max': 0.574}, {'seed': 9203, 'ticks': 400, 'stop': None, 'v_plan_end': 0.45, 'v_true_max': 0.451}, {'seed': 9204, 'ticks': 400, 'stop': None, 'v_plan_end': 0.45, 'v_true_max': 0.492}]
+[PASS] knees: an 85 deg target reaches the servo, 120 deg is capped at 85; other joints unchanged: {"left": {"85_reaches_deg": 84.96, "120_capped_at_deg": 84.96, "window": [540, 885]}, "right": {"85_reaches_deg": 84.96, "120_capped_at_deg": 84.96, "window": [439, 784]}}
+
+v124b_20000k: 6/6 PASS

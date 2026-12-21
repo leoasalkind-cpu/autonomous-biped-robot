@@ -1,0 +1,282 @@
+{
+ "V0": 0.065,
+ "W_V": 1.0,
+ "ALIVE": 2.0,
+ "FALL": 3000.0,
+ "K_T": 1.0,
+ "v_tgt": {
+  "rug": 0.218,
+  "hard": 0.2316
+ },
+ "K_J": 5.0,
+ "K_JX": 100.0,
+ "JUMP_STOP": false,
+ "K_M": 20.0,
+ "M_T": 4.0,
+ "G0": 2.2,
+ "H0": 12.0,
+ "SHORT_T0": 5.0,
+ "P_PARQUET": 0.35,
+ "LOW_LEVELS": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "PAY_T1": 5.0,
+ "K_H": 0.5,
+ "H_DB": 2.0,
+ "H_SC": 8.0,
+ "K_B": 1.0,
+ "P_LO": 4.0,
+ "P_SC": 2.0,
+ "_history": [
+  {
+   "at": "2026-12-14 14:14:33",
+   "why": "initial (speed.DEFAULT_CFG round 2: v81 = V80 final cfg + v0 1.25 x V80 training speed; v101 = V100 final cfg + speed floor, launch pay ramp, K_M 20, P_PARQUET 0.35, heading cost)",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 2.0,
+    "FALL": 3000.0,
+    "K_T": 1.0,
+    "v_tgt": {
+     "rug": 0.2029,
+     "hard": 0.2209
+    },
+    "K_J": 5.0,
+    "K_JX": 100.0,
+    "JUMP_STOP": false,
+    "K_M": 20.0,
+    "M_T": 4.0,
+    "G0": 2.2,
+    "H0": 12.0,
+    "SHORT_T0": 3.0,
+    "P_PARQUET": 0.35,
+    "LOW_LEVELS": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "PAY_T1": 3.0,
+    "K_H": 0.5,
+    "H_DB": 2.0,
+    "H_SC": 8.0
+   }
+  },
+  {
+   "at": "2026-12-14 14:44:35",
+   "why": "speed floor v_tgt {'rug': 0.2029, 'hard': 0.2209} -> {'rug': 0.2076, 'hard': 0.23} (raised to the training median speed per class)",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 2.0,
+    "FALL": 3000.0,
+    "K_T": 1.0,
+    "v_tgt": {
+     "rug": 0.2076,
+     "hard": 0.23
+    },
+    "K_J": 5.0,
+    "K_JX": 100.0,
+    "JUMP_STOP": false,
+    "K_M": 20.0,
+    "M_T": 4.0,
+    "G0": 2.2,
+    "H0": 12.0,
+    "SHORT_T0": 3.0,
+    "P_PARQUET": 0.35,
+    "LOW_LEVELS": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "PAY_T1": 3.0,
+    "K_H": 0.5,
+    "H_DB": 2.0,
+    "H_SC": 8.0
+   }
+  },
+  {
+   "at": "2026-12-14 15:14:36",
+   "why": "speed floor v_tgt {'rug': 0.2076, 'hard': 0.23} -> {'rug': 0.218, 'hard': 0.23} (raised to the training median speed per class)",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 2.0,
+    "FALL": 3000.0,
+    "K_T": 1.0,
+    "v_tgt": {
+     "rug": 0.218,
+     "hard": 0.23
+    },
+    "K_J": 5.0,
+    "K_JX": 100.0,
+    "JUMP_STOP": false,
+    "K_M": 20.0,
+    "M_T": 4.0,
+    "G0": 2.2,
+    "H0": 12.0,
+    "SHORT_T0": 3.0,
+    "P_PARQUET": 0.35,
+    "LOW_LEVELS": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "PAY_T1": 3.0,
+    "K_H": 0.5,
+    "H_DB": 2.0,
+    "H_SC": 8.0
+   }
+  },
+  {
+   "at": "2026-12-14 16:14:39",
+   "why": "speed floor v_tgt {'rug': 0.218, 'hard': 0.23} -> {'rug': 0.218, 'hard': 0.2308} (raised to the training median speed per class)",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 2.0,
+    "FALL": 3000.0,
+    "K_T": 1.0,
+    "v_tgt": {
+     "rug": 0.218,
+     "hard": 0.2308
+    },
+    "K_J": 5.0,
+    "K_JX": 100.0,
+    "JUMP_STOP": false,
+    "K_M": 20.0,
+    "M_T": 4.0,
+    "G0": 2.2,
+    "H0": 12.0,
+    "SHORT_T0": 3.0,
+    "P_PARQUET": 0.35,
+    "LOW_LEVELS": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "PAY_T1": 3.0,
+    "K_H": 0.5,
+    "H_DB": 2.0,
+    "H_SC": 8.0
+   }
+  },
+  {
+   "at": "2026-12-14 16:41:16",
+   "why": "window 1 16:45: backward-lean guard K_B 1 x min(4, ((4 - pitch) / 2)^2) per tick (robot-equivalent pitch). V101 leans 1-1.5 deg less than V100 on 14/15 paired rug starts; its 4 rug stops are backward tips (pitch 0-3 -> -9/-10 deg, Pi tilt rule) at 3.6-9.3 s. Active after the restart (code change).",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 2.0,
+    "FALL": 3000.0,
+    "K_T": 1.0,
+    "v_tgt": {
+     "rug": 0.218,
+     "hard": 0.2308
+    },
+    "K_J": 5.0,
+    "K_JX": 100.0,
+    "JUMP_STOP": false,
+    "K_M": 20.0,
+    "M_T": 4.0,
+    "G0": 2.2,
+    "H0": 12.0,
+    "SHORT_T0": 3.0,
+    "P_PARQUET": 0.35,
+    "LOW_LEVELS": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "PAY_T1": 3.0,
+    "K_H": 0.5,
+    "H_DB": 2.0,
+    "H_SC": 8.0,
+    "K_B": 1.0,
+    "P_LO": 4.0,
+    "P_SC": 2.0
+   }
+  },
+  {
+   "at": "2026-12-14 17:15:05",
+   "why": "speed floor v_tgt {'rug': 0.218, 'hard': 0.2308} -> {'rug': 0.218, 'hard': 0.2316} (raised to the training median speed per class)",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 2.0,
+    "FALL": 3000.0,
+    "K_T": 1.0,
+    "v_tgt": {
+     "rug": 0.218,
+     "hard": 0.2316
+    },
+    "K_J": 5.0,
+    "K_JX": 100.0,
+    "JUMP_STOP": false,
+    "K_M": 20.0,
+    "M_T": 4.0,
+    "G0": 2.2,
+    "H0": 12.0,
+    "SHORT_T0": 3.0,
+    "P_PARQUET": 0.35,
+    "LOW_LEVELS": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "PAY_T1": 3.0,
+    "K_H": 0.5,
+    "H_DB": 2.0,
+    "H_SC": 8.0,
+    "K_B": 1.0,
+    "P_LO": 4.0,
+    "P_SC": 2.0
+   }
+  },
+  {
+   "at": "2026-12-14 18:58:50",
+   "why": "window 2 19:00: parquet still 2/8 (= V100). The 6 parquet stops are launch slips (gyro 4, heading 2, 4 of them inside 3 s). Speed pay ramp-in and the no-shortfall launch window 3 -> 5 s: a gentler launch on every surface. The steady speed (after 3 s) may dip slightly while it settles.",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 2.0,
+    "FALL": 3000.0,
+    "K_T": 1.0,
+    "v_tgt": {
+     "rug": 0.218,
+     "hard": 0.2316
+    },
+    "K_J": 5.0,
+    "K_JX": 100.0,
+    "JUMP_STOP": false,
+    "K_M": 20.0,
+    "M_T": 4.0,
+    "G0": 2.2,
+    "H0": 12.0,
+    "SHORT_T0": 5.0,
+    "P_PARQUET": 0.35,
+    "LOW_LEVELS": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "PAY_T1": 5.0,
+    "K_H": 0.5,
+    "H_DB": 2.0,
+    "H_SC": 8.0,
+    "K_B": 1.0,
+    "P_LO": 4.0,
+    "P_SC": 2.0
+   }
+  }
+ ]
+}

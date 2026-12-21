@@ -1,0 +1,12 @@
+{
+ "cmds": [
+  {"id": 1, "arm": "v81", "action": "stop",
+   "why": "window 1 16:45: save a checkpoint before the anchor change"},
+  {"id": 2, "arm": "v81", "action": "restart", "from": "latest", "ppo": {"beta": 0.0005},
+   "why": "window 1 16:45: anchor 0.002 -> 0.0005 (anchor term 0.012 = 60 % of |pg| at only 0.86 deg from V80 final and growing with the square of the move; w1 held-out speed only +2.5 %)"},
+  {"id": 3, "arm": "v101", "action": "stop",
+   "why": "window 1 16:45: save a checkpoint before loading the backward-lean guard"},
+  {"id": 4, "arm": "v101", "action": "restart", "from": "latest",
+   "why": "window 1 16:45: load speed.py with the backward-lean guard (K_B 1, P_LO 4, P_SC 2)"}
+ ]
+}

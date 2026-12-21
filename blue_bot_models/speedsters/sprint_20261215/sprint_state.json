@@ -1,0 +1,97 @@
+{
+ "t0_str": "2026-12-15 16:45:36",
+ "stop_at": "2026-12-15 17:38",
+ "train_h": 2.0,
+ "pid_ctrl": 23473,
+ "stop_req": {
+  "angle": [
+   "v83b",
+   "v104"
+  ],
+  "imit": [
+   "v106",
+   "v107"
+  ]
+ },
+ "stopped_at": "2026-12-15 18:58:54",
+ "finals_at": "2026-12-15 19:10:39",
+ "pick": {
+  "at": "2026-12-15 19:10:39",
+  "arm": "v107",
+  "display": "V107 w1 g0_70000k",
+  "stem": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/speedsters/imit_20261215/runs/v107/checkpoints/g0_70000k",
+  "run": "imit",
+  "target": 11.0,
+  "rule": "fastest steady v* = 21.69 cm/s; eligible: v >= 0.92 v* and good >= 0.5; pick = best common score (100 good - 60 falls + 2 x steady cm/s - drift, minus the same for V102 final g0_66476k in that run's FINAL; refs {'angle': 92.97406125010673, 'imit': 85.80878270708872})",
+  "eligible": [
+   "V104 w1 g0_71200k",
+   "V104 final g0_73284k",
+   "V105 w1 g0_59155k",
+   "V106 w1 g0_52400k",
+   "V107 w1 g0_70000k",
+   "V107 w2 g0_72696k"
+  ]
+ },
+ "train_t0": 1797379839.802277,
+ "train_deadline": 1797387039.802277,
+ "next_ramp": 1797387043.039977,
+ "snaps": {
+  "m40": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/speedsters/sprint_20261215/runs/v108/checkpoints/g0_73200k",
+  "m80": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/speedsters/sprint_20261215/runs/v108/checkpoints/g0_76800k"
+ },
+ "gen": 0,
+ "pid": null,
+ "events": [
+  {
+   "at": "2026-12-15 19:10:39",
+   "event": "start",
+   "gen": 0,
+   "from": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/speedsters/imit_20261215/runs/v107/checkpoints/g0_70000k",
+   "pid": 28426,
+   "why": "initial: continue the pick alone for speed"
+  }
+ ],
+ "prep": {
+  "angle": {
+   "exit": 0,
+   "at": "2026-12-15 19:12:09"
+  },
+  "imit": {
+   "exit": 0,
+   "at": "2026-12-15 19:13:39"
+  },
+  "sprint": {
+   "exit": 0,
+   "at": "2026-12-15 21:13:59"
+  }
+ },
+ "comp0": 0.54,
+ "cfg_changes": [
+  {
+   "at": "2026-12-15 19:30:40",
+   "why": "speed target v_tgt {'rug': 0.2004, 'hard': 0.2266} -> {'rug': 0.205, 'hard': 0.2313} (1.06 x the training median per class, goal {'rug': 0.33, 'hard': 0.36}; completion 0.54)"
+  },
+  {
+   "at": "2026-12-15 20:50:43",
+   "why": "speed target v_tgt {'rug': 0.205, 'hard': 0.2313} -> {'rug': 0.2073, 'hard': 0.2313} (1.06 x the training median per class, goal {'rug': 0.33, 'hard': 0.36}; completion 0.47)"
+  }
+ ],
+ "trained": "2026-12-15 21:10:43",
+ "final": {
+  "at": "2026-12-15 21:13:33",
+  "scores": {
+   "V60.2 (parent)": 106.61288608498995,
+   "V107 w1 g0_70000k (ref)": 74.67517006174286,
+   "V108 m40 g0_73200k": 69.66502016792192,
+   "V108 m80 g0_76800k": 80.5265342757449,
+   "V108 final g0_80401k": 87.75765910745524
+  },
+  "models": {
+   "V60.2 (parent)": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/experiments/pitch_v60_20261212/runs/v60_2_pitch_8_13/checkpoints/g1_2162k",
+   "V107 w1 g0_70000k (ref)": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/speedsters/imit_20261215/runs/v107/checkpoints/g0_70000k",
+   "V108 m40 g0_73200k": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/speedsters/sprint_20261215/runs/v108/checkpoints/g0_73200k",
+   "V108 m80 g0_76800k": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/speedsters/sprint_20261215/runs/v108/checkpoints/g0_76800k",
+   "V108 final g0_80401k": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/speedsters/sprint_20261215/runs/v108/checkpoints/g0_80401k"
+  }
+ }
+}

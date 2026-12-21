@@ -1,0 +1,79 @@
+2026-12-13 23:40:09 SPEEDSTERS start: 12.0 h, windows every 3.0 h, deadline 2026-12-14 11:40
+2026-12-13 23:40:09 v80: start gen 0 from V60.2 g1_2162k (= v19_sess_v60_2_pitch_8_13_2162k walk) (8 envs, pid 38277) - initial
+2026-12-13 23:40:09 v100: start gen 0 from V60.2 g1_2162k (= v19_sess_v60_2_pitch_8_13_2162k walk) (8 envs, pid 38278) - initial
+2026-12-14 00:10:11 v100: v_tgt {'rug': 0.0722, 'hard': 0.1064} -> {'rug': 0.1564, 'hard': 0.1674} (x1.03 or 1.15 x training median speed per class)
+2026-12-14 00:40:12 v100: v_tgt {'rug': 0.1564, 'hard': 0.1674} -> {'rug': 0.1834, 'hard': 0.1999} (x1.03 or 1.15 x training median speed per class)
+2026-12-14 00:43:39 evaluated 48 walks of 3 models in 125 s
+2026-12-14 00:44:43 control 1 done: {'id': 1, 'arm': 'v80', 'action': 'set', 'ppo': {'lr': 0.0001, 'clip': 0.2, 'kl': 0.02}, 'why': 'review 00:45: V80 barely moved in 1 h (dev 0.9 deg, KL 0.0045 of 0.01) -> faster learning'}
+2026-12-14 00:45:13 v80: trainer pid 38277 exited before the deadline (restart 1/6)
+2026-12-14 00:45:13 v80: start gen 1 from g0_2917k (8 envs, pid 40100) - crash restart from g0_2917k
+2026-12-14 01:10:14 v100: v_tgt {'rug': 0.1834, 'hard': 0.1999} -> {'rug': 0.2011, 'hard': 0.2092} (x1.03 or 1.15 x training median speed per class)
+2026-12-14 01:40:15 v100: v_tgt {'rug': 0.2011, 'hard': 0.2092} -> {'rug': 0.2071, 'hard': 0.2186} (x1.03 or 1.15 x training median speed per class)
+2026-12-14 01:45:46 evaluated 32 walks of 2 models in 50 s
+2026-12-14 01:49:15 v80: trainer pid 40100 exited before the deadline (restart 2/6)
+2026-12-14 01:49:15 v80: start gen 2 from g1_6767k (8 envs, pid 42003) - crash restart from g1_6767k
+2026-12-14 01:49:15 v100: trainer pid 38278 exited before the deadline (restart 1/6)
+2026-12-14 01:49:15 v100: start gen 1 from g0_6519k (8 envs, pid 42005) - crash restart from g0_6519k
+2026-12-14 01:53:46 v80: trainer pid 42003 exited before the deadline (restart 3/6)
+2026-12-14 01:53:46 v80: start gen 3 from g2_7034k (8 envs, pid 42251) - crash restart from g2_7034k
+2026-12-14 01:53:46 v100: trainer pid 42005 exited before the deadline (restart 2/6)
+2026-12-14 01:53:46 v100: start gen 2 from g1_6742k (8 envs, pid 42255) - crash restart from g1_6742k
+2026-12-14 02:10:16 v100: v_tgt {'rug': 0.2071, 'hard': 0.2186} -> {'rug': 0.2177, 'hard': 0.2291} (x1.03 or 1.15 x training median speed per class)
+2026-12-14 02:40:18 window 1: evaluating ['V80 w1 g3_9600k', 'V100 w1 g2_9200k', 'V60.2 (parent)']
+2026-12-14 02:42:50 evaluated 96 walks of 3 models in 152 s
+2026-12-14 02:42:50 window 1 done: V80 w1 g3_9600k 150.3, V100 w1 g2_9200k 21.3, V60.2 (parent) 130.6
+2026-12-14 02:42:50 v100: v_tgt {'rug': 0.2177, 'hard': 0.2291} -> {'rug': 0.2293, 'hard': 0.242} (x1.03 or 1.15 x training median speed per class)
+2026-12-14 03:12:51 v100: v_tgt {'rug': 0.2293, 'hard': 0.242} -> {'rug': 0.2439, 'hard': 0.2565} (x1.03 or 1.15 x training median speed per class)
+2026-12-14 03:42:52 v100: v_tgt {'rug': 0.2439, 'hard': 0.2565} -> {'rug': 0.2512, 'hard': 0.2642} (x1.03 or 1.15 x training median speed per class)
+2026-12-14 04:12:54 v100: v_tgt {'rug': 0.2512, 'hard': 0.2642} -> {'rug': 0.2587, 'hard': 0.2721} (x1.03 or 1.15 x training median speed per class)
+2026-12-14 04:15:26 v100: stopped (control 2: review 04:15: load speed.py with the V100 margin cost (stop saves a checkpoint))
+2026-12-14 04:15:26 control 2 done: {'id': 2, 'arm': 'v100', 'action': 'stop', 'why': 'review 04:15: load speed.py with the V100 margin cost (stop saves a checkpoint)'}
+2026-12-14 04:15:26 v100: stopped (control 3: review 04:15: resume from the checkpoint saved by control 2 with the margin cost)
+2026-12-14 04:15:26 v100: start gen 3 from g2_14809k (8 envs, pid 47154) - control 3: review 04:15: resume from the checkpoint saved by control 2 with the margin cost
+2026-12-14 04:15:26 control 3 done: {'id': 3, 'arm': 'v100', 'action': 'restart', 'from': 'latest', 'why': 'review 04:15: resume from the checkpoint saved by control 2 with the margin cost'}
+2026-12-14 04:42:57 v100: v_tgt {'rug': 0.2587, 'hard': 0.2721} -> {'rug': 0.2665, 'hard': 0.2803} (x1.03 or 1.15 x training median speed per class)
+2026-12-14 04:56:30 v100: stopped (control 4: review 04:55: load speed.py with SHORT_T0 (stop saves a checkpoint))
+2026-12-14 04:56:30 control 4 done: {'id': 4, 'arm': 'v100', 'action': 'stop', 'why': 'review 04:55: load speed.py with SHORT_T0 (stop saves a checkpoint)'}
+2026-12-14 04:56:30 v100: stopped (control 5: review 04:55: resume with SHORT_T0 3 s and K_M 15)
+2026-12-14 04:56:30 v100: start gen 4 from g3_17210k (8 envs, pid 48348) - control 5: review 04:55: resume with SHORT_T0 3 s and K_M 15
+2026-12-14 04:56:30 control 5 done: {'id': 5, 'arm': 'v100', 'action': 'restart', 'from': 'latest', 'why': 'review 04:55: resume with SHORT_T0 3 s and K_M 15'}
+2026-12-14 05:13:01 v100: v_tgt {'rug': 0.2665, 'hard': 0.2803} -> {'rug': 0.2745, 'hard': 0.2887} (x1.03 or 1.15 x training median speed per class)
+2026-12-14 05:40:32 window 2: evaluating ['V80 w2 g3_20400k', 'V100 w2 g4_19600k']
+2026-12-14 05:41:59 evaluated 64 walks of 2 models in 87 s
+2026-12-14 05:41:59 window 2 done: V80 w2 g3_20400k 146.1, V100 w2 g4_19600k 6.9, V60.2 (parent) 130.6
+2026-12-14 05:43:29 v100: v_tgt {'rug': 0.2745, 'hard': 0.2887} -> {'rug': 0.2827, 'hard': 0.2974} (x1.03 or 1.15 x training median speed per class)
+2026-12-14 05:46:01 v80: stopped (control 6: review window 2: load speed.py with PITCH_FRAME imu (stop saves a checkpoint))
+2026-12-14 05:46:01 control 6 done: {'id': 6, 'arm': 'v80', 'action': 'stop', 'why': 'review window 2: load speed.py with PITCH_FRAME imu (stop saves a checkpoint)'}
+2026-12-14 05:46:01 v80: stopped (control 7: review window 2: pitch cost in the IMU frame)
+2026-12-14 05:46:01 v80: start gen 4 from g3_21042k (8 envs, pid 50006) - control 7: review window 2: pitch cost in the IMU frame
+2026-12-14 05:46:01 control 7 done: {'id': 7, 'arm': 'v80', 'action': 'restart', 'from': 'latest', 'why': 'review window 2: pitch cost in the IMU frame'}
+2026-12-14 05:46:03 v100: stopped (control 8: review window 2: load speed.py with P_PARQUET (stop saves a checkpoint))
+2026-12-14 05:46:03 control 8 done: {'id': 8, 'arm': 'v100', 'action': 'stop', 'why': 'review window 2: load speed.py with P_PARQUET (stop saves a checkpoint)'}
+2026-12-14 05:46:03 v100: stopped (control 9: review window 2: 25 % parquet walks)
+2026-12-14 05:46:03 v100: start gen 5 from g4_20093k (8 envs, pid 50032) - control 9: review window 2: 25 % parquet walks
+2026-12-14 05:46:03 control 9 done: {'id': 9, 'arm': 'v100', 'action': 'restart', 'from': 'latest', 'why': 'review window 2: 25 % parquet walks'}
+2026-12-14 06:13:34 v100: v_tgt {'rug': 0.2827, 'hard': 0.2974} -> {'rug': 0.2912, 'hard': 0.3063} (x1.03 or 1.15 x training median speed per class)
+2026-12-14 06:43:36 v100: v_tgt {'rug': 0.2912, 'hard': 0.3063} -> {'rug': 0.2999, 'hard': 0.3155} (x1.03 or 1.15 x training median speed per class)
+2026-12-14 06:46:08 v100: stopped (control 10: review 06:45: load speed.py with LOW_LEVELS (stop saves a checkpoint))
+2026-12-14 06:46:08 control 10 done: {'id': 10, 'arm': 'v100', 'action': 'stop', 'why': 'review 06:45: load speed.py with LOW_LEVELS (stop saves a checkpoint)'}
+2026-12-14 06:46:08 v100: stopped (control 11: review 06:45: low-grip curriculum levels 0-3)
+2026-12-14 06:46:08 v100: start gen 6 from g5_23543k (8 envs, pid 51789) - control 11: review 06:45: low-grip curriculum levels 0-3
+2026-12-14 06:46:08 control 11 done: {'id': 11, 'arm': 'v100', 'action': 'restart', 'from': 'latest', 'why': 'review 06:45: low-grip curriculum levels 0-3'}
+2026-12-14 07:13:39 v100: v_tgt {'rug': 0.2999, 'hard': 0.3155} -> {'rug': 0.3089, 'hard': 0.325} (x1.03 or 1.15 x training median speed per class)
+2026-12-14 07:43:40 v100: v_tgt {'rug': 0.3089, 'hard': 0.325} -> {'rug': 0.3182, 'hard': 0.3348} (x1.03 or 1.15 x training median speed per class)
+2026-12-14 08:13:42 v100: v_tgt {'rug': 0.3182, 'hard': 0.3348} -> {'rug': 0.3277, 'hard': 0.3448} (x1.03 or 1.15 x training median speed per class)
+2026-12-14 08:40:13 window 3: evaluating ['V80 w3 g4_31600k', 'V100 w3 g6_30000k']
+2026-12-14 08:41:51 evaluated 64 walks of 2 models in 98 s
+2026-12-14 08:41:51 window 3 done: V80 w3 g4_31600k 152.0, V100 w3 g6_30000k 27.0, V60.2 (parent) 130.6
+2026-12-14 08:43:51 v100: v_tgt {'rug': 0.3277, 'hard': 0.3448} -> {'rug': 0.3375, 'hard': 0.3551} (x1.03 or 1.15 x training median speed per class)
+2026-12-14 09:13:52 v100: v_tgt {'rug': 0.3375, 'hard': 0.3551} -> {'rug': 0.3476, 'hard': 0.3658} (x1.03 or 1.15 x training median speed per class)
+2026-12-14 09:43:53 v100: v_tgt {'rug': 0.3476, 'hard': 0.3658} -> {'rug': 0.358, 'hard': 0.3768} (x1.03 or 1.15 x training median speed per class)
+2026-12-14 10:13:55 v100: v_tgt {'rug': 0.358, 'hard': 0.3768} -> {'rug': 0.3687, 'hard': 0.3881} (x1.03 or 1.15 x training median speed per class)
+2026-12-14 10:43:56 v100: v_tgt {'rug': 0.3687, 'hard': 0.3881} -> {'rug': 0.3798, 'hard': 0.3997} (x1.03 or 1.15 x training median speed per class)
+2026-12-14 11:13:58 v100: v_tgt {'rug': 0.3798, 'hard': 0.3997} -> {'rug': 0.3912, 'hard': 0.4117} (x1.03 or 1.15 x training median speed per class)
+2026-12-14 11:39:59 deadline reached
+2026-12-14 11:40:14 FINAL evaluation of ['V60.2 (parent)', 'V80 w1 g3_9600k', 'V80 w2 g3_20400k', 'V80 w3 g4_31600k', 'V80 final g4_42905k', 'V100 w1 g2_9200k', 'V100 w2 g4_19600k', 'V100 w3 g6_30000k', 'V100 final g6_40972k']
+2026-12-14 11:45:40 evaluated 612 walks of 9 models in 326 s
+2026-12-14 11:45:40 FINAL done: V60.2 (parent) 136.7, V80 w1 g3_9600k 152.9, V80 w2 g3_20400k 147.4, V80 w3 g4_31600k 152.3, V80 final g4_42905k 148.9, V100 w1 g2_9200k 22.5, V100 w2 g4_19600k 21.2, V100 w3 g6_30000k 17.3, V100 final g6_40972k 31.0
+2026-12-14 11:47:07 prep_speed.py exit 0
+2026-12-14 11:47:07 controller finished

@@ -1,0 +1,29 @@
+2026-12-14 14:14:33 SPEEDSTERS ROUND 2 start: 7.0 h, windows every 2.33 h, deadline 2026-12-14 21:14
+2026-12-14 14:14:33 v81: start gen 0 from g4_42905k (8 envs, pid 62117) - initial: continue the parent final
+2026-12-14 14:14:33 v101: start gen 0 from g6_40972k (8 envs, pid 62118) - initial: continue the parent final
+2026-12-14 14:44:35 v101: speed floor v_tgt {'rug': 0.2029, 'hard': 0.2209} -> {'rug': 0.2076, 'hard': 0.23} (raised to the training median speed per class)
+2026-12-14 15:14:36 v101: speed floor v_tgt {'rug': 0.2076, 'hard': 0.23} -> {'rug': 0.218, 'hard': 0.23} (raised to the training median speed per class)
+2026-12-14 16:14:39 v101: speed floor v_tgt {'rug': 0.218, 'hard': 0.23} -> {'rug': 0.218, 'hard': 0.2308} (raised to the training median speed per class)
+2026-12-14 16:34:40 window 1: evaluating ['V81 w1 g0_50800k', 'V101 w1 g0_48800k', 'V60.2 (parent)', 'V80 final g4_42905k (ref)', 'V100 final g6_40972k (ref)']
+2026-12-14 16:37:29 evaluated 160 walks of 5 models in 170 s
+2026-12-14 16:37:29 window 1 done: V81 w1 g0_50800k 164.4, V101 w1 g0_48800k 87.8, V60.2 (parent) 139.5, V80 final g4_42905k (ref) 162.6, V100 final g6_40972k (ref) 97.8
+2026-12-14 16:41:32 v81: stopped (control 1: window 1 16:45: save a checkpoint before the anchor change)
+2026-12-14 16:41:32 control 1 done: {'id': 1, 'arm': 'v81', 'action': 'stop', 'why': 'window 1 16:45: save a checkpoint before the anchor change'}
+2026-12-14 16:41:32 v81: stopped (control 2: window 1 16:45: anchor 0.002 -> 0.0005 (anchor term 0.012 = 60 % of |pg| at only 0.86 deg from V80 final and growing with the square of the move; w1 held-out speed only +2.5 %))
+2026-12-14 16:41:32 v81: start gen 1 from g0_51217k (8 envs, pid 66516) - control 2: window 1 16:45: anchor 0.002 -> 0.0005 (anchor term 0.012 = 60 % of |pg| at only 0.86 deg from V80 final and growing with the square of the move; w1 held-out speed only +2.5 %)
+2026-12-14 16:41:32 control 2 done: {'id': 2, 'arm': 'v81', 'action': 'restart', 'from': 'latest', 'ppo': {'beta': 0.0005}, 'why': 'window 1 16:45: anchor 0.002 -> 0.0005 (anchor term 0.012 = 60 % of |pg| at only 0.86 deg from V80 final and growing with the square of the move; w1 held-out speed only +2.5 %)'}
+2026-12-14 16:41:34 v101: stopped (control 3: window 1 16:45: save a checkpoint before loading the backward-lean guard)
+2026-12-14 16:41:34 control 3 done: {'id': 3, 'arm': 'v101', 'action': 'stop', 'why': 'window 1 16:45: save a checkpoint before loading the backward-lean guard'}
+2026-12-14 16:41:34 v101: stopped (control 4: window 1 16:45: load speed.py with the backward-lean guard (K_B 1, P_LO 4, P_SC 2))
+2026-12-14 16:41:34 v101: start gen 1 from g0_49385k (8 envs, pid 66542) - control 4: window 1 16:45: load speed.py with the backward-lean guard (K_B 1, P_LO 4, P_SC 2)
+2026-12-14 16:41:34 control 4 done: {'id': 4, 'arm': 'v101', 'action': 'restart', 'from': 'latest', 'why': 'window 1 16:45: load speed.py with the backward-lean guard (K_B 1, P_LO 4, P_SC 2)'}
+2026-12-14 17:15:05 v101: speed floor v_tgt {'rug': 0.218, 'hard': 0.2308} -> {'rug': 0.218, 'hard': 0.2316} (raised to the training median speed per class)
+2026-12-14 18:54:40 window 2: evaluating ['V81 w2 g1_58000k', 'V101 w2 g1_56000k']
+2026-12-14 18:56:45 evaluated 64 walks of 2 models in 124 s
+2026-12-14 18:56:45 window 2 done: V81 w2 g1_58000k 136.3, V101 w2 g1_56000k 89.9, V60.2 (parent) 139.5, V80 final g4_42905k (ref) 162.6, V100 final g6_40972k (ref) 97.8
+2026-12-14 21:14:26 deadline reached
+2026-12-14 21:14:36 FINAL evaluation of ['V60.2 (parent)', 'V80 final g4_42905k (ref)', 'V100 final g6_40972k (ref)', 'V81 w1 g0_50800k', 'V81 w2 g1_58000k', 'V81 final g1_64414k', 'V101 w1 g0_48800k', 'V101 w2 g1_56000k', 'V101 final g1_62536k']
+2026-12-14 21:20:02 evaluated 612 walks of 9 models in 326 s
+2026-12-14 21:20:02 FINAL done: V60.2 (parent) 125.2, V80 final g4_42905k (ref) 135.2, V100 final g6_40972k (ref) 57.2, V81 w1 g0_50800k 147.7, V81 w2 g1_58000k 136.9, V81 final g1_64414k 146.0, V101 w1 g0_48800k 72.5, V101 w2 g1_56000k 76.8, V101 final g1_62536k 77.6
+2026-12-14 21:21:06 prep_speed.py exit 0
+2026-12-14 21:21:06 controller finished

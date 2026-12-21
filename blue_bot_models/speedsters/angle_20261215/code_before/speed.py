@@ -1,0 +1,602 @@
+"""SPEEDSTERS (12-13 night, SIMULATION ONLY on the Mac): two lineages from EXACTLY V60.2 g1_2162k (sha256 c813b117d5f9, the best physical
+walker: ~10 deg pitch, ~5 cm/s on the robot). User 12-13 ~23:10: 12 h of training with full compute, review every 3 h, adjust the
+reward when needed. Goal for next week: 10 cm/s physical (2x).
+
+V80 - "precise fast walker" (built on the V66 env = V60.2's own env + the measured Pi servo bus A + robot-calibrated pitch):
+  1) PITCH exactly 10 deg (robot-equivalent: sim + 3.2 + cal_train 2.59, V60.2 rug = its physical ~10). Per tick, zero at 10, rising
+     toward 9 / 11, EXTREME outside [9, 11]:  e = |x - 10|
+         e <= 1 : lam x A x e^2                              (A = 2 -> 2 ticks of walking reward per tick at 9 or 11)
+         e  > 1 : lam x (A + B x (d + d^2) + C x d^3), d = e - 1   (B 20, C 10 -> 52 lam at 8 / 12 deg; capped at CAP lam)
+     weight 0 before 1 s, then linear to 1 at 3 s (the stand -> walk lean-in; "at any point" = all steady walking).
+  2) FOOT LIFT never below V60.2's current lift (per foot, per surface class, mean lift AND mean sole apex), NO upper limit:
+     per tick lam x K_C x mean_feet(d + d^2), d = mm below the reference of the foot's smoothed (EMA ~6 steps) lift / apex (K_C 8);
+     a foot without a touchdown for 0.8 s (after 3 s) counts as lift 0 (standing still / shuffling never escapes the floor);
+     + streak of raw steps below V60.2's p25: K_S x lambda_clear x (streak - 2); the V63 high-step guard and the V50 lift upper band are
+     OFF. Premature-contact, L/R asymmetry, drag and flight (hopping) terms as V66.
+  3) SPEED rises 20 % every 3 h: window k (0..3) target v_t = v0(class) x 1.2^k, v0 = V60.2's steady speed in this env (measured,
+     results/baseline_speed.json: rug 0.0601, hard 0.0887 m/s). Window 1 holds V60.2's speed, then x1.2, x1.44, x1.728.
+     per tick after 3 s: + lam x W_V x min(1, v/v_t)  - lam x K_V x min(25, (max(0, 1 - v/v_t) / 0.1)^2) (W_V 2, K_V 4), v = torso advance along the
+     walk line over the last gait cycle (0.52 s). The V50 per-cycle progress band is made ONE-SIDED (slower is still penalised, faster
+     is free).
+  Everything else = V66 / V60.2 (V13 walking reward, V60 longitudinal stability, Pi floor tilt rule as termination + stop charge,
+  KL anchor 0.01, 50 % rug / 50 % friction 4-10, domain randomisation, 1.839 kg, command 0.025 m/s).
+
+V100 - "runner": constraints removed. Reward = ONLY
+     + W_V x v / V0          per tick (uncapped; v = advance along the walk line over the last 0.52 s, V0 = 0.065 m/s)
+     + ALIVE                 per tick while the walk continues
+     - K_T x min(4, (max(0, 1 - v / v_tgt) / 0.1)^2) x 0.25   per tick; v_tgt per surface class (start 1.2 x V60.2: rug 0.0722,
+                             hard 0.1064 m/s), raised every 30 min by the controller ("non stop": x1.03 or 1.15 x training speed)
+     - FALL                  once, on ANY protective stop (fell / broke / gyro / tilt / heading / the Pi floor tilt rule)
+     - K_J x min(1, ((step - 4.5 deg) / 2.38)^2)  per tick (soft, keeps the joint-target step below the Pi's 6.88 deg = 0.12 rad limit)
+  Ending early forfeits all later speed + alive reward. (Added 12-14 01:55: the Pi's joint-lag (> 6 deg for 0.6 s) and target-step
+  (> 0.12 rad / tick) checks are protective stops in BOTH lineages, exactly as the harness / Pi apply them; V100 had learned target
+  jumps that the Pi stops: 6 of 16 harness walks at 2 h.) 01:55: the per-tick step is a STEEP COST, not a stop, in training
+  (cfg JUMP_STOP False): exploration noise alone (V100 sigma ~0.047 rad tick-to-tick) tripped the 0.12 rad stop every ~14 ticks, while
+  the Pi runs the noise-free policy. Cost: K_J x min(1, ((step - 4.5) / 2.38)^2) + K_JX x (step - 6.88 deg) beyond the limit, per tick
+  (V100 raw units K_J 5, K_JX 5; V80 x lam, K_J 10, K_JX 10). The joint-lag rule stays a protective stop. No pitch, lift, gait, stability, straightness terms and no KL anchor.
+  12-14 04:35 (review, "don't fall"): MARGIN cost, per tick, raw units, only when cfg K_M > 0 (V100 only; V80 has no K_M):
+     - K_M x (min(1.5, mt)^2 + min(1.5, mg)^2 + min(1.5, mh)^2)
+       mt = max(0, (M_T - (Pi boundary - tilt)) / M_T)      0 while >= M_T (4) deg inside the Pi floor tilt boundary, 1 at it
+       mg = max(0, (|gyro| - G0) / (3.0 - G0))              Pi floor limit 3.0 rad/s, G0 2.2
+       mh = max(0, (|heading error| - H0) / (20 - H0))      Pi floor limit 20 deg, H0 12
+     Probe at 04:20 (V100 g2_14400k, 10 noise-free walks): 7 stopped, all in the first 1-6 s (backward tilt x3 at -13..-14.5 deg,
+     gyro > 3 rad/s x2, forward Pi tilt x1, heading x1). The single FALL cost is discounted (gamma 0.99 = ~2 s horizon) and clipped
+     by the reward normaliser (|r| <= 10 x ret std 148 = ~1480 raw), so it gives little signal at the moment the fall starts;
+     the margin cost is paid on the ticks where the fall is being decided.
+  12-14 06:00 (window 2): cfg P_PARQUET (V100 0.25): a share of walks on the harness parquet (mu 0.40-0.50). V100 never trained below
+     mu 1.27 (friction 4-10 + rug) and failed 8/8 harness parquet launches in windows 1 and 2 (gyro / heading).
+  12-14 06:50: cfg LOW_LEVELS (V100 [0, 1, 2, 3]): the P_PARQUET share is spread over the friction study's levels 0-3 (mu 0.45 /
+     0.66 / 0.86 / 1.07; level 0 = the harness parquet 0.40-0.50). Parquet alone: 0 % completed after 1 h (no gradient to learn from).
+  12-14 06:00 (window 2): cfg PITCH_FRAME 'imu' (V80): the pitch cost reads the pitch the IMU reports (domain.imu_tilt @ gravity, the
+     same 3.2 + cal_train offsets) instead of the true body pitch. The env randomises the IMU mounting per walk (obs - true pitch sd
+     1.45 deg, -2.4..+2.8, mean +0.3 over 40 resets); the policy only sees the IMU, so ~half of the between-walk lean spread in true
+     pitch was out of its reach. The robot's own "10 deg" is its IMU reading (Pi logs), so the IMU frame is the physical target.
+     Stats keep both frames (pitch_mean / in_band = true; pitch_mean_imu / in_band_imu = IMU).
+  12-14 05:00: cfg SHORT_T0 (s): the below-target cost starts at SHORT_T0 (3 s, as V80's speed terms) instead of the first tick;
+     before, the launch (v ~ 0 vs v_tgt ~0.27 m/s) paid the maximum below-target cost for 2-3 s, pushing a violent start.
+  Physics, servo bus, randomisation, the Pi floor tilt rule (termination) and every protective stop are unchanged.
+  12-14 13:20 ROUND 2 (speedsters/v81_v101, orchestrate_v81.py): V81 (precise, from V80 final) and V101 (runner, from V100 final).
+     V101 new cfg terms (runner branch, inactive when the keys are absent, i.e. for V100):
+       PAY_T1 (s): the speed pay is scaled by t / PAY_T1 during the launch (V100's falls were launch falls; ALIVE is paid in full)
+       K_H, H_DB, H_SC: per tick K_H x min(4, (max(0, |heading error| - H_DB) / H_SC)^2), heading error vs the start heading (deg)
+     V100's rising v_tgt becomes a floor at V100's speed (raised only to V101's own training speed).
+
+Reward settings live in runs/<arm>/reward_cfg.json (hot reloaded by every env worker at each episode reset) so the 3-hourly reviews can
+change them without stopping training. Policy inputs / actions unchanged (147 obs, 8 actions, residual 0.25 rad / unit): the Pi bundle
+format is the V19 session bundle used for V60.2 / V66, walk_v_cmd 0.025."""
+import json
+import math
+import os
+import sys
+from collections import deque
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+EXP = ROOT / 'experiments'
+V66D = EXP / 'pitch_v66_20261213'
+for p in (str(V66D), str(EXP / 'pitch_v62_20261212'), str(EXP / 'pitch_v60_20261212'), str(EXP / 'friction_v50_20261212'),
+          str(EXP / 'dual_controller_20261211'), str(EXP / 'surface_20261209')):
+    if p not in sys.path:
+        sys.path.insert(0, p)
+import v66 as V66  # noqa: E402  (read-only use: BASE references, Pi rule, tilt estimate)
+
+V62, V60, V5 = V66.V62, V66.V60, V66.V5
+RUNS = Path(os.environ.get('SPEED_RUNS', str(HERE / 'runs')))
+RES = HERE / 'results'
+START, START_SHA = V66.START, V66.START_SHA
+START_LABEL = V66.START_LABEL
+CMD, TILT_RULE, STOP_CAP = V66.CMD, V66.TILT_RULE, V66.STOP_CAP
+pi_boundary = V66.pi_boundary
+BASE = V66.BASE
+LAM = float(BASE['lambda_pitch'])            # 0.578 = V60.2's median positive walking reward per steady tick (bus-A env)
+LAMC = float(BASE['lambda_clear'])           # 7.37 per step
+F_STEPS = float(BASE['f_steps'])
+CAL_TRAIN = float(BASE['cal_train'])         # 2.59
+WALK_S = V60.WALK_S
+CYC_TICKS = 26                               # one gait cycle (0.5135 s) at 50 Hz
+LIGHT, LOADED, MIN_SWING = V66.LIGHT, V66.LOADED, V66.MIN_SWING
+V_DRAG, DRAG_K, FLIGHT_K = V66.V_DRAG, V66.DRAG_K, V66.FLIGHT_K
+EMA_A, SLOW_A, ASYM_MARGIN = V66.EMA_A, V66.SLOW_A, V66.ASYM_MARGIN
+DRAG_TAU, DRAG_EXCESS = V66.DRAG_TAU, V66.DRAG_EXCESS
+PI_JUMP_RAD, PI_LAG_RAD, PI_LAG_S = 0.12, math.radians(6.0), 0.6   # the Pi's own checks (pieval21 / Pi safety.py)
+STALL_TICKS = 40                             # 0.8 s without a touchdown (V60.2 steps each foot every ~0.5 s)
+FAIL_WORDS = ('fell', 'broke', 'gyro', 'tilt', 'heading', 'pi_tilt')
+
+ARMS = {
+    'v80': {'kind': 'precise', 'seed': 80000000, 'beta': 0.01, 'label': 'V80 precise fast walker (pitch 10 +-1, lift floor, speed +20 % / 3 h)'},
+    'v100': {'kind': 'runner', 'seed': 100000000, 'beta': 0.0, 'label': 'V100 runner (speed + do not fall only)'},
+}
+_B = V60.ARMS['v60_2_pitch_8_13']
+for _a in ARMS.values():
+    _a.update(family='v60_2', gait_k=_B['gait_k'], scale=1.0, start=str(START), anchor_ref=_B['anchor_ref'])
+# 12-14 13:20 round 2 (user: "v80's need to be faster (without loosing reliability); v100's need to be more reliable (without loosing
+# speed, ... slightly ... straiter)"): V81 / V101 continue from the night's finals (weights, Adam, reward normaliser); KL anchor = that final.
+V80_FINAL = HERE / 'runs' / 'v80' / 'checkpoints' / 'g4_42905k'
+V100_FINAL = HERE / 'runs' / 'v100' / 'checkpoints' / 'g6_40972k'
+ARMS['v81'] = {'kind': 'precise', 'seed': 81000000, 'beta': 0.002, 'label': 'V81 faster precise walker (from V80 final; pitch 10 +-1, lift floor)',
+               'family': 'v60_2', 'gait_k': _B['gait_k'], 'scale': 1.0, 'start': str(V80_FINAL), 'anchor_ref': str(V80_FINAL)}
+ARMS['v101'] = {'kind': 'runner', 'seed': 101000000, 'beta': 0.0, 'label': 'V101 reliable runner (from V100 final; speed floor, straighter)',
+                'family': 'v60_2', 'gait_k': _B['gait_k'], 'scale': 1.0, 'start': str(V100_FINAL), 'anchor_ref': str(V100_FINAL)}
+
+DEFAULT_CFG = {
+    'v80': {'T': 10.0, 'half': 1.0, 'A': 2.0, 'B': 20.0, 'C': 10.0, 'CAP': 400.0, 'w_t0': 1.0, 'w_t1': 3.0,
+            'K_C': 8.0, 'K_S': 3.0, 'K_PREM': 1.0, 'K_ASYM': 1.0,
+            'stage': 0, 'growth': 1.2, 'v0': {'rug': 0.0601, 'hard': 0.0887}, 'W_V': 2.0, 'K_V': 4.0, 'speed_t0': 3.0,
+            'JUMP_STOP': False, 'K_J': 10.0, 'K_JX': 10.0},
+    'v100': {'V0': 0.065, 'W_V': 1.0, 'ALIVE': 0.5, 'FALL': 200.0, 'K_T': 1.0, 'K_J': 1.0, 'K_JX': 5.0, 'JUMP_STOP': False, 'v_tgt': {'rug': 0.0722, 'hard': 0.1064}},
+    # V81 = V80 final cfg; speed target v0 = 1.25 x V80's training speed over its last ~2 M steps (rug 0.0895, hard 0.0997), +15 % per review
+    'v81': {'T': 10.0, 'half': 1.0, 'A': 6.0, 'B': 30.0, 'C': 15.0, 'CAP': 400.0, 'w_t0': 1.0, 'w_t1': 3.0,
+            'K_C': 12.0, 'K_S': 3.0, 'K_PREM': 1.0, 'K_ASYM': 1.0,
+            'stage': 0, 'growth': 1.15, 'v0': {'rug': 0.1119, 'hard': 0.1246}, 'W_V': 2.0, 'K_V': 4.0, 'speed_t0': 3.0,
+            'JUMP_STOP': False, 'K_J': 10.0, 'K_JX': 10.0, 'PITCH_FRAME': 'imu'},
+    # V101 = V100 final cfg; v_tgt = a speed FLOOR at V100's training speed (rug 0.2029, hard 0.2209; raised only when V101 gets faster),
+    # speed pay ramps in over the first 3 s (launch falls), margin K_M 15 -> 20, low-grip share 0.25 -> 0.35, heading cost K_H
+    'v101': {'V0': 0.065, 'W_V': 1.0, 'ALIVE': 2.0, 'FALL': 3000.0, 'K_T': 1.0, 'v_tgt': {'rug': 0.2029, 'hard': 0.2209},
+             'K_J': 5.0, 'K_JX': 100.0, 'JUMP_STOP': False, 'K_M': 20.0, 'M_T': 4.0, 'G0': 2.2, 'H0': 12.0, 'SHORT_T0': 3.0,
+             'P_PARQUET': 0.35, 'LOW_LEVELS': [0, 1, 2, 3], 'PAY_T1': 3.0, 'K_H': 0.5, 'H_DB': 2.0, 'H_SC': 8.0},
+}
+
+# 12-14 night 2 (user, after the rug tests: "train v100, v101 w1 and v81 w2"; V81 w2 lineage: "no backwards leaning or backwards swinging,
+# 10 % speed increase"; V101 w1: "analyze the angle I was holding it to train it to stay there"). The held V101 w1 rug walk read a median
+# IMU pitch of 11.5-12.0 deg on the Pi (slow sway 8.4-13.3; speedsters/results/phys_angle_20261214.json) = the target on the robot.
+# Measured real-minus-sim IMU pitch on the rug (same models; frames_check rug vs Pi logs): precise V80 / V81 family -2.7 to -3.8 (V81 w2 -3.1),
+# runners +2.9 (V101 w2, not held) to +3.5 (V101 w1, held), V100 final ~+4.7. Sim targets = 11.5 - that gap: V82a 12.5 (half way, hedge),
+# V82b 14.5 (full), V102 8.7, V103 7.0; reached by a ramp (T_goal / T_step per 20 min, orchestrate_night2.py).
+V81_W2 = HERE / 'v81_v101' / 'runs' / 'v81' / 'checkpoints' / 'g1_58000k'
+V101_W1 = HERE / 'v81_v101' / 'runs' / 'v101' / 'checkpoints' / 'g0_48800k'
+for _n, _seed, _goal in (('v82a', 82100000, 12.5), ('v82b', 82200000, 14.5)):
+    ARMS[_n] = {'kind': 'precise', 'seed': _seed, 'beta': 0.0002, 'family': 'v60_2', 'gait_k': _B['gait_k'], 'scale': 1.0,
+                'label': f'{_n.upper()} precise walker from V81 w2 (pitch target {_goal} IMU frame, backward side x2, speed +10 %)',
+                'start': str(V81_W2), 'anchor_ref': str(V81_W2)}
+    DEFAULT_CFG[_n] = dict(DEFAULT_CFG['v81'], JUMP_STOP=True, K_J=30.0, stage=0, growth=1.0, v0={'rug': 0.1065, 'hard': 0.1145}, LO_X=2.0,
+                           T=10.0, T_goal=_goal, T_step=0.5)
+ARMS['v102'] = {'kind': 'runner', 'seed': 102000000, 'beta': 0.0, 'family': 'v60_2', 'gait_k': _B['gait_k'], 'scale': 1.0,
+                'label': 'V102 runner from V101 w1 (holds the physical perfect angle: IMU pitch 8.7 sim = ~11.5 on the robot)',
+                'start': str(V101_W1), 'anchor_ref': str(V101_W1)}
+ARMS['v103'] = {'kind': 'runner', 'seed': 103000000, 'beta': 0.0, 'family': 'v60_2', 'gait_k': _B['gait_k'], 'scale': 1.0,
+                'label': 'V103 runner from V100 final (avoid falls; IMU pitch 7.0 sim = ~11.5 on the robot)',
+                'start': str(V100_FINAL), 'anchor_ref': str(V100_FINAL)}
+_R = dict(DEFAULT_CFG['v101'], SHORT_T0=5.0, PAY_T1=5.0, K_B=1.0, P_LO=4.0, P_SC=2.0, K_P=0.6, HW_P=2.0, CAP_P=6.0)
+DEFAULT_CFG['v102'] = dict(_R, v_tgt={'rug': 0.2101, 'hard': 0.2291}, T_R=8.7)                    # speed floor = V101 w1's training speed
+DEFAULT_CFG['v103'] = dict(_R, v_tgt={'rug': 0.2029, 'hard': 0.2209}, T_R=9.0, T_goal=7.0, T_step=0.5)   # = V100 final's; 9.0 -> 7.0
+
+
+def cfg_file(arm):
+    return RUNS / arm / 'reward_cfg.json'
+
+
+def read_cfg(arm):
+    f = cfg_file(arm)
+    c = json.loads(json.dumps(DEFAULT_CFG[arm]))
+    if f.exists():
+        try:
+            c.update(json.loads(f.read_text()))
+        except Exception:                                                  # noqa: BLE001  (partial write: keep defaults this episode)
+            pass
+    return c
+
+
+def write_cfg(arm, c, why=''):
+    f = cfg_file(arm)
+    f.parent.mkdir(parents=True, exist_ok=True)
+    c = dict(c)
+    hist = []
+    if f.exists():
+        try:
+            hist = json.loads(f.read_text()).get('_history', [])
+        except Exception:                                                  # noqa: BLE001
+            hist = []
+    hist.append({'at': __import__('time').strftime('%Y-%m-%d %H:%M:%S'), 'why': why,
+                 'cfg': {k: v for k, v in c.items() if not k.startswith('_')}})
+    c['_history'] = hist[-60:]
+    tmp = f.with_suffix('.tmp')
+    tmp.write_text(json.dumps(c, indent=1))
+    tmp.replace(f)
+
+
+def pitch80(x, c):
+    """V80 pitch penalty in units of lam (multiply by LAM): 0 at T, A at T +- half, extreme beyond"""
+    e = abs(x - c['T'])
+    h = float(c['half'])
+    lo = float(c.get('LO_X', 1.0)) if x < c['T'] else 1.0               # 12-14 night 2: backward side x LO_X ("no backward leaning")
+    if e <= h:
+        return lo * c['A'] * (e / h) ** 2
+    d = e - h
+    return min(c['CAP'], lo * (c['A'] + c['B'] * (d + d * d) + c['C'] * d ** 3))
+
+
+def speed_target(c, cls_):
+    v0 = (c.get('v0') or {}).get(cls_)
+    if not v0:
+        return None
+    return float(v0) * float(c['growth']) ** int(c['stage'])
+
+
+class Clear80:
+    """per-foot clearance vs V60.2 (same surface class): EMA (alpha 0.15 ~ 6 steps) of lift / apex / swing ticks, initialised at the
+    reference. Deficit d = max(0, ref_lift - ema_lift, ref_apex - ema_apex) mm. NO upper limit (no high-step term)."""
+
+    def __init__(self):
+        self.ref, self.asym = BASE.get('ref') or {}, BASE.get('asym') or {}
+        self.ema = [None, None]
+        self.slow = [None, None]
+        self.streak = [0, 0]
+        self.d = [0.0, 0.0]
+        self.since = [0, 0]                      # ticks since this foot's last touchdown (stall = not stepping)
+
+    def touchdown(self, leg, lift, apex, air, cls_):
+        R = self.ref.get(cls_)
+        if not R:
+            return 0, 0.0
+        rf = R[leg]
+        if self.ema[leg] is None:
+            self.ema[leg] = [rf['lift_mean'], rf['apex_mean'], rf['air_mean']]
+            self.slow[leg] = rf['lift_mean']
+        E = self.ema[leg]
+        E[0] += EMA_A * (lift - E[0])
+        E[1] += EMA_A * (apex - E[1])
+        E[2] += EMA_A * (air - E[2])
+        self.slow[leg] += SLOW_A * (lift - self.slow[leg])
+        self.d[leg] = max(0.0, rf['lift_mean'] - E[0], rf['apex_mean'] - E[1])
+        self.since[leg] = 0
+        self.streak[leg] = self.streak[leg] + 1 if (lift < rf['lift_p25'] or apex < rf['apex_p25']) else 0
+        return min(max(self.streak[leg] - 2, 0), 5), self.d[leg]
+
+    def tick_terms(self, cls_, walking=True):
+        """(deficit term, premature term, asym term) in lam units per tick (before the K weights). walking (t >= 3 s): a foot that has
+        not touched down for STALL_TICKS counts as lift 0 (full deficit) - standing still or hovering never escapes the lift floor"""
+        R = self.ref.get(cls_)
+        if not R:
+            return 0.0, 0.0, 0.0
+        c1 = c2 = 0.0
+        for leg in (0, 1):
+            self.since[leg] += 1
+            rf = R[leg]
+            if walking and self.since[leg] > STALL_TICKS:
+                d = max(rf['lift_mean'], rf['apex_mean'])
+                c1 += 0.5 * (d + d * d)
+                continue
+            if self.ema[leg] is None:
+                continue
+            E = self.ema[leg]
+            d = self.d[leg]
+            c1 += 0.5 * (d + d * d)
+            c2 += 0.5 * (max(0.0, 0.9 - E[2] / max(rf['air_mean'], 1.0)) / 0.1) ** 2
+        c4 = 0.0
+        if self.slow[0] is not None and self.slow[1] is not None:
+            c4 = max(0.0, abs(self.slow[0] - self.slow[1]) - (float(self.asym.get(cls_, 0.0)) + ASYM_MARGIN)) ** 2
+        return c1, c2, c4
+
+
+def gait_ref(arm=None):
+    return V66.gait_ref()
+
+
+def cfg_d(arm=None):
+    return V66.cfg_d()
+
+
+def _new_q():
+    return {'n': 0, 'x': [], 'w': [], 'xs': deque(maxlen=CYC_TICKS + 1), 'v': [], 'vt': [], 'cur': [None, None], 'fxy': None, 'trk': None,
+            'steps': [], 'drag_ticks': 0, 'flight_ticks': 0, 'drag_ema': 0.0, 'c': {}, 'cfg': None, 'pos': 0.0, 'pos_ticks': 0,
+            'prev_sum': None, 'prev_tgt': None, 'lag': np.zeros(8), 'jump_max': 0.0, 'jump_soft': 0.0, 'xi': []}
+
+
+def _acc(Q, k, v):
+    Q['c'][k] = Q['c'].get(k, 0.0) + float(v)
+
+
+def make_env(cd, arm, rank, seed, ref, measure=False, cfg_override=None):
+    """measure=True: the arm's reward terms are computed but not applied (stats only). cfg_override: fixed reward cfg (no hot reload)."""
+    kind = ARMS[arm]['kind']
+    base_init = V60.make_env(cd, 'v60_2_pitch_8_13', rank, seed, ref)
+
+    def _init():
+        import dual_env as DE
+        import surf
+        mon = base_init()                                                 # the V60.2 training env (v50_8 family), built in this worker
+        inner = mon.env
+        cls = type(inner)
+        V5.TILT['limit_deg'] = 99.0                                       # V50 hard 13 deg stop OFF (the Pi rule below replaces it)
+        V5.TILT['barrier_from_deg'] = 99.0                                # V50 barrier from 11.5 OFF
+        V5.STOPC['cap'] = STOP_CAP
+        inner.pitch_on = False                                            # line VLine cost above 12 deg OFF
+        inner.band = (-1e9, 1e9)                                          # V60 band cost OFF
+        if kind == 'runner':                                              # V100: V60 longitudinal-stability terms OFF (this worker)
+            for k_ in ('w_k', 'a_k', 'os_k', 'dv_k', 'dp_k'):
+                V60.STAB[k_] = 0.0
+        DE.install(inner.env)                                             # measured Pi servo bus (this worker process only)
+        DE.STATE['cfg'] = 'A'
+        gid = surf.geoms(inner.env)[0]
+        DRAG0 = BASE.get('rates') or {}
+        cfg_path = cfg_file(arm)
+        state = {'mtime': None, 'cfg': cfg_override or read_cfg(arm)}
+
+        def cur_cfg():
+            if cfg_override is not None:
+                return cfg_override
+            try:
+                mt = cfg_path.stat().st_mtime
+            except OSError:
+                mt = None
+            if mt != state['mtime']:
+                state['mtime'] = mt
+                state['cfg'] = read_cfg(arm)
+            return state['cfg']
+
+        class Speedster(cls):
+            def _surface(self):
+                """12-14 06:00: cfg P_PARQUET = share of walks on the harness parquet (sliding mu 0.40-0.50, surf.PARQUET; lvl 0 = the
+                friction study's level 0, mu 0.45, 'hard' class). The rest keeps V60's 50 % rug / 50 % friction 4-10."""
+                c_ = cur_cfg()
+                p = float(c_.get('P_PARQUET', 0.0))
+                if p > 0.0 and self.srng.uniform() < p:
+                    lv = [int(i) for i in (c_.get('LOW_LEVELS') or [0])]       # 06:50: low-grip curriculum, levels 0-3 (mu 0.45-1.07)
+                    i = lv[int(self.srng.integers(len(lv)))]
+                    self.lvl = i
+                    return dict(surf.PARQUET) if i == 0 else V5.level(i)
+                return cls._surface(self)
+
+            def _cycle_cost(self, x_now):
+                """V50 gait lock per cycle. V80: one-sided (slower / lower than the v50_8 gait still costs; faster / higher is free).
+                V100: recorded only, no cost."""
+                G, R, P = self.G, self.ref, V5.GAIT
+                step = x_now - G['x0']
+                lifts = [max(z) - min(z) if len(z) > 3 else None for z in G['tz']]
+                zm = float(np.mean(G['z'])) if G['z'] else None
+                rec = {'t': 0.02 * G['n'], 'step_m': step, 'lift_m': lifts, 'z_m': zm}
+                G['cyc'].append(rec)
+                if kind == 'runner' or not self.gait_on or 0.02 * G['n'] < P['start_s']:
+                    return 0.0
+                us = V5._u(max(0.0, -(step / R['step_m'] - 1.0) - P['step_band']) / P['rel_unit'])
+                ul = []
+                for f in (0, 1):
+                    if lifts[f] is None:
+                        continue
+                    rr = lifts[f] / R['lift_m'][f] - 1.0
+                    ul.append(V5._u(max(0.0, -rr - P['lift_band_lo']) / P['rel_unit']))
+                uh = V5._u(max(0.0, abs(zm - R['z_m']) - P['height_band_m']) / P['height_unit_m']) if zm is not None else 0.0
+                c = -P['k'] * (us + (float(np.mean(ul)) if ul else 0.0) + uh)
+                rec['cost'] = c
+                return c
+
+            def step(self, action):
+                obs, r, term, trunc, info = cls.step(self, action)
+                e = self.env
+                Q = self.QS
+                c = Q['cfg']
+                Q['n'] += 1
+                tt = 0.02 * Q['n']
+                _, pe, ro = V5.tilt_est(e)                                # degrees; pe = sim pitch + 3.2 (signed), ro = roll
+                pe = pe + CAL_TRAIN                                       # robot-equivalent pitch (V60.2 = ~10 on the rug)
+                ti = math.hypot(pe, ro)                                   # Pi rule on the robot-equivalent tilt (stricter, not weaker)
+                bnd = pi_boundary(pe, ro)
+                cls_ = 'rug' if getattr(self, 'lvl', None) == 'rug' else 'hard'
+                K = self.K
+                xx = float((e.data.qpos[0:2] - K['xy0']) @ K['fwd'])     # advance along the walk line
+                Q['xs'].append(xx)
+                v = (Q['xs'][-1] - Q['xs'][0]) / (0.02 * (len(Q['xs']) - 1)) if len(Q['xs']) > CYC_TICKS else None
+                Q['x'].append(pe)
+                gi = e.domain.imu_tilt @ e.gravity_robot()               # 12-14 06:00: what the IMU reads (this walk's random mounting bias)
+                pi_ = math.degrees(math.atan2(gi[0], -gi[2])) + V5.TILT['offset_deg'] + CAL_TRAIN
+                Q['xi'].append(pi_)
+                cmd = float(getattr(e.command, 'forward', CMD) or 0.0)
+                ramp = min(1.0, max(0.0, cmd / CMD))
+                cur = getattr(self.r9, 'sum', None) or {}
+                ps = sum(float(cur.get(k, 0.0)) for k in ('progress', 'grip', 'straight', 'steps'))
+                if Q['prev_sum'] is not None and tt >= 3.0 and ramp >= 0.999:
+                    Q['pos'] += ps - Q['prev_sum']
+                    Q['pos_ticks'] += 1
+                Q['prev_sum'] = ps
+                if tt >= 3.0 and v is not None:
+                    Q['v'].append(v)
+                stop = None
+                # ---- the Pi's own checks (as the harness, pieval21): joint lag > 6 deg for 0.6 s, then per-tick target step > 0.12 rad;
+                #      skipped on the walk-end tick (the walk end resets the targets)
+                pi_stop, jdeg = None, 0.0
+                if not (term or trunc):
+                    tb = e.episode.target_buf
+                    tgt = np.asarray(tb[-1], float) if tb else None
+                    if tgt is not None:
+                        qm = e.data.qpos[e.qpos_idx] - e.servo.joint_offset
+                        Q['lag'] = np.where(np.abs(tgt - qm) > PI_LAG_RAD, Q['lag'] + 0.02, 0.0)
+                        if np.any(Q['lag'] >= PI_LAG_S - 1e-9):
+                            pi_stop = 'pi_lag'
+                        elif Q['prev_tgt'] is not None:
+                            js = float(np.abs(tgt - Q['prev_tgt']).max())
+                            Q['jump_max'] = max(Q['jump_max'], js)
+                            jdeg = math.degrees(js)
+                            if js > PI_JUMP_RAD:
+                                Q['jumps_over'] = Q.get('jumps_over', 0) + 1
+                                if c.get('JUMP_STOP'):
+                                    pi_stop = 'pi_jump'
+                        Q['prev_tgt'] = tgt.copy()
+                if kind == 'precise':
+                    w = min(1.0, max(0.0, (tt - c['w_t0']) / max(c['w_t1'] - c['w_t0'], 1e-6)))
+                    Q['w'].append(w)
+                    pp = LAM * pitch80(pi_ if c.get('PITCH_FRAME') == 'imu' else pe, c) * w
+                    _acc(Q, 'pitch', pp)
+                    cb = -TILT_RULE['barrier_k'] * max(0.0, ti - (bnd - TILT_RULE['barrier_margin'])) ** 2
+                    _acc(Q, 'barrier', -cb)
+                    # ---- foot clearance (V66 step detection)
+                    cc = 0.0
+                    loads = e.foot_forces() / max(float(e.weight), 1e-6)
+                    fb = e.foot_bodies
+                    fxy = np.array([e.data.xpos[b][:2] for b in fb])
+                    pts, _ = e.soles()
+                    mg = float(e.model.geom_margin[gid])
+                    drag_now = False
+                    if Q['trk'] is None:
+                        Q['trk'] = Clear80()
+                    for leg in (0, 1):                                    # leg 0 = MJCF right chain = PHYSICAL LEFT
+                        fz = float(e.data.xpos[fb[leg]][2])
+                        zs = 1000.0 * (float(pts[leg][2]) - mg)
+                        cu = Q['cur'][leg]
+                        if loads[leg] <= LIGHT:
+                            if cu is None:
+                                Q['cur'][leg] = [1, fz, fz, zs]
+                            else:
+                                cu[0] += 1
+                                cu[2] = max(cu[2], fz)
+                                cu[3] = max(cu[3], zs)
+                            continue
+                        if cu is not None and cu[0] >= MIN_SWING and tt > 0.5:
+                            lift, apex, air = 1000.0 * (cu[2] - cu[1]), cu[3], cu[0]
+                            sk, d = Q['trk'].touchdown(leg, lift, apex, air, cls_)
+                            cs_ = c['K_S'] * LAMC * sk * ramp
+                            _acc(Q, 'streak', cs_)
+                            cc += cs_
+                            Q['steps'].append([leg, round(lift, 3), round(apex, 3), air, round(tt, 2), cls_, round(d, 3)])
+                        Q['cur'][leg] = None
+                        if loads[leg] <= LOADED and loads[1 - leg] > 0.5 and Q['fxy'] is not None:
+                            if float(np.linalg.norm(fxy[leg] - Q['fxy'][leg])) / 0.02 > V_DRAG:
+                                drag_now = True
+                    if tt > 0.5:
+                        Q['drag_ticks'] += int(drag_now)
+                        Q['drag_ema'] += (float(drag_now) - Q['drag_ema']) / DRAG_TAU
+                        f0 = float((DRAG0.get(cls_) or {}).get('drag_share', 1.0))
+                        if drag_now and Q['drag_ema'] > DRAG_EXCESS * f0:
+                            cd_ = DRAG_K * LAM * ramp
+                            _acc(Q, 'drag', cd_)
+                            cc += cd_
+                    c1, c2, c4 = Q['trk'].tick_terms(cls_, walking=tt >= 3.0)
+                    kc = LAM * ramp
+                    _acc(Q, 'clear', kc * c['K_C'] * c1)
+                    _acc(Q, 'prem', kc * c['K_PREM'] * c2)
+                    _acc(Q, 'asym', kc * c['K_ASYM'] * c4)
+                    cc += kc * (c['K_C'] * c1 + c['K_PREM'] * c2 + c['K_ASYM'] * c4)
+                    if loads[0] <= LIGHT and loads[1] <= LIGHT and tt > 0.5:
+                        Q['flight_ticks'] += 1
+                        cf = FLIGHT_K * LAM * ramp
+                        _acc(Q, 'flight', cf)
+                        cc += cf
+                    Q['fxy'] = fxy
+                    # ---- speed stage
+                    pay = short = 0.0
+                    vt = speed_target(c, cls_)
+                    if vt and v is not None and tt >= c['speed_t0']:
+                        q = v / vt
+                        pay = LAM * c['W_V'] * min(1.0, max(0.0, q))
+                        short = LAM * c['K_V'] * min(25.0, (max(0.0, 1.0 - q) / 0.1) ** 2)
+                        _acc(Q, 'speed_pay', pay)
+                        _acc(Q, 'speed_short', short)
+                        Q['vt'].append(vt)
+                    cj = LAM * (c.get('K_J', 0.0) * min(1.0, (max(0.0, jdeg - 4.5) / (6.88 - 4.5)) ** 2)
+                                + c.get('K_JX', 0.0) * max(0.0, jdeg - 6.88))      # Pi step limit (0.12 rad = 6.88 deg), soft
+                    _acc(Q, 'jump_soft', cj)
+                    pen = -pp + cb - cc - short - cj
+                    cst = pen + pay
+                    if measure:
+                        cst = pen = 0.0
+                    self.G['extra'] += pen                                # the V50 stop charge covers the V80 penalties
+                    if not (term or trunc) and (ti > bnd or pi_stop):     # the Pi floor tilt rule / Pi lag + jump checks = termination
+                        stop = 'pi_tilt' if ti > bnd else pi_stop
+                        term = True
+                        G = self.G
+                        ch = float(self.r9.stop_charge()) if hasattr(self.r9, 'stop_charge') else 0.0
+                        wt = int(round(WALK_S / 0.02))
+                        rate = min(0.0, G['extra'] / max(G['n'], 1), getattr(self, '_ema50', 0.0))
+                        cs = max(rate * max(0, wt - G['n']), -STOP_CAP) if G['n'] < wt - 5 else 0.0
+                        G['cost_stop'] += -50.0 + ch + cs
+                        if not measure:
+                            cst += -50.0 + ch + cs
+                    r = float(r) + cst
+                else:                                                     # ---- V100 runner: speed + alive + fall, nothing else
+                    loads = e.foot_forces() / max(float(e.weight), 1e-6)
+                    if loads[0] <= LIGHT and loads[1] <= LIGHT and tt > 0.5:
+                        Q['flight_ticks'] += 1
+                    if not (term or trunc) and (ti > bnd or pi_stop):
+                        stop = 'pi_tilt' if ti > bnd else pi_stop
+                        term = True
+                    vv = v if v is not None else (xx / max(tt, 0.02))
+                    pay = c['W_V'] * vv / c['V0']
+                    if float(c.get('PAY_T1', 0.0)) > 0.0 and tt < float(c['PAY_T1']):   # 12-14 V101: speed pay ramps in over the launch
+                        pay *= tt / float(c['PAY_T1'])
+                    vt = float(c['v_tgt'][cls_] if isinstance(c['v_tgt'], dict) else c['v_tgt'])
+                    short = 0.25 * c['K_T'] * min(4.0, (max(0.0, 1.0 - vv / vt) / 0.1) ** 2) if vt > 0 else 0.0
+                    if tt < float(c.get('SHORT_T0', 0.0)):                # 12-14 05:00: no below-target cost during the launch (as V80)
+                        short = 0.0
+                    cj = (c.get('K_J', 0.0) * min(1.0, (max(0.0, jdeg - 4.5) / (6.88 - 4.5)) ** 2)   # soft: stay clear of the Pi step limit
+                          + c.get('K_JX', 0.0) * max(0.0, jdeg - 6.88))
+                    Q['jump_soft'] += cj
+                    _acc(Q, 'jump_soft', cj)
+                    cm = 0.0
+                    if c.get('K_M', 0.0) > 0.0:                           # 12-14 04:35: margin to the Pi's own stops (see docstring)
+                        m_t, g0, h0 = float(c.get('M_T', 4.0)), float(c.get('G0', 2.2)), float(c.get('H0', 12.0))
+                        mt = max(0.0, (m_t - (bnd - ti)) / m_t)
+                        mg = max(0.0, (float(np.linalg.norm(e.gyro_robot())) - g0) / max(3.0 - g0, 1e-6))
+                        mh = max(0.0, (abs(math.degrees(float(e.heading_error()))) - h0) / max(20.0 - h0, 1e-6))
+                        cm = float(c['K_M']) * (min(1.5, mt) ** 2 + min(1.5, mg) ** 2 + min(1.5, mh) ** 2)
+                        _acc(Q, 'margin', cm)
+                    ch = 0.0
+                    if c.get('K_H', 0.0) > 0.0:                           # 12-14 V101: straighter - heading error vs the start heading
+                        hd = abs(math.degrees(float(e.heading_error())))
+                        ch = float(c['K_H']) * min(4.0, (max(0.0, hd - float(c.get('H_DB', 2.0))) / float(c.get('H_SC', 8.0))) ** 2)
+                        _acc(Q, 'straight', ch)
+                    cb = 0.0
+                    if c.get('K_B', 0.0) > 0.0:                           # 12-14 16:50 V101: backward-lean guard (rug launches tipping back)
+                        cb = float(c['K_B']) * min(4.0, (max(0.0, float(c.get('P_LO', 3.0)) - pe) / float(c.get('P_SC', 2.0))) ** 2)
+                        _acc(Q, 'back_lean', cb)
+                    cpt = 0.0
+                    if c.get('K_P', 0.0) > 0.0:                           # 12-14 night 2: hold the physical "perfect angle" (IMU frame)
+                        cpt = float(c['K_P']) * min(float(c.get('CAP_P', 6.0)), (abs(pi_ - float(c['T_R'])) / float(c.get('HW_P', 1.5))) ** 2)
+                        _acc(Q, 'pitch_band', cpt)
+                    rr = pay + c['ALIVE'] - short - cj - cm - ch - cb - cpt
+                    _acc(Q, 'speed_pay', pay)
+                    _acc(Q, 'alive', c['ALIVE'])
+                    _acc(Q, 'target_short', short)
+                    if term:
+                        s_ = stop or str((info.get('line') or {}).get('stop') or (info.get('v9') or {}).get('stop') or '')
+                        if s_ and s_ != 'ended' and Q['n'] < int(round(WALK_S / 0.02)) - 5:
+                            rr -= c['FALL']
+                            _acc(Q, 'fall', c['FALL'])
+                    Q['vt'].append(vt)
+                    r = 0.0 if measure else rr
+                if term or trunc:
+                    info = dict(info)
+                    ln = dict(info.get('line') or {})
+                    if stop:
+                        ln['stop'] = stop
+                    X = np.asarray(Q['x'])
+                    st = X[int(3.0 / 0.02):] if len(X) > int(3.0 / 0.02) else X[:0]
+                    XI = np.asarray(Q['xi'])
+                    sti = XI[int(3.0 / 0.02):] if len(XI) > int(3.0 / 0.02) else XI[:0]
+                    S_ = [s for s in Q['steps'] if s[4] >= 3.0]
+                    lifts = [[s[1] for s in S_ if s[0] == lg] for lg in (0, 1)]
+                    apexs = [[s[2] for s in S_ if s[0] == lg] for lg in (0, 1)]
+                    mn = lambda a: float(np.mean(a)) if len(a) else None  # noqa: E731
+                    ln['speed'] = {'arm': arm, 'surface': cls_, 'ticks': Q['n'], 't': tt,
+                                   'v_ss': mn(Q['v']), 'v_tgt': mn(Q['vt']),
+                                   'pitch_mean': mn(st), 'pitch_std': float(np.std(st)) if len(st) else None,
+                                   'pitch_min': float(np.min(st)) if len(st) else None, 'pitch_max': float(np.max(st)) if len(st) else None,
+                                   'in_band': float(np.mean(np.abs(st - 10.0) <= 1.0)) if len(st) else None,
+                                   'pitch_mean_imu': mn(sti), 'in_band_imu': float(np.mean(np.abs(sti - 10.0) <= 1.0)) if len(sti) else None,
+                                   'level': str(getattr(self, 'lvl', '')),
+                                   'abs_err': float(np.mean(np.abs(st - 10.0))) if len(st) else None,
+                                   'lift_mean': [mn(lifts[0]), mn(lifts[1])], 'apex_mean': [mn(apexs[0]), mn(apexs[1])],
+                                   'low_share': float(np.mean([s[6] > 0.5 for s in S_])) if S_ else None, 'n_steps': len(S_),
+                                   'flight_ticks': Q['flight_ticks'], 'drag_ticks': Q['drag_ticks'],
+                                   'pos_per_tick': Q['pos'] / Q['pos_ticks'] if Q['pos_ticks'] else None,
+                                   'costs': {k: round(v_, 3) for k, v_ in Q['c'].items()},
+                                   'stage': c.get('stage'), 'jump_max_deg': math.degrees(Q['jump_max']), 'jumps_over': Q.get('jumps_over', 0), 'pitch_start_max': float(np.max(X[:150])) if len(X) else None}
+                    info['line'] = ln
+                return obs, r, term, trunc, info
+
+            def reset(self, *a, **k):
+                self.QS = _new_q()
+                self.QS['cfg'] = cur_cfg()
+                return cls.reset(self, *a, **k)
+        inner.__class__ = Speedster
+        inner.QS = _new_q()
+        inner.QS['cfg'] = cur_cfg()
+        mon.reset(seed=seed + rank)
+        return mon
+    return _init
+
+
+if __name__ == '__main__':
+    print(json.dumps({'arms': ARMS, 'lam': LAM, 'lamc': LAMC, 'cal_train': CAL_TRAIN, 'cfg': {a: read_cfg(a) for a in ARMS},
+                      'pitch80': {x: round(pitch80(x, DEFAULT_CFG['v80']), 2) for x in (10, 9.5, 9, 8.5, 8, 7, 12, 13)}}, indent=1, default=str))

@@ -1,0 +1,153 @@
+{
+ "T": 10.0,
+ "half": 1.0,
+ "A": 6.0,
+ "B": 30.0,
+ "C": 15.0,
+ "CAP": 400.0,
+ "w_t0": 1.0,
+ "w_t1": 3.0,
+ "K_C": 12.0,
+ "K_S": 3.0,
+ "K_PREM": 1.0,
+ "K_ASYM": 1.0,
+ "stage": 1,
+ "growth": 1.15,
+ "v0": {
+  "rug": 0.1119,
+  "hard": 0.1246
+ },
+ "W_V": 2.0,
+ "K_V": 4.0,
+ "speed_t0": 3.0,
+ "JUMP_STOP": true,
+ "K_J": 30.0,
+ "K_JX": 10.0,
+ "PITCH_FRAME": "imu",
+ "_history": [
+  {
+   "at": "2026-12-14 14:14:33",
+   "why": "initial (speed.DEFAULT_CFG round 2: v81 = V80 final cfg + v0 1.25 x V80 training speed; v101 = V100 final cfg + speed floor, launch pay ramp, K_M 20, P_PARQUET 0.35, heading cost)",
+   "cfg": {
+    "T": 10.0,
+    "half": 1.0,
+    "A": 6.0,
+    "B": 30.0,
+    "C": 15.0,
+    "CAP": 400.0,
+    "w_t0": 1.0,
+    "w_t1": 3.0,
+    "K_C": 12.0,
+    "K_S": 3.0,
+    "K_PREM": 1.0,
+    "K_ASYM": 1.0,
+    "stage": 0,
+    "growth": 1.15,
+    "v0": {
+     "rug": 0.1119,
+     "hard": 0.1246
+    },
+    "W_V": 2.0,
+    "K_V": 4.0,
+    "speed_t0": 3.0,
+    "JUMP_STOP": false,
+    "K_J": 10.0,
+    "K_JX": 10.0,
+    "PITCH_FRAME": "imu"
+   }
+  },
+  {
+   "at": "2026-12-14 16:37:29",
+   "why": "window 1: speed stage 1 (target x 1.150 of 1.25 x V80 final training speed)",
+   "cfg": {
+    "T": 10.0,
+    "half": 1.0,
+    "A": 6.0,
+    "B": 30.0,
+    "C": 15.0,
+    "CAP": 400.0,
+    "w_t0": 1.0,
+    "w_t1": 3.0,
+    "K_C": 12.0,
+    "K_S": 3.0,
+    "K_PREM": 1.0,
+    "K_ASYM": 1.0,
+    "stage": 1,
+    "growth": 1.15,
+    "v0": {
+     "rug": 0.1119,
+     "hard": 0.1246
+    },
+    "W_V": 2.0,
+    "K_V": 4.0,
+    "speed_t0": 3.0,
+    "JUMP_STOP": false,
+    "K_J": 10.0,
+    "K_JX": 10.0,
+    "PITCH_FRAME": "imu"
+   }
+  },
+  {
+   "at": "2026-12-14 18:56:45",
+   "why": "window 2: speed stage 2 (target x 1.322 of 1.25 x V80 final training speed)",
+   "cfg": {
+    "T": 10.0,
+    "half": 1.0,
+    "A": 6.0,
+    "B": 30.0,
+    "C": 15.0,
+    "CAP": 400.0,
+    "w_t0": 1.0,
+    "w_t1": 3.0,
+    "K_C": 12.0,
+    "K_S": 3.0,
+    "K_PREM": 1.0,
+    "K_ASYM": 1.0,
+    "stage": 2,
+    "growth": 1.15,
+    "v0": {
+     "rug": 0.1119,
+     "hard": 0.1246
+    },
+    "W_V": 2.0,
+    "K_V": 4.0,
+    "speed_t0": 3.0,
+    "JUMP_STOP": false,
+    "K_J": 10.0,
+    "K_JX": 10.0,
+    "PITCH_FRAME": "imu"
+   }
+  },
+  {
+   "at": "2026-12-14 18:58:50",
+   "why": "window 2 19:00: the Pi target-step check (> 0.12 rad per tick) ended 6 of 32 held-out walks (rug 3, parquet 3, at 2.5-13.8 s). In training a step over the limit only cost K_JX x lam per degree (jump_soft 0.05 per tick, against pitch 34 / clearance 54). Now JUMP_STOP True (a protective stop with the usual stop charge, as on the Pi; V81 exploration noise is ~0.7 deg tick-to-tick, so noise alone does not trip it), K_J 10 -> 30 (soft zone 4.5-6.88 deg). Speed stage held at 1 (target x1.15, not x1.32) so the speed push does not grow while the jumps are trained out.",
+   "cfg": {
+    "T": 10.0,
+    "half": 1.0,
+    "A": 6.0,
+    "B": 30.0,
+    "C": 15.0,
+    "CAP": 400.0,
+    "w_t0": 1.0,
+    "w_t1": 3.0,
+    "K_C": 12.0,
+    "K_S": 3.0,
+    "K_PREM": 1.0,
+    "K_ASYM": 1.0,
+    "stage": 1,
+    "growth": 1.15,
+    "v0": {
+     "rug": 0.1119,
+     "hard": 0.1246
+    },
+    "W_V": 2.0,
+    "K_V": 4.0,
+    "speed_t0": 3.0,
+    "JUMP_STOP": true,
+    "K_J": 30.0,
+    "K_JX": 10.0,
+    "PITCH_FRAME": "imu"
+   }
+  }
+ ]
+}

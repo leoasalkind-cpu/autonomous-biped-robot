@@ -1,0 +1,66 @@
+{
+ "cmds": [
+  {
+   "id": "r1a_v109r",
+   "arm": "v109r",
+   "action": "restart",
+   "from": "latest",
+   "why": "review 1a 01:35: load the HANDOVER reward code (W_H 20) + launch lunge K_LF 40"
+  },
+  {
+   "id": "r1a_v110r",
+   "arm": "v110r",
+   "action": "restart",
+   "from": "latest",
+   "why": "review 1a 01:35: load the HANDOVER reward code (W_H 20) + launch lunge K_LF 40"
+  },
+  {
+   "id": "r1_v109s",
+   "arm": "v109s",
+   "action": "restart",
+   "from": "latest",
+   "ppo": {
+    "log_std_bump": 0.2,
+    "bump_gen": 1,
+    "warm_gen": 1
+   },
+   "why": "review 1 03:00: stronger gait terms (new code for S arms) + exploration std +0.2 log at gen 1 + 100k critic warm-up"
+  },
+  {
+   "id": "r1_v110s",
+   "arm": "v110s",
+   "action": "restart",
+   "from": "latest",
+   "ppo": {
+    "log_std_bump": 0.2,
+    "bump_gen": 1,
+    "warm_gen": 1
+   },
+   "why": "review 1 03:00: stronger gait terms (new code for S arms) + exploration std +0.2 log at gen 1 + 100k critic warm-up"
+  },
+  {
+   "id": "r1_v109r",
+   "arm": "v109r",
+   "action": "restart",
+   "from": "latest",
+   "ppo": {
+    "log_std_bump": 0.2,
+    "bump_gen": 2,
+    "warm_gen": 2
+   },
+   "why": "review 1 03:00: stronger gait terms (new code for S arms) + exploration std +0.2 log at gen 2 + 100k critic warm-up"
+  },
+  {
+   "id": "r1_v110r",
+   "arm": "v110r",
+   "action": "restart",
+   "from": "latest",
+   "ppo": {
+    "log_std_bump": 0.2,
+    "bump_gen": 2,
+    "warm_gen": 2
+   },
+   "why": "review 1 03:00: stronger gait terms (new code for S arms) + exploration std +0.2 log at gen 2 + 100k critic warm-up"
+  }
+ ]
+}

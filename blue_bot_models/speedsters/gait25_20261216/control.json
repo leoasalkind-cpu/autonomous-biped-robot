@@ -1,0 +1,106 @@
+{
+ "cmds": [
+  {
+   "id": "r1a_v109r",
+   "arm": "v109r",
+   "action": "restart",
+   "from": "latest",
+   "why": "review 1a 01:35: load the HANDOVER reward code (W_H 20) + launch lunge K_LF 40"
+  },
+  {
+   "id": "r1a_v110r",
+   "arm": "v110r",
+   "action": "restart",
+   "from": "latest",
+   "why": "review 1a 01:35: load the HANDOVER reward code (W_H 20) + launch lunge K_LF 40"
+  },
+  {
+   "id": "r1_v109s",
+   "arm": "v109s",
+   "action": "restart",
+   "from": "latest",
+   "ppo": {
+    "log_std_bump": 0.2,
+    "bump_gen": 1,
+    "warm_gen": 1
+   },
+   "why": "review 1 03:00: stronger gait terms (new code for S arms) + exploration std +0.2 log at gen 1 + 100k critic warm-up"
+  },
+  {
+   "id": "r1_v110s",
+   "arm": "v110s",
+   "action": "restart",
+   "from": "latest",
+   "ppo": {
+    "log_std_bump": 0.2,
+    "bump_gen": 1,
+    "warm_gen": 1
+   },
+   "why": "review 1 03:00: stronger gait terms (new code for S arms) + exploration std +0.2 log at gen 1 + 100k critic warm-up"
+  },
+  {
+   "id": "r1_v109r",
+   "arm": "v109r",
+   "action": "restart",
+   "from": "latest",
+   "ppo": {
+    "log_std_bump": 0.2,
+    "bump_gen": 2,
+    "warm_gen": 2
+   },
+   "why": "review 1 03:00: stronger gait terms (new code for S arms) + exploration std +0.2 log at gen 2 + 100k critic warm-up"
+  },
+  {
+   "id": "r1_v110r",
+   "arm": "v110r",
+   "action": "restart",
+   "from": "latest",
+   "ppo": {
+    "log_std_bump": 0.2,
+    "bump_gen": 2,
+    "warm_gen": 2
+   },
+   "why": "review 1 03:00: stronger gait terms (new code for S arms) + exploration std +0.2 log at gen 2 + 100k critic warm-up"
+  },
+  {
+   "id": "r2_v109s",
+   "arm": "v109s",
+   "action": "restart",
+   "from": "latest",
+   "ppo": {
+    "warm_gen": 2
+   },
+   "why": "review 2 06:00: final reliability phase (K_M 40, launch cost from 11 deg, 03:00 gait terms reverted); no exploration bump; 100k critic warm-up; continue (window 2 77.8 > window 1 65.2)"
+  },
+  {
+   "id": "r2_v109r",
+   "arm": "v109r",
+   "action": "restart",
+   "from": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/speedsters/gait25_20261216/runs/v109r/checkpoints/g1_74800k",
+   "ppo": {
+    "warm_gen": 3
+   },
+   "why": "review 2 06:00: final reliability phase (K_M 40, launch cost from 11 deg, 03:00 gait terms reverted); no exploration bump; 100k critic warm-up; roll back to window 1 (84.4 > window 2 69.9)"
+  },
+  {
+   "id": "r2_v110s",
+   "arm": "v110s",
+   "action": "restart",
+   "from": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/speedsters/gait25_20261216/runs/v110s/checkpoints/g0_77600k",
+   "ppo": {
+    "warm_gen": 2
+   },
+   "why": "review 2 06:00: final reliability phase (K_M 40, launch cost from 11 deg, 03:00 gait terms reverted); no exploration bump; 100k critic warm-up; roll back to window 1 (76.8 > window 2 61.0)"
+  },
+  {
+   "id": "r2_v110r",
+   "arm": "v110r",
+   "action": "restart",
+   "from": "/Users/leosalkind/BlueBot-turning-20261127/BlueBot_models_20261123/speedsters/gait25_20261216/runs/v110r/checkpoints/g1_77600k",
+   "ppo": {
+    "warm_gen": 3
+   },
+   "why": "review 2 06:00: final reliability phase (K_M 40, launch cost from 11 deg, 03:00 gait terms reverted); no exploration bump; 100k critic warm-up; roll back to window 1 (75.9 > window 2 68.9)"
+  }
+ ]
+}

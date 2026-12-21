@@ -1,0 +1,11 @@
+[PASS] bluebot_deploy/speed_gov.py = the simulator's speed_gov.py
+[PASS] run_family.json speed plan = the settings this checkpoint was trained with (cfg_hist): {"gov_lead": [0.03, 0.03], "gov_a_max": [0.3, 0.3], "gov_d_max": [0.3, 0.3], "est_tau": [0.6, 0.6], "src": "cfg_hist v126_fric2 @ 18945202"}
+[PASS] family tables (joint table, stance, period) = simulator Family.tables at 300 speeds: max 0.0e+00
+[PASS] controller limits (knee 85 deg) = simulator target limits: max diff 0.000 deg
+[PASS] closed loop, pace 'self': Pi controller = simulator (obs, action vs SB3, servo targets, planned speed, period, speed estimate): {"obs": "1.8e-15", "action_vs_sb3": "4.4e-07", "target": "1.8e-15", "v_plan": "0.0e+00", "period": "0.0e+00", "v_est": "0.0e+00"}
+   runs: [{'seed': 9201, 'ticks': 105, 'stop': 'broke', 'v_plan_end': 0.306, 'v_true_max': 0.386}, {'seed': 9202, 'ticks': 220, 'stop': 'broke', 'v_plan_end': 0.442, 'v_true_max': 0.431}, {'seed': 9203, 'ticks': 73, 'stop': 'broke', 'v_plan_end': 0.179, 'v_true_max': 0.186}, {'seed': 9204, 'ticks': 374, 'stop': 'broke', 'v_plan_end': 0.53, 'v_true_max': 0.6}]
+[PASS] closed loop, pace 'time': Pi controller = simulator (obs, action vs SB3, servo targets, planned speed, period): {"obs": "1.0e-15", "action_vs_sb3": "2.8e-07", "target": "1.0e-15", "v_plan": "0.0e+00", "period": "0.0e+00", "v_est": "0.0e+00"}
+   runs: [{'seed': 9201, 'ticks': 87, 'stop': 'broke', 'v_plan_end': 0.242, 'v_true_max': 0.316}, {'seed': 9202, 'ticks': 23, 'stop': 'broke', 'v_plan_end': 0.114, 'v_true_max': 0.205}, {'seed': 9203, 'ticks': 87, 'stop': 'pi_tilt', 'v_plan_end': 0.242, 'v_true_max': 0.27}, {'seed': 9204, 'ticks': 210, 'stop': 'broke', 'v_plan_end': 0.488, 'v_true_max': 0.462}]
+[PASS] knees: an 85 deg target reaches the servo, 120 deg is capped at 85; other joints unchanged: {"left": {"85_reaches_deg": 84.96, "120_capped_at_deg": 84.96, "window": [540, 885]}, "right": {"85_reaches_deg": 84.96, "120_capped_at_deg": 84.96, "window": [439, 784]}}
+
+v126_fric2_final_18945k: 7/7 PASS

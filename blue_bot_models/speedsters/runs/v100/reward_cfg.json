@@ -1,0 +1,763 @@
+{
+ "V0": 0.065,
+ "W_V": 1.0,
+ "ALIVE": 2.0,
+ "FALL": 3000.0,
+ "K_T": 1.0,
+ "v_tgt": {
+  "rug": 0.3912,
+  "hard": 0.4117
+ },
+ "K_J": 5.0,
+ "K_JX": 100.0,
+ "JUMP_STOP": false,
+ "_history": [
+  {
+   "at": "2026-12-13 23:40:09",
+   "why": "initial (defaults in speed.DEFAULT_CFG; v80 v0 = V60.2 measured, results/baseline_speed.json)",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 0.5,
+    "FALL": 200.0,
+    "K_T": 1.0,
+    "v_tgt": {
+     "rug": 0.0722,
+     "hard": 0.1064
+    }
+   }
+  },
+  {
+   "at": "2026-12-14 00:10:11",
+   "why": "v_tgt {'rug': 0.0722, 'hard': 0.1064} -> {'rug': 0.1564, 'hard': 0.1674} (x1.03 or 1.15 x training median speed per class)",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 0.5,
+    "FALL": 200.0,
+    "K_T": 1.0,
+    "v_tgt": {
+     "rug": 0.1564,
+     "hard": 0.1674
+    }
+   }
+  },
+  {
+   "at": "2026-12-14 00:40:12",
+   "why": "v_tgt {'rug': 0.1564, 'hard': 0.1674} -> {'rug': 0.1834, 'hard': 0.1999} (x1.03 or 1.15 x training median speed per class)",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 0.5,
+    "FALL": 200.0,
+    "K_T": 1.0,
+    "v_tgt": {
+     "rug": 0.1834,
+     "hard": 0.1999
+    }
+   }
+  },
+  {
+   "at": "2026-12-14 00:44:13",
+   "why": "review 00:45: harness falls 0.50 (Pi tilt rule 5, gyro 3 of 16) -> do-not-fall stronger: ALIVE 0.5 -> 1.5, FALL 200 -> 1000",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 1.5,
+    "FALL": 1000.0,
+    "K_T": 1.0,
+    "v_tgt": {
+     "rug": 0.1834,
+     "hard": 0.1999
+    }
+   }
+  },
+  {
+   "at": "2026-12-14 01:10:14",
+   "why": "v_tgt {'rug': 0.1834, 'hard': 0.1999} -> {'rug': 0.2011, 'hard': 0.2092} (x1.03 or 1.15 x training median speed per class)",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 1.5,
+    "FALL": 1000.0,
+    "K_T": 1.0,
+    "v_tgt": {
+     "rug": 0.2011,
+     "hard": 0.2092
+    }
+   }
+  },
+  {
+   "at": "2026-12-14 01:40:15",
+   "why": "v_tgt {'rug': 0.2011, 'hard': 0.2092} -> {'rug': 0.2071, 'hard': 0.2186} (x1.03 or 1.15 x training median speed per class)",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 1.5,
+    "FALL": 1000.0,
+    "K_T": 1.0,
+    "v_tgt": {
+     "rug": 0.2071,
+     "hard": 0.2186
+    }
+   }
+  },
+  {
+   "at": "2026-12-14 01:48:58",
+   "why": "review 01:55: Pi target-step (0.12 rad) and joint-lag (6 deg / 0.6 s) checks added as protective stops (code); soft step cost K_J 5 from 4.5 deg",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 1.5,
+    "FALL": 1000.0,
+    "K_T": 1.0,
+    "K_J": 5.0,
+    "v_tgt": {
+     "rug": 0.2071,
+     "hard": 0.2186
+    }
+   }
+  },
+  {
+   "at": "2026-12-14 01:52:58",
+   "why": "review 01:55: Pi step check = steep cost (K_J 5 + K_JX 5 per deg beyond 6.88), not a stop: noise tripped it (completion 0.12)",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 1.5,
+    "FALL": 1000.0,
+    "K_T": 1.0,
+    "K_J": 5.0,
+    "K_JX": 5.0,
+    "JUMP_STOP": false,
+    "v_tgt": {
+     "rug": 0.2071,
+     "hard": 0.2186
+    }
+   }
+  },
+  {
+   "at": "2026-12-14 01:53:43",
+   "why": "review 01:58: K_JX 5 -> 50 per deg beyond 6.88 (deterministic V100 6000k reaches 7.4-7.5 deg; the Pi stops at the first excess)",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 1.5,
+    "FALL": 1000.0,
+    "K_T": 1.0,
+    "K_J": 5.0,
+    "K_JX": 50.0,
+    "JUMP_STOP": false,
+    "v_tgt": {
+     "rug": 0.2071,
+     "hard": 0.2186
+    }
+   }
+  },
+  {
+   "at": "2026-12-14 02:10:16",
+   "why": "v_tgt {'rug': 0.2071, 'hard': 0.2186} -> {'rug': 0.2177, 'hard': 0.2291} (x1.03 or 1.15 x training median speed per class)",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 1.5,
+    "FALL": 1000.0,
+    "K_T": 1.0,
+    "v_tgt": {
+     "rug": 0.2177,
+     "hard": 0.2291
+    },
+    "K_J": 5.0,
+    "K_JX": 50.0,
+    "JUMP_STOP": false
+   }
+  },
+  {
+   "at": "2026-12-14 02:42:50",
+   "why": "v_tgt {'rug': 0.2177, 'hard': 0.2291} -> {'rug': 0.2293, 'hard': 0.242} (x1.03 or 1.15 x training median speed per class)",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 1.5,
+    "FALL": 1000.0,
+    "K_T": 1.0,
+    "v_tgt": {
+     "rug": 0.2293,
+     "hard": 0.242
+    },
+    "K_J": 5.0,
+    "K_JX": 50.0,
+    "JUMP_STOP": false
+   }
+  },
+  {
+   "at": "2026-12-14 02:43:38",
+   "why": "review window 1 (02:43): falls 0.31 deterministic (Pi rule 5, gyro 5, heading 3, step 1 of 32) -> FALL 1000 -> 3000, ALIVE 1.5 -> 2.0, K_JX 50 -> 100",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 2.0,
+    "FALL": 3000.0,
+    "K_T": 1.0,
+    "K_J": 5.0,
+    "K_JX": 100.0,
+    "JUMP_STOP": false,
+    "v_tgt": {
+     "rug": 0.2293,
+     "hard": 0.242
+    }
+   }
+  },
+  {
+   "at": "2026-12-14 03:12:51",
+   "why": "v_tgt {'rug': 0.2293, 'hard': 0.242} -> {'rug': 0.2439, 'hard': 0.2565} (x1.03 or 1.15 x training median speed per class)",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 2.0,
+    "FALL": 3000.0,
+    "K_T": 1.0,
+    "v_tgt": {
+     "rug": 0.2439,
+     "hard": 0.2565
+    },
+    "K_J": 5.0,
+    "K_JX": 100.0,
+    "JUMP_STOP": false
+   }
+  },
+  {
+   "at": "2026-12-14 03:42:52",
+   "why": "v_tgt {'rug': 0.2439, 'hard': 0.2565} -> {'rug': 0.2512, 'hard': 0.2642} (x1.03 or 1.15 x training median speed per class)",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 2.0,
+    "FALL": 3000.0,
+    "K_T": 1.0,
+    "v_tgt": {
+     "rug": 0.2512,
+     "hard": 0.2642
+    },
+    "K_J": 5.0,
+    "K_JX": 100.0,
+    "JUMP_STOP": false
+   }
+  },
+  {
+   "at": "2026-12-14 04:12:54",
+   "why": "v_tgt {'rug': 0.2512, 'hard': 0.2642} -> {'rug': 0.2587, 'hard': 0.2721} (x1.03 or 1.15 x training median speed per class)",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 2.0,
+    "FALL": 3000.0,
+    "K_T": 1.0,
+    "v_tgt": {
+     "rug": 0.2587,
+     "hard": 0.2721
+    },
+    "K_J": 5.0,
+    "K_JX": 100.0,
+    "JUMP_STOP": false
+   }
+  },
+  {
+   "at": "2026-12-14 04:15:20",
+   "why": "review 04:15: margin cost to the Pi stops (tilt boundary 4 deg, gyro 2.2 of 3.0 rad/s, heading 12 of 20 deg), K_M 5; needs the new speed.py (restart via control 2/3)",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 2.0,
+    "FALL": 3000.0,
+    "K_T": 1.0,
+    "K_J": 5.0,
+    "K_JX": 100.0,
+    "JUMP_STOP": false,
+    "v_tgt": {
+     "rug": 0.2587,
+     "hard": 0.2721
+    },
+    "K_M": 5.0,
+    "M_T": 4.0,
+    "G0": 2.2,
+    "H0": 12.0
+   }
+  },
+  {
+   "at": "2026-12-14 04:42:57",
+   "why": "v_tgt {'rug': 0.2587, 'hard': 0.2721} -> {'rug': 0.2665, 'hard': 0.2803} (x1.03 or 1.15 x training median speed per class)",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 2.0,
+    "FALL": 3000.0,
+    "K_T": 1.0,
+    "v_tgt": {
+     "rug": 0.2665,
+     "hard": 0.2803
+    },
+    "K_J": 5.0,
+    "K_JX": 100.0,
+    "JUMP_STOP": false,
+    "K_M": 5.0,
+    "M_T": 4.0,
+    "G0": 2.2,
+    "H0": 12.0
+   }
+  },
+  {
+   "at": "2026-12-14 04:56:13",
+   "why": "review 04:55: margin cost had no effect in 40 min (completed 0.45-0.52, margin 0.05/tick) -> K_M 5 -> 15; below-target cost starts at 3 s (launch falls); needs new speed.py (control 4/5)",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 2.0,
+    "FALL": 3000.0,
+    "K_T": 1.0,
+    "K_J": 5.0,
+    "K_JX": 100.0,
+    "JUMP_STOP": false,
+    "v_tgt": {
+     "rug": 0.2665,
+     "hard": 0.2803
+    },
+    "K_M": 15.0,
+    "M_T": 4.0,
+    "G0": 2.2,
+    "H0": 12.0,
+    "SHORT_T0": 3.0
+   }
+  },
+  {
+   "at": "2026-12-14 05:13:01",
+   "why": "v_tgt {'rug': 0.2665, 'hard': 0.2803} -> {'rug': 0.2745, 'hard': 0.2887} (x1.03 or 1.15 x training median speed per class)",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 2.0,
+    "FALL": 3000.0,
+    "K_T": 1.0,
+    "v_tgt": {
+     "rug": 0.2745,
+     "hard": 0.2887
+    },
+    "K_J": 5.0,
+    "K_JX": 100.0,
+    "JUMP_STOP": false,
+    "K_M": 15.0,
+    "M_T": 4.0,
+    "G0": 2.2,
+    "H0": 12.0,
+    "SHORT_T0": 3.0
+   }
+  },
+  {
+   "at": "2026-12-14 05:43:29",
+   "why": "v_tgt {'rug': 0.2745, 'hard': 0.2887} -> {'rug': 0.2827, 'hard': 0.2974} (x1.03 or 1.15 x training median speed per class)",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 2.0,
+    "FALL": 3000.0,
+    "K_T": 1.0,
+    "v_tgt": {
+     "rug": 0.2827,
+     "hard": 0.2974
+    },
+    "K_J": 5.0,
+    "K_JX": 100.0,
+    "JUMP_STOP": false,
+    "K_M": 15.0,
+    "M_T": 4.0,
+    "G0": 2.2,
+    "H0": 12.0,
+    "SHORT_T0": 3.0
+   }
+  },
+  {
+   "at": "2026-12-14 05:45:45",
+   "why": "review window 2 (05:45): 25 % of walks on parquet mu 0.40-0.50 (8/8 harness parquet launches failed in w1 and w2); needs new speed.py (control 8/9)",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 2.0,
+    "FALL": 3000.0,
+    "K_T": 1.0,
+    "K_J": 5.0,
+    "K_JX": 100.0,
+    "JUMP_STOP": false,
+    "v_tgt": {
+     "rug": 0.2827,
+     "hard": 0.2974
+    },
+    "K_M": 15.0,
+    "M_T": 4.0,
+    "G0": 2.2,
+    "H0": 12.0,
+    "SHORT_T0": 3.0,
+    "P_PARQUET": 0.25
+   }
+  },
+  {
+   "at": "2026-12-14 06:13:34",
+   "why": "v_tgt {'rug': 0.2827, 'hard': 0.2974} -> {'rug': 0.2912, 'hard': 0.3063} (x1.03 or 1.15 x training median speed per class)",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 2.0,
+    "FALL": 3000.0,
+    "K_T": 1.0,
+    "v_tgt": {
+     "rug": 0.2912,
+     "hard": 0.3063
+    },
+    "K_J": 5.0,
+    "K_JX": 100.0,
+    "JUMP_STOP": false,
+    "K_M": 15.0,
+    "M_T": 4.0,
+    "G0": 2.2,
+    "H0": 12.0,
+    "SHORT_T0": 3.0,
+    "P_PARQUET": 0.25
+   }
+  },
+  {
+   "at": "2026-12-14 06:43:36",
+   "why": "v_tgt {'rug': 0.2912, 'hard': 0.3063} -> {'rug': 0.2999, 'hard': 0.3155} (x1.03 or 1.15 x training median speed per class)",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 2.0,
+    "FALL": 3000.0,
+    "K_T": 1.0,
+    "v_tgt": {
+     "rug": 0.2999,
+     "hard": 0.3155
+    },
+    "K_J": 5.0,
+    "K_JX": 100.0,
+    "JUMP_STOP": false,
+    "K_M": 15.0,
+    "M_T": 4.0,
+    "G0": 2.2,
+    "H0": 12.0,
+    "SHORT_T0": 3.0,
+    "P_PARQUET": 0.25
+   }
+  },
+  {
+   "at": "2026-12-14 06:45:43",
+   "why": "review 06:45: parquet alone 0 % completed after 1 h -> low-grip share spread over friction levels 0-3 (mu 0.45-1.07); needs new speed.py (control 10/11)",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 2.0,
+    "FALL": 3000.0,
+    "K_T": 1.0,
+    "K_J": 5.0,
+    "K_JX": 100.0,
+    "JUMP_STOP": false,
+    "v_tgt": {
+     "rug": 0.2999,
+     "hard": 0.3155
+    },
+    "K_M": 15.0,
+    "M_T": 4.0,
+    "G0": 2.2,
+    "H0": 12.0,
+    "SHORT_T0": 3.0,
+    "P_PARQUET": 0.25,
+    "LOW_LEVELS": [
+     0,
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "at": "2026-12-14 07:13:39",
+   "why": "v_tgt {'rug': 0.2999, 'hard': 0.3155} -> {'rug': 0.3089, 'hard': 0.325} (x1.03 or 1.15 x training median speed per class)",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 2.0,
+    "FALL": 3000.0,
+    "K_T": 1.0,
+    "v_tgt": {
+     "rug": 0.3089,
+     "hard": 0.325
+    },
+    "K_J": 5.0,
+    "K_JX": 100.0,
+    "JUMP_STOP": false,
+    "K_M": 15.0,
+    "M_T": 4.0,
+    "G0": 2.2,
+    "H0": 12.0,
+    "SHORT_T0": 3.0,
+    "P_PARQUET": 0.25,
+    "LOW_LEVELS": [
+     0,
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "at": "2026-12-14 07:43:40",
+   "why": "v_tgt {'rug': 0.3089, 'hard': 0.325} -> {'rug': 0.3182, 'hard': 0.3348} (x1.03 or 1.15 x training median speed per class)",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 2.0,
+    "FALL": 3000.0,
+    "K_T": 1.0,
+    "v_tgt": {
+     "rug": 0.3182,
+     "hard": 0.3348
+    },
+    "K_J": 5.0,
+    "K_JX": 100.0,
+    "JUMP_STOP": false,
+    "K_M": 15.0,
+    "M_T": 4.0,
+    "G0": 2.2,
+    "H0": 12.0,
+    "SHORT_T0": 3.0,
+    "P_PARQUET": 0.25,
+    "LOW_LEVELS": [
+     0,
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "at": "2026-12-14 08:13:42",
+   "why": "v_tgt {'rug': 0.3182, 'hard': 0.3348} -> {'rug': 0.3277, 'hard': 0.3448} (x1.03 or 1.15 x training median speed per class)",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 2.0,
+    "FALL": 3000.0,
+    "K_T": 1.0,
+    "v_tgt": {
+     "rug": 0.3277,
+     "hard": 0.3448
+    },
+    "K_J": 5.0,
+    "K_JX": 100.0,
+    "JUMP_STOP": false,
+    "K_M": 15.0,
+    "M_T": 4.0,
+    "G0": 2.2,
+    "H0": 12.0,
+    "SHORT_T0": 3.0,
+    "P_PARQUET": 0.25,
+    "LOW_LEVELS": [
+     0,
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "at": "2026-12-14 08:43:51",
+   "why": "v_tgt {'rug': 0.3277, 'hard': 0.3448} -> {'rug': 0.3375, 'hard': 0.3551} (x1.03 or 1.15 x training median speed per class)",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 2.0,
+    "FALL": 3000.0,
+    "K_T": 1.0,
+    "v_tgt": {
+     "rug": 0.3375,
+     "hard": 0.3551
+    },
+    "K_J": 5.0,
+    "K_JX": 100.0,
+    "JUMP_STOP": false,
+    "K_M": 15.0,
+    "M_T": 4.0,
+    "G0": 2.2,
+    "H0": 12.0,
+    "SHORT_T0": 3.0,
+    "P_PARQUET": 0.25,
+    "LOW_LEVELS": [
+     0,
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "at": "2026-12-14 09:13:52",
+   "why": "v_tgt {'rug': 0.3375, 'hard': 0.3551} -> {'rug': 0.3476, 'hard': 0.3658} (x1.03 or 1.15 x training median speed per class)",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 2.0,
+    "FALL": 3000.0,
+    "K_T": 1.0,
+    "v_tgt": {
+     "rug": 0.3476,
+     "hard": 0.3658
+    },
+    "K_J": 5.0,
+    "K_JX": 100.0,
+    "JUMP_STOP": false,
+    "K_M": 15.0,
+    "M_T": 4.0,
+    "G0": 2.2,
+    "H0": 12.0,
+    "SHORT_T0": 3.0,
+    "P_PARQUET": 0.25,
+    "LOW_LEVELS": [
+     0,
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "at": "2026-12-14 09:43:53",
+   "why": "v_tgt {'rug': 0.3476, 'hard': 0.3658} -> {'rug': 0.358, 'hard': 0.3768} (x1.03 or 1.15 x training median speed per class)",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 2.0,
+    "FALL": 3000.0,
+    "K_T": 1.0,
+    "v_tgt": {
+     "rug": 0.358,
+     "hard": 0.3768
+    },
+    "K_J": 5.0,
+    "K_JX": 100.0,
+    "JUMP_STOP": false,
+    "K_M": 15.0,
+    "M_T": 4.0,
+    "G0": 2.2,
+    "H0": 12.0,
+    "SHORT_T0": 3.0,
+    "P_PARQUET": 0.25,
+    "LOW_LEVELS": [
+     0,
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "at": "2026-12-14 10:13:55",
+   "why": "v_tgt {'rug': 0.358, 'hard': 0.3768} -> {'rug': 0.3687, 'hard': 0.3881} (x1.03 or 1.15 x training median speed per class)",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 2.0,
+    "FALL": 3000.0,
+    "K_T": 1.0,
+    "v_tgt": {
+     "rug": 0.3687,
+     "hard": 0.3881
+    },
+    "K_J": 5.0,
+    "K_JX": 100.0,
+    "JUMP_STOP": false,
+    "K_M": 15.0,
+    "M_T": 4.0,
+    "G0": 2.2,
+    "H0": 12.0,
+    "SHORT_T0": 3.0,
+    "P_PARQUET": 0.25,
+    "LOW_LEVELS": [
+     0,
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "at": "2026-12-14 10:43:56",
+   "why": "v_tgt {'rug': 0.3687, 'hard': 0.3881} -> {'rug': 0.3798, 'hard': 0.3997} (x1.03 or 1.15 x training median speed per class)",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 2.0,
+    "FALL": 3000.0,
+    "K_T": 1.0,
+    "v_tgt": {
+     "rug": 0.3798,
+     "hard": 0.3997
+    },
+    "K_J": 5.0,
+    "K_JX": 100.0,
+    "JUMP_STOP": false,
+    "K_M": 15.0,
+    "M_T": 4.0,
+    "G0": 2.2,
+    "H0": 12.0,
+    "SHORT_T0": 3.0,
+    "P_PARQUET": 0.25,
+    "LOW_LEVELS": [
+     0,
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "at": "2026-12-14 11:13:58",
+   "why": "v_tgt {'rug': 0.3798, 'hard': 0.3997} -> {'rug': 0.3912, 'hard': 0.4117} (x1.03 or 1.15 x training median speed per class)",
+   "cfg": {
+    "V0": 0.065,
+    "W_V": 1.0,
+    "ALIVE": 2.0,
+    "FALL": 3000.0,
+    "K_T": 1.0,
+    "v_tgt": {
+     "rug": 0.3912,
+     "hard": 0.4117
+    },
+    "K_J": 5.0,
+    "K_JX": 100.0,
+    "JUMP_STOP": false,
+    "K_M": 15.0,
+    "M_T": 4.0,
+    "G0": 2.2,
+    "H0": 12.0,
+    "SHORT_T0": 3.0,
+    "P_PARQUET": 0.25,
+    "LOW_LEVELS": [
+     0,
+     1,
+     2,
+     3
+    ]
+   }
+  }
+ ],
+ "K_M": 15.0,
+ "M_T": 4.0,
+ "G0": 2.2,
+ "H0": 12.0,
+ "SHORT_T0": 3.0,
+ "P_PARQUET": 0.25,
+ "LOW_LEVELS": [
+  0,
+  1,
+  2,
+  3
+ ]
+}

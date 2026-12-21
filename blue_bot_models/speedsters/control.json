@@ -1,0 +1,80 @@
+{
+ "cmds": [
+  {
+   "id": 1,
+   "arm": "v80",
+   "action": "set",
+   "ppo": {
+    "lr": 0.0001,
+    "clip": 0.2,
+    "kl": 0.02
+   },
+   "why": "review 00:45: V80 barely moved in 1 h (dev 0.9 deg, KL 0.0045 of 0.01) -> faster learning"
+  },
+  {
+   "id": 2,
+   "arm": "v100",
+   "action": "stop",
+   "why": "review 04:15: load speed.py with the V100 margin cost (stop saves a checkpoint)"
+  },
+  {
+   "id": 3,
+   "arm": "v100",
+   "action": "restart",
+   "from": "latest",
+   "why": "review 04:15: resume from the checkpoint saved by control 2 with the margin cost"
+  },
+  {
+   "id": 4,
+   "arm": "v100",
+   "action": "stop",
+   "why": "review 04:55: load speed.py with SHORT_T0 (stop saves a checkpoint)"
+  },
+  {
+   "id": 5,
+   "arm": "v100",
+   "action": "restart",
+   "from": "latest",
+   "why": "review 04:55: resume with SHORT_T0 3 s and K_M 15"
+  },
+  {
+   "id": 6,
+   "arm": "v80",
+   "action": "stop",
+   "why": "review window 2: load speed.py with PITCH_FRAME imu (stop saves a checkpoint)"
+  },
+  {
+   "id": 7,
+   "arm": "v80",
+   "action": "restart",
+   "from": "latest",
+   "why": "review window 2: pitch cost in the IMU frame"
+  },
+  {
+   "id": 8,
+   "arm": "v100",
+   "action": "stop",
+   "why": "review window 2: load speed.py with P_PARQUET (stop saves a checkpoint)"
+  },
+  {
+   "id": 9,
+   "arm": "v100",
+   "action": "restart",
+   "from": "latest",
+   "why": "review window 2: 25 % parquet walks"
+  },
+  {
+   "id": 10,
+   "arm": "v100",
+   "action": "stop",
+   "why": "review 06:45: load speed.py with LOW_LEVELS (stop saves a checkpoint)"
+  },
+  {
+   "id": 11,
+   "arm": "v100",
+   "action": "restart",
+   "from": "latest",
+   "why": "review 06:45: low-grip curriculum levels 0-3"
+  }
+ ]
+}

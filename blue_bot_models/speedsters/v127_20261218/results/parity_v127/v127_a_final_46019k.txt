@@ -1,0 +1,12 @@
+friction in the simulator: sliding mu 1.35
+[PASS] bluebot_deploy/speed_gov.py = the simulator's speed_gov.py
+[PASS] run_family.json speed plan = the settings this checkpoint was trained with (cfg_hist): {"gov_lead": [0.03, 0.03], "gov_a_max": [0.3, 0.3], "gov_d_max": [0.3, 0.3], "est_tau": [0.6, 0.6], "src": "cfg_hist v127_a @ 46019316"}
+[PASS] family tables (joint table, stance, period) = simulator Family.tables at 300 speeds: max 0.0e+00
+[PASS] controller limits (knee 85 deg) = simulator target limits: max diff 0.000 deg
+[PASS] closed loop at mu 1.35, pace 'self': Pi controller = simulator (obs, action vs SB3, servo targets, planned speed, period, speed estimate): {"obs": "2.0e-15", "action_vs_sb3": "4.0e-07", "target": "1.9e-15", "v_plan": "0.0e+00", "period": "0.0e+00", "v_est": "0.0e+00"}
+   runs: [{'seed': 9201, 'ticks': 400, 'stop': None, 'v_plan_end': 0.53, 'v_true_max': 0.591}, {'seed': 9202, 'ticks': 400, 'stop': None, 'v_plan_end': 0.471, 'v_true_max': 0.558}, {'seed': 9203, 'ticks': 400, 'stop': None, 'v_plan_end': 0.512, 'v_true_max': 0.559}, {'seed': 9204, 'ticks': 400, 'stop': None, 'v_plan_end': 0.472, 'v_true_max': 0.544}]
+[PASS] closed loop at mu 1.35, pace 'time': Pi controller = simulator (obs, action vs SB3, servo targets, planned speed, period): {"obs": "1.3e-15", "action_vs_sb3": "3.9e-07", "target": "1.4e-15", "v_plan": "0.0e+00", "period": "0.0e+00", "v_est": "0.0e+00"}
+   runs: [{'seed': 9201, 'ticks': 400, 'stop': None, 'v_plan_end': 0.53, 'v_true_max': 0.641}, {'seed': 9202, 'ticks': 400, 'stop': None, 'v_plan_end': 0.53, 'v_true_max': 0.62}, {'seed': 9203, 'ticks': 400, 'stop': None, 'v_plan_end': 0.53, 'v_true_max': 0.592}, {'seed': 9204, 'ticks': 400, 'stop': None, 'v_plan_end': 0.53, 'v_true_max': 0.585}]
+[PASS] knees: an 85 deg target reaches the servo, 120 deg is capped at 85; other joints unchanged: {"left": {"85_reaches_deg": 84.96, "120_capped_at_deg": 84.96, "window": [540, 885]}, "right": {"85_reaches_deg": 84.96, "120_capped_at_deg": 84.96, "window": [439, 784]}}
+
+v127_a_final_46019k: 7/7 PASS
