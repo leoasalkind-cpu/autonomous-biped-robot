@@ -14,7 +14,7 @@ It does four things:
    `Get_Image_Detail`, `Record_Lidar` and `Get_Direction_from_IMU`.
 4. **Runs the spoken-task agent.** It records a spoken goal, then asks Gemini for one move at a time and sends each move to the
    trained walking policy. See [AGENT.md](AGENT.md) for the full operator manual and the
-   [flowchart in the main README](../README.md#the-agent-how-gemini-controls-the-robot).
+   [flowchart in the main README](../README.md#1-autonomous-agent).
 
 Nothing here sends motor commands of its own. Motion is only ever a one-line command (`Walk_Forward`, `Turn_Left`,
 `Turn_Right`, `Stop_and_Stand`) to the separately launched walker. The walker keeps all of its own safety stops.
