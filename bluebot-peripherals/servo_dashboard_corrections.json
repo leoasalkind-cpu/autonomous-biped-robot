@@ -1,0 +1,35 @@
+{
+  "note": "Dashboard display only. displayed_angle = calibrated_angle - offset_rad. Derived from a held pose with each ankle directly below its hip (physical hip roll = 0). The walking calibration, servo_calibration.json and raw readings are unchanged. Hip pitch, knees and ankles have no correction.",
+  "derived": "2026-12-03 03:44:29",
+  "pose": "operator-held: each ankle directly below its hip",
+  "sample": "5 s, 52 hub snapshots at 10 Hz",
+  "calibration_file_sha256": "cf8fdcb666aca56c",
+  "joints": {
+    "left_hip_roll": {
+      "servo_id": 4,
+      "physical_joint": "right_hip_roll",
+      "raw_mean": 360.0,
+      "raw_min": 360,
+      "raw_max": 360,
+      "neutral_counts": 375,
+      "sign": 1,
+      "calibrated_angle_deg_at_pose": -3.6,
+      "offset_rad": -0.06283,
+      "equivalent_neutral_counts": 360.0,
+      "derivation": "+1 x (360.0 - 375) x 0.24 = -3.600 deg"
+    },
+    "right_hip_roll": {
+      "servo_id": 8,
+      "physical_joint": "left_hip_roll",
+      "raw_mean": 578.96,
+      "raw_min": 578,
+      "raw_max": 580,
+      "neutral_counts": 566,
+      "sign": 1,
+      "calibrated_angle_deg_at_pose": 3.11,
+      "offset_rad": 0.05429,
+      "equivalent_neutral_counts": 578.96,
+      "derivation": "+1 x (578.96 - 566) x 0.24 = +3.110 deg"
+    }
+  }
+}

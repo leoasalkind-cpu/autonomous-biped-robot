@@ -1,0 +1,178 @@
+#!/bin/bash
+# open_agent_ui — open the Blue-Bot dashboard on this Mac, at home or at Columbia.
+#
+#   open_agent_ui            connect (or reuse the connection), start or reuse the Pi hub, open the dashboard
+#   open_agent_ui --status   say whether a connection is open and whether the dashboard answers through it
+#   open_agent_ui --close    close the background connection
+#
+# The SSH targets come from ~/.config/bluebot/ssh_targets (else ~/.local/share/bluebot/ssh_targets) on this Mac (one "<label> <ssh-target>" per line,
+# tried in order, the last one that worked first). This script holds no host names or addresses.
+# SSH runs with your normal configuration, host-key checking and authentication; only the connect timeout is
+# shortened. The Pi side is ~/bluebot-peripherals/launce_blue_bot_agent_server, which starts or reuses the hub
+# and never homes, powers, enables torque or starts a walk; the walker can stay stopped.
+# Written for macOS /bin/bash 3.2 (no arrays, no bash 4 features).
+
+PI_PORT=8770                                  # hub port on the Pi (loopback only there)
+PREF_PORT=18771                               # preferred local port on this Mac
+LAST_PORT=18799                               # highest local port tried when the preferred one is taken
+CONNECT_TIMEOUT=${OPEN_AGENT_UI_CONNECT_TIMEOUT:-6}
+TARGETS=${BLUEBOT_SSH_TARGETS:-$HOME/.config/bluebot/ssh_targets}
+# a Mac whose ~/.config is not writable (owned by root after an old sudo install) keeps them in ~/.local/share/bluebot
+[ -z "$BLUEBOT_SSH_TARGETS" ] && [ ! -f "$TARGETS" ] && [ -f "$HOME/.local/share/bluebot/ssh_targets" ] && \
+  TARGETS=$HOME/.local/share/bluebot/ssh_targets
+STATE_DIR=$HOME/.local/state/bluebot
+STATE=$STATE_DIR/open_agent_ui.state          # "<label> <target> <local port>" of the open (or last) connection
+SOCK=$HOME/.ssh/bluebot-agent-ui.sock         # ssh control socket of the background connection
+OPENER=${OPEN_AGENT_UI_OPENER:-open}          # macOS: open the URL in the default browser
+LAUNCHER='~/bluebot-peripherals/launce_blue_bot_agent_server'
+
+say() { printf '%s\n' "$*"; }
+
+port_busy() {   # something on this Mac already listens on the port
+  lsof -nP -iTCP:"$1" -sTCP:LISTEN >/dev/null 2>&1 || nc -z 127.0.0.1 "$1" >/dev/null 2>&1
+}
+
+pick_port() {
+  local p=$PREF_PORT
+  while [ "$p" -le "$LAST_PORT" ]; do
+    port_busy "$p" || { echo "$p"; return 0; }
+    p=$((p + 1))
+  done
+  return 1
+}
+
+verify() {      # the Blue-Bot dashboard and its agent API answer through the local port
+  local page api
+  page=$(curl -fsS --max-time 5 "http://127.0.0.1:$1/" 2>/dev/null) || return 1
+  case $page in *"<title>Blue-Bot dashboard</title>"*) ;; *) return 1 ;; esac
+  api=$(curl -fsS --max-time 8 "http://127.0.0.1:$1/api/robot/state" 2>/dev/null) || return 1
+  case $api in *'"capabilities"'*) return 0 ;; esac
+  return 1
+}
+
+master_alive() { [ -S "$SOCK" ] && ssh -S "$SOCK" -O check "$1" >/dev/null 2>&1; }
+
+close_master() {
+  [ -S "$SOCK" ] && ssh -S "$SOCK" -O exit "${1:-bluebot}" >/dev/null 2>&1
+  rm -f "$SOCK"
+}
+
+run_bounded() { # run "$@" (output to $out_file), killed after $1 seconds
+  local secs=$1 pid watcher rc
+  shift
+  "$@" >"$out_file" 2>&1 &
+  pid=$!
+  ( sleep "$secs"; kill "$pid" 2>/dev/null ) >/dev/null 2>&1 &
+  watcher=$!
+  wait "$pid"; rc=$?
+  kill "$watcher" 2>/dev/null; wait "$watcher" 2>/dev/null
+  return $rc
+}
+
+start_hub() {   # run the Pi launcher over the open connection; it starts the hub or reuses the running one
+  local label=$1 target=$2
+  say "Starting or reusing the Blue-Bot hub on the Pi ($label) ..."
+  if ! run_bounded 90 ssh -n -S "$SOCK" "$target" "$LAUNCHER"; then
+    say "The Pi launcher did not finish cleanly. Its output:"
+    sed 's/^/  | /' "$out_file"
+    return 1
+  fi
+  grep -E '^(READY|Reusing|  model:|  walker:)' "$out_file" | sed 's/^/  /'
+  return 0
+}
+
+wait_verified() {
+  local i=0
+  while [ $i -lt 15 ]; do
+    verify "$1" && return 0
+    sleep 1; i=$((i + 1))
+  done
+  return 1
+}
+
+open_url() {
+  local url="http://127.0.0.1:$1/"
+  say "Blue-Bot dashboard verified at $url (via $2)."
+  "$OPENER" "$url" || say "Could not open the browser; open $url yourself."
+  say "The connection stays open in the background; the next open_agent_ui reuses it. Close it with: open_agent_ui --close"
+}
+
+out_file=$(mktemp "${TMPDIR:-/tmp}/open_agent_ui.XXXXXX")
+err_file=$(mktemp "${TMPDIR:-/tmp}/open_agent_ui.XXXXXX")
+trap 'rm -f "$out_file" "$err_file"' EXIT
+mkdir -p "$STATE_DIR"
+[ -d "$HOME/.ssh" ] || mkdir -m 700 "$HOME/.ssh"
+
+s_label=; s_target=; s_port=
+[ -f "$STATE" ] && read -r s_label s_target s_port _ <"$STATE"
+
+case ${1:-} in
+  -h|--help) sed -n '2,13p' "$0"; exit 0 ;;
+  --close)
+    if [ -n "$s_target" ] && master_alive "$s_target"; then
+      close_master "$s_target"; say "Closed the connection to the Pi ($s_label, local port $s_port)."
+    else
+      rm -f "$SOCK"; say "No open connection."
+    fi
+    exit 0 ;;
+  --status)
+    if [ -n "$s_target" ] && master_alive "$s_target"; then
+      if verify "$s_port"; then say "Open: $s_label ($s_target), dashboard answers at http://127.0.0.1:$s_port/"
+      else say "Open: $s_label ($s_target), local port $s_port, but the dashboard does not answer (run open_agent_ui)."; fi
+    else
+      say "No open connection${s_label:+ (last used: $s_label)}."
+    fi
+    exit 0 ;;
+  "") ;;
+  *) say "unknown option $1 (see open_agent_ui --help)"; exit 2 ;;
+esac
+
+# ---- 1. reuse the open connection
+if [ -n "$s_target" ] && master_alive "$s_target"; then
+  if verify "$s_port"; then
+    say "Reusing the $s_label connection ($s_target)."
+    open_url "$s_port" "$s_label"; exit 0
+  fi
+  say "The $s_label connection is open but the dashboard does not answer through it."
+  if start_hub "$s_label" "$s_target" && wait_verified "$s_port"; then
+    open_url "$s_port" "$s_label"; exit 0
+  fi
+  say "Closing that connection and reconnecting."
+  close_master "$s_target"
+else
+  rm -f "$SOCK"     # a dead connection's socket would stop a new one from becoming the master
+fi
+
+# ---- 2. connect: the last target that worked first, then the rest in file order
+if [ ! -f "$TARGETS" ]; then
+  say "No SSH targets: $TARGETS is missing (one '<label> <ssh-target>' per line). Re-run the installer."
+  exit 1
+fi
+order=$( { [ -n "$s_label" ] && awk -v l="$s_label" '$1 == l && NF >= 2 { print $1, $2 }' "$TARGETS"
+           awk -v l="$s_label" '!/^[[:space:]]*(#|$)/ && NF >= 2 && $1 != l { print $1, $2 }' "$TARGETS"; } )
+[ -n "$order" ] || { say "No SSH targets listed in $TARGETS."; exit 1; }
+
+failed=
+while read -r label target; do
+  port=$(pick_port) || { say "No free local port between $PREF_PORT and $LAST_PORT."; exit 1; }
+  say "Trying $label ($target), local port $port ..."
+  if ssh -f -N -M -S "$SOCK" -o ControlPersist=no \
+        -o ConnectTimeout="$CONNECT_TIMEOUT" -o ConnectionAttempts=1 \
+        -o ServerAliveInterval=5 -o ServerAliveCountMax=3 -o ExitOnForwardFailure=yes \
+        -L "127.0.0.1:$port:127.0.0.1:$PI_PORT" "$target" 2>"$err_file"; then
+    echo "$label $target $port" >"$STATE"
+    if ! start_hub "$label" "$target"; then close_master "$target"; exit 1; fi
+    if wait_verified "$port"; then open_url "$port" "$label"; exit 0; fi
+    say "Connected to $label, but the dashboard did not answer on local port $port within 15 s."
+    close_master "$target"; exit 1
+  fi
+  why=$(grep -v '^[[:space:]]*$' "$err_file" | tail -n 1)
+  failed="$failed
+  $label ($target): ${why:-ssh failed}"
+  rm -f "$SOCK"
+done <<EOF
+$order
+EOF
+
+say "Could not reach the Pi. Connections that failed:$failed"
+exit 1

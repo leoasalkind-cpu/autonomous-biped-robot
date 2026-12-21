@@ -1,0 +1,18 @@
+{
+  "_doc": [
+    "Hand-maintained trial context that the walker logs do not record. The report reads it on every update.",
+    "Per log file (name as in ~/bluebot_walk_v13_ism330/logs): surface, assist, note. Session rules apply to every floor log",
+    "whose YYYYMMDD_HHMMSS lies in [from, to] and that has no per-log entry. A log's trial_note 'parquet' is read automatically.",
+    "surface: parquet | tile | carpet | other text | unknown.",
+    "assist: none | hand near (no contact) | hand on torso | caught at <t> s | lifted | unknown.",
+    "Values marked source='report' come from earlier written investigations; 'operator' = told by the operator."
+  ],
+  "logs": {
+    "ppo_floor_v13_cl_str_4000k_20261208_173010.json": {"surface": "unknown", "assist": "hand on torso", "source": "report: diag_v19/dec8_investigation/REPORT.md (ASSISTED, hand at torso)"},
+    "ppo_floor_v19_sess_w6000k_20261208_203824.json": {"surface": "unknown", "assist": "none", "source": "report: unassisted 70 cm floor trial (agent-walker notes)"}
+  },
+  "sessions": [
+    {"from": "20261211_150000", "to": "20261211_170000", "surface": "unknown", "assist": "hand near (no contact)",
+     "source": "operator stood next to the robot during the Dec 11 agent sessions (legs read by the LiDAR at ~13 cm); contact not recorded"}
+  ]
+}

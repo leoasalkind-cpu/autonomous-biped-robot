@@ -1,0 +1,69 @@
+{
+ "map_image": "Hallway_layout_map.jpeg",
+ "_map_source": "Hallway_layout_map.jpeg is the hallway layout (floor plan with dimensions) sent to Gemini every step, downscaled to 1400 px.",
+ "frame": "metres; origin (0, 0) = middle of the hallway entrance; x to the right, y forward along the hallway; yaw counterclockwise from +x",
+ "start": {
+  "x": 0.0,
+  "y": 0.0,
+  "yaw_deg": 0,
+  "_note": "Robot at the hallway entrance, facing +y. yaw_deg is the map direction of the LiDAR's 0° mark: the robot front is 90° counterclockwise from it (lidar_forward_offset_deg 270), so front +90° means the 0° mark points at 0° (+x)."
+ },
+ "lidar_front_ccw_deg": 90,
+ "bounds": {
+  "x_min": -0.75,
+  "x_max": 0.75,
+  "y_min": 0,
+  "y_max": 2
+ },
+ "hallway": {
+  "area": {
+   "x": [
+    -0.75,
+    0.75
+   ],
+   "y": [
+    0,
+    2
+   ]
+  },
+  "width_m": 1.5,
+  "length_m": 2.0
+ },
+ "rooms": {
+  "3": {
+   "name": "door 3",
+   "x": -0.75,
+   "y": 1.625,
+   "door": {
+    "wall": "left, x = -0.75",
+    "y": [
+     1.25,
+     2.0
+    ],
+    "width_m": 0.75
+   }
+  },
+  "4": {
+   "name": "door 4",
+   "x": 0.75,
+   "y": 1.625,
+   "door": {
+    "wall": "right, x = 0.75",
+    "y": [
+     1.25,
+     2.0
+    ],
+    "width_m": 0.75
+   }
+  }
+ },
+ "walls": "Straight hallway, 1.5 m wide (x -0.75 to 0.75) and 2 m long (y 0 to 2). Left wall at x = -0.75 has Door 3 (y 1.25 to 2.0); right wall at x = 0.75 has Door 4 (y 1.25 to 2.0). The far end is at y = 2. Each door leads into its room on the other side of the wall.",
+ "goal": {
+  "kind": "pass_through_door",
+  "rule": "Enter the named room through its door: the robot must pass completely through the doorway to the other side of the wall. Stopping next to or in the doorway is not enough.",
+  "pass_through_m": 0.3,
+  "_note": "passed_through = the LiDAR scanner is at least this far past the door's wall line, inside the doorway span. 0.30 m is a first guess for half the robot's length plus the wall thickness: measure and edit."
+ },
+ "_walk_note": "The walker model sets the walking speed; Gemini chooses only the walk time (seconds). The Pi tells it the commanded speed and the speed measured by LiDAR on earlier walks (walk_planning).",
+ "turn_deg": 90
+}

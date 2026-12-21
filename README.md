@@ -11,42 +11,171 @@
   <sub>Above: a silent 20-second preview. From the first sketches and shell versions to walking on its own at 15 cm/s and following
   spoken commands with a camera, LiDAR and Gemini.</sub>
 </p>
+## What Blue Bot is
 
-A small two-legged robot that learns to walk in simulation and then walks on the real floor. Blue Bot has eight hobby servos, a
-Raspberry Pi and an IMU, and weighs 1.84 kg. Its walking controllers are neural networks trained with reinforcement learning
-(PPO) in a MuJoCo model of the robot. They are exported to plain NumPy and run on the Pi at 50 Hz. The repository also holds the
-robot's ROS 2 sensor stack (IMU, microphone). A spoken-task agent already drives it: Gemini picks each move from a voice
-command, the camera and the LiDAR, and calls a trained walking policy to move all eight servos.
+Blue Bot is a small, 1.84 kg, two-legged robot built around a Raspberry Pi 4 and eight hobby bus servos: hip roll, hip pitch,
+knee and ankle on each leg. Its walking is learned, not scripted. Neural-network controllers are trained with reinforcement
+learning (PPO) in a MuJoCo model calibrated to the real robot, then exported to plain NumPy and run on the Pi at 50 Hz.
 
-From the first attempt (V1, 2026-11-19) to the newest models (V131, 2026-12-20), **226 controllers** were trained.
+On top of walking, Blue Bot has a camera (IMX519), a 360° LiDAR (LD19), an IMU and a microphone. Together they let it take a
+**spoken goal** like *"go into room four"* and carry it out. **Gemini** plans each move from what the robot sees, and the trained
+walking policy executes it.
+
+From the first attempt (V1, 2026-11-19) to the newest models (V131, 2026-12-20), **226 walking controllers** were trained.
 [**`models lineage tree/`**](models%20lineage%20tree/) shows how each one descends from the others, and
 [**the reward functions**](models%20lineage%20tree/reward_functions.md) behind the main improvements are written out in LaTeX.
 
 | | |
 |---|---|
-| **Robot** | 8 Hiwonder bus servos (hip roll, hip pitch, knee, ankle on each leg), Raspberry Pi 4, ISM330DHCX IMU (walking) and BNO055 IMU (ROS 2), USB microphone; camera and LiDAR mounted; 1.839 kg with covers |
+| **Robot** | 8 Hiwonder bus servos (hip roll, hip pitch, knee, ankle on each leg), Raspberry Pi 4, ISM330DHCX IMU (walking) and BNO055 IMU (ROS 2), USB microphone, IMX519 camera, LD19 LiDAR; 1.839 kg with covers |
+| **Autonomy** | spoken-task agent ([`bluebot-peripherals/`](bluebot-peripherals/)): offline speech recognition on the Pi, then Gemini 3.5 Flash-Lite chooses each move from the voice command, camera, LiDAR map and hallway layout, and the Pi dispatches it to a trained walker |
+| **Dashboard** | browser UI served by the Pi: live camera, LiDAR, 3D robot, task map, command timeline, servo and Pi hardware health |
 | **Simulation** | MuJoCo model calibrated to the robot: servo speed and torque limits, single-bus timing (65–110 ms servo delay), backlash, mass and friction randomisation, a weak right hip-roll servo, soft floors |
 | **Learning** | PPO (stable-baselines3 2.9, PyTorch 2.15, MuJoCo 4.0, Gymnasium 1.4) on a Mac mini; observation normalisation; 106 observations, 8 joint targets per tick |
 | **On the robot** | torch-free NumPy controller on the Pi, 50 Hz, with safety stops, a watchdog and a rehearsal gate before any powered run |
-| **Autonomy** | spoken-task agent: offline speech recognition on the Pi, then Gemini 3.5 Flash-Lite chooses each move from the voice command, camera (IMX519) and LiDAR (LD19) and dispatches it to a trained walker; live dashboard with camera, LiDAR and joint data (snapshot: `blue_bot_models/bluebot-peripherals-2026-12-10.zip`) |
 | **Newest models** | V131 (12-20): three soft-floor strategies. Simulation pick `v131_smooth_4000k`; parent `v130_b_20000k` (most reliable on hard floors) |
+
+## The agent: how Gemini controls the robot
+
+Gemini never moves a servo. Control is split into three layers that run at very different speeds:
+
+| Layer | Runs | Decides |
+|---|---|---|
+| **Gemini** (`gemini-3.5-flash-lite`, minimal thinking, called over HTTPS from the Pi) | once per step, every few seconds | *what* to do next: one action out of a small fixed menu (walk forward for N seconds, turn left, turn right, take a picture, observe, ask for help, goal complete) |
+| **Pi hub** ([`bluebot-peripherals/`](bluebot-peripherals/)) | between steps | *whether* that action is allowed and safe right now, then sends it to the walker, waits for it to finish and measures the result with the LiDAR |
+| **Walking policy** (a trained PPO controller, e.g. V60.2) | 50 Hz | *how* to move all eight servos to walk, turn and stop, while keeping its own safety stops for tilt, heading, stale data and servo temperature |
+
+```
+ Mac browser ──ssh -L 8770──▶ Pi hub (127.0.0.1:8770)
+   dashboard                    microphone → Vosk transcript (the goal)
+                                camera · LiDAR · IMU  → observation + LiDAR odometry map
+                                agent_task loop ─────────── HTTPS ──────────▶ Gemini
+                                     │  validated action                          │
+                                     ▼                                            │ one JSON decision
+                                FIFO "Walk_Forward #<task>-s<n>"  ◀───────────────┘
+                                     │                       ▲ walker status file (10 Hz)
+                                     ▼                       │
+                        Trained walking policy (operator-launched, 50 Hz, owns the servos and its safety stops)
+```
+
+### The flowchart
+
+<p align="center">
+  <img src="media/agent_flowchart.png" width="720" alt="Agent flowchart: start task, prompt to Gemini (constant context and per-step JSON plus images), Gemini's decision, the Pi hub validating and executing it, and the goal check that loops back to the next step">
+</p>
+
+**1. Start the task (runs once).**
+- The operator presses **Start Task** in the dashboard and speaks a goal, e.g. *"go into room number four"*.
+- The Pi records it and transcribes it offline with Vosk. If the speech is unclear, it asks for up to 3 recordings.
+- The verbatim transcript becomes the goal. No more audio is recorded, so later speech cannot change it.
+- The agent waits up to 180 s for the operator to launch the walker and for the walker's confirmed standing hold.
+- A LiDAR sweep S0 defines the map origin (0, 0), with the robot facing +y. Every later pose is measured from S0.
+
+**2. The prompt to Gemini.** Each call has two parts:
+- **Constant context, sent with every call:**
+  - The system rules:
+    - one action per step, only from the standing hold;
+    - the distance travelled comes only from the LiDAR, never from time;
+    - the walker sets the speed, and Gemini only picks how many seconds to walk;
+    - repeat an unfinished move, e.g. walk the missing 0.5 m again, or repeat a turn that came out under 45°.
+  - The hallway layout ([`new_agent_context_files/`](bluebot-peripherals/new_agent_context_files/): README, `context.json` and a
+    dimensioned map image) and the goal rule: *enter* the target door and pass 0.30 m beyond the door line.
+  - The action contract: which actions exist and their limits.
+- **Per-step JSON and images:**
+  - the goal and the goal parts completed so far;
+  - walker state and IMU heading;
+  - the **LiDAR odometry pose** (x, y, yaw from scan matching) and the distance moved since the last stop;
+  - a **hallway block** with distance, bearing, "inside the doorway?" and "passed through?" for each door;
+  - walk planning (commanded 0.025 m/s, measured m/s, seconds allowed);
+  - the last 4 steps;
+  - two images: the **camera photo** and the **LiDAR task map** with the path traced from S0 to now.
+
+**3. Gemini's decision.** Gemini returns exactly one JSON object, enforced by a response schema. For example:
+
+```json
+{"action": "walk_forward", "seconds": 6, "goal_part": "go into room number four", "progress": "yes",
+ "reason": "Door 4 is still 1.1 m ahead on the right; walk forward to come level with it.", "evidence": ""}
+```
+
+**4. The Pi checks and executes.**
+- The hub checks the reply against the contract: the action is allowed, the walker is in the standing hold, enough walker session
+  time is left, and the observation is fresh. Anything else ends the step as `need_help`. Nothing is clamped or silently retried.
+- It writes one line to the walker's FIFO (`Walk_Forward`, `Turn_Left`, `Turn_Right`).
+- For a walk, it sends `Stop_and_Stand` after the chosen seconds. A turn stops by itself.
+- It waits for the walker to confirm standing, then takes a new observation: camera frame, LiDAR sweep → scan match → new pose and
+  updated map, and IMU heading.
+- Every step (decision, reason, outcome, files) goes to the command timeline and the downloadable test report.
+
+**5. Goal reached?** The task ends with `goal_complete` only when the hallway block shows the target door's `passed_through` as true.
+Otherwise the loop goes back to step 2. The task also ends early on:
+- `need_help`;
+- a walker safety stop, which is never retried;
+- 8 model steps;
+- 300 s of task time;
+- the end of the walker session.
+
+| Gemini action | What the Pi does | Finished when |
+|---|---|---|
+| `walk_forward(seconds)` | `Walk_Forward #<task>-s<n>`, then `Stop_and_Stand` at the bound (walker backstop 8 s) | the walker reports standing; the distance comes from the LiDAR |
+| `turn_left()` / `turn_right()` | `Turn_Left` / `Turn_Right #<task>-s<n>` (about 90°) | the walker finishes the turn and stands |
+| `take_picture()` | full-resolution `Take_Image` | a saved photo ID |
+| `observe()` | a fresh observation, no motion | – |
+| `need_help()` / `goal_complete(evidence)` | ends the task | – |
+
+**Safety by design.**
+- Gemini picks only from a menu and never sets a speed or a joint target.
+- The Pi validates every reply.
+- The operator launches the walker by hand, and the operator's browser tab must ping the Pi every second: if it is lost for 5 s,
+  the walk is stopped.
+- The walker keeps all of its own safety stops.
+- The Gemini key lives only in the Pi hub's environment. It is never sent to the browser or written to logs.
+
+**From the first design to the current loop.** The flowchart started as the
+[first design sketch](media/agent_flowchart_first_design.png). Building and testing it on the robot changed four things:
+- the start position became the LiDAR baseline S0 instead of given coordinates;
+- "walk straight x times" became walk *seconds*, with the distance measured by LiDAR;
+- the goal check moved from "inside a room radius" to "passed through the door";
+- the LiDAR task map is now sent to Gemini as an image next to the camera photo.
+
+**Read more:**
+- [`bluebot-peripherals/README.md`](bluebot-peripherals/README.md): folder map, sensor commands, install;
+- [`bluebot-peripherals/AGENT.md`](bluebot-peripherals/AGENT.md): the operator manual, covering the walker bridge, task lifecycle,
+  LiDAR odometry, dashboard, API, settings and replay tests.
+
+## Dashboard UI and sensor commands
+
+The Pi hub serves the dashboard ([`bluebot-peripherals/dashboard/`](bluebot-peripherals/dashboard/)) on port 8770. A Mac opens
+it through an SSH tunnel (`tools/mac/open_agent_ui`).
+- **Robot Dashboard tab:** the 3D robot (pitch, roll, floor contact), the map and heading, the live LiDAR, the live camera, and the
+  command timeline of the current task.
+- **Hardware Health tab:** Pi temperature, and the temperature and voltage of each of the eight servos, with red alerts.
+
+The same sensors are available as commands. Claude Code calls them through the project MCP server `bluebot-sensors`, and any
+Python agent can import them from `sensors.py`:
+
+| Command | Returns |
+|---|---|
+| `Record_Task(seconds=5)` | the English transcript (offline Vosk) and the WAV path |
+| `Take_Image()` | a full-resolution JPEG, a ~1600 px copy and a `capture_id` |
+| `Get_Image_Detail(capture_id, left, top, right, bottom, units)` | a closer crop of the same capture, without a new photo |
+| `Record_Lidar(seconds=10)` | a timestamped LD19 point CSV and the longest packet gap |
+| `Get_Direction_from_IMU()` | relative yaw (positive = left), the reference and its age |
 
 ## Repository layout
 
 | Path | What is there |
 |---|---|
+| [`bluebot-peripherals/`](bluebot-peripherals/) | **The Pi software for sensing and autonomy:** the Gemini spoken-task agent, the sensor hub, the **dashboard UI**, the **sensor commands** (MCP + Python), LiDAR odometry and maps, the walker bridge, Mac/Pi tools, replay tests and the hardware performance report. See its [README](bluebot-peripherals/README.md) |
 | [`models lineage tree/`](models%20lineage%20tree/) | **The family tree of every model** (overview diagram, full tree, per-era diagrams, CSV/JSON) and **the reward functions** in LaTeX |
-| [`blue_bot_models/`](blue_bot_models/) | The training workspace, published as is: simulation environments, training / evaluation / export scripts, reports, results, logs, simulation videos, the best and final checkpoints of every run, and the Pi packages. Folder guide below |
+| [`blue_bot_models/`](blue_bot_models/) | The training workspace, published as is: simulation environments, training / evaluation / export scripts, reports, results, logs, simulation videos, the best and final checkpoints of every run, and the Pi walker packages. Folder guide below |
 | [`hardware/`](hardware/) | Sensor bring-up on the Pi: BNO055 IMU ([`hardware/imu`](hardware/imu)) and USB microphone ([`hardware/microphone`](hardware/microphone)) |
 | [`ros2_ws/`](ros2_ws/) | ROS 2 Jazzy (Docker on the Pi): the `biped_sensors` package publishes `/imu/data` and `/audio/raw` |
 | [`start_sensors.sh`](start_sensors.sh) | One command that starts the ROS 2 sensor nodes |
-| [`media/`](media/) | The video preview shown above. The full journey video is a download in the release [`project-video-20261221`](https://github.com/leoasalkind-cpu/autonomous-biped-robot/releases/tag/project-video-20261221) |
+| [`media/`](media/) | The video preview shown above and the agent flowcharts. The full journey video is a download in the release [`project-video-20261221`](https://github.com/leoasalkind-cpu/autonomous-biped-robot/releases/tag/project-video-20261221) |
 | [Release `checkpoints-20261221`](https://github.com/leoasalkind-cpu/autonomous-biped-robot/releases/tag/checkpoints-20261221) | The intermediate training snapshots of the 12-08 … 12-20 runs (20 GB, per-campaign zip files). They are outside git history so the repository stays clonable |
 
-The camera, LiDAR, microphone and the spoken-task agent run in a separate peripherals project on the Pi. A snapshot is published as
-`blue_bot_models/bluebot-peripherals-2026-12-10.zip`. Planned next: on-board compute (Jetson Orin / off-board GPU) and an end-to-end
-vision-language-action controller. The empty placeholder folders for these were removed on 12-21; each will get a folder when its work
-begins.
+`bluebot-peripherals/` replaces the earlier snapshot `blue_bot_models/bluebot-peripherals-2026-12-10.zip`, which is still in the git
+history. Planned next: on-board compute (Jetson Orin / off-board GPU) and an end-to-end vision-language-action controller.
 
 ### Inside `blue_bot_models/`
 
@@ -194,4 +323,5 @@ its archive from the release and unzip it in the repository root.
   - The stale-data, missing-servo and servo-temperature stops, the watchdog and torque-off at the end always stay on.
   - The training and export code never changes the Pi's safety settings.
 - **Not published:** private camera and microphone recordings, machine-local Python environments and caches, third-party wheels and
-  images, and credentials (see `blue_bot_models/PUBLISH_NOTES.md`).
+  images, and credentials (see `blue_bot_models/PUBLISH_NOTES.md`). From `bluebot-peripherals/`: the `captures/` folder (photos,
+  audio, LiDAR, event history), the replay fixtures and the machine-local settings `sensors.local.json` / `agent.local.json`.

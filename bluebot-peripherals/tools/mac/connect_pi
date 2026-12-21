@@ -1,0 +1,124 @@
+#!/bin/bash
+# connect_pi — open VS Code on the Blue-Bot Pi (Remote-SSH), on whatever network this Mac shares with it
+# (e.g. the phone hotspot). VS Code then asks for the Pi's password as usual.
+#
+#   connect_pi           find the Pi, then open VS Code connected to it (folder bluebot-peripherals)
+#   connect_pi --find    only find the Pi and print where it is
+#
+# Finding the Pi: first by its name (mDNS, <pi>.local), then by trying SSH on every address of this Mac's own small
+# local network. An address counts only if its SSH host key is the Pi's own key (from the settings file), so VS Code
+# is never pointed at another machine. The address found goes into one marked "Host bluebot-pi" block in ~/.ssh/config
+# (with that host key pinned), which VS Code's Remote-SSH uses.
+# Settings: ~/.local/share/bluebot/connect_pi.conf (PI_HOST, PI_USER, PI_FOLDER, PI_HOSTKEY), written by the installer.
+# Written for macOS /bin/bash 3.2.
+
+CONF=${CONNECT_PI_CONF:-$HOME/.local/share/bluebot/connect_pi.conf}
+ALIAS=bluebot-pi
+KNOWN=$HOME/.local/share/bluebot/connect_pi_known_hosts
+SSH_CONFIG=$HOME/.ssh/config
+
+say() { printf '%s\n' "$*"; }
+conf() { sed -n "s/^$1=//p" "$CONF" | head -n 1; }
+
+case ${1:-} in
+  -h|--help) sed -n '2,15p' "$0"; exit 0 ;;
+  ""|--find) ;;
+  *) say "unknown option $1 (see connect_pi --help)"; exit 2 ;;
+esac
+[ -f "$CONF" ] || { say "Missing $CONF. Re-run the connect_pi installer (see AGENT.md)."; exit 1; }
+PI_HOST=$(conf PI_HOST); PI_USER=$(conf PI_USER); PI_FOLDER=$(conf PI_FOLDER); PI_HOSTKEY=$(conf PI_HOSTKEY)
+[ -n "$PI_HOST" ] && [ -n "$PI_USER" ] && [ -n "$PI_HOSTKEY" ] || { say "$CONF is incomplete."; exit 1; }
+
+is_pi() {       # $1 answers SSH with the Pi's own host key
+  local got
+  got=$(ssh-keyscan -T 3 -t ed25519 "$1" 2>/dev/null | awk '$2 == "ssh-ed25519" {print $2 " " $3; exit}')
+  [ -n "$got" ] && [ "$got" = "$PI_HOSTKEY" ]
+}
+
+scan_subnet() { # print the first address on this Mac's local network (/24 or smaller) that is the Pi
+  local iface ip mask a b c d m1 m2 m3 m4 n0 count i host tmp
+  iface=$(route -n get default 2>/dev/null | awk '/interface:/ {print $2}')
+  [ -n "$iface" ] || return 1
+  ip=$(ipconfig getifaddr "$iface" 2>/dev/null); mask=$(ipconfig getoption "$iface" subnet_mask 2>/dev/null)
+  [ -n "$ip" ] && [ -n "$mask" ] || return 1
+  IFS=. read -r a b c d <<EOF
+$ip
+EOF
+  IFS=. read -r m1 m2 m3 m4 <<EOF
+$mask
+EOF
+  [ "$m1.$m2.$m3" = "255.255.255" ] || { say "  (this network is larger than /24; not scanning it)" >&2; return 1; }
+  n0=$((d & m4)); count=$((256 - m4))
+  say "  scanning $a.$b.$c.$((n0 + 1))-$((n0 + count - 2)) for SSH ($iface, this Mac is $ip) ..." >&2
+  tmp=$(mktemp "${TMPDIR:-/tmp}/connect_pi.XXXXXX")
+  i=1
+  while [ $i -le $((count - 2)) ]; do
+    host="$a.$b.$c.$((n0 + i))"
+    [ "$host" != "$ip" ] && ( nc -z -G 1 "$host" 22 >/dev/null 2>&1 && echo "$host" >>"$tmp" ) &
+    i=$((i + 1))
+  done
+  wait
+  for host in $(cat "$tmp"); do
+    if is_pi "$host"; then rm -f "$tmp"; echo "$host"; return 0; fi
+  done
+  rm -f "$tmp"
+  return 1
+}
+
+say "Looking for the Pi ..."
+if is_pi "$PI_HOST"; then
+  where=$PI_HOST
+else
+  say "  $PI_HOST did not answer as the Pi; trying this Mac's local network."
+  where=$(scan_subnet) || where=
+fi
+if [ -z "$where" ]; then
+  say "Pi not found on this Mac's network. Check that:"
+  say "  - the hotspot is on, and both the Mac and the Pi are on it (the Pi joins by itself within ~30 s);"
+  say "  - the Pi is powered and booted (about a minute after power-on)."
+  exit 1
+fi
+say "Found the Pi at $where (host key verified)."
+[ "${1:-}" = "--find" ] && exit 0
+
+# ---- the "Host bluebot-pi" block in ~/.ssh/config (replaced each run), host key pinned
+mkdir -p "$HOME/.ssh" "$(dirname "$KNOWN")"; chmod 700 "$HOME/.ssh"
+echo "$ALIAS $PI_HOSTKEY" >"$KNOWN"
+touch "$SSH_CONFIG"; chmod 600 "$SSH_CONFIG"
+tmp=$(mktemp "${TMPDIR:-/tmp}/connect_pi.XXXXXX")
+awk '/^# >>> connect_pi >>>/ {skip=1} !skip {print} /^# <<< connect_pi <<</ {skip=0}' "$SSH_CONFIG" >"$tmp"
+cat >>"$tmp" <<EOF
+# >>> connect_pi >>>   (managed by connect_pi: rewritten on every run)
+Host $ALIAS
+  HostName $where
+  User $PI_USER
+  HostKeyAlias $ALIAS
+  UserKnownHostsFile $KNOWN
+  StrictHostKeyChecking yes
+  ConnectTimeout 10
+  ServerAliveInterval 15
+# <<< connect_pi <<<
+EOF
+cat "$tmp" >"$SSH_CONFIG"; rm -f "$tmp"
+
+# ---- VS Code with Remote-SSH (through VS Code's own command-line tool, which opens the SSH connection reliably)
+folder=${PI_FOLDER:-/home/$PI_USER}
+code_cli=$(command -v code 2>/dev/null)
+if [ -z "$code_cli" ]; then        # ask macOS where the VS Code app is (by its bundle id), then the usual places
+  for app in "$(osascript -e 'POSIX path of (path to application id "com.microsoft.VSCode")' 2>/dev/null)" \
+             "/Applications/Visual Studio Code.app" "$HOME/Applications/Visual Studio Code.app"; do
+    app=${app%/}
+    [ -n "$app" ] && [ -x "$app/Contents/Resources/app/bin/code" ] && { code_cli="$app/Contents/Resources/app/bin/code"; break; }
+  done
+fi
+if [ -z "$code_cli" ]; then
+  say "Could not find VS Code's command-line tool. Once, in VS Code: Cmd+Shift+P → 'Shell Command: Install 'code' command in PATH',"
+  say "then run connect_pi again. (Or in VS Code: Remote-SSH: Connect to Host… → $ALIAS)"
+  exit 1
+fi
+if ! "$code_cli" --list-extensions 2>/dev/null | grep -qi '^ms-vscode-remote.remote-ssh$'; then
+  say "Installing the VS Code Remote-SSH extension ..."
+  "$code_cli" --install-extension ms-vscode-remote.remote-ssh >/dev/null || say "Could not install Remote-SSH (install it in VS Code)."
+fi
+say "Opening VS Code on the Pi ($ALIAS → $where). Enter the Pi's password when VS Code asks."
+exec "$code_cli" --remote "ssh-remote+$ALIAS" "$folder"

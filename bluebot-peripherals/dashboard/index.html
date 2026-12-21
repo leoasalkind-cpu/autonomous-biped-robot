@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blue-Bot dashboard</title>
+<link rel="stylesheet" href="/static/app.css?v=20261211b">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true"></span>
+    <div>
+      <h1>Blue-Bot</h1>
+      <p class="sub">Raspberry Pi 4 · read-only sensors · <span id="stage">stage —</span></p>
+    </div>
+  </div>
+  <div id="chips" class="chips" aria-label="Source status"></div>
+  <div class="actions">
+    <span class="safety" title="Servo telemetry uses read-only commands (position, voltage, temperature). The dashboard never sends move, torque or configuration commands.">Servo telemetry read-only · no motion commands</span>
+    <button id="zero" class="btn">Zero heading</button>
+  </div>
+</header>
+<nav class="tabs" id="tabs" role="tablist" aria-label="Dashboard view">
+  <button class="tab on" id="tab-robot" role="tab" aria-selected="true" aria-controls="views">Robot Dashboard</button>
+  <button class="tab" id="tab-health" role="tab" aria-selected="false" aria-controls="health-view">Hardware Health<span class="tab-dot" id="tab-health-dot" hidden></span></button>
+  <span class="tab-task" id="tab-task" hidden title="The task keeps running while you look at Hardware Health; the timeline is on Robot Dashboard">
+    <span>Task</span><span id="tab-task-state" class="astate active"></span>
+    <button class="btn small stop" id="tab-task-stop" title="Same as Stop Task in the timeline: stops the task now">Stop Task</button></span>
+</nav>
+<div id="servo-alert" class="servo-alert" role="alert" hidden></div>
+<div id="banner" class="banner" hidden></div>
+
+<main class="layout">
+  <section class="views" id="views" role="tabpanel" aria-labelledby="tab-robot">
+    <article class="view" id="view-robot">
+      <header><h2>Robot</h2><span class="label" id="robot-label">Reference pose</span><span class="state" data-src="servos"></span></header>
+      <div class="body robot3d" id="robot-body">
+        <div class="map-tools">
+          <button class="btn small on" id="robot-axes" title="Joint axes (orange arrow = positive rotation by the right-hand rule) and world axes">Axes</button>
+          <button class="btn small on" id="robot-labels">Labels</button>
+          <button class="btn small" id="robot-front" title="Straight-on view from the robot's front">Front</button>
+          <button class="btn small" id="robot-side" title="Side view from the robot's right (front to the right of the screen): shows the forward lean">Side</button>
+          <button class="btn small" id="robot-home">Reset view</button>
+        </div>
+        <div class="overlay" id="robot-overlay">Loading model…</div>
+        <div class="tilt-badge" id="robot-tilt">
+          <div><span id="robot-tilt-text">Body pitch: waiting for the hub</span></div>
+          <div class="tilt-src" id="robot-tilt-src"></div>
+          <button class="btn small" id="robot-estimate" hidden title="Only valid for a stationary pose with BOTH soles flat on the floor: tilts the drawn body so the soles lie flat. Not a measurement.">Estimate from feet</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="view" id="view-map">
+      <header><h2>Map &amp; heading</h2><span class="label" id="map-label">Position: manually placed</span><span class="state" data-src="imu"></span></header>
+      <div class="body mapview" id="map-body">
+        <canvas id="map-canvas"></canvas>
+        <div class="map-tools">
+          <button class="btn small" id="map-mode-plan" title="Manually placed position on the floor plan">Floor plan</button>
+          <button class="btn small" id="map-mode-lidar" title="This task's LiDAR map: stops and scans aligned by scan matching">LiDAR map</button>
+          <button class="btn small" id="map-mode-ab" title="LiDAR-only A→B test: Capture A, move the robot by hand, Capture B (no walker, no model)">LiDAR A→B</button>
+          <button class="btn small" id="map-mode-trace" title="The task map with the path traced so far (walks straight, turns as arcs), exactly as the model receives it. Updates at every stop of a task or of agent_map_sim.py.">Traced path</button>
+          <button class="btn small" id="place-mode" title="Click on the map to choose the robot's position">Place robot…</button>
+          <button class="btn small" id="map-center">Center</button>
+        </div>
+        <form class="place-form" id="place-form" hidden>
+          <label>x <input id="place-x" type="number" step="0.01"> m</label>
+          <label>y <input id="place-y" type="number" step="0.01"> m</label>
+          <label>bearing <input id="place-b" type="number" step="1"> °</label>
+          <button class="btn small" type="submit">Apply</button>
+          <button class="btn small" type="button" id="place-cancel">Cancel</button>
+          <p class="small muted">Click the map to set x/y. Bearing: 0° = +x (right), 90° = +y (up), counter-clockwise.</p>
+        </form>
+        <div class="overlay" id="map-overlay"></div>
+        <div class="ab-panel" id="ab-panel" hidden>
+          <div class="ab-buttons">
+            <button class="btn small" id="ab-a" title="First complete sweep started after the click; keep the robot still">Capture A</button>
+            <button class="btn small" id="ab-b" title="Let go of the robot first; first complete sweep started after the click">Capture B</button>
+            <button class="btn small" id="ab-reset">Reset</button>
+          </div>
+          <div class="ab-msg small" id="ab-msg"></div>
+          <div class="ab-result small" id="ab-result"></div>
+          <form class="ab-tape small" id="ab-tape" hidden>
+            <label title="Evaluation only: the matcher never reads this value">tape <input id="ab-tape-cm" type="number" step="0.1" min="0" max="500"> cm</label>
+            <button class="btn small" type="submit">Save</button>
+            <span class="muted">evaluation only</span>
+          </form>
+        </div>
+      </div>
+    </article>
+
+    <article class="view" id="view-lidar">
+      <header><h2>LiDAR</h2><span class="label" id="lidar-frame-label" title="Bearing labels are the LD19's raw angles (as in the CSVs), placed where they are plotted. With lidar_forward_offset_deg set the circle is turned so the robot's front is up.">LiDAR frame · 0° = sensor zero mark</span><span class="state" data-src="lidar"></span></header>
+      <div class="body lidar" id="lidar-body">
+        <canvas id="lidar-canvas"></canvas>
+        <div class="range" id="lidar-range"></div>
+        <div class="overlay" id="lidar-overlay">Connecting to the live scan…</div>
+      </div>
+    </article>
+
+    <article class="view" id="view-camera">
+      <header><h2>Camera</h2><span class="label" id="camera-label">IMX519</span><span class="state" data-src="camera"></span></header>
+      <div class="body camera" id="camera-body">
+        <img id="camera-img" alt="" hidden>
+        <div class="overlay" id="camera-overlay">Connecting to the live preview…</div>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="health-view" id="health-view" role="tabpanel" aria-labelledby="tab-health" hidden>
+    <article class="health">
+      <header><h2>Hardware health</h2><span class="muted small" id="servo-bus"></span>
+        <button id="sound-btn" class="btn small" title="Browsers play sound only after a click on the page. Beeps when a servo measurement first turns red.">Enable alert sound</button>
+        <button id="history-btn" class="btn small">Pi history</button></header>
+      <table>
+        <thead><tr><th>Device / joint</th><th>Temp</th><th>Supply V</th><th>Current</th><th>Watts</th><th>Status</th><th>Last update</th></tr></thead>
+        <tbody id="health-rows"></tbody>
+      </table>
+      <p class="servo-legend muted small" id="servo-legend"></p>
+      <p class="servo-legend muted small" id="pi-legend"></p>
+    </article>
+  </section>
+
+  <aside class="timeline" id="sidebar">
+    <div class="sidebar-grip" id="sidebar-grip" title="Drag to resize the sidebar (double-click: default width)"></div>
+    <header>
+      <h2>Command timeline</h2>
+      <div class="tl-actions">
+        <button id="demo" class="btn demo-btn" title="Simulated in this browser only. Nothing is sent to the robot.">Demo sequence</button>
+        <button id="clear-demo" class="btn small" hidden>Clear demo</button>
+      </div>
+    </header>
+    <section class="agent" id="agent" aria-live="polite">
+      <div class="agent-head">
+        <strong title="Spoken task">Task</strong>
+        <span id="agent-state" class="astate idle">no task</span>
+        <span id="agent-replay" class="tag-replay" hidden title="Fixtures, a mock walker and/or a mock model. Nothing moves.">REPLAY</span>
+      <div class="agent-buttons" id="agent-buttons">
+        <button id="task-start" class="btn" title="Records the goal on the Pi microphone, then the Pi runs the task loop">Start Task</button>
+        <button id="task-propose" class="btn" title="Records the goal once, then shows the model's proposed next action. Nothing is sent to the walker; you move the robot by hand and press Observe again.">Start Observation Test</button>
+        <button id="task-finish" class="btn" hidden>Finish Recording</button>
+        <button id="task-again" class="btn" hidden>Record again</button>
+        <button id="task-stop" class="btn stop" title="Stops the task now. A walk gets Stop_and_Stand at once; a turn finishes and stands.">Stop Task</button>
+        <button id="task-report" class="btn" title="Downloads a test report for the latest task: every action Gemini chose, the Pi command, errors and the walker log summary (agent_test_description_<date>.md)">Download test report</button>
+      </div>
+      </div>
+      <div id="agent-goal" class="agent-goal" hidden></div>
+      <div id="agent-status" class="agent-status small"></div>
+      <div id="agent-propose" class="propose" hidden title="Observation-only test: nothing is sent to the walker">
+        <span class="propose-head">Observation test · nothing sent to the walker</span>
+        <div class="pp-top">
+          <button id="pp-thumb" class="pp-thumb" type="button" title="The exact image sent to the model: click to enlarge" hidden>
+            <img id="pp-img" alt="Camera frame sent to the model"></button>
+          <div id="pp-proposal" class="pp-proposal"></div>
+        </div>
+        <div class="pp-observe">
+          <button id="pp-retry" class="btn retry" hidden title="One fresh observation (camera + LiDAR) and one model request with the same spoken goal. Nothing is sent to the walker.">Retry Gemini</button>
+          <input id="pp-note" type="text" maxlength="200" placeholder="note (optional)" title="Optional note for the next Observe, e.g. 'turned ~20° left by hand'">
+          <button id="pp-moved" class="btn" title="Moved by hand: logs a manual reposition (not measured, not walker-confirmed), then observes again">Moved → Observe</button>
+          <button id="pp-still" class="btn" title="Logs that the robot was not moved, then observes again">Not moved → Observe</button>
+        </div>
+        <details id="pp-details" class="pp-details">
+          <summary>Observation details</summary>
+          <div id="pp-img-note" class="small muted"></div>
+          <div id="pp-sensors" class="small"></div>
+          <div id="pp-dist" class="small"></div>
+        </details>
+      </div>
+      <div class="agent-more" id="agent-more">
+        <div id="agent-detail" class="small"></div>
+        <div id="agent-caps" class="small muted"></div>
+      </div>
+    </section>
+    <p class="tl-note" id="tl-note">Shows the current spoken task only.</p>
+    <div id="timeline" class="tl-list" aria-live="polite"></div>
+    <button id="jump" class="btn jump" hidden>Jump to latest ↓</button>
+  </aside>
+</main>
+
+<dialog id="pp-dialog" class="pp-dialog">
+  <header><h2 id="pp-dialog-title">Image sent to the model</h2><a id="pp-full" target="_blank" rel="noopener" class="small">full-resolution photo ↗</a>
+    <button class="btn small" id="pp-dialog-close">Close</button></header>
+  <img id="pp-dialog-img" alt="Camera frame sent to the model">
+</dialog>
+
+<dialog id="history">
+  <header><h2>Pi health history</h2><button class="btn small" id="history-close">Close</button></header>
+  <p class="muted small">Stored on the Pi in captures/health/pi.jsonl every 30 s and on any change of the throttle flags.</p>
+  <div id="history-body"></div>
+</dialog>
+
+<script type="importmap">
+{ "imports": { "three": "/static/vendor/three.module.min.js", "three/addons/": "/static/vendor/" } }
+</script>
+<script type="module" src="/static/app.js?v=20261211b"></script>
+</body>
+</html>

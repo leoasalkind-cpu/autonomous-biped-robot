@@ -1,0 +1,148 @@
+#!/usr/bin/env bash
+# launce_blue_bot_agent_server — the single Pi command for the Blue-Bot dashboard + spoken-task agent.
+#
+#   ~/bluebot-peripherals/launce_blue_bot_agent_server            start, or reuse the running hub; print how to open it
+#   ~/bluebot-peripherals/launce_blue_bot_agent_server --restart  restart the hub with the agent settings
+#   ~/bluebot-peripherals/launce_blue_bot_agent_server --status   print the same report without starting anything
+#   ~/bluebot-peripherals/launce_blue_bot_agent_server --install  also link it into ~/.local/bin (on PATH after the next login)
+#
+# It never homes, powers, enables torque or starts a walk: the robot stays idle. The walker is always
+# launched by the operator in its own terminal (the exact command is printed below).
+set -euo pipefail
+here=$(cd -- "$(dirname -- "$(readlink -f -- "$0")")" && pwd)
+cd -- "$here"
+py=.venv/bin/python
+mode=start
+for arg in "$@"; do
+  case $arg in
+    --restart) mode=restart ;;
+    --status) mode=status ;;
+    --install) mkdir -p ~/.local/bin && ln -sf "$here/launce_blue_bot_agent_server" ~/.local/bin/launce_blue_bot_agent_server
+               echo "Linked ~/.local/bin/launce_blue_bot_agent_server (on PATH in new login shells)." ;;
+    -h|--help) sed -n '2,12p' "$0"; exit 0 ;;
+    *) echo "unknown option $arg (see --help)"; exit 2 ;;
+  esac
+done
+
+secrets=${BLUEBOT_SECRETS:-$HOME/.config/bluebot/gemini.env}
+targets=${BLUEBOT_SSH_TARGETS:-$HOME/.config/bluebot/ssh_targets}
+agent_settings=sensors.agent.local.json
+walker_dir=${BLUEBOT_WALKER_DIR:-$HOME/bluebot_walk_v13_ism330}
+
+# ---- one owner per device: the walker owns the IMU. The servo bus is read by the hub's read-only telemetry
+# only while no walker runs: the walker (agent bridge v2) asks for it and the hub closes the port before the
+# walker opens it; while the walker owns it, the hub shows the walker's own servo samples.
+"$py" - "$agent_settings" "$walker_dir" <<'EOF'
+import json, sys
+from pathlib import Path
+target = Path(sys.argv[1])
+hp = Path(sys.argv[2]) / "bluebot_deploy" / "hardware_pi.py"
+handover = hp.exists() and "claim_servo_bus" in hp.read_text()   # walker asks the hub for the bus (agent bridge v2)
+base = json.loads(Path("sensors.local.json").read_text()) if Path("sensors.local.json").exists() else {}
+note = ("Agent/walker mode, written by launce_blue_bot_agent_server: the walker owns the IMU; the servo bus is read "
+        "by the hub (read-only) only while no walker runs and is handed to the walker on its request; the hub owns "
+        "camera, LiDAR and (during a task recording) the microphone.")
+OLD_NOTE = ("Agent/walker mode, written by launce_blue_bot_agent_server: the walker owns the servo bus and the IMU; "
+            "the hub owns camera, LiDAR and (during a task recording) the microphone.")
+if not handover:
+    print(f"NOTE: {hp} has no servo-bus hand-over (agent bridge v2 not applied): the hub leaves the servo bus closed.")
+if not target.exists():
+    base.update(imu_enabled=False, _note=note)
+    if not handover:
+        base.update(servo_port=None, _note=OLD_NOTE)
+    target.write_text(json.dumps(base, indent=2) + "\n")
+    print(f"Created {target} from sensors.local.json (IMU left to the walker; servo bus handed over on request).")
+else:
+    cur = json.loads(target.read_text())
+    if handover and cur.get("_note") == OLD_NOTE and cur.get("servo_port") is None and base.get("servo_port"):
+        cur.update(servo_port=base["servo_port"], _note=note)       # this launcher's own earlier default only
+        target.write_text(json.dumps(cur, indent=2) + "\n")
+        print(f"Updated {target}: servo telemetry restored (servo_port from sensors.local.json, handed to the walker on request).")
+EOF
+port=$("$py" -c "import json;print(json.load(open('$agent_settings')).get('dashboard_port', 8770))")
+url="http://127.0.0.1:$port"
+# a python process whose script argument is the walker launcher (not any shell that merely mentions it)
+walkers=$("$py" -c '
+import os
+for pid in filter(str.isdigit, os.listdir("/proc")):
+    try:
+        argv = open(f"/proc/{pid}/cmdline", "rb").read().split(b"\0")
+    except OSError:
+        continue
+    if argv and os.path.basename(argv[0]).startswith(b"python") and any(a.endswith(b"ppo_suspended_test.py") for a in argv[1:3]):
+        print(pid, b" ".join(argv).decode(errors="replace")[:160])
+')
+
+state() { curl -fsS --max-time 2 "$url/api/robot/state" 2>/dev/null || true; }
+
+running_hub=$(./hub.sh status | head -1)
+if [[ $mode == restart ]]; then ./hub.sh stop; fi
+if [[ $mode != status ]]; then
+  if [[ $(./hub.sh status | head -1) == "Hub running"* ]]; then
+    if [[ -z $(state) ]]; then
+      echo "A hub is running but has no agent API (older code or other settings). Re-run with --restart."
+      exit 1
+    fi
+    echo "Reusing the running hub ($running_hub)."
+  else
+    if [[ -n $walkers ]]; then echo "Walker already running (it owns servo bus + IMU); the hub starts without them:"; echo "$walkers"; fi
+    if [[ -f $secrets ]]; then
+      perms=$(stat -c %a "$secrets")
+      [[ $perms == 600 || $perms == 400 ]] || { echo "Refusing $secrets: permissions $perms (run chmod 600 $secrets)"; exit 1; }
+    fi
+    (
+      # The key reaches only the hub's environment; it is never printed or logged.
+      if [[ -f $secrets ]]; then set -a; . "$secrets"; set +a; fi
+      BLUEBOT_SETTINGS="$here/$agent_settings" ./hub.sh start >/dev/null
+    )
+    for _ in $(seq 1 60); do [[ -n $(state) ]] && break; sleep 0.5; done
+    [[ -n $(state) ]] || { echo "The hub did not become ready. Last log lines:"; tail -n 20 captures/hub.log; exit 1; }
+  fi
+fi
+
+report=$(state)
+if [[ -z $report ]]; then echo "Hub not running. Start it with: $0"; exit 1; fi
+"$py" - "$report" "$port" "$targets" "$walker_dir" "$secrets" <<'EOF'
+import json, os, sys
+from pathlib import Path
+s, port, targets, walker_dir, secrets = json.loads(sys.argv[1]), sys.argv[2], Path(sys.argv[3]), Path(sys.argv[4]), sys.argv[5]
+caps, files = s["capabilities"], s["walker_files"]
+task = s.get("task")
+print(f"\nREADY  Blue-Bot hub + spoken-task agent on Pi loopback port {port} (127.0.0.1 only).  Robot idle: nothing was sent.")
+print(f"  settings {s['settings_file']} · servo bus: {s['owners']['servo_bus']} · IMU: {s['owners']['imu']}")
+print(f"  model:  {caps['model']['label']} — " + ("key loaded (not shown)" if caps["model"]["ok"] else caps["model"]["why"]))
+print(f"          key file: {secrets} (one line GEMINI_API_KEY=..., chmod 600; optional GEMINI_MODEL=...)")
+w = caps["walker"]
+print("  walker: " + (f"{w['walker']} · phase {w['phase']} · {w['session_remaining_s']} s of session left" if w["available"]
+                      else f"dispatch unavailable — {w['why']}"))
+print(f"  task:   " + (f"{task['task_id']} {task['state']}" if task else "none (Start Task, or Start Observation Test for proposals only)"))
+rows = [l.split(None, 1) for l in targets.read_text().splitlines() if l.strip() and not l.startswith("#")] if targets.exists() else []
+print(f"\nOPEN THE DASHBOARD on either Mac (Terminal on the Mac, keep it open while you use the page):")
+if rows:
+    for label, target in rows:
+        print(f"  {label:<10} ssh -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=5 -L {port}:127.0.0.1:{port} {target.strip()}")
+else:
+    print(f"  ssh -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=5 -L {port}:127.0.0.1:{port} <your-pi-ssh-target>")
+    print(f"  (list your targets in {targets}, one per line: <label> <ssh-target>)")
+print(f"  then open  http://localhost:{port}/   (both Macs may be connected at once; the tab that presses Start Task is the operator;")
+print(f"  any tab can press Stop Task). If VS Code already forwards {port}, just open the URL. 'Address already in use' = something on")
+print(f"  the Mac holds {port}: use -L 18770:127.0.0.1:{port} and open http://localhost:18770/ instead.")
+bridge = walker_dir / "bluebot_deploy" / "agent_bridge.py"
+print(f"\nWALKER (operator, separate Pi terminal; the agent never launches it):")
+if not bridge.exists():
+    print(f"  The agent state bridge is NOT applied to {walker_dir}: dispatch stays disabled (tasks end 'needs help').")
+    print(f"  Review, then apply (backs up first):  {sys.executable} walker_bridge/apply_bridge.py --check {walker_dir}")
+    print(f"                                        {sys.executable} walker_bridge/apply_bridge.py --apply {walker_dir}")
+env = (f"BLUEBOT_AGENT_STATUS={files['status']} BLUEBOT_AGENT_HEARTBEAT={files['heartbeat']} BLUEBOT_AGENT_MAX_WALK_S=8"
+       + ("" if files["fifo"] == str(Path.home() / "bluebot_commands.fifo") else f" BLUEBOT_CMD_FIFO={files['fifo']}"))
+bundle = w.get("configured_bundle") or "v19_sess_t17p50"
+pin = w.get("configured_bundle_sha256")
+print(f"  configured walker bundle: {bundle}" + (f" (sha256 pinned {pin[:12]}…)" if pin else " (name only)"))
+print(f"  cd {walker_dir} && mkdir -p {Path(files['status']).parent} && {env} \\\n    BLUEBOT_MOTION_ENABLE=I_ACCEPT_THE_RISK python3 ppo_suspended_test.py --walker {bundle} --enable-motion --floor \\\n"
+      f"    --floor-speed 0.025 --hold-for-lowering --cover both --mass-kg 1.76 --floor-seconds 150 --script 3:Stop_and_Stand")
+print("  (--script 3:Stop_and_Stand: the session brakes to the standing hold 3 s after Enter 2 by itself; the agent also waits for")
+print("   that hold before its first command. Enter 1 / Enter 2 stay with you, as before.)")
+print("  Order (2026-12-13): press Start Task and speak the goal FIRST, then start the walker; the agent waits up to")
+print("  walker_wait_s (180 s) for the walker's standing hold before calling Gemini, so the walker does not stand through")
+print("  the recording.")
+EOF

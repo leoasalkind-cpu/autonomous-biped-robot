@@ -1,0 +1,30 @@
+# Python environment and caches
+.venv/
+__pycache__/
+# Downloaded speech model (setup.sh fetches it)
+models/
+# Recordings, captures, logs, event history, map placement, hub pid
+captures/
+# Machine-local settings (device ports, rotation) and Claude Code local settings
+sensors.local.json
+sensors.*.local.json
+.claude/settings.local.json
+# Imported reference material from the walking project (read as data; not part of this repo)
+calibration_import/
+# Old packaged copy of the sensor server
+bluebot-sensors.tar.gz
+# Secrets, should any appear
+.env
+*.key
+*.pem
+.git-credentials
+
+# Replay fixtures copied from your own captures (your voice, your room); kept local
+tests/fixtures/*.wav
+tests/fixtures/*.jpg
+tests/fixtures/*.csv
+tests/fixtures/odometry/
+# Machine-local agent settings
+agent.local.json
+# Hand-recorded sensor sequences (agent_data_sim.py): large images, kept out of git
+agent_data_simulations/

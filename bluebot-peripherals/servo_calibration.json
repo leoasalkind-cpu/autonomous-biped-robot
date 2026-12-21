@@ -1,0 +1,158 @@
+{
+  "schema_version": 2,
+  "note": "qpos_rad = sign * (counts - neutral_counts) * degrees_per_count * pi/180 (formula from the imported file). Values copied from the model-verified export; the walking controller's own counts_to_rad code has not been seen yet.",
+  "source_file": "calibration_import/blue_bot_mujoco_calibration_model_verified.json",
+  "source_sha256": "af3f2a0bb368d327",
+  "source_generated_utc": "2026-11-19T20:28:01+00:00",
+  "source_model_file": "/home/leo/blue_bot_calibration/blue_bot_juan_ankle_minus45.xml",
+  "degrees_per_count": 0.24,
+  "created": "2026-12-03 03:25:47",
+  "rendered_model": "robot_model/blue_bot_pose_hold_test.xml (axes, sides and +q directions checked equal to the source model)",
+  "servos": {
+    "1": {
+      "servo_name": "Right ankle",
+      "physical_joint": "right_ankle",
+      "joint": "left_ankle",
+      "sign": -1,
+      "neutral_counts": 491,
+      "neutral_qpos_rad": 0.0,
+      "verified_direction": "increasing counts = forward",
+      "verified": true,
+      "animate": true,
+      "flags": [
+        "MJCF name left_ankle is physically the right ankle (names swapped in the model)",
+        "measured range -25.92..28.08 deg exceeds model range -45.0..25.0 deg; angles beyond it are still drawn",
+        "ankle model range differs: source model -45..25 deg, rendered model -25..25 deg",
+        "old walking CENTER 120.0 deg differs from neutral by -2.16 deg (old file not used)"
+      ]
+    },
+    "2": {
+      "servo_name": "Right knee",
+      "physical_joint": "right_knee",
+      "joint": "left_knee",
+      "sign": 1,
+      "neutral_counts": 430,
+      "neutral_qpos_rad": 0.0,
+      "verified_direction": "increasing counts = backward",
+      "verified": true,
+      "animate": true,
+      "flags": [
+        "MJCF name left_knee is physically the right knee (names swapped in the model)",
+        "old walking CENTER 100.0 deg differs from neutral by +3.20 deg (old file not used)"
+      ]
+    },
+    "3": {
+      "servo_name": "Right thigh",
+      "physical_joint": "right_hip_pitch",
+      "joint": "left_hip_pitch",
+      "sign": -1,
+      "neutral_counts": 461,
+      "neutral_qpos_rad": 0.0,
+      "verified_direction": "increasing counts = forward",
+      "verified": true,
+      "animate": true,
+      "flags": [
+        "MJCF name left_hip_pitch is physically the right hip pitch (names swapped in the model)",
+        "measured range -83.04..82.08 deg exceeds model range -45.0..45.0 deg; angles beyond it are still drawn",
+        "old walking CENTER 110.0 deg differs from neutral by +0.64 deg (old file not used)"
+      ]
+    },
+    "4": {
+      "servo_name": "Right hip",
+      "physical_joint": "right_hip_roll",
+      "joint": "left_hip_roll",
+      "sign": 1,
+      "neutral_counts": 375,
+      "neutral_qpos_rad": 0.0,
+      "verified_direction": "increasing counts = right",
+      "verified": true,
+      "animate": true,
+      "flags": [
+        "MJCF name left_hip_roll is physically the right hip roll (names swapped in the model)",
+        "measured range -16.56..69.36 deg exceeds model range -15.0..15.0 deg; angles beyond it are still drawn",
+        "old walking CENTER 90.0 deg differs from neutral by +0.00 deg (old file not used)"
+      ]
+    },
+    "5": {
+      "servo_name": "Left ankle",
+      "physical_joint": "left_ankle",
+      "joint": "right_ankle",
+      "sign": -1,
+      "neutral_counts": 630,
+      "neutral_qpos_rad": 0.0,
+      "verified_direction": "increasing counts = forward",
+      "verified": true,
+      "animate": true,
+      "flags": [
+        "MJCF name right_ankle is physically the left ankle (names swapped in the model)",
+        "ankle model range differs: source model -45..25 deg, rendered model -25..25 deg",
+        "old walking CENTER 150.0 deg differs from neutral by +1.20 deg (old file not used)"
+      ]
+    },
+    "6": {
+      "servo_name": "Left knee",
+      "physical_joint": "left_knee",
+      "joint": "right_knee",
+      "sign": 1,
+      "neutral_counts": 531,
+      "neutral_qpos_rad": 0.0,
+      "verified_direction": "increasing counts = backward",
+      "verified": true,
+      "animate": true,
+      "flags": [
+        "MJCF name right_knee is physically the left knee (names swapped in the model)",
+        "measured range -94.32..70.8 deg exceeds model range -90.0..90.0 deg; angles beyond it are still drawn",
+        "old walking CENTER 115.0 deg differs from neutral by +12.44 deg (old file not used)"
+      ]
+    },
+    "7": {
+      "servo_name": "Left thigh",
+      "physical_joint": "left_hip_pitch",
+      "joint": "right_hip_pitch",
+      "sign": 1,
+      "neutral_counts": 376,
+      "neutral_qpos_rad": 0.0,
+      "verified_direction": "increasing counts = backward",
+      "verified": true,
+      "animate": true,
+      "flags": [
+        "MJCF name right_hip_pitch is physically the left hip pitch (names swapped in the model)",
+        "measured range -66.24..84.24 deg exceeds model range -45.0..45.0 deg; angles beyond it are still drawn",
+        "old walking CENTER 90.0 deg differs from neutral by +0.24 deg (old file not used)"
+      ]
+    },
+    "8": {
+      "servo_name": "Left hip",
+      "physical_joint": "left_hip_roll",
+      "joint": "right_hip_roll",
+      "sign": 1,
+      "neutral_counts": 566,
+      "neutral_qpos_rad": 0.0,
+      "verified_direction": "increasing counts = right",
+      "verified": true,
+      "animate": true,
+      "flags": [
+        "MJCF name right_hip_roll is physically the left hip roll (names swapped in the model)",
+        "measured range -71.04..19.44 deg exceeds model range -15.0..15.0 deg; angles beyond it are still drawn",
+        "old walking CENTER 140.0 deg differs from neutral by -4.16 deg (old file not used)"
+      ]
+    }
+  },
+  "frame": {
+    "forward": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "up": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "right": [
+      -1.0,
+      0.0,
+      0.0
+    ]
+  }
+}
