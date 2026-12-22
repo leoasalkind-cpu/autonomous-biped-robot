@@ -281,7 +281,8 @@ powered floor run from the Pi logs. As of 2026-12-12:
 | [`models lineage tree/`](models%20lineage%20tree/) | The lineage of all 226 models (overview, full tree, per-era diagrams, CSV/JSON) and the reward functions in LaTeX |
 | [`blue_bot_models/`](blue_bot_models/) | The training workspace as used: simulation environments, training, evaluation and export scripts, reports, results, logs, simulation videos, the best and final checkpoints of every run, and the Pi walker packages |
 | [`hardware/`](hardware/), [`ros2_ws/`](ros2_ws/), [`start_sensors.sh`](start_sensors.sh) | Sensor bring-up and the ROS 2 sensor stack |
-| [`media/`](media/) | The video preview and the agent flowcharts |
+| [`media/`](media/) | The video preview, the agent flowcharts and the 3D model of the robot |
+| [`media/blue_bot.stl`](media/blue_bot.stl) | 3D model of the assembled robot: binary STL, 193,262 triangles, millimetres, Z up. GitHub opens it in an interactive 3D viewer (rotate, zoom, wireframe); download it for a slicer or CAD tool |
 | [Release `project-video-20261221`](https://github.com/leoasalkind-cpu/autonomous-biped-robot/releases/tag/project-video-20261221) | The journey video (1080p and the original) |
 | [Release `checkpoints-20261221`](https://github.com/leoasalkind-cpu/autonomous-biped-robot/releases/tag/checkpoints-20261221) | Intermediate training snapshots of the 12-08 → 12-20 runs (20 GB in per-campaign archives), kept out of git history |
 
